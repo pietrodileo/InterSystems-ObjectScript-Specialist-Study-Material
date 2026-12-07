@@ -827,7 +827,17 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .chapter-overview > summary { padding: .5rem 1.8rem .5rem 0; color: var(--accent); }
 .concept-heading { display: inline; margin: 0; font-size: 1rem; font-weight: 700; }
 .phase-short-label { display: none; }
-.copy-code { display: block; margin: .5rem 0 0 auto; font-size: .85rem; }
+.code-block { position: relative; min-width: 0; max-width: 100%; margin: .7rem 0; padding-top: 2.7rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--code-surface); }
+.code-block > pre { margin: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.code-block > .copy-code { position: absolute; top: .25rem; right: .25rem; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: .4rem; border-radius: .35rem; background: transparent; color: var(--muted); }
+.copy-code svg { width: 1.1rem; height: 1.1rem; pointer-events: none; }
+.copy-code[aria-label="Copied"] { color: var(--correct-ink); }
+.copy-status { display: block; padding-inline: .7rem; font-size: .8rem; color: var(--muted); }
+.copy-status:empty { display: none; }
+@media (pointer: coarse) {
+ .code-block { padding-top: 3.2rem; }
+  .code-block > .copy-code { width: 2.75rem; height: 2.75rem; }
+}
 .resources-menu { position: relative; }
 .resources-menu > summary { padding: .6rem 1.8rem .6rem .5rem; border-radius: .4rem; }
 .resources-menu > summary:hover { background: transparent; text-decoration: underline; }

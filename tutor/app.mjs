@@ -235,17 +235,26 @@ function continueCourse() {
   else openCourse('final');
 }
 
+const copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
+const copiedIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+
 function enhanceCodeBlocks() {
   for (const pre of lesson.querySelectorAll('pre:has(code)')) {
-    if (pre.previousElementSibling?.hasAttribute('data-copy-code')) continue;
+    if (pre.parentElement.classList.contains('code-block')) continue;
+    const block = document.createElement('div');
+    block.className = 'code-block';
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.copyCode = '';
     button.className = 'copy-code';
-    button.textContent = 'Copy code';
-    button.setAttribute('aria-label', 'Copy code example');
-    button.setAttribute('aria-live', 'polite');
-    pre.before(button);
+    button.innerHTML = copyIcon;
+    button.title = 'Copy code';
+    button.setAttribute('aria-label', 'Copy code');
+    const status = document.createElement('span');
+    status.className = 'copy-status';
+    status.setAttribute('role', 'status');
+    pre.before(block);
+    block.append(button, pre, status);
   }
 }
 new MutationObserver(enhanceCodeBlocks).observe(lesson, { childList: true, subtree: true });
@@ -1262,11 +1271,23 @@ lesson.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.hasAttribute('data-copy-code')) {
+    const block = button.closest('.code-block');
+    const status = block.querySelector('.copy-status');
     try {
-      await navigator.clipboard.writeText(button.nextElementSibling.querySelector('code').textContent);
-      button.textContent = 'Copied';
+      await navigator.clipboard.writeText(block.querySelector('code').textContent);
+      button.innerHTML = copiedIcon;
+      button.title = 'Copied';
+      button.setAttribute('aria-label', 'Copied');
+      status.textContent = 'Code copied';
+      window.setTimeout(() => {
+        button.innerHTML = copyIcon;
+        button.title = 'Copy code';
+        button.setAttribute('aria-label', 'Copy code');
+        status.textContent = '';
+      }, 2000);
     } catch {
-      button.textContent = 'Select the code and copy it manually';
+      status.textContent = 'Select the code and copy it manually';
+      button.title = status.textContent;
     }
   } else if (button.hasAttribute('data-retry')) {
     window.location.reload();
