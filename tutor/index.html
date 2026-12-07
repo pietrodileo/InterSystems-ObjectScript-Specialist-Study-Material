@@ -8,10 +8,10 @@
   <title>ObjectScript Certification Tutor</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=glossary-tab-1">
+  <link rel="stylesheet" href="./style.css?v=pdf-1">
   <script type="module" src="./sidebar-controls.mjs?v=compact-diagrams-2"></script>
   <script type="module" src="./image-viewer.mjs?v=compact-diagrams-2"></script>
-  <script type="module" src="./app.mjs?v=glossary-tab-1"></script>
+  <script type="module" src="./app.mjs?v=pdf-1"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to content</a>
@@ -144,6 +144,11 @@
       <noscript>Enable JavaScript to use the tutor.</noscript>
       <p role="status">Loading the Study Pack… If you opened this file directly, follow the launch instructions in the README.</p>
     </main>
+  </div>
+  <div id="pdf-download-status" class="panel pdf-download-status" hidden>
+    <p role="status" aria-live="polite" aria-atomic="true"></p>
+    <button type="button" data-pdf-cancel>Cancel PDF</button>
+    <button type="button" data-pdf-dismiss hidden>Dismiss</button>
   </div>
 </body>
 </html>

@@ -12,7 +12,7 @@ Open **Study plan** and select **Start study plan** to work through the chapters
 | --- | --- |
 | **Study plan** | Use **Check answer** to record each chapter quiz attempt. |
 | **Index Course** | Search chapters and concepts by keyword, open a matching lesson, and review the exam areas and chapter workflow. |
-| **Gallery** | Browse all course diagrams, search captions, filter by chapter or step, and jump to the chapter. Open an image to zoom, move between diagrams, or download the original. Download selected images as a ZIP, or leave none selected to download all images, including those hidden by filters. Confirm the image count before downloading. |
+| **Gallery** | Browse all course diagrams, search captions, filter by chapter or step, and jump to the chapter. Open an image to zoom, move between diagrams, or download the original. Download selected images as a ZIP, or leave none selected to download all images, including those hidden by filters. Confirm the image count before downloading. Choose **Download visible images as PDF** to export the current filter results in gallery order. |
 | **Answer review** | Compare your choices with the expected answers, track retries, and see which chapters have the most current errors. You can also revisit completed final assessments. |
 | **Final assessment** | Answer one question per chapter. The tutor saves your selections as you go, and you can change them until you select **Finish assessment**. You'll then see the answers and your results by exam area. |
 
@@ -27,9 +27,15 @@ The tutor saves progress and submitted choices in the browser you use to study. 
 
 </details>
 
+### Download PDFs for offline study
+
+Use **Download chapter PDF** in a chapter header to choose **Study** (theory, worked examples and chapter diagrams), **Glossary** (glossary, cheat sheet and recap diagrams), or **Full chapter** (all of those plus practice questions with solutions and the worked cases). **Download full course PDF** on Home includes every chapter and the Study Pack supplements. The PDFs are created in your browser and exclude personal progress. Keep the tab open during generation. You can cancel from the progress panel or try the same download again after a load error.
+
+The Study, Full chapter and full course PDFs have a clickable table of contents with links to each numbered study subsection.
+
 ## Study Pack
 
-Use the Markdown files for offline reading or to look up a specific topic. The pack contains 93 study sections, 358 practice questions with answer explanations and individual analyses, 66 worked cases, and 83 diagrams. The source lessons, quiz questions, and diagrams are in English. The additional question-by-question commentary is in Italian.
+Use the Markdown files for offline reading or to look up a specific topic. The pack contains 93 study sections, 358 practice questions with answer explanations and individual analyses, 66 worked cases, and illustrated guides for every chapter. The source lessons, quiz questions, and diagrams are in English. The additional question-by-question commentary is in Italian.
 
 - [Topic index](ObjectScript%20Study%20Pack/index.md) for the full chapter list.
 - [Visual study index](ObjectScript%20Study%20Pack/visual-index.md) for the illustrated lesson guides.

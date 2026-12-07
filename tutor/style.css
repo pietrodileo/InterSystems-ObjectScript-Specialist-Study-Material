@@ -802,3 +802,21 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 #image-explanation ul { margin: 0; padding-left: 1.4rem; }
 #image-explanation li { margin-block: .5rem; }
 .image-viewer-actions #image-explanation-toggle[aria-expanded="true"] { background: var(--selected); border-color: var(--accent); }
+
+.chapter-pdf { margin-block: .9rem .25rem; }
+.chapter-pdf summary { width: fit-content; padding-inline: 0; color: var(--accent); }
+.home-header [data-pdf="course"] { margin-top: .8rem; }
+.chapter-pdf .actions { margin-top: .5rem; gap: .45rem; }
+.pdf-download-status {
+  position: fixed;
+  z-index: 4;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  width: min(28rem, calc(100vw - 2rem));
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--white);
+  box-shadow: 0 .4rem 1.8rem #0002;
+}
+.pdf-download-status p { margin: 0 0 .65rem; overflow-wrap: anywhere; }

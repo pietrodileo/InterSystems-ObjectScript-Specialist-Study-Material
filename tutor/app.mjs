@@ -4,6 +4,8 @@ import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-gu
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import './sidebar-controls.mjs?v=chapter-layout-2';
 import { createZip, galleryDownloadItems } from './gallery-download.mjs';
+import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=pdf-1';
+import { downloadPdf } from './pdf-download.mjs?v=pdf-1';
 import { galleryItems, searchCourse } from './content.mjs?v=glossary-tab-1';
 
 const lesson = document.querySelector('#lesson');
@@ -244,6 +246,14 @@ function render() {
       <h1 tabindex="-1">${escape(chapter.title.split(': ')[1])}</h1>
       <p class="chapter-location">${escape(topics[chapter.topic.split('.')[0]])} / ${chapter.topic} / Chapter ${number} of ${chapters.length}</p>
       ${phase === 'theory' ? leadParagraphs(guides[chapter.topic][0]) : ''}
+      <details class="chapter-pdf">
+        <summary>Download chapter PDF</summary>
+        <div class="actions">
+          <button type="button" data-pdf="study">Study</button>
+          <button type="button" data-pdf="glossary">Glossary</button>
+          <button type="button" data-pdf="full">Full chapter</button>
+        </div>
+      </details>
     </header>
     <nav class="phases" aria-label="Chapter steps">
       ${Object.entries(phases).map(([id, label], i) => `
@@ -404,6 +414,7 @@ function renderCourse() {
       </div>
       ${profile.role ? `<p class="home-role muted">${escape(profile.role)}</p>` : ''}
       <p class="lead">Your InterSystems ObjectScript Specialist course is ready whenever you are.</p>
+      <button type="button" data-pdf="course">Download full course PDF</button>
     </header>
     <section class="panel study-outline">
       ${renderHomeChapters()}
@@ -486,7 +497,7 @@ function renderGallery() {
   lesson.innerHTML = `
     <header class="lesson-header">
       <h1 tabindex="-1">Gallery</h1>
-      <p class="lead">Open an image to zoom or download the original. Select images for a ZIP download, or leave none selected to download all images, including those hidden by filters.</p>
+      <p class="lead">Open an image to zoom or download the original. Select images for a ZIP download, or leave none selected to download all originals. The PDF includes the images shown by the current filters.</p>
     </header>
     <section class="panel gallery-filters" aria-label="Filter images">
       <label>Search images<input id="gallery-search" type="search" placeholder="Caption, chapter or section"></label>
@@ -494,6 +505,7 @@ function renderGallery() {
       <label>Course step<select id="gallery-phase"><option value="">All steps</option><option value="theory">Study</option><option value="quiz">Practice</option><option value="cases">Apply</option><option value="glossary">Glossary</option></select></label>
     </section>
     <div class="actions">
+      <button type="button" data-pdf="gallery">Download visible images as PDF</button>
       <button type="button" id="gallery-download">Download all images as ZIP</button>
       <button type="button" id="gallery-select-all" title="Select every gallery image, including those hidden by filters">Select all for ZIP</button>
       <button type="button" id="gallery-clear-selection">Clear selection</button>
@@ -562,14 +574,20 @@ async function downloadGallery() {
   }
 }
 
-function renderGalleryGrid() {
+function filteredGallery(items = galleryItems(chapters)) {
   const query = lesson.querySelector('#gallery-search').value.trim().toLowerCase();
   const topic = lesson.querySelector('#gallery-chapter').value;
   const selectedPhase = lesson.querySelector('#gallery-phase').value;
-  const items = galleryItems(chapters);
-  const visible = items.filter(item => (!topic || item.topic === topic) &&
+  return items.filter(item => (!topic || item.topic === topic) &&
     (!selectedPhase || (selectedPhase === 'glossary' ? item.glossary : selectedPhase === 'quiz' ? item.locations.some(location => location.startsWith('Practice')) : item.phase === selectedPhase)) &&
     `${item.title} ${item.caption} ${item.locations.join(' ')}`.toLowerCase().includes(query));
+}
+
+function renderGalleryGrid() {
+  const items = galleryItems(chapters);
+  const visible = filteredGallery(items);
+  const pdfButton = lesson.querySelector('[data-pdf="gallery"]');
+  pdfButton.disabled = !visible.length;
   lesson.querySelector('#gallery-count').textContent = `${visible.length} of ${items.length} images`;
   lesson.querySelector('#gallery-grid').innerHTML = visible.length ? visible.map(item => {
     const url = escape(packPath(item.file));
@@ -1166,7 +1184,12 @@ lesson.addEventListener('submit', event => {
 lesson.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.dataset.applyQuestion !== undefined) {
+  if (button.dataset.pdf) {
+    const scope = button.dataset.pdf;
+    if (scope === 'gallery') downloadPdf(galleryPdf(filteredGallery()));
+    else if (scope === 'course') downloadPdf(coursePdf(chapters));
+    else if (chapter) downloadPdf(chapterPdf(chapter, scope));
+  } else if (button.dataset.applyQuestion !== undefined) {
     const targetChapter = chapter;
     const questionId = Number(button.dataset.applyQuestion);
     openChapter(targetChapter, 'cases');
