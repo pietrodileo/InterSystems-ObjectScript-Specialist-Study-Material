@@ -37,6 +37,17 @@ test('recap links open the glossary tab, including older Study links', () => {
   }
 });
 
+test('search and gallery filters round-trip safely, including encoded search text', () => {
+  for (const route of [
+    { page: 'index', q: 'LOCK & <transactions> #1' },
+    { page: 'gallery', q: 'glossary & syntax', chapter: 'T2.1', step: 'glossary' },
+    { page: 'gallery', chapter: 'T1.2' },
+  ]) assert.deepEqual(readRoute(routeHref(route), chapters, topics), route);
+  for (const hash of ['#page=gallery&chapter=unknown', '#page=gallery&step=unknown']) {
+    assert.equal(readRoute(hash, chapters, topics), null);
+  }
+});
+
 test('invalid direct links cannot select unknown material or unsafe indexes', () => {
   for (const hash of ['', '#lesson', '#page=unknown', '#area=__proto__', '#topic=unknown',
     '#topic=T1.1&phase=unknown', '#topic=T1.1&mode=unknown', '#topic=T1.1&section=-1',
@@ -62,7 +73,7 @@ test('all diagrams expose source-backed text alternatives and subject names', as
       assert.ok(html.includes('<template data-diagram-details>'));
       const visibleCaption = html.match(/<figcaption>(.*?)<\/figcaption>/s)[1];
       assert.ok(!visibleCaption.includes('<ul>'));
-      assert.ok(visibleCaption.length < 180, diagram.file);
+      assert.equal(visibleCaption, vm.runInContext('diagramInline(diagrams[0].shortCaption ?? diagrams[0].caption ?? diagrams[0].alt)', context), diagram.file);
       assert.ok(html.includes('data-diagram-caption'));
       assert.ok(html.includes('<ul data-diagram-explanation>'));
     }

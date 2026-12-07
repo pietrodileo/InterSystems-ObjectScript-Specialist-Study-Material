@@ -13,6 +13,11 @@ export function routeHref(route) {
   else {
     params.set('page', route.page ?? 'roadmap');
     if (route.page === 'past') params.set('assessment', route.assessment);
+    if (['index', 'gallery'].includes(route.page) && route.q) params.set('q', route.q);
+    if (route.page === 'gallery') {
+      if (route.chapter) params.set('chapter', route.chapter);
+      if (route.step) params.set('step', route.step);
+    }
   }
   return '#' + params;
 }
@@ -47,6 +52,19 @@ export function readRoute(hash, chapters, topics) {
     const assessment = Number(params.get('assessment'));
     if (!/^\d+$/.test(params.get('assessment') ?? '') || !Number.isSafeInteger(assessment)) return null;
     return { page, assessment };
+  }
+  if (page === 'index' || page === 'gallery') {
+    const route = { page };
+    if (params.get('q')) route.q = params.get('q');
+    if (page === 'gallery') {
+      const chapter = params.get('chapter');
+      const step = params.get('step');
+      if (chapter && !chapters.some(item => item.topic === chapter)) return null;
+      if (step && !phases.has(step)) return null;
+      if (chapter) route.chapter = chapter;
+      if (step) route.step = step;
+    }
+    return route;
   }
   return { page };
 }
