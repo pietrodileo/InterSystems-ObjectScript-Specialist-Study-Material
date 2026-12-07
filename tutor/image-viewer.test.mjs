@@ -34,6 +34,15 @@ test('viewer explanation toggles, follows the selected image, and resets on clos
   context.second = link('second');
   context.missing = link('missing', false);
   vm.runInContext('showImage(first)', context);
+  vm.runInContext('imageLinks = [first, second]; imageIndex = 0; zoom = 200;', context);
+  let prevented = false;
+  node('#image-viewer').events.keydown({ key: 'ArrowRight', target: node('#image-viewport'), preventDefault() { prevented = true; } });
+  assert.equal(prevented, false);
+  assert.equal(vm.runInContext('imageIndex', context), 0);
+  node('#image-viewer').events.keydown({ key: 'ArrowRight', target: node('#image-next'), preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(vm.runInContext('imageIndex', context), 1);
+  vm.runInContext('showImage(first)', context);
   const panel = node('#image-explanation');
   const toggle = node('#image-explanation-toggle');
   assert.equal(panel.hidden, true);

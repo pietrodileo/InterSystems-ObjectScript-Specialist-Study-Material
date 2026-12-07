@@ -1,4 +1,4 @@
-import { routeHref, readRoute } from './navigation.mjs?v=study-continuity-1';
+import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
 import { assessmentAnswered, assessmentComplete, chapterStep, correctSelection, finalQuestionRefs, loadCourse, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, topics } from './content.mjs?v=glossary-tab-1';
 import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
@@ -42,6 +42,11 @@ try {
 }
 let profile = { firstName: '', lastName: '', role: '' };
 let profileStatus = '';
+let profileDraft;
+try {
+  const draft = JSON.parse(localStorage.getItem(profileStorageKey + '-draft'));
+  if (draft && ['firstName', 'lastName', 'role'].every(key => typeof draft[key] === 'string')) profileDraft = draft;
+} catch {}
 try {
   const savedProfile = JSON.parse(localStorage.getItem(profileStorageKey));
   if (savedProfile && typeof savedProfile === 'object' && !Array.isArray(savedProfile)) {
@@ -144,14 +149,15 @@ function openChapter(item, nextPhase = step(item) ?? 'theory', mode = 'learn', q
   practiceMode = mode;
   drafts = new Map(Object.entries(state.drafts[chapter.topic] ?? {}).map(([id, selected]) => [Number(id), selected]));
   const pending = chapter.quiz.find(question => drafts.has(question.id) && (mode !== 'review' || results(chapter)[question.id] === false));
-  const first = questionId ?? pending?.id ?? practiceQueue(chapter.quiz, results(chapter), mode)[0]?.id;
+  const savedQuestion = state.resume?.topic === chapter.topic && (state.resume.mode ?? 'learn') === mode ? state.resume.question : undefined;
+  const first = questionId ?? savedQuestion ?? pending?.id ?? practiceQueue(chapter.quiz, results(chapter), mode)[0]?.id;
   cursor = Math.max(0, chapter.quiz.findIndex(question => question.id === first));
   checked = new Map();
   const area = chapter.topic.split('.')[0];
   if (state.topic !== chapter.topic && !state.openTopics.includes(area)) state.openTopics.push(area);
   state.topic = chapter.topic;
   state.phase = phase;
-  state.resume = { topic: chapter.topic, phase };
+  state.resume = { topic: chapter.topic, phase, mode, question: chapter.quiz[cursor]?.id };
   save();
   render();
 }
@@ -180,7 +186,7 @@ function restoreRoute() {
   if (!route) return false;
   restoringRoute = true;
   try {
-    if (route.topic) openChapter(chapters.find(item => item.topic === route.topic), route.phase, route.mode);
+    if (route.topic) openChapter(chapters.find(item => item.topic === route.topic), route.phase, route.mode, route.question);
     else if (route.area) openArea(route.area);
     else {
       if (route.page === 'index' || route.page === 'gallery') browseRoutes[route.page] = route;
@@ -229,13 +235,28 @@ function continueCourse() {
   else openCourse('final');
 }
 
+function enhanceCodeBlocks() {
+  for (const pre of lesson.querySelectorAll('pre:has(code)')) {
+    if (pre.previousElementSibling?.hasAttribute('data-copy-code')) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.copyCode = '';
+    button.className = 'copy-code';
+    button.textContent = 'Copy code';
+    button.setAttribute('aria-label', 'Copy code example');
+    button.setAttribute('aria-live', 'polite');
+    pre.before(button);
+  }
+}
+new MutationObserver(enhanceCodeBlocks).observe(lesson, { childList: true, subtree: true });
+
 function focusLesson() {
   lesson.querySelector('h1')?.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 
 function render() {
-  const href = routeHref(chapter ? { topic: chapter.topic, phase, mode: practiceMode } :
+  const href = routeHref(chapter ? { topic: chapter.topic, phase, mode: practiceMode, question: phase === 'quiz' ? chapter.quiz[cursor]?.id : undefined } :
     { ...browseRoutes[phase], page: phase, area: phase === 'area' ? state.area : undefined,
       assessment: phase === 'past' ? state.assessmentIndex : undefined });
   if (!restoringRoute && window.location.hash !== href) {
@@ -252,7 +273,7 @@ function render() {
     <header class="lesson-header">
       <h1 tabindex="-1">${escape(chapter.title.split(': ')[1])}</h1>
       <p class="chapter-location">${escape(topics[chapter.topic.split('.')[0]])} / ${chapter.topic} / Chapter ${number} of ${chapters.length}</p>
-      ${phase === 'theory' ? leadParagraphs(guides[chapter.topic][0]) : ''}
+      ${phase === 'theory' ? `<details class="chapter-overview"><summary>Chapter overview · ${chapter.sections.length} concepts</summary>${leadParagraphs(guides[chapter.topic][0])}</details>` : ''}
       <details class="chapter-pdf">
         <summary>Download chapter PDF</summary>
         <div class="actions">
@@ -264,7 +285,7 @@ function render() {
     </header>
     <nav class="phases" aria-label="Chapter steps">
       ${Object.entries(phases).map(([id, label], i) => `
-        <a class="nav-link" data-phase="${id}" ${phase === id ? 'aria-current="step"' : ''} href="${escape(routeHref({ phase: id, topic: chapter.topic }))}"><span>${i + 1}</span> ${label}</a>
+        <a class="nav-link" data-phase="${id}" ${phase === id ? 'aria-current="step"' : ''} href="${escape(routeHref({ phase: id, topic: chapter.topic }))}"><span>${i + 1}</span> ${id === 'glossary' ? '<span class="phase-full-label">Glossary &amp; Cheat Sheet</span><span class="phase-short-label">Glossary</span>' : label}</a>
       `).join('')}
     </nav>
     <section id="panel" class="panel"></section>`;
@@ -360,6 +381,7 @@ function renderCourse() {
     return;
   }
   if (phase === 'profile') {
+    const fields = profileDraft ?? profile;
     lesson.innerHTML = `
       <header class="lesson-header">
         <h1 tabindex="-1">Your profile</h1>
@@ -368,16 +390,16 @@ function renderCourse() {
       <form id="profile-form" class="panel profile-panel">
         <div class="profile-fields">
           <label>First name
-            <input name="firstName" type="text" autocomplete="given-name" maxlength="60" value="${escape(profile.firstName ?? '')}" required>
+            <input name="firstName" type="text" autocomplete="given-name" maxlength="60" value="${escape(fields.firstName ?? '')}" required>
           </label>
           <label>Last name <span class="muted">(optional)</span>
-            <input name="lastName" type="text" autocomplete="family-name" maxlength="60" value="${escape(profile.lastName ?? '')}">
+            <input name="lastName" type="text" autocomplete="family-name" maxlength="60" value="${escape(fields.lastName ?? '')}">
           </label>
           <label class="profile-role">Role <span class="muted">(optional)</span>
-            <input name="role" type="text" autocomplete="organization-title" maxlength="80" value="${escape(profile.role ?? '')}" placeholder="e.g. Software engineer">
+            <input name="role" type="text" autocomplete="organization-title" maxlength="80" value="${escape(fields.role ?? '')}" placeholder="e.g. Software engineer">
           </label>
         </div>
-        <p class="muted profile-note">These details are saved in this browser, personalize the home page, and are included in your backup.</p>
+        <p class="muted profile-note">Unfinished edits are kept in this browser. Save your profile to update the home page and include these details in your backup.</p>
         <div class="actions">
           <button type="submit" class="primary">Save profile</button>
           <a class="nav-link" data-course="roadmap" href="${escape(routeHref({ page: 'roadmap' }))}">
@@ -430,7 +452,7 @@ function renderCourse() {
         <p class="muted">${resume ? `${escape(resume.title)} · ${phases[resumePhase]}` : 'All chapters are complete. Check your understanding.'}</p>
       </div>
       <div class="actions">
-        <a class="nav-link primary" href="${escape(routeHref(resume ? { topic: resume.topic, phase: resumePhase } : { page: 'final' }))}">${resume ? `Resume · ${escape(resume.topic)} · ${phases[resumePhase]}` : 'Start final assessment'}</a>
+        <a class="nav-link primary" href="${escape(routeHref(resume ? { topic: resume.topic, phase: resumePhase, mode: state.resume?.topic === resume.topic ? state.resume.mode : undefined, question: resumePhase === 'quiz' && state.resume?.topic === resume.topic ? state.resume.question : undefined } : { page: 'final' }))}">${resume ? `Resume · ${escape(resume.topic)} · ${phases[resumePhase]}` : 'Start final assessment'}</a>
         ${chapters.some(missed) ? `<a class="nav-link" href="${escape(routeHref({ page: 'review' }))}">Review missed answers</a>` : ''}
       </div>
     </section>
@@ -754,8 +776,6 @@ function renderCodeExamples(examples) {
 
 function renderTheory(panel) {
   panel.innerHTML = `
-    <h2 tabindex="-1">Chapter diagrams</h2>
-    ${renderDiagrams(chapter.diagrams.filter(diagram => !diagram.glossary))}
     <div class="sections">${chapter.sections.map((section, i) => {
       const examples = studyExamples[`${chapter.topic}/${i + 1}`] ?? [];
       const exampleSummary = examples.length
@@ -763,9 +783,9 @@ function renderTheory(panel) {
         : `${section.noteExampleCount} code ${section.noteExampleCount === 1 ? 'example' : 'examples'} in the full explanation`;
       return `
       <details class="reading" ${i === 0 ? 'open' : ''}>
-        <summary><span>${markdownText(section.title)}
+        <summary><h2 class="concept-heading">${markdownText(section.title)}
           <small class="summary-note">${escape(exampleSummary)}</small>
-        </span></summary>
+        </h2></summary>
         <div class="disclosure-body">
           <p>${markdownText(section.prose)}</p>
           <ul>${section.points.map(point => `<li>${markdownText(point)}</li>`).join('')}</ul>
@@ -781,8 +801,11 @@ function renderTheory(panel) {
         </div>
       </details>`;
     }).join('')}</div>
+    <details class="reading chapter-diagrams"><summary><h2 class="concept-heading">Chapter diagrams</h2></summary>
+      <div class="disclosure-body">${renderDiagrams(chapter.diagrams.filter(diagram => !diagram.glossary))}</div>
+    </details>
     <section class="controls-panel" aria-labelledby="chapter-controls-title">
-      <h3 id="chapter-controls-title">Chapter controls</h3>
+      <h2 id="chapter-controls-title" class="concept-heading">Chapter controls</h2>
       <div class="controls-row">
         <button type="button" class="primary" data-phase="quiz" data-study>${state.studied[chapter.topic] ? 'Go to quiz' : 'Mark as studied and start quiz'}</button>
         <a class="button-link" href="${escape(packPath(`${chapter.folder}/study.md`))}" download="${escape(chapter.topic)}-study-notes.md">Download chapter notes (.md)</a>
@@ -1203,6 +1226,18 @@ lesson.addEventListener('toggle', event => {
   save();
 }, true);
 
+lesson.addEventListener('input', event => {
+  const form = event.target.closest('#profile-form');
+  if (!form) return;
+  profileDraft = Object.fromEntries(new FormData(form));
+  try {
+    localStorage.setItem(profileStorageKey + '-draft', JSON.stringify(profileDraft));
+    form.querySelector('.profile-status').textContent = 'Edits kept in this browser. Save profile when ready.';
+  } catch {
+    form.querySelector('.profile-status').textContent = 'Edits kept until you close this page. Save profile before leaving.';
+  }
+});
+
 lesson.addEventListener('submit', event => {
   if (event.target.id !== 'profile-form') return;
   event.preventDefault();
@@ -1214,6 +1249,8 @@ lesson.addEventListener('submit', event => {
   };
   try {
     localStorage.setItem(profileStorageKey, JSON.stringify(profile));
+    profileDraft = undefined;
+    localStorage.removeItem(profileStorageKey + '-draft');
     profileStatus = 'Profile saved in this browser.';
   } catch {
     profileStatus = 'The browser could not save your profile.';
@@ -1221,10 +1258,19 @@ lesson.addEventListener('submit', event => {
   render();
 });
 
-lesson.addEventListener('click', event => {
+lesson.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.dataset.pdf) {
+  if (button.hasAttribute('data-copy-code')) {
+    try {
+      await navigator.clipboard.writeText(button.nextElementSibling.querySelector('code').textContent);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Select the code and copy it manually';
+    }
+  } else if (button.hasAttribute('data-retry')) {
+    window.location.reload();
+  } else if (button.dataset.pdf) {
     const scope = button.dataset.pdf;
     if (scope === 'gallery') downloadPdf(galleryPdf(filteredGallery()));
     else if (scope === 'course') downloadPdf(coursePdf(chapters));
@@ -1255,7 +1301,12 @@ lesson.addEventListener('click', event => {
     if (final) {
       final.cursor = index;
       save();
-    } else cursor = index;
+    } else {
+      cursor = index;
+      state.resume = { topic: chapter.topic, phase, mode: practiceMode, question: chapter.quiz[cursor].id };
+      save();
+      window.history.pushState(null, '', routeHref(state.resume));
+    }
     renderQuiz(panel, final);
     focusQuestion(panel);
   } else if (button.hasAttribute('data-edit-answer')) {
@@ -1311,7 +1362,7 @@ try {
     else openCourse(['final', 'review', 'profile', 'gallery', 'index'].includes(state.phase) ? state.phase : 'roadmap');
   }
 } catch (error) {
-  lesson.innerHTML = '<h1>Could not load the Study Pack</h1><p>Start the tutor from the repository root using the command in the README, then reload this page.</p>';
+  lesson.innerHTML = `<h1 tabindex="-1">Could not load the Study Pack</h1><p>${window.location.protocol === 'file:' ? 'Open the tutor through a local web server using the launch instructions in the README.' : 'Check your connection and try again. Your saved study progress is still in this browser.'}</p><button type="button" data-retry>Try again</button>`;
   console.error(error);
 }
 
@@ -1361,7 +1412,9 @@ function validateProgressBackup(backup) {
       return question && Array.isArray(selected) && new Set(selected).size === selected.length &&
         selected.every(index => Number.isInteger(index) && index >= 0 && index < question.options.length);
     }));
-  const validResume = saved.resume === undefined || (isRecord(saved.resume) && byTopic.has(saved.resume.topic) && Object.hasOwn(phases, saved.resume.phase));
+  const validResume = saved.resume === undefined || (isRecord(saved.resume) && byTopic.has(saved.resume.topic) && Object.hasOwn(phases, saved.resume.phase) &&
+    (saved.resume.question === undefined || byTopic.get(saved.resume.topic).questions.has(String(saved.resume.question))) &&
+    (saved.resume.mode === undefined || ['learn', 'review', 'repeat'].includes(saved.resume.mode)));
   const validWorked = validTopicMap(saved.worked, (entries, known) => isRecord(entries) && Object.entries(entries).every(([file, done]) => known.cases.has(file) && typeof done === 'boolean'));
   if (!validResults || !validHistory || !validStudied || !validWorked || !validDrafts || !validResume || !saved.openTopics.every(topic => Object.hasOwn(topics, topic))) return null;
   const validProfile = saved.profile === undefined || (isRecord(saved.profile) &&
@@ -1424,6 +1477,7 @@ progressFile.addEventListener('change', async () => {
     const { profile: importedProfile, ...restoredProgress } = restored;
     localStorage.setItem(storageKey, JSON.stringify(restoredProgress));
     if (importedProfile) localStorage.setItem(profileStorageKey, JSON.stringify(importedProfile));
+    localStorage.removeItem(profileStorageKey + '-draft');
     window.location.reload();
   } catch {
     transferStatus.textContent = 'This file is not a valid progress backup, or the browser could not save it.';

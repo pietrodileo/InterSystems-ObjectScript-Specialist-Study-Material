@@ -146,3 +146,12 @@ test('the glossary tab renders every recap and the reference text for each chapt
     }
   }
 });
+
+ test('practice question links survive reload and reject invalid question IDs', () => {
+  assert.equal(readRoute('#topic=T1.1&phase=theory&question=1', chapters, topics), null);
+  const route = { topic: chapters[0].topic, phase: 'quiz', mode: 'learn', question: chapters[0].quiz[4].id };
+  assert.deepEqual(readRoute(routeHref(route), chapters, topics), route);
+  for (const extra of ['question=-1', 'question=9999', 'question=']) {
+    assert.equal(readRoute('#topic=T1.1&phase=quiz&' + extra, chapters, topics), null);
+  }
+});

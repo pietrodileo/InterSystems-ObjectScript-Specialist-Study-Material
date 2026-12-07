@@ -21,9 +21,12 @@ test('a saved draft survives reopening a chapter and resume remembers its study 
   assert.equal(JSON.stringify(vm.runInContext(`drafts.get(${id})`, context)), '[1]');
   vm.runInContext('openChapter(item, "theory"); openChapter(item, "quiz")', context);
   assert.equal(JSON.stringify(vm.runInContext(`drafts.get(${id})`, context)), '[1]');
-  assert.equal(JSON.stringify(state.resume), JSON.stringify({ topic: item.topic, phase: 'quiz' }));
+  assert.equal(JSON.stringify(state.resume), JSON.stringify({ topic: item.topic, phase: 'quiz', mode: 'learn', question: id }));
   vm.runInContext(`openChapter(item, "quiz", "learn", ${item.quiz[0].id})`, context);
   assert.equal(vm.runInContext('cursor', context), 0);
+  vm.runInContext('openChapter(item, "theory"); openChapter(item, "quiz")', context);
+  assert.equal(vm.runInContext('cursor', context), 0);
+  assert.equal(state.resume.question, item.quiz[0].id);
 });
 
 test('new backups preserve drafts and resume; legacy backups remain importable', () => {
@@ -44,11 +47,16 @@ test('new backups preserve drafts and resume; legacy backups remain importable',
   delete context.state.drafts;
   context.state.resume.phase = 'unknown';
   assert.equal(check(), null);
+  context.state.resume.phase = 'quiz';
+  context.state.resume.question = 99999;
+  assert.equal(check(), null);
+  context.state.resume.question = chapters[0].quiz[0].id;
+  assert.ok(check());
   delete context.state.resume;
   assert.ok(check());
 });
 
-test('opening a practice explanation honors the reduced motion preference', () => {
+test('opening a practice explanation honors the reduced motion preference', async () => {
   for (const reduced of [true, false]) {
     let click, scroll;
     const reference = { closest: () => ({}), scrollIntoView: options => { scroll = options; },
@@ -58,7 +66,7 @@ test('opening a practice explanation honors the reduced motion preference', () =
       lesson: { addEventListener: (_, listener) => { click = listener; }, querySelector: () => reference },
     });
     vm.runInContext(source.slice(source.indexOf("lesson.addEventListener('click'"), source.indexOf("lesson.addEventListener('change'")), context);
-    click({ target: { closest: () => ({ dataset: { applyQuestion: '1' } }) } });
+    await click({ target: { closest: () => ({ hasAttribute: () => false, dataset: { applyQuestion: '1' } }) } });
     assert.equal(scroll.behavior, reduced ? 'instant' : 'smooth');
     assert.equal(reference.open, true);
   }

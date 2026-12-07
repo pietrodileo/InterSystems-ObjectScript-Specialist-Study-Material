@@ -7,6 +7,7 @@ export function routeHref(route) {
     params.set('topic', route.topic);
     params.set('phase', route.phase ?? 'theory');
     if (route.mode && route.mode !== 'learn') params.set('mode', route.mode);
+    if (route.question !== undefined) params.set('question', route.question);
     if (route.section !== undefined) params.set('section', route.section);
     if (route.image) params.set('image', route.image);
   } else if (route.area) params.set('area', route.area);
@@ -31,6 +32,11 @@ export function readRoute(hash, chapters, topics) {
     const mode = params.get('mode') ?? 'learn';
     if (!chapter || !phases.has(phase) || !['learn', 'review', 'repeat'].includes(mode)) return null;
     const route = { topic, phase, mode };
+    if (params.has('question')) {
+      const question = Number(params.get('question'));
+      if (phase !== 'quiz' || !/^\d+$/.test(params.get('question')) || !chapter.quiz.some(item => item.id === question)) return null;
+      route.question = question;
+    }
     if (params.has('section')) {
       const section = Number(params.get('section'));
       if (!/^\d+$/.test(params.get('section')) || !Number.isSafeInteger(section) || !chapter.sections[section] || phase !== 'theory') return null;

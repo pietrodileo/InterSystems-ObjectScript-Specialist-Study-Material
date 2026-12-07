@@ -72,6 +72,7 @@ function moveImage(offset) {
 previous.addEventListener('click', () => moveImage(-1));
 next.addEventListener('click', () => moveImage(1));
 viewer.addEventListener('keydown', event => {
+  if (event.target === viewport && zoom > minZoom) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     moveImage(event.key === 'ArrowLeft' ? -1 : 1);

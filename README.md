@@ -25,7 +25,7 @@ Home offers a **Resume** link to your last unfinished chapter and study phase, p
 
 Diagram captions give a short subject label. Open a diagram to read its full formatted label in the Diagram Viewer. Use the book icon (**Show diagram explanation**) for the relevant study notes or panel walkthroughs; the explanation follows the selected image.
 
-The tutor saves progress, submitted choices, and unsubmitted practice selections in the browser you use to study. Draft selections survive chapter changes and reloads, and the quiz opens at a pending draft when you return. Older results still count. Individual choices appear in Answer review for submissions made since the tutor began recording them. To move your progress, drafts, and resume location to another browser or between the online and local tutor, use **Export** to download a JSON backup, then **Import** at the destination. Older backups remain supported. Importing replaces any progress already saved there.
+The tutor saves progress, submitted choices, and unsubmitted practice selections in the browser you use to study. Draft selections survive chapter changes and reloads, and the quiz remembers its current question in the URL and resume location. New sessions open at a pending draft when available. Older results still count. Individual choices appear in Answer review for submissions made since the tutor began recording them. To move your progress, drafts, and resume location to another browser or between the online and local tutor, use **Export** to download a JSON backup, then **Import** at the destination. Unfinished profile edits are kept separately in this browser until you save the profile. Older backups remain supported. Importing replaces any progress already saved there.
 
 </details>
 

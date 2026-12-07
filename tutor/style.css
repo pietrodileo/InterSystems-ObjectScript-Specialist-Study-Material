@@ -821,3 +821,22 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   box-shadow: 0 .4rem 1.8rem #0002;
 }
 .pdf-download-status p { margin: 0 0 .65rem; overflow-wrap: anywhere; }
+
+/* Keep the study text foremost; reference material opens on demand. */
+.chapter-overview { margin-block: .6rem; max-width: 72ch; }
+.chapter-overview > summary { padding: .5rem 1.8rem .5rem 0; color: var(--accent); }
+.concept-heading { display: inline; margin: 0; font-size: 1rem; font-weight: 700; }
+.phase-short-label { display: none; }
+.copy-code { display: block; margin: .5rem 0 0 auto; font-size: .85rem; }
+.resources-menu { position: relative; }
+.resources-menu > summary { padding: .6rem 1.8rem .6rem .5rem; border-radius: .4rem; }
+.resources-menu > summary:hover { background: transparent; text-decoration: underline; }
+.resources-menu .header-links { position: absolute; z-index: 5; right: 0; min-width: min(19rem, 85vw); padding: .65rem 1rem; background: var(--topbar); border: 1px solid var(--topbar-muted); border-radius: .5rem; }
+.resources-menu .header-links a { display: block; }
+@media (max-width: 720px) {
+  .topbar .header-tools { width: auto; margin-left: auto; }
+  .phases .phase-full-label { display: none; }
+  .phases .phase-short-label { display: inline; }
+  .phases a { font-size: .85rem; }
+}
+.topbar .resources-menu > summary { color: var(--on-topbar); }
