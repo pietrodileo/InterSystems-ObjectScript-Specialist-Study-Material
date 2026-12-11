@@ -23,7 +23,7 @@ export function searchCourse(chapters, query) {
 export function galleryItems(chapters) {
   return chapters.flatMap((chapter, index) => [
     ...chapter.diagrams.map(diagram => ({ ...diagram, phase: diagram.glossary ? 'glossary' : 'theory',
-      locations: [diagram.glossary ? 'Glossary & Cheat Sheet · Visual recap' : 'Study · Chapter diagrams', ...chapter.sections.filter(section => section.detail?.includes(diagram.file.split('/').at(-1)))
+      locations: [diagram.glossary ? 'Glossary & Cheat Sheet · Visual cards' : 'Study · Chapter diagrams', ...chapter.sections.filter(section => section.detail?.includes(diagram.file.split('/').at(-1)))
         .map(section => `Study · ${section.title}`)],
     })),
     ...chapter.exerciseDiagrams.map(diagram => ({ ...diagram, phase: 'cases',
@@ -170,10 +170,11 @@ export function finalQuestionRefs(chapters) {
 }
 
 export async function loadCourse(read) {
-  const [manifest, exercises, feedback] = await Promise.all([
+  const [manifest, exercises, feedback, distractors] = await Promise.all([
     read('manifest.json').then(JSON.parse),
     read('exercise-focus-content.json').then(JSON.parse),
     read('practice-feedback.json').then(JSON.parse),
+    read('practice-distractors.json').then(JSON.parse),
   ]);
   return Promise.all(manifest.map(async chapter => {
     const exercise = exercises.find(item => item.id === chapter.topic);
@@ -190,7 +191,7 @@ export async function loadCourse(read) {
         const [width, height] = studyDiagramSizes[`${chapter.topic}/${file}`] ?? [1536, 1024];
         if (glossary?.includes(`](${file})`)) {
           const description = glossary.split(/\r?\n/).filter(line => line.startsWith('- ')).map(line => line.slice(2));
-          return { alt, shortCaption: alt, description,
+          return { alt, shortCaption: `${chapter.topic} · Visual cards · ${alt.split(' — ')[1]?.split(':')[0] ?? file}`, description,
             file: `${chapter.folder}/${file}`, width, height, glossary: true };
         }
         const section = sections.find(section => section.detail.includes(file));
@@ -237,7 +238,11 @@ export async function loadCourse(read) {
           (entry.diagram !== undefined && !diagram)) {
         throw new Error(`Incomplete feedback for ${chapter.topic} question ${question.id}`);
       }
-      return { ...question, feedback: { explanation: entry.explanation, example: entry.example, references, diagram } };
+      const alternatives = distractors[chapter.topic]?.[question.id - 1];
+      if ( !alternatives || question.options.some((_, index) => !question.correct.includes(index) && !alternatives[String.fromCharCode(65 + index)]?.trim())) {
+        throw new Error(`Missing alternative explanations for ${chapter.topic} question ${question.id}`);
+      }
+      return { ...question, feedback: { explanation: entry.explanation, alternatives, example: entry.example, references, diagram } };
     });
     return { ...chapter, cases, panels, sections, glossary, diagrams, exerciseDiagrams, quiz };
   }));

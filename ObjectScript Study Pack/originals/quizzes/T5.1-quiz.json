@@ -15,7 +15,9 @@
           "The new code modified the Address string so the macro rejects it",
           "There is no include file -- #Include inside a method body is not recognized at class level"
         ],
-        "correct": [3],
+        "correct": [
+          3
+        ],
         "explanation": "When #Include is placed inside a method body rather than at the class level (before the Class keyword or at the top of the class block), the preprocessor cannot locate the include file during compilation. The MPP5610 error 'Referenced macro not defined' indicates the preprocessor never loaded the macro definitions. Moving '#Include Sample.AreaCodes' to the class level fixes the issue. This matches InterSystems practice question Q21. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros)"
       },
       {
@@ -28,8 +30,10 @@
           "The Include directive must use the #Include preprocessor syntax instead of the class keyword",
           "The Include must be placed inside the class definition block"
         ],
-        "correct": [1],
-        "explanation": "The MPP5610 error means the preprocessor found the include file but could not locate the specific macro 'LogError' within it. Since AppMacros.inc defines LogInfo but not LogError, the macro is simply missing from the include file. The developer needs to add a #Define LogError directive to AppMacros.inc. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros)",
+        "correct": [
+          1
+        ],
+        "explanation": "The MPP5610 error means the preprocessor found the include file but could not locate the specific macro 'LogError' within it. Since AppMacros.inc defines LogInfo but not LogError, the macro is simply missing from the include file. The developer needs to add a #Define LogError directive to AppMacros.inc. Include AppMacros before the Class keyword is valid class-definition syntax. A single include needs no parentheses, and placing this directive inside the class braces is not the fix. Therefore D is not an additional correct answer. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros) (Class Include reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes)",
         "revised": true
       },
       {
@@ -42,21 +46,26 @@
           "A string in the format \"HH:MM:SS\"",
           "The value will be negative because $ZH values cannot be subtracted"
         ],
-        "correct": [1],
+        "correct": [
+          1
+        ],
         "explanation": "$ZH ($ZHOROLOG) returns a high-resolution timestamp in seconds with fractional precision (e.g., 1234567.045823). Subtracting two $ZH values yields the elapsed time as a decimal number of seconds, making it ideal for benchmarking code blocks. Unlike $HOROLOG (which uses date,seconds format) or $ZTIMESTAMP (UTC date format), $ZH can be directly subtracted. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)"
       },
       {
         "id": 4,
         "type": "single",
-        "question": "A developer benchmarks two approaches for processing 100,000 records:\n\nSet start = $HOROLOG\nFor i=1:1:100000 { Do ##class(App.Record).Process(i) }\nSet elapsed = $HOROLOG - start\nWrite \"Elapsed: \", elapsed\n\nThe output shows: Elapsed: 66818. Why is this value unexpected?",
+        "question": "A developer benchmarks two approaches for processing 100,000 records:\n\nSet start = $HOROLOG\nFor i=1:1:100000 { Do ##class(App.Record).Process(i) }\nSet elapsed = $HOROLOG - start\nWrite \"Elapsed: \", elapsed\n\nThe output shows: Elapsed: 0. Why is this value unexpected?",
         "options": [
           "$HOROLOG is in date,seconds format and cannot be subtracted directly to get meaningful elapsed time",
           "$HOROLOG only measures CPU time, not wall-clock time",
           "$HOROLOG returns time in milliseconds, so the result needs to be divided by 1000",
           "$HOROLOG is always 0 inside a loop"
         ],
-        "correct": [0],
-        "explanation": "$HOROLOG returns a value in the format 'days,seconds' (e.g., '66818,45123'). When ObjectScript subtracts two such values, it treats them as numbers, truncating at the comma. The result is meaningless for timing purposes. The developer should use $ZH instead, which returns a single numeric value in seconds with fractional precision. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vhorolog)"
+        "correct": [
+          0
+        ],
+        "explanation": "$HOROLOG returns a value in the format 'days,seconds' (e.g., '66818,45123'). When ObjectScript subtracts two such values, it treats them as numbers, truncating at the comma. The result is meaningless for timing purposes. The developer should use $ZH instead, which returns a single numeric value in seconds with fractional precision. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vhorolog)",
+        "revised": true
       },
       {
         "id": 5,
@@ -68,7 +77,9 @@
           "Call $SYSTEM.Performance.Start() from any method",
           "Run ##class(%SYS.PTools).Start() from a Terminal"
         ],
-        "correct": [0],
+        "correct": [
+          0
+        ],
         "explanation": "^PERFMON (no leading %) is a Terminal-based utility that ships with IRIS and lives in the %SYS namespace. It is started by switching to %SYS and typing `Do ^PERFMON`. The Management Portal's System Dashboard displays system metrics but is a separate tool — it does not start or interact with ^PERFMON directly. $SYSTEM.Performance.Start() and %SYS.PTools.Start() are not valid entry points. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_perfmon)",
         "revised": true
       },
@@ -82,7 +93,9 @@
           "Properties cannot reference types from the % package",
           "The As keyword must be lowercase"
         ],
-        "correct": [1],
+        "correct": [
+          1
+        ],
         "explanation": "The type name '%Strig' is a typo for '%String'. The compiler reports 'not a valid type' because it cannot find a class named %Strig. This is a common compilation error caused by misspelling data type names in property definitions. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_properties)"
       },
       {
@@ -95,8 +108,11 @@
           "Add the Deployed keyword to App.Base.Record",
           "Move App.Base.Record into the same package as the subclass"
         ],
-        "correct": [1],
-        "explanation": "When a superclass has not yet been compiled, subclasses that depend on it fail with 'does not exist' errors. The solution is to compile in dependency order -- superclasses first. Using the /orderby=d qualifier or compiling with the 'dependencies' option automates this. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile)"
+        "correct": [
+          1
+        ],
+        "explanation": "When the superclass source exists but its compiled definition is unavailable, compile the prerequisite and then retry the subclass. The recursive r flag requests compilation of dependency predecessors; d is the Display flag, not dependency ordering. If the superclass is already compiled, check its namespace, full name and the earliest reported error. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile)",
+        "revised": true
       },
       {
         "id": 8,
@@ -108,7 +124,9 @@
           "Memory allocation for ObjectScript routines",
           "Journal file write throughput"
         ],
-        "correct": [1],
+        "correct": [
+          1
+        ],
         "explanation": "%SYS.PTools provides SQL performance analysis, including examining query execution plans, collecting runtime statistics, and identifying slow-running queries. It is specifically designed for SQL performance troubleshooting. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_queries)"
       },
       {
@@ -121,7 +139,9 @@
           "The query cache is occasionally purged, so a small subset of queries run uncached and must be recompiled",
           "The query optimizer randomly picks different plans 1% of the time"
         ],
-        "correct": [2],
+        "correct": [
+          2
+        ],
         "explanation": "When the query cache is purged, the next execution must recompile the query plan, which takes significantly longer than executing a cached plan. This accounts for the occasional spike at the P99 level while most executions (P50, P90) run quickly from cache. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_queries)"
       },
       {
@@ -135,20 +155,24 @@
           "Return must be replaced with Quit; Return is not a valid ObjectScript keyword",
           "Return is only valid inside methods of classes that extend %RegisteredObject"
         ],
-        "correct": [0],
+        "correct": [
+          0
+        ],
         "explanation": "ObjectScript commands are case-insensitive — `Return`, `return`, and `RETURN` all compile and execute identically, as do `Quit`/`quit`/`QUIT`. `Return expr` is the modern idiom for returning a value from a method; `Quit expr` is the traditional equivalent and remains valid. Neither is restricted to a particular base class. Verified on IRIS 2025.1 (all three case variants loaded and executed as part of the test for this fix). (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_creturn)"
       },
       {
         "id": 11,
         "type": "single",
-        "question": "A developer needs to compile a set of interdependent classes where superclasses must compile before subclasses. Which approach ensures classes compile in the correct dependency order?",
+        "question": "A developer needs to compile interdependent classes, including prerequisite classes not explicitly present in classList. Which approach automatically includes dependency predecessors recursively before compiling the requested classes?",
         "options": [
           "Compile classes in alphabetical order using $SYSTEM.OBJ.CompileAll()",
           "Use the 'r' (recursive) flag, e.g., $SYSTEM.OBJ.CompileList(classList, \"ckr\"), which compiles all dependency predecessors before the listed classes",
           "Manually list classes in the correct order and compile them one by one",
           "Use the /sort=dependency qualifier to reorder the compile list"
         ],
-        "correct": [1],
+        "correct": [
+          1
+        ],
         "explanation": "The 'r' (Recursive) flag instructs the compiler to compile all classes that are dependency predecessors before compiling the listed classes — ensuring superclasses, include files, and other referenced classes are built first. Verified via `do ##class(%SYSTEM.OBJ).ShowFlags()` on IRIS 2025.1: 'r - Recursive. Compile all the classes that are dependency predecessors.' (Note: 'd' is the Display flag, NOT Dependencies; 'b' includes subclasses; 'y' includes SQL-related classes.) CompileAll() does not guarantee a specific order, manual ordering is error-prone, and /sort=dependency is not a valid qualifier. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile)",
         "revised": true
       },
@@ -163,7 +187,10 @@
           "Defining a method with more than 10 arguments",
           "Including an .inc file that exists but defines no macros"
         ],
-        "correct": [0, 2],
+        "correct": [
+          0,
+          2
+        ],
         "explanation": "MPP errors come from the preprocessing phase, before the compiler proper: referencing a macro that was never defined ($$$MacroName with no #Define, MPP5610), or a syntax error inside a preprocessor directive such as #If. The property count and argument count are compiler-level concerns and neither is an MPP error. Including an .inc file that happens to define no macros is not an error at all -- an empty include is legal, and it simply contributes nothing.",
         "revised": true
       },
@@ -177,7 +204,9 @@
           "Compilation succeeds but throws <UNDEFINED> at runtime",
           "Compilation fails with ERROR #5501: Superclass does not exist"
         ],
-        "correct": [1],
+        "correct": [
+          1
+        ],
         "explanation": "Macros are resolved at compile time by the Macro Pre-Processor (MPP). If a macro referenced with $$$ is not defined in any included file, the compiler raises MPP5610. Unlike variables, macros do not silently evaluate to empty -- they must be explicitly defined. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros)"
       },
       {
@@ -187,11 +216,14 @@
         "options": [
           "The high global references/sec value",
           "The low routine commands/sec value",
-          "The low cache efficiency of 150, indicating many global references require disk reads",
+          "The cache efficiency of 150, suggesting physical block reads and writes should be investigated relative to global activity",
           "None of these metrics relate to disk I/O"
         ],
-        "correct": [2],
-        "explanation": "Cache Efficiency is a ratio (not a percentage) representing how many global references are served from the database cache per physical disk read. The higher the value, the better. Values above 1000 are considered healthy. A value of 150 means on average only 150 global references are served from cache per disk read, which is well below the healthy threshold. With 2.45 million refs/sec, that means roughly 16,300 disk reads/sec -- a significant I/O load. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_dashboard)"
+        "correct": [
+          2
+        ],
+        "explanation": "Cache Efficiency is global references divided by physical block reads plus writes, not a percentage or a pure disk-read count. At 2,450,000 global references/sec and a ratio of 150, the implied combined physical block I/O rate is approximately 16,333 operations/sec. C is the best clue for investigating I/O among the listed metrics. Compare it with the workload baseline, read/write rates and latency; there is no universal healthy threshold established by these numbers alone. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_dashboard)",
+        "revised": true
       },
       {
         "id": 15,
@@ -203,7 +235,9 @@
           "%SYS.PTools -- provides execution plans for any ObjectScript routine",
           "^%SYS.MONLBL -- profiles execution time and hit counts for each line in a routine"
         ],
-        "correct": [3],
+        "correct": [
+          3
+        ],
         "explanation": "^%SYS.MONLBL (Monitor by Line) is the line-by-line profiler that tracks how many times each line executes and how long each line takes. This is the most targeted tool for finding bottlenecks within a routine. ^%PERFMON provides system-wide metrics, $ZH is manual and only measures between two chosen points, and %SYS.PTools is for SQL queries only. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl)"
       }
     ]

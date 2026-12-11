@@ -34,7 +34,7 @@ test('gallery covers every course diagram with captions and valid course locatio
     assert.ok(image.locations.length);
     if (image.glossary) {
       assert.equal(image.phase, 'glossary');
-      assert.deepEqual(image.locations, ['Glossary & Cheat Sheet · Visual recap']);
+      assert.deepEqual(image.locations, ['Glossary & Cheat Sheet · Visual cards']);
     }
     assert.ok((image.phase === 'cases' ? chapter.exerciseDiagrams : chapter.diagrams)
       .some(diagram => diagram.file === image.file));

@@ -88,6 +88,28 @@ ObjectScript evaluates mathematical expressions strictly from left to right with
 
 #### Practical Patterns
 
+#### Modulo with negative operands
+
+For integer operands and a nonzero divisor, `#` uses a quotient rounded **down** toward negative infinity. The result is zero or has the divisor's sign. This differs from integer division `\`, which truncates toward zero.
+
+| Expression | Floor quotient | Calculation of the modulo | Result |
+| --- | --- | --- | --- |
+| `7 # 3` | 2 | 7 minus (2 times 3) | 1 |
+| `-7 # 3` | -3 | -7 minus (-3 times 3) | 2 |
+| `7 # -3` | -3 | 7 minus (-3 times -3) | -2 |
+| `-7 # -3` | 2 | -7 minus (2 times -3) | -1 |
+
+For `-7 # 3`, the multiple of 3 at or below -7 is -9. Moving from -9 to -7 leaves 2. Do not compute `-7 - ((-7 \ 3) * 3)`: truncating the quotient gives a different remainder. A positive divisor `m` gives a result from 0 inclusive to `m` exclusive, useful for wrapping an index even when its input is negative. A zero divisor raises `<DIVIDE>`.
+
+```objectscript
+Write (-7)#3, !       // 2
+Write 7#(-3), !       // -2
+Write (-7)#(-3), !    // -1
+Write (-7)\3, !       // -2: truncation is different from floor
+```
+
+Reference: [Modulo operator](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_op_modulo). The signed examples were also checked on IRIS 2024.1.1.
+
 ```objectscript
  // Check if number is even
  SET n = 42
@@ -138,6 +160,27 @@ ObjectScript evaluates mathematical expressions strictly from left to right with
 ObjectScript logical operators also follow strict left-to-right evaluation. The language provides both short-circuit (&&, ||) and non-short-circuit (&, !) logical operators. The NOT operator is the apostrophe character ('), which can also prefix comparison operators.
 
 Short-circuit operators matter when evaluating the second expression could fail or waste work. For example, `(count > 0) && (total/count > 5)` checks the divisor before dividing; with the non-short-circuit `&`, both expressions are evaluated. The apostrophe (`'`) is ObjectScript's NOT operator, while `!` is OR—symbols that are easy to confuse with other languages.
+
+#### Short-circuit, one decision at a time
+
+Short-circuit means **skip evaluating an expression once its result cannot change the logical answer**. The skipped expression does not run, so any method calls or side effects in it also do not happen.
+
+| Left result | Operator | Evaluate the right expression? | Reason |
+| --- | --- | --- | --- |
+| False | `&&` | No | AND already has a false input |
+| True | `&&` | Yes | Both inputs must be true |
+| True | `\|\|` | No | OR already has a true input |
+| False | `\|\|` | Yes | The right input determines the result |
+| Either | `&` or `!` | Yes | These operators do not short-circuit |
+
+```objectscript
+Set count = 0, total = 10
+Write ((count>0) && ((total/count)>5)), !  // 0; division is skipped
+Write ((count=0) || ((total/count)>5)), !  // 1; division is skipped
+// Replacing && with & or || with ! would evaluate total/count and raise <DIVIDE>.
+```
+
+In the first line, `count>0` is false. AND must therefore return false, so IRIS never attempts `total/count`. In the second, `count=0` is true. OR must return true, so the division is again skipped. With `count=2`, both comparisons need the right operand, and the division is performed. Parentheses make each operand's boundary explicit; ObjectScript does not use conventional arithmetic precedence.
 
 #### Logical Operators
 
@@ -202,9 +245,17 @@ Short-circuit operators matter when evaluating the second expression could fail 
  WRITE "A" ] "B", !           // 0
  WRITE "abc" ] "abb", !       // 1
 
- // ]] sorts after (string sort, strictly)
- WRITE "10" ]] "9", !         // 0 ("10" sorts before "9" as strings)
+ // ] compares text; ]] uses numeric subscript collation
+ WRITE ("10" ] "9"), !        // 0: first character "1" precedes "9"
+ WRITE ("10" ]] "9"), !       // 1: canonical number 10 comes after 9
+ WRITE ("10A" ]] "2B"), !     // 0: both are strings; "1" precedes "2"
 ```
+
+`]` is **Follows**: compare character by character as text. `]]` is **Sorts After**: compare using numeric subscript collation, with the empty string first, canonical numbers next by value, and nonnumeric strings last. Both return 1 only when the left value comes strictly after the right; equal operands return 0. `"01"` is noncanonical, so `"01" ]] 9` is 1 even though its arithmetic numeric interpretation is 1. Neither operator coerces arbitrary numeric prefixes for sorting.
+
+Use `]` to ask about text order, and `]]` to reason about standard subscript order. See [T4.1: complete mixed-subscript example](#topic=T4.1) for the ordered list including `"10A"`, `"-2e"` and `"1ab"`.
+
+References: [Follows](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_op_strrel_follows), [Sorts After](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_op_strrel_binaft).
 
 #### Left-to-Right with Logical Operators
 

@@ -42,6 +42,12 @@ ObjectScript is a weakly (or loosely) typed language, meaning variables do not h
 
 #### Numeric Coercion Rules
 
+#### Related chapter: SQL NULL and empty strings
+
+Before transferring text between SQL and ObjectScript, read [T3.3: Handles Nulls](#topic=T3.3). SQL `NULL` means a missing value; SQL `''` is an existing empty string. In embedded SQL host variables, SQL NULL is represented by ObjectScript `""`, while an SQL empty string is represented by `$CHAR(0)`. An indicator variable can identify SQL NULL explicitly. Use SQL `IS NULL`, rather than `= NULL`, when filtering rows.
+
+For example, `SELECT NULL, '' INTO :missing, :emptyText` produces `$LENGTH(missing)=0` and `$LENGTH(emptyText)=1`. Treating the two host values as interchangeable loses the distinction. T3.3 explains the representation and its tests; return here for SQLCODE, row counts, select modes and query execution.
+
 When ObjectScript encounters an arithmetic operator (`+`, `-`, `*`, `/`, `\`, `#`, `**`), it attempts to interpret operands as numbers. The conversion rule extracts the leading numeric portion of a string:
 
 ```objectscript

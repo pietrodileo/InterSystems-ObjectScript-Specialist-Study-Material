@@ -176,6 +176,16 @@ The Management Portal provides several key pages under **System Operation**:
 
 Navigate to: **System Operation &gt; System Dashboard** for the main overview. From the **Processes** page, you can drill into individual processes to see their call stack, variables, and resource usage.
 
+#### Reading cache efficiency and I/O together
+
+**Global References/sec** counts logical global activity; it is not the physical disk-read rate. **Routine Commands/sec** describes code execution activity. Neither rate alone proves that storage is the bottleneck.
+
+**Cache Efficiency** is a ratio: global references divided by the combined physical block reads **and writes**, using counters from the same observation interval. It is not a cache-hit percentage. A larger ratio means more logical activity per physical block I/O; interpretation depends on the workload and its normal baseline.
+
+For Q14, 2,450,000 global references/sec divided by a cache efficiency of 150 implies approximately 16,333 physical block I/O operations/sec, combining reads and writes. This is a reason to investigate I/O alongside latency, read/write rates, cache size and workload changes. It does not prove that every I/O operation was a read, nor that 150 is universally unhealthy. The question's best diagnostic clue is C; a diagnosis needs more measurements.
+
+Do not confuse database buffer cache efficiency with the SQL query-plan cache: an absent SQL plan can require compilation, whereas a database buffer miss can require reading a data block. Their causes and remedies differ.
+
 ### Documentation References
 
 - [Monitoring Performance](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_dashboard)
@@ -193,7 +203,7 @@ Navigate to: **System Operation &gt; System Dashboard** for the main overview. F
 - **"Invalid character"**: Illegal character in source code, often from copy-paste from external editors
 - **Dependency compilation order**: Classes that reference other classes must be compiled after their dependencies
 - **#Include issues**: Include files (.inc) must exist and be accessible; case-sensitive on some platforms
-- **Compilation flags**: Use "ck" flags to compile with keep-generated and dependency checking
+- **Compilation flags**: `c` compiles, `k` keeps generated source, and `r` includes dependency predecessors
 
 ### Detailed Notes
 
@@ -287,11 +297,11 @@ Class MyApp.Child Extends MyApp.Base
 }
 ```
 
-Compiling with dependency checking:
+Compiling with dependency predecessors:
 
 ```objectscript
-// Compile a single class with dependency checking
-Do $SYSTEM.OBJ.Compile("MyApp.Child", "ck")
+// Compile a single class and its dependency predecessors
+Do $SYSTEM.OBJ.Compile("MyApp.Child", "ckr")
 
 // Compile an entire package (handles dependencies automatically)
 Do $SYSTEM.OBJ.CompilePackage("MyApp", "ck")
@@ -304,9 +314,22 @@ Compilation flag reference:
 
 - **c**: Compile
 - **k**: Keep generated source (useful for debugging)
+- **r**: Recursively compile dependency predecessors before the requested classes
 - **d**: Display compilation output
 - **b**: Include subclasses
 - **u**: Update only (skip unchanged classes)
+
+#### Recursive predecessor compilation (Q11)
+
+A **predecessor** is a class that must be compiled before another class, such as a superclass. If `MyApp.Child` extends `MyApp.Base`, and Base extends `MyApp.Root`, the prerequisite chain is Root, then Base, then Child. The `r` flag expands compilation to dependency predecessors recursively, including indirect prerequisites. It does not mean running a recursive application method.
+
+For a class list passed to `$SYSTEM.OBJ.CompileList(classList,"ckr")`, `c` requests compilation, `k` preserves generated source for inspection, and `r` requests those predecessors. `ck` by itself does not request that recursive expansion. Dependencies must already be available in the namespace; the flag cannot invent missing source or repair a circular dependency.
+
+Do not confuse `r` with `b`, which includes subclasses, or `d`, which controls display. Alphabetical order is unrelated to inheritance. Manually ordering a small known chain can work, but Q11 asks for automatic recursive dependency handling; its intended answer is B. Use `$SYSTEM.OBJ.ShowFlags()` to inspect the installed version's flag meanings.
+
+#### Include position versus a missing macro (Q2)
+
+The class-level directive `Include AppMacros` belongs before `Class App.Processor`. Parentheses group multiple include names; a single include does not require them. Moving this directive inside the class braces is not the fix in Q2. The supplied include lacks `LogError`, so B is the answer and D is incorrect. Define the exact macro name or call an existing one. See [Defining Classes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes).
 
 #### Diagnosing Compilation Errors in Practice
 

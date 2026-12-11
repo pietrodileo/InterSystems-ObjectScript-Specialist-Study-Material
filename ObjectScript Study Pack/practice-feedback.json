@@ -157,7 +157,7 @@
       "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_callbacks"
     },
     "GOBJ_classes": {
-      "label": "Defining Classes",
+      "label": "Defining classes and class-level Include",
       "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes"
     },
     "GOBJ_defpersobj": {
@@ -2656,9 +2656,10 @@
         ]
       },
       "2": {
-        "explanation": "The include file is present, but it defines LogInfo rather than LogError. The preprocessor looks for the exact macro name used by the call. Add the intended definition or correct the call, then recompile consumers.",
+        "explanation": "The include file is present, but it defines LogInfo rather than LogError. The preprocessor looks for the exact macro name used by the call. Add the intended definition or correct the call, then recompile consumers. Include AppMacros before Class is valid. Parentheses are optional for one include; placing it inside the braces is not required and does not define LogError. B alone is correct.",
         "sources": [
-          "GCOS_macros"
+          "GCOS_macros",
+          "GOBJ_classes"
         ]
       },
       "3": {
@@ -2736,7 +2737,7 @@
         ]
       },
       "14": {
-        "explanation": "Low global-buffer efficiency can indicate more database block reads per global reference. Verify the cause with physical read counters over the same interval. The ratio by itself does not distinguish a cold cache from a scan-heavy workload.",
+        "explanation": "Cache Efficiency is global references divided by physical block reads plus writes, not a percentage or a pure disk-read count. At 2,450,000 global references/sec and a ratio of 150, the implied combined physical block I/O rate is approximately 16,333 operations/sec. C is the best clue for investigating I/O among the listed metrics. Compare it with the workload baseline, read/write rates and latency; there is no universal healthy threshold established by these numbers alone.",
         "sources": [
           "GCM_dashboard"
         ]

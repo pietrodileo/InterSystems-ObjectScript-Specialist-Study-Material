@@ -30,7 +30,7 @@ test('chapter scopes isolate Study and Glossary, and Full chapter adds Practice 
 
 test('the full course includes each source image once and every question and companion analysis', async () => {
   const course = coursePdf(chapters);
-  const files = await readdir(pack, { recursive: true });
+  const files = (await readdir(pack, { recursive: true })).map(file => file.replaceAll('\\', '/'));
   assert.deepEqual(images(course).sort(), files.filter(path => path.endsWith('.png')).sort());
   const available = new Set(files);
   const sourceFiles = blocks(course).filter(block => block.type === 'source');

@@ -84,6 +84,49 @@ Non-canonical subscripts are stored as strings and sort by their byte values. Th
 
 #### Practical Implications
 
+#### Worked sort: strings with numeric prefixes
+
+Under standard subscript collation, quotes alone do not make a subscript textual: `"4"` is canonical and identifies the same node as `4`. A suffix such as `A`, `s` or `h` makes the whole value noncanonical. Sorting does **not** extract the leading number from `"10A"` or `"-8.12h"`.
+
+For the input `"10A", "2B", "4", "C8", "-2e", "1a", "1A", "a1", "A1", "1.3G", "0.1s", "-8.12h", "1ab"`, forward traversal produces:
+
+```text
+4
+"-2e"
+"-8.12h"
+"0.1s"
+"1.3G"
+"10A"
+"1A"
+"1a"
+"1ab"
+"2B"
+"A1"
+"C8"
+"a1"
+```
+
+- `4` is the only canonical number, so it comes before every string, including the strings starting with a minus sign.
+- Compare strings character by character, stopping at the first difference. For `"-2e"` and `"-8.12h"`, the minus signs tie, then `2` precedes `8`. Their numeric prefixes do not determine their order.
+- Among the strings starting with `1`, the next characters are `.`, `0`, `A` and `a`, in that order. This puts `"1.3G"` before `"10A"` before `"1A"` before `"1a"`.
+- If a string is an exact prefix of another, the shorter one comes first: `"1a"` precedes `"1ab"`.
+- ASCII uppercase letters precede lowercase letters: `"A1"`, then `"C8"`, then `"a1"`.
+
+```objectscript
+Set values = $LISTBUILD("10A","2B","4","C8","-2e","1a","1A","a1","A1","1.3G","0.1s","-8.12h","1ab")
+For i=1:1:$LISTLENGTH(values) {
+    Set sample($LIST(values,i)) = 1
+}
+Set key = ""
+For {
+    Set key = $ORDER(sample(key))
+    Quit:key=""
+    Write key, !
+}
+```
+
+These are standard collation rules; a global configured with a different collation can behave differently. See [T4.4: logical operators, Follows and Sorts After](#topic=T4.4) for `]` versus `]]`, short-circuit evaluation and negative modulo. Those operators belong to T4.4, while this section explains array subscript order.
+
 When designing globals, choose subscripts carefully. If you need predictable numeric sort, ensure values are canonical. If you mix types, be aware that `-3`, `0`, `5` sort first, then `"Apple"`, `"Banana"`, `"apple"` follow. This ordering is consistent across local arrays, process-private globals, and persistent globals.
 
 ### Documentation References

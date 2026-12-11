@@ -8,6 +8,8 @@ Study for the InterSystems ObjectScript Specialist certification with a browser-
 
 Open **Study plan** and select **Start study plan** to work through the chapters in order. Each chapter has an illustrated lesson in English, a quiz, and three worked cases. The concept explanations link to relevant InterSystems documentation. When you come back, **Resume study plan** takes you to the first unfinished step.
 
+Quiz feedback explains why the other options do not apply. In **Apply**, write your prediction and variation solution before revealing the worked answers; these working notes are saved in the current browser separately from exported progress backups. Use **Mark all cases complete** after finishing the cases. **Glossary** and **Visual cards** expand independently. The **Download chapter PDF** menu below the chapter overview offers Study, Glossary and Full chapter PDFs, plus the study notes in Markdown.
+
 | Mode | What you can do |
 | --- | --- |
 | **Study plan** | Use **Check answer** to record each chapter quiz attempt. |

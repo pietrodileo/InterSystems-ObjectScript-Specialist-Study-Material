@@ -1,12 +1,12 @@
 import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
-import { assessmentAnswered, assessmentComplete, chapterStep, correctSelection, finalQuestionRefs, loadCourse, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, topics } from './content.mjs?v=glossary-tab-1';
+import { assessmentAnswered, assessmentComplete, chapterStep, correctSelection, finalQuestionRefs, loadCourse, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, topics } from './content.mjs?v=chapter-revision-3';
 import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import './sidebar-controls.mjs?v=chapter-layout-2';
 import { createZip, galleryDownloadItems } from './gallery-download.mjs';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=pdf-1';
 import { downloadPdf } from './pdf-download.mjs?v=pdf-1';
-import { galleryItems, searchCourse } from './content.mjs?v=glossary-tab-1';
+import { galleryItems, searchCourse } from './content.mjs?v=chapter-revision-3';
 
 const lesson = document.querySelector('#lesson');
 const nav = document.querySelector('#chapters');
@@ -22,7 +22,7 @@ const progressFile = document.querySelector('#progress-file');
 const transferStatus = document.querySelector('#progress-transfer-status');
 const storageKey = 'objectscript-tutor-v1';
 const profileStorageKey = 'objectscript-tutor-profile-v1';
-const phases = { theory: 'Study', quiz: 'Practice', cases: 'Apply', glossary: 'Glossary &amp; Cheat Sheet' };
+const phases = { theory: 'Study', quiz: 'Practice', cases: 'Apply', glossary: 'Glossary' };
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -289,6 +289,7 @@ function render() {
           <button type="button" data-pdf="study">Study</button>
           <button type="button" data-pdf="glossary">Glossary</button>
           <button type="button" data-pdf="full">Full chapter</button>
+          <a class="button-link" href="${escape(packPath(`${chapter.folder}/study.md`))}" download="${escape(chapter.topic)}-study-notes.md">Markdown (.md)</a>
         </div>
       </details>
     </header>
@@ -692,11 +693,12 @@ function renderStudyNotes(markdown, diagrams) {
     return escape(withCodePlaceholders.replaceAll('-&gt;', '→').replaceAll('&lt;', '<').replaceAll('&gt;', '>'))
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/\[([^\]]+)\]\((#topic=T\d+\.\d+)\)/g, '<a href="$2">$1</a>')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
         (_, label, url) => '<a href="' + escape(url) + '" target="_blank" rel="noopener">' + escape(label) + ' ↗</a>')
       .replace(/\uE000(\d+)\uE001/g, (_, index) => code[index]);
   };
-  const cells = line => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim());
+  const cells = line => line.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map(cell => cell.trim().replaceAll('\\|', '|'));
   const tableSeparator = line => /^\|.*\|$/.test(line.trim()) &&
     cells(line).every(cell => /^:?-{3,}:?$/.test(cell));
   const isBlockStart = index => /^(\x60{3}|#{1,6}\s|[-*]\s|\d+\.\s|\|.*\|$|!\[)/.test(lines[index].trim());
@@ -817,15 +819,20 @@ function renderTheory(panel) {
       <h2 id="chapter-controls-title" class="concept-heading">Chapter controls</h2>
       <div class="controls-row">
         <button type="button" class="primary" data-phase="quiz" data-study>${state.studied[chapter.topic] ? 'Go to quiz' : 'Mark as studied and start quiz'}</button>
-        <a class="button-link" href="${escape(packPath(`${chapter.folder}/study.md`))}" download="${escape(chapter.topic)}-study-notes.md">Download chapter notes (.md)</a>
       </div>
     </section>`;
 }
 
 function renderGlossary(panel) {
+  const [terms, cards = ''] = chapter.glossary.split(/^### Visual recap$/m);
   panel.innerHTML = `
     <h2 tabindex="-1">Glossary &amp; Cheat Sheet</h2>
-    ${renderStudyNotes(chapter.glossary, chapter.diagrams.filter(diagram => diagram.glossary))}`;
+    <details class="reading" open><summary>Glossary</summary>
+      <div class="disclosure-body">${renderStudyNotes(terms, [])}</div>
+    </details>
+    <details class="reading"><summary>Visual cards</summary>
+      <div class="disclosure-body">${renderStudyNotes(cards, chapter.diagrams.filter(diagram => diagram.glossary))}</div>
+    </details>`;
 }
 
 function answerOptions(question, selected) {
@@ -850,7 +857,7 @@ function renderPracticeReferences() {
       '<summary>Q' + question.id + ' · ' + escape(questionPrompt(question)) + '</summary>' +
       '<div class="disclosure-body">' +
         '<h4>Practice question</h4><div class="prompt quiz-text">' + quizText(question.question, true) + '</div>' +
-        '<h4>Why the answer is correct</h4>' + text + code +
+        '<h4>Why the answer is correct</h4>' + text + renderOptionReasons(question) + (code ? '<details class="reading inset"><summary>Worked code example</summary>' + code + '</details>' : '') +
         '<h4>Official documentation</h4><ul>' + docs + '</ul>' + image +
       '</div></details>';
   }).join('');
@@ -860,7 +867,7 @@ function renderPracticeReferences() {
   return '<details class="reading apply-question-reference-group">' +
     '<summary><span>Practice explanations, examples and sources<small class="summary-note">' + counts + '</small></span></summary>' +
     '<div class="disclosure-body">' +
-      '<p>Question-by-question explanations from Practice are collected here for review. Open a question to see why the answer is correct, its code example when available, links to the official documentation, and its related diagram.</p>' +
+      '<p>Question-by-question explanations from Practice are collected here for review. Open a question to see the expected answer, why the alternatives do not apply, code examples when available, official documentation and related diagrams.</p>' +
       questions +
     '</div></details>';
 }
@@ -870,13 +877,20 @@ function questionExplanation(question) {
   return `
     <h3>Answer explanation</h3>
     ${explanation.split('\n\n').map(paragraph => `<p>${quizInline(paragraph)}</p>`).join('')}
-    ${example ? renderCodeExamples([[example.title, example.code, example.note]]) : ''}
+    ${renderOptionReasons(question)}
+    ${example ? `<details class="reading inset"><summary>Worked code example</summary>${renderCodeExamples([[example.title, example.code, example.note]])}</details>` : ''}
     <h3>Official documentation</h3>
     <ul>${references.map(({ label, url }) => `<li>${link(url, label)}</li>`).join('')}</ul>
     ${diagram ? `<details class="reading inset">
       <summary>See the practice diagram</summary>
       <div class="disclosure-body">${renderDiagrams([diagram])}</div>
     </details>` : ''}`;
+}
+
+function renderOptionReasons(question) {
+  const rows = Object.entries(question.feedback.alternatives).map(([letter, reason]) =>
+    `<div><dt>${letter}:</dt><dd>${escape(reason)}</dd></div>`).join('');
+  return `<section class="reason-section"><h4>Why are the other answers incorrect?</h4><dl class="option-reasons">${rows}</dl></section>`;
 }
 
 function answerDetails(question, attempts) {
@@ -1153,9 +1167,10 @@ function renderCases(panel) {
   const extraExamples = additionalPanels.map(item => diagramExamples[`${chapter.topic}/${item.title}`] ?? []);
   const codeCount = extraExamples.flat().length;
   panel.innerHTML = `
-    <h2 tabindex="-1">Worked cases</h2>
-    <p>Predict what the code will do before opening the worked example. Then try the follow-up on your own.</p>
-    <p id="case-progress" class="muted" role="status"></p>
+    <h2 tabindex="-1">Apply</h2>
+    <p>Use what you learned in a worked case. Predict the outcome, check your reasoning, then try a variation.</p>
+    <div class="case-toolbar"><h3>Worked cases</h3><span id="case-progress" role="status"></span><button type="button" data-complete-cases>Mark all complete</button></div>
+    <p id="case-draft-status" class="muted" role="status"></p>
     ${chapter.cases.map((item, i) => {
       const [challenge, solution] = variations[chapter.topic][i];
       return `<details class="reading" ${i === 0 ? 'open' : ''}>
@@ -1163,14 +1178,18 @@ function renderCases(panel) {
         <div class="disclosure-body">
           <p>${markdownText(caseFocus[chapter.topic][i])}</p>
           ${item.code ? `<pre><code translate="no">${escape(item.code)}</code></pre>` : ''}
-          <details class="reading inset"><summary>Worked example and explanation</summary>
+          <label class="case-response">1. Predict the outcome
+            <textarea data-case-draft="${i}/prediction" rows="3" placeholder="Predict the output or outcome, and explain why.">${escape(readCaseDraft(`${i}/prediction`))}</textarea>
+          </label>
+          <details class="reading inset"><summary>2. Check your reasoning</summary>
             <div class="disclosure-body">
               ${paragraph(item.example)}
               ${paragraph(item.reason)}
             </div>
           </details>
-          <h3>Try a variation</h3>
+          <h3>3. Try a variation</h3>
           <p>${markdownText(challenge)}</p>
+          <label class="case-response">Your variation solution<textarea data-case-draft="${i}/variation" rows="3" placeholder="Write your approach before revealing the solution.">${escape(readCaseDraft(`${i}/variation`))}</textarea></label>
           <details class="reading inset"><summary>Variation solution</summary>
             <div class="disclosure-body"><p>${markdownText(solution)}</p></div>
           </details>
@@ -1188,6 +1207,7 @@ function renderCases(panel) {
         </div>
       </details>`;
     }).join('')}
+    <details class="reading apply-library"><summary>Reference material</summary><div class="disclosure-body">
     ${renderPracticeReferences()}
     <h3>Exercise diagrams</h3>
     ${renderDiagrams(chapter.exerciseDiagrams)}
@@ -1208,6 +1228,7 @@ function renderCases(panel) {
     <details class="reading"><summary>Chapter note</summary>
       <div class="disclosure-body"><p>${markdownText(guides[chapter.topic][1])}</p></div>
     </details>
+    </div></details>
     <div class="actions">
       ${attempted(chapter) < chapter.quiz.length ? `<a class="nav-link primary" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz' }))}">Finish quiz</a>` : ''}
       ${errors ? `<a class="nav-link" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz', mode: 'review' }))}">Retry missed questions</a>` : ''}
@@ -1222,8 +1243,28 @@ function renderCaseProgress() {
   const button = document.querySelector('#continue-after-cases');
   document.querySelector('#case-progress').textContent = `${completed}/${chapter.cases.length} cases complete`;
   button.hidden = completed < chapter.cases.length;
+  const completeAll = lesson.querySelector('[data-complete-cases]');
+  completeAll.disabled = completed === chapter.cases.length;
+  completeAll.textContent = completeAll.disabled ? 'All cases complete' : 'Mark all complete';
   button.textContent = next ? `Continue · ${next.topic} · ${phases[step(next)]}` : 'Go to final assessment';
 }
+
+function readCaseDraft(field) {
+  try { return localStorage.getItem(`objectscript-case-draft/${chapter.topic}/${field}`) ?? ''; }
+  catch { return ''; }
+}
+
+lesson.addEventListener('input', event => {
+  const field = event.target.closest('textarea[data-case-draft]');
+  if (!field) return;
+  const status = lesson.querySelector('#case-draft-status');
+  try {
+    localStorage.setItem(`objectscript-case-draft/${chapter.topic}/${field.dataset.caseDraft}`, field.value);
+    status.textContent = 'Your working notes are saved in this browser. Progress backups do not include these notes.';
+  } catch {
+    status.textContent = 'The browser could not save these working notes. Copy them before leaving this page.';
+  }
+});
 
 lesson.addEventListener('toggle', event => {
   const details = event.target;
@@ -1296,6 +1337,13 @@ lesson.addEventListener('click', async event => {
     if (scope === 'gallery') downloadPdf(galleryPdf(filteredGallery()));
     else if (scope === 'course') downloadPdf(coursePdf(chapters));
     else if (chapter) downloadPdf(chapterPdf(chapter, scope));
+  } else if (button.hasAttribute('data-complete-cases')) {
+    state.worked[chapter.topic] ??= {};
+    for (const item of chapter.cases) state.worked[chapter.topic][item.file] = true;
+    lesson.querySelectorAll('input[data-case]').forEach(input => { input.checked = true; });
+    save();
+    renderCaseProgress();
+    renderNavigation();
   } else if (button.dataset.applyQuestion !== undefined) {
     const targetChapter = chapter;
     const questionId = Number(button.dataset.applyQuestion);
@@ -1303,6 +1351,8 @@ lesson.addEventListener('click', async event => {
     const reference = lesson.querySelector('[data-apply-reference="' + questionId + '"]');
     const group = reference?.closest('.apply-question-reference-group');
     if (group) group.open = true;
+    const library = reference?.closest('.apply-library');
+    if (library) library.open = true;
     if (reference) {
       reference.open = true;
       reference.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });

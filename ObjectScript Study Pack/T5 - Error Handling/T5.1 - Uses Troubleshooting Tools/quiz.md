@@ -86,7 +86,7 @@ The file AppMacros.inc exists and defines $$$LogInfo but NOT $$$LogError. What i
 
 **Correct answer: B.** The AppMacros.inc file does not define the LogError macro
 
-The MPP5610 error means the preprocessor found the include file but could not locate the specific macro 'LogError' within it. Since AppMacros.inc defines LogInfo but not LogError, the macro is simply missing from the include file. The developer needs to add a #Define LogError directive to AppMacros.inc. (Reference: [Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros))
+The MPP5610 error means the preprocessor found the include file but could not locate the specific macro 'LogError' within it. Since AppMacros.inc defines LogInfo but not LogError, the macro is simply missing from the include file. The developer needs to add a #Define LogError directive to AppMacros.inc. Include AppMacros before the Class keyword is valid class-definition syntax. A single include needs no parentheses, and placing this directive inside the class braces is not the fix. Therefore D is not an additional correct answer. (Reference: [Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros))
 
 ## Question 3 (single)
 
@@ -129,7 +129,7 @@ For i=1:1:100000 { Do ##class(App.Record).Process(i) }
 Set elapsed = $HOROLOG - start
 Write "Elapsed: ", elapsed
 
-The output shows: Elapsed: 66818. Why is this value unexpected?
+The output shows: Elapsed: 0. Why is this value unexpected?
 ```
 
 **A.** $HOROLOG is in date,seconds format and cannot be subtracted directly to get meaningful elapsed time
@@ -220,7 +220,7 @@ The App.Base.Record source file is present. What should the developer do?
 
 **Correct answer: B.** Compile App.Base.Record first, then recompile the dependent subclass
 
-When a superclass has not yet been compiled, subclasses that depend on it fail with 'does not exist' errors. The solution is to compile in dependency order \-- superclasses first. Using the /orderby\=d qualifier or compiling with the 'dependencies' option automates this. (Reference: [Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile))
+When the superclass source exists but its compiled definition is unavailable, compile the prerequisite and then retry the subclass. The recursive r flag requests compilation of dependency predecessors; d is the Display flag, not dependency ordering. If the superclass is already compiled, check its namespace, full name and the earliest reported error. (Reference: [Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile))
 
 ## Question 8 (single)
 
@@ -304,7 +304,7 @@ ObjectScript commands are case-insensitive — \`Return\`, \`return\`, and \`RET
 
 [Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
-A developer needs to compile a set of interdependent classes where superclasses must compile before subclasses. Which approach ensures classes compile in the correct dependency order?
+A developer needs to compile interdependent classes, including prerequisite classes not explicitly present in classList. Which approach automatically includes dependency predecessors recursively before compiling the requested classes?
 
 **A.** Compile classes in alphabetical order using $SYSTEM.OBJ.CompileAll()
 
@@ -411,15 +411,15 @@ Which metric most directly suggests the system is experiencing excessive disk I/
 
 **B.** The low routine commands/sec value
 
-**C.** The low cache efficiency of 150, indicating many global references require disk reads
+**C.** The cache efficiency of 150, suggesting physical block reads and writes should be investigated relative to global activity
 
 **D.** None of these metrics relate to disk I/O
 
 ### Answer and explanation
 
-**Correct answer: C.** The low cache efficiency of 150, indicating many global references require disk reads
+**Correct answer: C.** The cache efficiency of 150, suggesting physical block reads and writes should be investigated relative to global activity
 
-Cache Efficiency is a ratio (not a percentage) representing how many global references are served from the database cache per physical disk read. The higher the value, the better. Values above 1000 are considered healthy. A value of 150 means on average only 150 global references are served from cache per disk read, which is well below the healthy threshold. With 2.45 million refs/sec, that means roughly 16,300 disk reads/sec \-- a significant I/O load. (Reference: [Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_dashboard))
+Cache Efficiency is global references divided by physical block reads plus writes, not a percentage or a pure disk-read count. At 2,450,000 global references/sec and a ratio of 150, the implied combined physical block I/O rate is approximately 16,333 operations/sec. C is the best clue for investigating I/O among the listed metrics. Compare it with the workload baseline, read/write rates and latency; there is no universal healthy threshold established by these numbers alone. (Reference: [Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_dashboard))
 
 ## Question 15 (single)
 

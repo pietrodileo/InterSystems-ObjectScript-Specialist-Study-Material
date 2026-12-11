@@ -1,0 +1,1808 @@
+{
+  "T1.1": [
+    {
+      "A": "This option and B guess conventional names despite explicit storage.",
+      "B": "This option and B guess conventional names despite explicit storage.",
+      "C": "This option is data/ID storage.",
+      "D": "This option is AgeGroupIdx.",
+      "F": "This option is NameIdx."
+    },
+    {
+      "A": "This option passes a business MessageId where an object ID is required.",
+      "B": "This option and C name no applicable generated deletion entry point.",
+      "C": "This option and C name no applicable generated deletion entry point."
+    },
+    {
+      "A": "This option delays persistence until process exit.",
+      "C": "This option invents JSON serialization.",
+      "D": "This option postpones assigning the ID; the new object's ID is available after a successful save, including inside a transaction."
+    },
+    {
+      "A": "This option forbids supported multiple inheritance.",
+      "C": "This option discards inherited persistent properties.",
+      "D": "This option substitutes alphabetical order for the declared superclass list."
+    },
+    {
+      "A": "This option confuses an allocation counter with a live-row count; deletions can leave gaps.",
+      "C": "This option and D invent property-count and capacity meanings for the ID counter.",
+      "D": "This option and D invent property-count and capacity meanings for the ID counter."
+    },
+    {
+      "A": "This option confuses an oref return with the separate output status.",
+      "C": "This option assumes not-found always throws.",
+      "D": "This option invents an object for an absent record."
+    },
+    {
+      "A": "This option bypasses per-record deletion callbacks.",
+      "C": "This option names an inapplicable class utility.",
+      "D": "This option removes the table definition rather than performing the requested object-aware extent deletion."
+    },
+    {
+      "A": "This option and C ignore dictionary documentation metadata.",
+      "C": "This option and C ignore dictionary documentation metadata.",
+      "D": "This option assumes an automatic external XML file rather than stored class/property descriptions."
+    },
+    {
+      "A": "This option and C forbid supported constructor arguments.",
+      "C": "This option and C forbid supported constructor arguments.",
+      "D": "This option reverses construction: %New creates the instance before its %OnNew callback initializes properties."
+    },
+    {
+      "A": "This option is data storage.",
+      "B": "This option is PriceIdx.",
+      "D": "This option is the default index location, overridden for this index.",
+      "E": "This option ignores the supplied extent-set storage mapping."
+    },
+    {
+      "A": "This option ignores namespace global mappings.",
+      "C": "This option asks descriptive SQL metadata for a physical file path.",
+      "D": "This option invents a directory naming rule; resolve the actual global destination."
+    },
+    {
+      "A": "This option and C assume persistence methods on a plain %RegisteredObject.",
+      "C": "This option and C assume persistence methods on a plain %RegisteredObject.",
+      "D": "This option moves a missing-method call from runtime to class compilation; the shown class itself can compile."
+    },
+    {
+      "B": "This option and C assume each subclass always has its own data global.",
+      "C": "This option and C assume each subclass always has its own data global.",
+      "D": "This option invents a combined name."
+    },
+    {
+      "B": "This option treats an output status as a default object.",
+      "C": "This option confuses it with the concurrency argument.",
+      "D": "This option assigns timeout semantics to the status output."
+    },
+    {
+      "A": "This option ignores the override.",
+      "C": "This option assumes overriding automatically calls the base implementation.",
+      "D": "This option rejects legal method overriding; an explicit super call would be needed to run both."
+    },
+    {
+      "E": "This option confuses the named default data structure with a database destination."
+    },
+    {
+      "A": "This option adds unnecessary persistence.",
+      "B": "This option unnecessary instantiable object behavior.",
+      "D": "This option embedded-object semantics."
+    },
+    {
+      "B": "This option invents a per-process save limit.",
+      "C": "This option halves a valid loop range.",
+      "D": "This option assumes earlier references prevent unrelated saves; the not-found check silently skips missing IDs."
+    }
+  ],
+  "T1.2": [
+    {
+      "A": "This option ignores the default length constraint.",
+      "C": "This option gives the wrong default and proposes an unsuitable type name.",
+      "D": "This option wrongly limits validation concerns to SQL; check assignment, validation and the returned save status rather than assuming silent truncation."
+    },
+    {
+      "A": "This option and B use bounded scalar strings for multi-megabyte text.",
+      "B": "This option and B use bounded scalar strings for multi-megabyte text.",
+      "C": "This option stores text in a file rather than a database stream.",
+      "D": "This option also chooses binary handling for character content."
+    },
+    {
+      "A": "This option misses the invalid Toys category.",
+      "C": "This option adds a requirement to optional Weight.",
+      "D": "This option ignores validation performed during save."
+    },
+    {
+      "A": "This option limits the configured computation to SELECT access.",
+      "C": "This option ignores the initial TaxRate.",
+      "D": "This option forbids reading the property through the object interface."
+    },
+    {
+      "A": "This option does not supply a getter.",
+      "C": "This option tries to persist a Calculated property.",
+      "D": "This option treats a missing calculation as a generic open limitation; the accessor must define the value."
+    },
+    {
+      "A": "This option indexes MRN.",
+      "B": "This option indexes Gender, neither the summed column.",
+      "D": "This option indexes Name."
+    },
+    {
+      "A": "This option describes an ID lookup result rather than an Open helper result.",
+      "C": "This option returns the search key.",
+      "D": "This option confuses the return oref with the separate status output."
+    },
+    {
+      "A": "This option overlooks the direct bitmap set operation.",
+      "C": "This option invents index conversion.",
+      "D": "This option excludes AND, although intersection is a central bitmap operation."
+    },
+    {
+      "A": "This option excludes object saves from foreign-key enforcement.",
+      "C": "This option reduces a failed constraint to a warning.",
+      "D": "This option invents automatic parent creation."
+    },
+    {
+      "A": "This option forbids public parameter access.",
+      "C": "This option includes source literal delimiters in the output.",
+      "D": "This option restricts access to relative syntax although class-qualified parameter access is valid."
+    },
+    {
+      "A": "This option and D filter on unindexed properties.",
+      "B": "This option omits the leading SensorId key, so C most directly uses the compound index's leading equality plus a time range.",
+      "D": "This option and D filter on unindexed properties."
+    },
+    {
+      "A": "This option leaves the computed length stale.",
+      "C": "This option denies the configured change trigger.",
+      "D": "This option assumes the computed column must be explicitly assigned; changing Data recomputes its length."
+    },
+    {
+      "A": "This option ignores both initial expressions.",
+      "C": "This option excludes numeric defaults.",
+      "D": "This option invents a requirement to assign values already supplied at construction."
+    },
+    {
+      "A": "This option assumes sequential writes overwrite earlier text.",
+      "C": "This option assumes the newly opened stream must already be at its end.",
+      "D": "This option forbids reading a written stream."
+    },
+    {
+      "E": "This option confuses uniqueness with index type."
+    },
+    {
+      "A": "This option treats a validation constraint as an optimizer hint.",
+      "C": "This option limits enforcement to SQL.",
+      "D": "This option assumes a thrown exception rather than the error %Status returned by this save."
+    },
+    {
+      "A": "This option forbids supported function expressions.",
+      "B": "This option and D evaluate the timestamp once for the class rather than separately when a new instance is constructed.",
+      "D": "This option and D evaluate the timestamp once for the class rather than separately when a new instance is constructed."
+    },
+    {
+      "A": "This option confuses an empty constraint parameter with a zero-length constraint.",
+      "C": "This option rejects valid syntax.",
+      "D": "This option restores the default instead of removing the property-specific MAXLEN limit; the runtime string-size ceiling still applies."
+    }
+  ],
+  "T1.3": [
+    {
+      "A": "This option denies class-method access to class parameters.",
+      "C": "This option reverses instance and class invocation.",
+      "D": "This option mislabels Area and invents an asymmetric calling restriction; instance context is needed for Radius."
+    },
+    {
+      "B": "This option reads an instance property from class methods without an instance.",
+      "C": "This option duplicates a rate literal, making changes inconsistent.",
+      "D": "This option calls an instance method as if it were a class utility."
+    },
+    {
+      "A": "This option omits the configured rounding.",
+      "C": "This option rounds to two places instead of four.",
+      "D": "This option rejects valid relative calls between class methods."
+    },
+    {
+      "B": "These choices assume ByRef or Output automatically kills an actual argument.",
+      "C": "These choices assume ByRef or Output automatically kills an actual argument.",
+      "D": "These choices assume ByRef or Output automatically kills an actual argument."
+    },
+    {
+      "A": "This option forbids supported ByRef arrays.",
+      "C": "This option ignores the actual ByRef call and loop.",
+      "D": "This option assumes a top-level value is needed to traverse child subscripts."
+    },
+    {
+      "A": "This option assumes the object itself is copied.",
+      "C": "This option requires ByRef for changing properties.",
+      "D": "This option invents implicit ByRef: the oref value is copied, but it still identifies the same object."
+    },
+    {
+      "A": "This option ignores the subclass suffix.",
+      "B": "This option ignores the explicit super result.",
+      "D": "This option forbids a value-returning super call, which is exactly how this override builds its result."
+    },
+    {
+      "B": "This option uses integer division instead of /.",
+      "C": "This option forbids Output on class methods.",
+      "D": "This option requires a preexisting output value, although the method assigns answer before returning success."
+    },
+    {
+      "A": "This option ignores the supplied nonempty name.",
+      "C": "This option tests the wrong age bound.",
+      "D": "This option rejects a valid class-to-class relative call; the negative age status is propagated."
+    },
+    {
+      "A": "This option resets state between calls.",
+      "C": "This option skips the first increment.",
+      "D": "This option ignores the default amount; the object's Value accumulates 1, then 5, then 1."
+    },
+    {
+      "A": "This option assumes the array was copied.",
+      "C": "This option forbids mutation through ByRef.",
+      "D": "This option invents an automatic KILL; the method updates both existing values in place."
+    },
+    {
+      "A": "This option assumes a successful super call ends the override.",
+      "B": "This option treats a nonempty invalid email as missing.",
+      "D": "This option forbids passing a %Status back from a base method."
+    },
+    {
+      "A": "This option uses the base parameter despite the subclass override.",
+      "C": "This option ignores inheritance of Log.",
+      "D": "This option concatenates parameter definitions rather than resolving the active one."
+    },
+    {
+      "A": "This option and C test an exact class name, excluding subclasses.",
+      "C": "This option and C test an exact class name, excluding subclasses.",
+      "D": "This option uses an unsuitable type method and a narrower signature."
+    },
+    {
+      "B": "This option replaces the top-level scalar without any assignment to it.",
+      "C": "This option invents automatic argument deletion.",
+      "D": "This option assumes assigning selected children replaces the whole array; extra remains."
+    },
+    {
+      "A": "This option ignores the concrete FetchData override.",
+      "B": "This option omits Process's uppercase conversion.",
+      "D": "This option forbids valid abstract declarations in an abstract base class."
+    },
+    {
+      "A": "This option ignores the appended elements.",
+      "C": "This option forbids valid concatenation of encoded list fragments.",
+      "D": "This option counts the encoded list as one scalar rather than three elements."
+    },
+    {
+      "A": "This option and C ignore Final's prohibition on further overriding.",
+      "C": "This option and C ignore Final's prohibition on further overriding.",
+      "D": "This option postpones the violation until invocation, but the subclass definition already conflicts at compilation."
+    }
+  ],
+  "T1.4": [
+    {
+      "A": "These choices assume the unquoted ObjectScript identifier true is a defined boolean literal in this assignment.",
+      "B": "These choices assume the unquoted ObjectScript identifier true is a defined boolean literal in this assignment.",
+      "D": "These choices assume the unquoted ObjectScript identifier true is a defined boolean literal in this assignment."
+    },
+    {
+      "A": "This option treats the array as one-based.",
+      "C": "This option rejects supported chained object access.",
+      "D": "This option rejects valid nested JSON parsing; index 1 is the second element."
+    },
+    {
+      "A": "This option ignores the explicit null and boolean types.",
+      "C": "This option turns numeric values into strings.",
+      "D": "This option rejects the supported third type argument to %Set."
+    },
+    {
+      "B": "This option and D assume %GetNext exists directly on the dynamic object; use %GetIterator and its %GetNext instead.",
+      "C": "This option rejects a legal unbounded loop, which has an explicit exit condition.",
+      "D": "This option and D assume %GetNext exists directly on the dynamic object; use %GetIterator and its %GetNext instead."
+    },
+    {
+      "A": "This option forgets %Pop removes blue.",
+      "C": "This option ignores the subsequent push of yellow.",
+      "D": "This option keeps the removed element and invents a reorder."
+    },
+    {
+      "A": "This option assumes a deep copy.",
+      "C": "This option uses a one-based position for a zero-based array.",
+      "D": "This option forbids modification through another reference to the same nested object."
+    },
+    {
+      "B": "This option treats JSON null as text.",
+      "C": "This option invents a defined phone property.",
+      "D": "This option confuses a present null-valued property with a missing property."
+    },
+    {
+      "A": "This option rejects the supported stream output argument.",
+      "C": "This option confuses persistence with reading the stream's current content.",
+      "D": "This option requires a parent object for a directly created stream."
+    },
+    {
+      "A": "This option puts stream chunks in the ordinary property row.",
+      "C": "This option describes file-stream linkage instead of copied global-stream content.",
+      "D": "This option makes saved persistent stream data process-temporary."
+    },
+    {
+      "B": "This option counts writes rather than characters and ignores Read's length bound.",
+      "C": "This option ignores the same bound.",
+      "D": "This option asserts Rewind is invariably mandatory; stream read/write transitions must be distinguished from reading again after reaching the end."
+    },
+    {
+      "B": "This option attributes the result to integer division even though / is used.",
+      "C": "This option invents fixed trailing-zero formatting.",
+      "D": "This option forbids supported property access on an object returned by %Get."
+    },
+    {
+      "A": "This option assigns JSON null rather than removing the key.",
+      "C": "This option rejects a supported method.",
+      "D": "This option assigns empty text rather than removing the property."
+    },
+    {
+      "A": "This option overlooks the copy into GlobalBinary.",
+      "C": "This option makes saved content temporary.",
+      "D": "This option places stream chunks with the scalar FileName rather than in stream storage."
+    },
+    {
+      "B": "This option forbids a valid method call through the items property.",
+      "C": "This option forbids objects as array elements.",
+      "D": "This option serializes object references as placeholder strings rather than nested JSON values."
+    },
+    {
+      "B": "This option assumes each write restarts at the beginning.",
+      "C": "This option requires an unnecessary persistent parent.",
+      "D": "This option ignores the explicit stream save that writes the accumulated file content."
+    }
+  ],
+  "T2.1": [
+    {
+      "A": "This option coordinates cooperating processes but cannot undo the first write after a failure.",
+      "C": "This option supplies no valid transaction protocol.",
+      "D": "This option copies data without providing rollback across both updates."
+    },
+    {
+      "A": "This option retains the rolled-back inner writes.",
+      "C": "This option discards later valid outer work.",
+      "D": "This option treats a one-level rollback as cancellation of every open transaction."
+    },
+    {
+      "A": "This option fails to reduce the level on the inner commit.",
+      "C": "This option starts the count one too low.",
+      "D": "This option ignores the second TSTART; each start raises the nesting level."
+    },
+    {
+      "A": "This option and C make advisory locks enforce direct global access.",
+      "B": "This option assumes another process can release the owner's lock.",
+      "C": "This option and C make advisory locks enforce direct global access."
+    },
+    {
+      "A": "These choices assume SET automatically participates in the lock protocol.",
+      "B": "These choices assume SET automatically participates in the lock protocol.",
+      "D": "These choices assume SET automatically participates in the lock protocol."
+    },
+    {
+      "A": "This option and C invent an automatic exception on ordinary timed lock failure.",
+      "C": "This option and C invent an automatic exception on ordinary timed lock failure.",
+      "D": "This option skips the documented wait."
+    },
+    {
+      "A": "This option ignores conflicts on the same lock resource.",
+      "B": "This option makes shared holders conflict with each other.",
+      "D": "This option confuses shared mode with a zero-timeout attempt."
+    },
+    {
+      "A": "This option infers a full lock table without its diagnostic.",
+      "C": "This option assumes sequential updates necessarily form a cycle.",
+      "D": "This option ignores transaction completion and the configured escalation threshold; a table lock blocks incompatible operations, not every possible read."
+    },
+    {
+      "C": "This option assumes automatic downgrade during the transaction.",
+      "E": "This option confuses a space-saving escalation with lock-table exhaustion; escalation itself need not raise an error."
+    },
+    {
+      "A": "This option holds an edit-session lock that the example does not acquire.",
+      "C": "This option invents deadlock prevention from version numbers.",
+      "D": "This option describes a two-phase locking protocol rather than version comparison."
+    },
+    {
+      "A": "This option treats an application lock as requiring transaction nesting for protection.",
+      "B": "This option changes rollback depth for the wrong reason.",
+      "D": "This option exposes uncommitted work to cooperating writers by releasing too early; error propagation still needs repair."
+    },
+    {
+      "A": "This option retains a released Appointment lock.",
+      "C": "This option discards the retained Patient lock.",
+      "D": "This option discards both; incremental acquisition preserves unrelated held locks."
+    },
+    {
+      "A": "This option and C treat simple LOCK as incremental.",
+      "C": "This option and C treat simple LOCK as incremental.",
+      "D": "This option omits the newly acquired third lock."
+    },
+    {
+      "A": "This option describes TROLLBACK 1.",
+      "C": "This option invents a two-level default.",
+      "D": "This option requires an argument that is optional; the bare command unwinds every active level."
+    },
+    {
+      "A": "This option and B separate the SQL and journaled global changes into different transaction contexts.",
+      "B": "This option and B separate the SQL and journaled global changes into different transaction contexts.",
+      "D": "This option denies the shared context altogether; both participate in this process's rollback."
+    },
+    {
+      "C": "This option equates immediate failure testing with waiting indefinitely.",
+      "E": "This option invents an automatic TIMEOUT exception instead of the $TEST result."
+    },
+    {
+      "A": "This option leaves locks owned by a terminated process.",
+      "B": "This option commits part of an unfinished nested transaction.",
+      "D": "This option commits uncommitted work; process cleanup releases locks and rolls back that transaction."
+    },
+    {
+      "A": "This option excludes dynamic SQL from process transactions.",
+      "B": "This option requires preparation to occur inside the transaction.",
+      "D": "This option forces each execution to override the explicit outer transaction."
+    }
+  ],
+  "T2.2": [
+    {
+      "A": "This option misclassifies ^|| and delays cleanup to restart.",
+      "B": "This option also delays cleanup.",
+      "C": "This option uses the wrong global category even though it states the right lifetime."
+    },
+    {
+      "B": "This option guesses storage from the class name and asks the wrong namespace API.",
+      "C": "This option ignores mappings.",
+      "D": "This option asks descriptive SQL metadata for a physical file location."
+    },
+    {
+      "A": "This option ignores descendants.",
+      "B": "This option invents a scalar value.",
+      "D": "This option also invents a scalar value; the requested intermediate node is branch-only."
+    },
+    {
+      "A": "This option asserts a speed comparison rather than collision avoidance.",
+      "C": "This option invents timestamps.",
+      "D": "This option assigns global category to a function instead of the variable's syntax."
+    },
+    {
+      "A": "This option restricts diagnostic logging to SQL.",
+      "C": "This option invents a fixed path.",
+      "D": "This option confuses a logging level with a three-hour authentication window; level 3 is not a universal maximum for every component."
+    },
+    {
+      "A": "This option assumes a PPG never uses disk.",
+      "C": "This option retains it after process termination.",
+      "D": "This option invents automatic encryption from the ^|| prefix."
+    },
+    {
+      "A": "This option sorts canonical numbers as strings.",
+      "C": "This option reverses traversal without direction -1.",
+      "D": "This option makes defined collation depend on insertion or storage order."
+    },
+    {
+      "A": "This option reads only the root value.",
+      "C": "This option names no equivalent display command.",
+      "D": "This option prints existence flags rather than the array's contents."
+    },
+    {
+      "A": "This option prints separate readable values rather than ZWRITE's encoded-list representation.",
+      "C": "This option omits that representation and variable name.",
+      "D": "This option concatenates the elements and loses list boundaries."
+    },
+    {
+      "A": "This option changes seconds into milliseconds.",
+      "C": "This option attributes automatic PERFMON logging to a clock variable.",
+      "D": "The time zone changes how a time is displayed. It does not give the clock sub-second precision."
+    },
+    {
+      "B": "This option invents ShowGlobal on OBJ.",
+      "C": "This option is a valid visual inspection approach but does not meet the question's programmatic requirement.",
+      "E": "This option invents a table projection for an arbitrary global."
+    },
+    {
+      "A": "This option adds unsupported WHERE syntax to ZWRITE.",
+      "C": "This option treats a global as a SQL table.",
+      "D": "This option invents a filter callback argument on $QUERY."
+    },
+    {
+      "A": "This option invents a particular metrics global.",
+      "D": "This option denies available per-process metrics.",
+      "E": "This option invents the stated Process method; use the documented process query or portal."
+    },
+    {
+      "C": "This option assumes error logs automatically profile every method.",
+      "E": "This option invents a general method-execution PERFORMANCE flag; timing and line profiling need explicit instrumentation."
+    },
+    {
+      "A": "This option confuses diagnostic event logging with system counters.",
+      "C": "This option invents a system-wide GetMetrics entry point.",
+      "D": "This option treats runtime error storage as a performance baseline collector."
+    }
+  ],
+  "T2.3": [
+    {
+      "A": "This option searches a role-name list for resource permission text.",
+      "B": "This option authorizes by one hardcoded identity.",
+      "D": "This option uses the wrong call form and checks U rather than the required read/write combination."
+    },
+    {
+      "A": "This option and B enter a body rejected by Requires.",
+      "B": "This option and B enter a body rejected by Requires.",
+      "D": "This option invents silent success on failed authorization; the entry check raises PROTECT."
+    },
+    {
+      "A": "This option invents encryption preventing string operations.",
+      "C": "This option invents a class-method-only restriction.",
+      "D": "This option requires parentheses that do not solve the substring false positive."
+    },
+    {
+      "A": "This option moves runtime authorization to compile time.",
+      "C": "This option invents a method-kind restriction.",
+      "D": "This option implies a missing resource can grant access through a programmatic check."
+    },
+    {
+      "A": "This option treats injected SQL as a bound value.",
+      "B": "This option assumes the completed injected expression is malformed.",
+      "D": "This option assumes %Prepare recognizes and rejects malicious intent in syntactically valid SQL."
+    },
+    {
+      "A": "This option mistakes a bound value for executable SQL.",
+      "C": "This option and D assume automatic sanitization or database-wide immunity; direct concatenation still permits statement injection.",
+      "D": "This option and D assume automatic sanitization or database-wide immunity; direct concatenation still permits statement injection."
+    },
+    {
+      "A": "This option invents encryption from the prefix.",
+      "C": "This option invents a separate authorization database.",
+      "D": "This option treats visibility in one tool as the security mechanism; process isolation is the relevant property."
+    },
+    {
+      "A": "This option confuses a Boolean with a %Status.",
+      "C": "This option and D return role or permission descriptions instead of the result of the requested permission test.",
+      "D": "This option and D return role or permission descriptions instead of the result of the requested permission test."
+    },
+    {
+      "E": "This option invents an Encrypted method authorization keyword."
+    },
+    {
+      "B": "This option substitutes READ for SQL's SELECT privilege.",
+      "C": "This option uses invalid grant grammar.",
+      "D": "This option additionally authorizes insertion, exceeding the read-only request."
+    },
+    {
+      "E": "This option invents EXCEPT COLUMN grant syntax."
+    },
+    {
+      "B": "This option and C assume the missing SQL object grant alone blocks embedded SQL.",
+      "C": "This option and C assume the missing SQL object grant alone blocks embedded SQL.",
+      "D": "This option invents silent no-data behavior."
+    },
+    {
+      "A": "This option revokes unnamed permissions.",
+      "B": "This option assumes SELECT is the only permission left from ALL PRIVILEGES.",
+      "D": "This option forbids valid partial revocation."
+    },
+    {
+      "A": "This option mistakes a host value for concatenated SQL source.",
+      "C": "This option denies supported host variables.",
+      "D": "This option overstates compilation as immunity from every runtime attack; binding is what protects this value position."
+    },
+    {
+      "D": "This option exposes credentials in source and deployments."
+    }
+  ],
+  "T3.1": [
+    {
+      "A": "This option makes the data shared and restart-scoped.",
+      "B": "This option delays cleanup to restart.",
+      "C": "This option gives the wrong storage category: ^|| denotes process-private storage."
+    },
+    {
+      "A": "This option assumes locals are always suitable regardless of volume or call scope.",
+      "C": "This option leaves cleanup until restart.",
+      "D": "This option retains scratch data beyond the requested lifetime."
+    },
+    {
+      "A": "This option reads another process's private node.",
+      "B": "This option and D assume an unguarded undefined read returns a default; that would require $GET.",
+      "D": "This option and D assume an unguarded undefined read returns a default; that would require $GET."
+    },
+    {
+      "A": "This option assumes the other worker's value is available for $GET to find.",
+      "C": "This option invents a type mismatch.",
+      "D": "This option forbids valid integer values in PPGs."
+    },
+    {
+      "A": "This option is process-private.",
+      "C": "This option is local.",
+      "D": "This option does not by itself establish temporary restart cleanup."
+    },
+    {
+      "A": "This option gives PPGs journal recovery.",
+      "C": "This option restricts them to process memory.",
+      "D": "This option puts them in the namespace's default durable database instead of temporary storage."
+    },
+    {
+      "A": "This option forbids valid atomic increment.",
+      "C": "This option makes a shared temporary global process-private.",
+      "D": "This option gives temporary data crash recovery; allocation also does not atomically publish the whole queue item."
+    },
+    {
+      "A": "This option and B end with the process.",
+      "B": "This option and B end with the process.",
+      "C": "This option and E are mapped temporary storage in the scenario.",
+      "E": "This option and E are mapped temporary storage in the scenario."
+    },
+    {
+      "A": "This option and C replicate temporary state as if it were mirrored durable data.",
+      "C": "This option and C replicate temporary state as if it were mirrored durable data.",
+      "D": "This option discards the successfully mirrored persistent queue as well."
+    },
+    {
+      "A": "This option rejects supported $GET on PPGs.",
+      "C": "This option improves atomicity but cannot join separate private counters.",
+      "D": "This option forbids supported PPG subscripts."
+    },
+    {
+      "A": "This option refers to the previous process's local variable.",
+      "B": "This option refers to its PPG.",
+      "D": "This option incorrectly discards the durable shared global too."
+    },
+    {
+      "A": "This option requires explicit passing or another owner for local state across method calls.",
+      "C": "This option and D need application cleanup; a job-ID key alone does not implement process-end deletion.",
+      "D": "This option and D need application cleanup; a job-ID key alone does not implement process-end deletion."
+    },
+    {
+      "A": "This option ignores the temporary mapping.",
+      "C": "This option confuses shared temporary data with PPGs.",
+      "D": "This option denies the historical mapping pattern; actual namespace configuration remains decisive."
+    },
+    {
+      "A": "This option retains data after its owner ends.",
+      "C": "This option assumes recoverable corruption instead of intentional cleanup.",
+      "D": "This option invents journaling and recovery for the PPG."
+    },
+    {
+      "A": "This option omits the durable-database condition.",
+      "C": "This option assumes journaling for every database.",
+      "E": "This option limits journaling to transactions; journaling configuration also governs eligible nontransactional writes."
+    }
+  ],
+  "T3.4": [
+    {
+      "A": "This option and D invent syntax faults despite successful compilation.",
+      "C": "This option forbids standard string indexes.",
+      "D": "This option and D invent syntax faults despite successful compilation."
+    },
+    {
+      "A": "This option requests all indexes instead of only StatusIdx.",
+      "C": "This option names the wrong utility.",
+      "D": "This option removes entries rather than building them."
+    },
+    {
+      "A": "This option invents automatic data migration.",
+      "C": "This option forbids supported schema edits.",
+      "D": "This option assumes a rename retained the original slot without verifying the mapping."
+    },
+    {
+      "A": "This option rebuilds indexes rather than remapping property data.",
+      "C": "This option destructively replaces data unnecessarily.",
+      "D": "This option refreshes schema metadata without preserving the original storage slot."
+    },
+    {
+      "A": "This option invents automatic conversion of every row.",
+      "C": "This option deletes nonnumeric data without a migration.",
+      "D": "This option makes class compilation validate all existing stored values."
+    },
+    {
+      "A": "This option applies construction defaults retroactively.",
+      "C": "This option expects an undefined-variable error for a missing persisted property slot.",
+      "D": "This option invents a background migration on compile."
+    },
+    {
+      "A": "This option treats incompatible index layouts as equivalent.",
+      "C": "This option forbids changing the declaration.",
+      "D": "This option assumes compilation automatically rewrites the existing index entries."
+    },
+    {
+      "A": "This option applies class-definition deployment behavior to default SQL CREATE INDEX.",
+      "C": "This option makes an unsupported speed claim.",
+      "D": "This option forbids a supported bitmap index declaration."
+    },
+    {
+      "A": "This option restarts the entire instance for a query-cache task.",
+      "C": "This option recompiles unrelated classes.",
+      "D": "This option replaces statement wrapper objects without ensuring the cached plan is invalidated."
+    },
+    {
+      "A": "This option deletes stored bytes on property removal.",
+      "C": "This option forbids the edit.",
+      "D": "This option automatically reuses the old field's slot for a new business field."
+    },
+    {
+      "A": "This option is also an index-building API, but the question requests the SQL command.",
+      "C": "This option and D introduce purging or dropping without establishing safe availability; no choice alone guarantees an interruption-free build.",
+      "D": "This option and D introduce purging or dropping without establishing safe availability; no choice alone guarantees an interruption-free build."
+    },
+    {
+      "A": "This option limits collation to display.",
+      "C": "This option forbids the declaration change.",
+      "D": "This option assumes recompilation transforms existing physical index keys."
+    },
+    {
+      "A": "This option and D deny statistics-driven invalidation.",
+      "C": "This option requires manual recreation.",
+      "D": "This option and D deny statistics-driven invalidation."
+    },
+    {
+      "B": "This option automatically shifts a retained property's mapping.",
+      "C": "This option invents a data migration.",
+      "D": "This option requires old unused slots to be removed before compilation."
+    },
+    {
+      "E": "This option restarts the instance without populating indexes, preserving renamed data or converting incompatible values."
+    },
+    {
+      "A": "This option contradicts the stated successful build without evidence.",
+      "C": "This option invents a mandatory second statistics pass.",
+      "D": "This option requires a restart for an optimizer-visible index; first inspect plan freezing."
+    },
+    {
+      "B": "This option discards rather than preserves plans.",
+      "C": "This option exports data rather than access paths.",
+      "D": "This option restricts writes but does not freeze query optimization."
+    }
+  ],
+  "T3.5": [
+    {
+      "B": "This option assumes a parameter-specific plan change without evidence.",
+      "C": "This option assigns SQL styles to percentile ranks.",
+      "D": "This option invents statistics collection on each run; cache warmth is a hypothesis to measure, not a diagnosis from P99 alone."
+    },
+    {
+      "A": "This option and B make statistics maintenance a one-time event.",
+      "B": "This option and B make statistics maintenance a one-time event.",
+      "D": "This option measures a development copy instead of changed live data."
+    },
+    {
+      "A": "This option describes index fragmentation maintenance.",
+      "C": "This option describes runtime profiling.",
+      "D": "This option describes lock contention; optimizer statistics estimate data distributions and access costs."
+    },
+    {
+      "A": "This option and C replace the displayed scan with an index lookup.",
+      "C": "This option and C replace the displayed scan with an index lookup.",
+      "D": "This option confuses plan caching with cached result rows."
+    },
+    {
+      "A": "This option calls an index lookup a table scan.",
+      "B": "This option omits the required Name data fetch.",
+      "D": "This option invents a second bitmap input in the shown access path."
+    },
+    {
+      "A": "This option reverses clock precision.",
+      "C": "This option describes $HOROLOG as CPU time.",
+      "D": "This option attributes the benefit merely to direct clock access rather than a numeric fractional-seconds counter."
+    },
+    {
+      "A": "This option assumes statistics failed solely because timing stayed unchanged.",
+      "C": "This option requires a restart.",
+      "D": "This option excludes field selectivity; compare fresh and frozen plans before requiring a purge."
+    },
+    {
+      "A": "This option rules out improvements despite excess work.",
+      "C": "This option changes join semantics without solving access cost.",
+      "D": "This option treats low cache traffic as the problem instead of unnecessary logical work."
+    },
+    {
+      "A": "This option declares temporary sorts universally faster.",
+      "C": "This option infers corruption without evidence.",
+      "D": "This option asserts every ORDER BY needs a sort; a compatible index can supply the requested order."
+    },
+    {
+      "A": "This option rejects intentional prepared-statement reuse for steady-state timing.",
+      "C": "This option denies fractional resolution.",
+      "D": "This option recommends the lower-resolution calendar variable."
+    },
+    {
+      "B": "This option describes fullness and NULLs.",
+      "C": "This option query frequencies.",
+      "D": "This option fragmentation."
+    },
+    {
+      "A": "This option changes cache size without addressing the access path.",
+      "C": "This option changes SQL interface without fixing statistics or indexes.",
+      "D": "This option truncates results and changes the requirement."
+    },
+    {
+      "D": "This option concerns result ordering rather than the displayed join work.",
+      "E": "This option counts two accesses without their multiplicities; a small fixed number of reads does not explain the large cost."
+    },
+    {
+      "A": "This option claims universal bitmap superiority.",
+      "D": "This option makes COUNT force an index type.",
+      "E": "This option requires row-ID expansion although set-bit counting can obtain the count directly."
+    },
+    {
+      "A": "These choices offer incidental run differences rather than the measured change in access path.",
+      "C": "These choices offer incidental run differences rather than the measured change in access path.",
+      "D": "These choices offer incidental run differences rather than the measured change in access path."
+    }
+  ],
+  "T3.2": [
+    {
+      "A": "This option would require concatenation with _.",
+      "B": "This option and D mistake legal numeric coercion for an error.",
+      "C": "This option describes text, whereas + produces numeric zero after converting both nonnumeric operands to 0.",
+      "D": "This option and D mistake legal numeric coercion for an error."
+    },
+    {
+      "A": "These choices change a query or execution mode rather than selecting one column for conversion.",
+      "B": "These choices change a query or execution mode rather than selecting one column for conversion.",
+      "C": "These choices change a query or execution mode rather than selecting one column for conversion."
+    },
+    {
+      "A": "This option concerns parsing rather than the named missing macro.",
+      "B": "This option concerns runtime data, which cannot define a compile-time macro.",
+      "C": "This option assumes a system change not established by the question; inspect the include and symbol first."
+    },
+    {
+      "B": "This option would concatenate the complete text with _.",
+      "C": "This option overlooks legal numeric-prefix conversion.",
+      "D": "This option discards the valid leading 10; ObjectScript adds 10 and 5."
+    },
+    {
+      "A": "This option omits the explicitly inserted NULL.",
+      "C": "This option counts the two SQL empty strings as NULL.",
+      "D": "This option counts every row."
+    },
+    {
+      "A": "This option can produce a success status but avoids the requested missing-include fix.",
+      "C": "This option changes control-flow syntax without defining the macro.",
+      "D": "This option incorrectly ties macro availability to persistent inheritance."
+    },
+    {
+      "A": "This option assumes a successful fetch even though SQLCODE is 100.",
+      "C": "This option treats no-data as a negative SQL error.",
+      "D": "This option ignores that embedded SQL supplies SQLCODE for the statement."
+    },
+    {
+      "A": "This option requires ODBC conversion or select mode 1.",
+      "B": "This option requires display conversion.",
+      "D": "This option describes a timestamp with time and zone, whereas the column is a date and the statement uses logical mode."
+    },
+    {
+      "B": "This option replaces the schema separator with an underscore and omits the default ID.",
+      "C": "This option invents snake-case column names.",
+      "D": "This option invents uppercase underscore naming; these are not the class's default projection."
+    },
+    {
+      "A": "This option omits the affected row and its generated ID.",
+      "C": "This option uses 1 for SQL success, confusing SQLCODE with a success %Status.",
+      "D": "This option uses the no-data code for a successful insertion."
+    },
+    {
+      "A": "This option searches for digits after the leading letters in abc3.14; numeric conversion does not do that.",
+      "C": "This option wrongly rejects nonnumeric text instead of converting it to 0.",
+      "D": "This option forgets that 0 + 1 is 1."
+    },
+    {
+      "A": "This option overlooks compile-time macro substitution.",
+      "C": "This option and D return the substituted rate alone, but the method multiplies that rate by the supplied amount: 100 times .07.",
+      "D": "This option and D return the substituted rate alone, but the method multiplies that rate by the supplied amount: 100 times .07."
+    },
+    {
+      "A": "This option and D describe embedded SQL, but %Prepare receives SQL text at runtime.",
+      "C": "This option protects only the Status value; the concatenated identifier still requires an allowlist or other trusted identifier selection.",
+      "D": "This option and D describe embedded SQL, but %Prepare receives SQL text at runtime."
+    },
+    {
+      "A": "This option ignores the successful fetches.",
+      "C": "This option counts the unsuccessful end-of-data fetch as a row.",
+      "D": "This option replaces the cumulative cursor row count with a last-fetch-only count."
+    },
+    {
+      "B": "This option treats + as concatenation.",
+      "C": "This option mistakes legal numeric-prefix conversion for an error.",
+      "D": "This option truncates the operands during concatenation, but _ retains their complete text, including spaces and words."
+    },
+    {
+      "A": "This option confuses one UPDATE statement with one affected row.",
+      "C": "This option uses no-data despite 50 updates.",
+      "D": "This option exchanges the SQL status and the affected-row count; SQLCODE is not the number of updated rows."
+    },
+    {
+      "A": "This option ignores the SqlProc keyword.",
+      "C": "This option drops the MyApp schema and changes the projection to a scalar function.",
+      "D": "This option forbids a supported combination: persistent classes can expose both tables and SQL-callable methods."
+    }
+  ],
+  "T3.3": [
+    {
+      "A": "This option and D equate a zero-length string with a one-character string.",
+      "C": "This option rejects a legal character value: $CHAR(0) is valid even though it is not visibly printable.",
+      "D": "This option and D equate a zero-length string with a one-character string."
+    },
+    {
+      "A": "This option applies SQL empty-string semantics to an ObjectScript property assignment.",
+      "C": "This option rejects a valid IS NULL predicate.",
+      "D": "This option assumes only SQL's literal NULL can produce a null property value."
+    },
+    {
+      "B": "This option and D give $CHAR(0) length zero and the wrong empty-string ASCII result.",
+      "C": "This option gets the lengths right but wrongly equates $CHAR(0) with the empty string.",
+      "D": "This option and D give $CHAR(0) length zero and the wrong empty-string ASCII result."
+    },
+    {
+      "B": "This option also drops that non-NULL empty value from COUNT(Code).",
+      "C": "This option and C incorrectly include SQL '' in IS NULL.",
+      "D": "This option counts the NULL in COUNT(Code), which excludes NULL values."
+    },
+    {
+      "A": "This option and C treat a nonprinting character as true merely because the string is nonempty.",
+      "C": "This option and C treat a nonprinting character as true merely because the string is nonempty.",
+      "D": "This option and D treat the empty string as true."
+    },
+    {
+      "B": "This option skips an existing empty SQL string as if it were NULL.",
+      "C": "This option skips both Phone and the non-NULL Email.",
+      "D": "This option overlooks that COALESCE has already found a non-NULL Phone value; its host representation is $CHAR(0)."
+    },
+    {
+      "A": "This option divides by all five rows, treating NULL scores as zero.",
+      "C": "This option also drops the NULL rows from COUNT(*).",
+      "D": "This option includes NULL in COUNT(Score), although that aggregate counts only three non-NULL scores."
+    },
+    {
+      "A": "This option rejects a valid delimiter.",
+      "B": "This option assumes a zero-valued character terminates the ObjectScript string.",
+      "D": "This option retrieves piece 1 instead of the requested piece 2."
+    },
+    {
+      "B": "This option replaces a non-NULL SQL empty string.",
+      "C": "This option overlooks the stored empty value.",
+      "D": "This option returns the Name column although the expression uses MiddleName."
+    },
+    {
+      "A": "This option equates all three inputs with an empty string.",
+      "C": "This option incorrectly equates numeric 0 with empty text.",
+      "D": "This option incorrectly equates $CHAR(0) with empty text; only the first call satisfies val = empty string."
+    },
+    {
+      "A": "This option substitutes zero for NULL without COALESCE.",
+      "C": "This option mistakes SQL's valid NULL arithmetic for a runtime error.",
+      "D": "This option invents a numeric result; subtracting a NULL produces SQL NULL."
+    },
+    {
+      "A": "This option excludes both null properties.",
+      "B": "This option and C invent a persisted distinction between unset and ObjectScript empty text under the stated defaults.",
+      "C": "This option and C invent a persisted distinction between unset and ObjectScript empty text under the stated defaults."
+    },
+    {
+      "A": "This option includes UNKNOWN comparisons as true.",
+      "C": "This option also includes Boston rows.",
+      "D": "This option selects the NULL rows, but a comparison with NULL is UNKNOWN and is rejected by WHERE."
+    },
+    {
+      "A": "This option assumes a C-style string terminator.",
+      "B": "This option forgets to count the delimiter character.",
+      "D": "This option assumes the entire global value disappears; ObjectScript preserves all eleven characters."
+    },
+    {
+      "A": "This option omits the all-NULL row.",
+      "C": "This option and D also count rows whose first available value is X or Y.",
+      "D": "This option and D also count rows whose first available value is X or Y."
+    }
+  ],
+  "T4.1": [
+    {
+      "A": "This option and D put text before canonical numbers.",
+      "B": "This option sorts numeric keys as text; numerically 20 precedes 100.",
+      "D": "This option and D put text before canonical numbers."
+    },
+    {
+      "A": "This option reads first-level values and never advances the tested key correctly.",
+      "B": "This option writes reference names and does not dereference the returned $QUERY reference.",
+      "D": "This option does not implement a valid nested traversal that reads each second-level value."
+    },
+    {
+      "B": "This option reverses the two textual suffix keys: compare their first characters, 1 then 2.",
+      "C": "This option and D interleave text with numbers by numeric prefix; suffix-bearing subscripts remain strings after all canonical numeric keys.",
+      "D": "This option and D interleave text with numbers by numeric prefix; suffix-bearing subscripts remain strings after all canonical numeric keys."
+    },
+    {
+      "A": "This option means neither value nor descendants.",
+      "B": "This option means value only.",
+      "C": "This option means descendants only."
+    },
+    {
+      "A": "This option follows insertion order instead of subscript order.",
+      "C": "This option places key 3 before key 2.",
+      "D": "This option starts with key 2, skipping the smaller key 1."
+    },
+    {
+      "A": "This option starts forward at the smallest key, 10.",
+      "C": "This option and D ask for the next key after 40, so both return the end sentinel instead of 40.",
+      "D": "This option and D ask for the next key after 40, so both return the end sentinel instead of 40."
+    },
+    {
+      "B": "This option and C skip earlier alphabetic keys without any starting bound.",
+      "C": "This option and C skip earlier alphabetic keys without any starting bound.",
+      "D": "This option overlooks the third output argument: $ORDER assigns the found value to val, so it is defined when Alice is found."
+    },
+    {
+      "B": "This option places nonnegative keys first.",
+      "C": "This option reverses the negative keys.",
+      "D": "This option uses descending order although no reverse direction was requested."
+    },
+    {
+      "C": "This option invents a child count: $DATA reports two existence flags, not the number of children.",
+      "F": "This option invents an extra state for greater depth; descendants at any depth still use the tens flag."
+    },
+    {
+      "A": "This option follows insertion order.",
+      "B": "This option puts lowercase abc before mixed-case Abc.",
+      "D": "This option puts Abc before ABC."
+    },
+    {
+      "A": "This option overlooks the unassigned ordKey identifier.",
+      "B": "This option mistakes a valid WRITE expression for a syntax error.",
+      "D": "This option rejects supported nested subscripts; the actual failure is reading the wrong local variable name."
+    },
+    {
+      "A": "This option ignores the descendant c.",
+      "B": "This option assumes a value was assigned at the intermediate node.",
+      "D": "This option assumes both a value and descendants, but only descendants exist at a,b."
+    },
+    {
+      "A": "This option places 1.5 before 1.1.",
+      "C": "This option starts with 1.5 before the smaller key 1.",
+      "D": "This option leaves 1.1 last."
+    },
+    {
+      "A": "This option ignores the children recreated after KILL.",
+      "B": "This option reports a value without children.",
+      "D": "This option invents a value at db; only its host and port descendants were assigned."
+    },
+    {
+      "A": "This option returns a value instead of a subscript.",
+      "B": "This option stops one traversal step early.",
+      "D": "This option assumes missing-next-key is an error, but $ORDER deliberately returns an empty sentinel."
+    },
+    {
+      "D": "This option confuses $ORDER with traversal across levels; $ORDER stays at the requested subscript level.",
+      "E": "This option excludes local arrays, which $ORDER supports as well as globals."
+    },
+    {
+      "A": "This option can still fail when $DATA returns 10: the node has descendants but no readable value.",
+      "C": "This option returns a sibling subscript rather than a value.",
+      "D": "This option inherits A's unsafe branch-only-node case; use $DATA(node)#2 to guard a direct read."
+    },
+    {
+      "A": "This option stops after the second key, 200.",
+      "C": "This option and D jump into textual keys too soon.",
+      "D": "This option and D jump into textual keys too soon."
+    }
+  ],
+  "T4.2": [
+    {
+      "B": "This option reads position 2 instead of 3.",
+      "C": "This option and D misuse the iterator cursor/output arguments; $LISTNEXT does not accept a fallback value in the $LISTGET position.",
+      "D": "This option and D misuse the iterator cursor/output arguments; $LISTNEXT does not accept a fallback value in the $LISTGET position."
+    },
+    {
+      "A": "This option defined requested element is returned directly, independently of any fallback.",
+      "C": "These choices select other list positions.",
+      "D": "These choices select other list positions."
+    },
+    {
+      "A": "This option ignores the explicit fallback.",
+      "C": "This option invents a NULL display.",
+      "D": "This option confuses a missing list element with an undefined local variable; $LISTGET supplies N/A."
+    },
+    {
+      "B": "This option uses a comma instead of the chosen pipe.",
+      "C": "This option keeps the encoded diagnostic form.",
+      "D": "This option omits separators entirely."
+    },
+    {
+      "A": "This option selects the first element.",
+      "C": "This option the third.",
+      "D": "This option the unsplit source."
+    },
+    {
+      "B": "This option initializes the byte cursor as an element index.",
+      "C": "This option uses the wrong initial cursor representation.",
+      "D": "This option treats $LISTNEXT's Boolean result as an element and supplies neither a valid iterator protocol nor the output variable."
+    },
+    {
+      "A": "This option counts source lists rather than elements.",
+      "C": "This option rejects valid encoded-fragment concatenation.",
+      "D": "This option counts the combined scalar as one element rather than decoding its four entries."
+    },
+    {
+      "A": "This option misspells the stored value.",
+      "C": "This option rejects a valid position.",
+      "D": "This option selects the first element rather than the requested one."
+    },
+    {
+      "B": "This option includes the preceding Monday.",
+      "C": "This option omits the middle element.",
+      "D": "This option shifts the whole range one position forward; range endpoints are inclusive."
+    },
+    {
+      "A": "This option uses an incorrect position.",
+      "C": "This option returns the matching value rather than its index.",
+      "D": "This option reports no match despite a match at position 3."
+    },
+    {
+      "A": "This option and B silently replace an undefined list element.",
+      "B": "This option and B silently replace an undefined list element.",
+      "D": "This option substitutes numeric zero."
+    },
+    {
+      "C": "This option makes an unconditional size claim."
+    },
+    {
+      "A": "This option accepts plain text as encoded list data.",
+      "C": "This option assumes validation throws instead of returning false.",
+      "D": "This option returns the original text instead of a Boolean."
+    },
+    {
+      "A": "This option compares construction paths instead of element values.",
+      "C": "This option rejects supported list comparison.",
+      "D": "This option returns display text rather than the Boolean equality result."
+    },
+    {
+      "A": "This option and C select neighboring positions.",
+      "C": "This option and C select neighboring positions.",
+      "D": "This option ignores the existing match."
+    }
+  ],
+  "T4.3": [
+    {
+      "A": "These choices select other fields from the record.",
+      "C": "These choices select other fields from the record.",
+      "D": "These choices select other fields from the record."
+    },
+    {
+      "B": "This option replaces the fourth field.",
+      "C": "This option replaces the first.",
+      "D": "This option rejects a supported SET target; $PIECE can replace the selected field in place."
+    },
+    {
+      "A": "This option reads one field only.",
+      "C": "This option removes the intervening delimiter.",
+      "D": "This option stops the inclusive range before D."
+    },
+    {
+      "B": "This option extracts a different field.",
+      "C": "This option trims padding automatically.",
+      "D": "This option extracts the date instead of the specified character positions."
+    },
+    {
+      "B": "This option inserts text without removing the addressed span.",
+      "C": "This option leaves an extra replaced character.",
+      "D": "This option starts the replacement at the wrong position; both bounds are inclusive."
+    },
+    {
+      "B": "This option ignores both substitutions.",
+      "C": "This option performs only the name substitution.",
+      "D": "This option rejects valid literal replacement calls."
+    },
+    {
+      "B": "This option leaves all punctuation.",
+      "C": "This option leaves a space selected for removal.",
+      "D": "This option rejects supported character deletion with an empty replacement mapping."
+    },
+    {
+      "A": "These choices substitute asterisks or incompletely remove vowels.",
+      "B": "These choices substitute asterisks or incompletely remove vowels.",
+      "C": "These choices substitute asterisks or incompletely remove vowels."
+    },
+    {
+      "B": "This option removes interior whitespace as well.",
+      "C": "This option leaves both edges.",
+      "D": "This option removes only the leading edge, unlike the requested edge-stripping action."
+    },
+    {
+      "A": "This option strips edges only.",
+      "C": "This option ignores stripping.",
+      "D": "This option collapses whitespace rather than deleting every whitespace character selected by the *W action."
+    },
+    {
+      "A": "This option converts to lowercase.",
+      "C": "This option and D preserve some lowercase letters; U uppercases every letter in the input.",
+      "D": "This option and D preserve some lowercase letters; U uppercases every letter in the input."
+    },
+    {
+      "A": "This option uses backslash escaping from other languages.",
+      "C": "This option inserts apostrophes rather than double quotes.",
+      "D": "This option treats apostrophes as ObjectScript string delimiters; use doubled double quotes inside the literal."
+    },
+    {
+      "A": "This option would require _.",
+      "C": "This option discards the valid numeric prefixes.",
+      "D": "This option rejects legal coercion; 3cats and 5dogs contribute 3 and 5."
+    },
+    {
+      "B": "This option denies the demonstrated full match.",
+      "C": "This option returns the input rather than a match result.",
+      "D": "This option rejects valid regex syntax in the shown expression."
+    },
+    {
+      "A": "This option counts separators without the final piece.",
+      "C": "This option and D count characters or another quantity.",
+      "D": "This option and D count characters or another quantity."
+    },
+    {
+      "A": "This option ignores output conversion.",
+      "C": "This option chooses Base64 instead of HTML entities.",
+      "D": "This option strips markup instead of encoding its literal characters."
+    },
+    {
+      "A": "This option and B retrieve existing neighboring fields.",
+      "B": "This option and B retrieve existing neighboring fields.",
+      "D": "This option assumes an absent piece raises an undefined-variable error; $PIECE returns empty text."
+    },
+    {
+      "B": "This option changes the case of the mapped n output.",
+      "C": "This option replaces only one substring occurrence.",
+      "D": "This option leaves a final lowercase character despite the same per-character mapping applying throughout."
+    }
+  ],
+  "T4.5": [
+    {
+      "B": "This option ignores the postconditional and invents assignment to person.",
+      "C": "This option denies $GET's safe undefined-variable handling.",
+      "D": "This option reverses both the tested variable and the assignment target."
+    },
+    {
+      "A": "This option nonempty string such as abc is still false when it has no nonzero numeric prefix.",
+      "B": "These choices numerically evaluate to zero.",
+      "C": "These choices numerically evaluate to zero."
+    },
+    {
+      "F": "This option is numeric 1, so it is true."
+    },
+    {
+      "B": "This option selects the false branch.",
+      "C": "This option runs both guarded commands.",
+      "D": "This option invents an undefined read instead of tracing the defined value and its conditions."
+    },
+    {
+      "B": "This option and C ignore the immediate RETURN on finding the item.",
+      "C": "This option and C ignore the immediate RETURN on finding the item.",
+      "D": "This option invents an undefined result even though the method returns a literal at that point."
+    },
+    {
+      "B": "This option checks the loop exit too late and prints 3.",
+      "C": "This option ignores the exit.",
+      "D": "This option skips the two writes before the terminating condition is reached."
+    },
+    {
+      "B": "This option reverses the satisfied condition.",
+      "C": "This option runs both independently guarded commands.",
+      "D": "This option rejects legal command postconditionals."
+    },
+    {
+      "E": "This option and F apply postconditional syntax to commands that do not support that form.",
+      "F": "This option and F apply postconditional syntax to commands that do not support that form."
+    },
+    {
+      "B": "This option counts every iteration despite CONTINUE.",
+      "C": "This option and D miscount the five odd values; skipped even iterations do not increment the result.",
+      "D": "This option and D miscount the five odd values; skipped even iterations do not increment the result."
+    },
+    {
+      "B": "This option treats the numeric suffix as invalidating the nonzero prefix.",
+      "C": "This option and D turn supported numeric interpretation into a value or syntax error.",
+      "D": "This option and D turn supported numeric interpretation into a value or syntax error."
+    },
+    {
+      "A": "This option executes a call guarded by a false value.",
+      "C": "This option rejects the already defined empty string.",
+      "D": "This option rejects valid DO postconditional syntax."
+    },
+    {
+      "A": "This option selects an earlier false branch.",
+      "C": "This option selects the fallback before the matching branch.",
+      "D": "This option rejects a valid $SELECT expression."
+    },
+    {
+      "A": "This option and B invent an implicit fallback.",
+      "B": "This option and B invent an implicit fallback.",
+      "D": "This option returns the final value even though its condition is false."
+    },
+    {
+      "D": "This option begins with a space, so it has no leading numeric value.",
+      "E": "This option represents numeric zero."
+    },
+    {
+      "A": "This option and B assume QUIT with a value inside FOR returns from the method.",
+      "B": "This option and B assume QUIT with a value inside FOR returns from the method.",
+      "C": "This option invents an undefined variable; the actual failure is the invalid command context."
+    }
+  ],
+  "T4.6": [
+    {
+      "A": "This option and C compare an exact concrete class name, excluding subclasses.",
+      "C": "This option and C compare an exact concrete class name, excluding subclasses.",
+      "D": "This option uses an unsuitable member test and narrows the declared type. %IsA checks the requested hierarchy."
+    },
+    {
+      "A": "This option reverses the short and full names.",
+      "C": "This option returns the package alone.",
+      "D": "This option omits the class suffix from the fully qualified result."
+    },
+    {
+      "A": "This option and C invent an instance construction.",
+      "C": "This option and C invent an instance construction.",
+      "D": "This option requires an oref for a dispatcher that takes a class name; use $METHOD for instance dispatch."
+    },
+    {
+      "B": "This option returns the method's name instead of executing it.",
+      "C": "This option and D assume the specified object or method is absent despite the valid target and forwarded arguments.",
+      "D": "This option and D assume the specified object or method is absent despite the valid target and forwarded arguments."
+    },
+    {
+      "B": "This option ignores the argument requesting the full name.",
+      "C": "This option returns the constructor's name.",
+      "D": "This option overlooks the valid oref produced by the dynamic constructor call."
+    },
+    {
+      "A": "This option labels the ordinary value as an object.",
+      "C": "This option reverses both checks.",
+      "D": "This option rejects the valid newly created object as well."
+    },
+    {
+      "B": "This option and C return the property name rather than its value.",
+      "C": "This option and C return the property name rather than its value.",
+      "D": "This option ignores that the named property exists; dynamic access reads Alice."
+    },
+    {
+      "A": "This option constructs a new definition object instead of opening the stored one.",
+      "C": "This option and D name the wrong dictionary retrieval entry points.",
+      "D": "This option and D name the wrong dictionary retrieval entry points."
+    },
+    {
+      "A": "These choices describe other metadata collections.",
+      "C": "These choices describe other metadata collections.",
+      "D": "These choices describe other metadata collections."
+    },
+    {
+      "F": "This option invents a %IsClass membership method."
+    },
+    {
+      "B": "This option denies one tested ancestor.",
+      "C": "This option denies the concrete type and another ancestor.",
+      "D": "This option denies the earlier memberships; an object belongs to its concrete class and all tested ancestors."
+    },
+    {
+      "B": "This option returns the selector name instead of the assigned value.",
+      "C": "This option assumes the property is undefined.",
+      "D": "This option rejects supported $PROPERTY assignment syntax."
+    },
+    {
+      "A": "This option describes whole source classes.",
+      "B": "This option describes declared source methods, excluding the full compiled inheritance view.",
+      "C": "This option describes property declarations rather than methods."
+    },
+    {
+      "E": "This option asks declaration metadata for an individual object's current property value."
+    },
+    {
+      "B": "This option constructs an instance the call does not request.",
+      "C": "This option forbids an expression supplying the class name.",
+      "D": "This option iterates all handlers, whereas the array lookup selects one."
+    }
+  ],
+  "T4.4": [
+    {
+      "A": "This option would require _.",
+      "B": "This option and D reject legal numeric coercion.",
+      "C": "This option describes text rather than the numeric zero produced by adding the two numerically zero operands.",
+      "D": "This option and D reject legal numeric coercion."
+    },
+    {
+      "A": "This option evaluates to 3.5.",
+      "B": "This option evaluates to 4.",
+      "C": "This option evaluates to 7."
+    },
+    {
+      "A": "This option applies multiplication precedence.",
+      "C": "This option ignores the added 2.",
+      "D": "This option does not follow either stated operation sequence."
+    },
+    {
+      "A": "This option and D are not the remainder after removing five complete groups of 8.",
+      "C": "This option is the ordinary quotient from /; modulo leaves 47 minus 40, or 7.",
+      "D": "This option and D are not the remainder after removing five complete groups of 8."
+    },
+    {
+      "A": "This option uses ordinary division.",
+      "C": "This option rounds up rather than truncating.",
+      "D": "This option drops an extra complete group of ten."
+    },
+    {
+      "A": "This option uses a remainder based on truncating the quotient toward zero.",
+      "C": "This option gives a negative remainder for a positive divisor.",
+      "D": "This option applies the positive dividend's result; flooring -7/3 gives -3, leaving 2."
+    },
+    {
+      "A": "This option and D are formatted text rather than the internal days,seconds pair.",
+      "C": "This option uses a different epoch and a single seconds count; $HOROLOG starts its day count at December 31, 1840.",
+      "D": "This option and D are formatted text rather than the internal days,seconds pair."
+    },
+    {
+      "B": "This option omits the default leading zero.",
+      "C": "This option assumes a 12-hour format without requesting it.",
+      "D": "This option returns the input seconds without formatting; 3661 seconds is one hour, one minute and one second."
+    },
+    {
+      "C": "This option names a nonexistent ObjectScript intrinsic.",
+      "D": "This option performs SQL date arithmetic on formatted text and does not directly return the required day number.",
+      "E": "This option attempts to increment a special variable rather than calculate a result from it."
+    },
+    {
+      "A": "This option and D describe formatted text, while $ZDATEH converts text to the internal date number.",
+      "C": "This option invents an object: %Date logical values are numeric day counts.",
+      "D": "This option and D describe formatted text, while $ZDATEH converts text to the internal date number."
+    },
+    {
+      "A": "This option applies conventional multiplication precedence.",
+      "C": "This option and D do not follow the left-to-right steps: 10 minus 2 is 8, times 3 is 24, plus 1 is 25.",
+      "D": "This option and D do not follow the left-to-right steps: 10 minus 2 is 8, times 3 is 24, plus 1 is 25."
+    },
+    {
+      "A": "These choices correspond to other display formats.",
+      "B": "These choices correspond to other display formats.",
+      "D": "These choices correspond to other display formats."
+    },
+    {
+      "B": "These choices use a different grouping or operation sequence.",
+      "C": "These choices use a different grouping or operation sequence.",
+      "D": "These choices use a different grouping or operation sequence."
+    },
+    {
+      "C": "This option and E name no such ObjectScript special variables.",
+      "D": "This option describes $ZHOROLOG as a local calendar timestamp; it is a high-resolution elapsed-time counter rather than the stated days,seconds calendar representation.",
+      "E": "This option and E name no such ObjectScript special variables."
+    },
+    {
+      "B": "This option requires a 12-hour display format.",
+      "C": "This option leaves the internal time unformatted.",
+      "D": "This option rejects the valid zero-seconds value, which represents midnight."
+    }
+  ],
+  "T4.7": [
+    {
+      "A": "This option provides byte-oriented rather than character/line-oriented handling.",
+      "C": "This option stores content in globals rather than representing the source file.",
+      "D": "This option is not the stream class requested for reading the log line by line."
+    },
+    {
+      "B": "This option assumes generic Open/Close file methods.",
+      "C": "This option substitutes Append/Flush for the documented write/save sequence.",
+      "D": "This option invents SetFilename/Put methods; use the supported stream API and check statuses."
+    },
+    {
+      "B": "This option invents collection iterator methods on the stream.",
+      "C": "This option assumes Length/ReadChar members.",
+      "D": "This option loads the entire content through an unsuitable method instead of processing bounded lines."
+    },
+    {
+      "A": "This option and D invent cursor-reset methods.",
+      "C": "This option assumes Position is a directly assignable zero-based cursor; use the supported Rewind operation.",
+      "D": "This option and D invent cursor-reset methods."
+    },
+    {
+      "A": "This option copies the oref rather than content.",
+      "C": "This option assumes an unrestricted ReadAll and loads everything into one string.",
+      "D": "This option invents a generic Content assignment instead of copying stream bytes or characters."
+    },
+    {
+      "A": "This option omits the second write.",
+      "B": "This option overwrites the first write.",
+      "D": "This option rejects valid sequential writes followed by rewind and read."
+    },
+    {
+      "E": "This option names no %Stream.MemoryCharacter class in the listed API."
+    },
+    {
+      "B": "This option does not configure the destination as shown in the documented Server/path workflow.",
+      "C": "This option invents a URL constructor and Execute helper.",
+      "D": "This option calls an instance request helper as a class method."
+    },
+    {
+      "A": "This option and D use the wrong response properties.",
+      "C": "This option invents a body getter.",
+      "D": "This option and D use the wrong response properties."
+    },
+    {
+      "A": "This option changes the explicit POST to GET and moves body data into the query.",
+      "C": "This option confuses an HTTP resource with a filesystem file.",
+      "D": "This option rejects the supported EntityBody stream."
+    },
+    {
+      "F": "This option assumes a same-named convenience method for every HTTP verb."
+    },
+    {
+      "B": "This option assigns SMTP transport to the message object.",
+      "C": "This option assigns message composition fields to SMTP.",
+      "D": "This option invents a different pair of classes instead of the documented transport/message split."
+    },
+    {
+      "B": "This option places message fields on SMTP.",
+      "C": "This option treats the recipient collection as a scalar and sends from the message object.",
+      "D": "This option invents SendMail as the shown class-level convenience API."
+    },
+    {
+      "A": "These choices guess class names.",
+      "C": "These choices guess class names.",
+      "D": "These choices guess class names."
+    },
+    {
+      "F": "This option omits required TLS configuration."
+    }
+  ],
+  "T5.2": [
+    {
+      "A": "This option starts a different tracing mechanism instead of enumerating current callers.",
+      "B": "This option prints error text, not the call chain.",
+      "C": "This option treats $METHOD as a stack variable rather than a dynamic invocation function."
+    },
+    {
+      "A": "This option describes formatted error text.",
+      "C": "This option returns only one numeric field.",
+      "D": "This option describes handling success."
+    },
+    {
+      "A": "This option invents an automatic NOTFOUND exception.",
+      "B": "This option confuses an assigned empty value with an undefined variable.",
+      "D": "This option treats the oref return as a %Status; property access on empty text has no valid object."
+    },
+    {
+      "A": "This option displays instead of throwing.",
+      "B": "This option assumes automatic logging and continued execution.",
+      "D": "This option assigns error text rather than converting the failing status to an exception."
+    },
+    {
+      "A": "This option asks for a frame name rather than depth.",
+      "C": "This option asks for error text.",
+      "D": "This option asks for $JOB; these are different diagnostic quantities."
+    },
+    {
+      "B": "This option and D use unsupported RAISE/SIGNAL commands.",
+      "D": "This option and D use unsupported RAISE/SIGNAL commands.",
+      "E": "This option invents an Error.Throw entry point."
+    },
+    {
+      "B": "This option invents deprecation and the stated superclass relationship.",
+      "C": "This option restricts StatusException to SQL.",
+      "D": "This option treats two distinct exception classes as aliases."
+    },
+    {
+      "A": "This option and D return structured status/exception information instead of text.",
+      "C": "This option returns a numeric code alone.",
+      "D": "This option and D return structured status/exception information instead of text."
+    },
+    {
+      "C": "These choices guess macro names.",
+      "D": "These choices guess macro names.",
+      "E": "These choices guess macro names."
+    },
+    {
+      "A": "This option and D return or quit with a value rather than propagating an exception.",
+      "C": "This option uses an unsupported RAISE command.",
+      "D": "This option and D return or quit with a value rather than propagating an exception."
+    },
+    {
+      "A": "This option and D throw an encoded %Status directly instead of an exception object.",
+      "D": "This option and D throw an encoded %Status directly instead of an exception object.",
+      "E": "This option names the wrong wrapper method; use the status-throwing macro or CreateFromStatus."
+    },
+    {
+      "A": "This option treats an execution location as a namespace.",
+      "C": "This option treats the offset as connection metadata.",
+      "D": "This option treats the generated routine reference as a filesystem path."
+    },
+    {
+      "D": "This option and E assume standard Timestamp and Severity properties that the named exception interface does not supply.",
+      "E": "This option and E assume standard Timestamp and Severity properties that the named exception interface does not supply."
+    },
+    {
+      "A": "This option discards previously accumulated errors.",
+      "C": "This option throws rather than accumulating.",
+      "D": "This option assumes automatic logging and replacement with success; ADDSC builds a compound status."
+    },
+    {
+      "A": "This option describes GetErrorText rather than decomposition.",
+      "C": "This option invents per-error exceptions.",
+      "D": "This option displays directly instead of returning the individual entries in an output array."
+    },
+    {
+      "A": "This option assumes returning an error value throws it.",
+      "C": "This option invents an exception merely because a status was not thrown.",
+      "D": "This option ignores an executed Return; the method exits before Step2."
+    },
+    {
+      "C": "This option gives PLACE timestamp semantics instead of location.",
+      "D": "This option assumes CATCH always has no stack.",
+      "E": "This option invents a CALLER selector; use supported frame details."
+    },
+    {
+      "A": "This option discards fields that can carry values.",
+      "C": "This option records complete source instead of iterated frame details.",
+      "D": "This option serializes a binary object rather than the formatted diagnostic entry."
+    }
+  ],
+  "T5.3": [
+    {
+      "A": "This option is a possible write restriction generally, but is not the stated background identity's destination-access failure.",
+      "B": "This option assumes SQL grants alone authorize embedded SQL.",
+      "C": "This option describes lock contention.",
+      "D": "This option describes validation, not the reported database protection failure."
+    },
+    {
+      "B": "This option rejects the valid postconditional.",
+      "C": "This option assumes $ORDER assigns the differently named ordKey.",
+      "D": "This option forbids multiple commands on one line; the actual fault is the uninitialized identifier."
+    },
+    {
+      "A": "This option excludes supported local arrays.",
+      "C": "This option rejects a legal unbounded FOR.",
+      "D": "This option requires numeric subscripts although arrays support textual keys; the end sentinel must be checked before the read."
+    },
+    {
+      "A": "This option changes return syntax without terminating recursion.",
+      "C": "This option postpones stack exhaustion rather than fixing it.",
+      "D": "This option imports a factorial notation ObjectScript does not implement as that expression."
+    },
+    {
+      "A": "This option rejects valid concatenation.",
+      "C": "This option forbids valid string/number conversion.",
+      "D": "This option silently substitutes empty text for an unassigned local variable instead of raising UNDEFINED."
+    },
+    {
+      "A": "This option says the class is absent although its routine is executing.",
+      "C": "This option treats a source offset as a PID.",
+      "D": "This option adds a global prefix to the diagnostic's local variable name."
+    },
+    {
+      "C": "This option treats an advisory application lock as an automatic direct-write prohibition.",
+      "E": "This option treats reassignment of a defined local as a protection violation; ordinary SET permits it."
+    },
+    {
+      "A": "This option overlooks the simpler safe default read and the value-versus-descendants distinction.",
+      "C": "This option gives $FIND retrieval semantics it does not have.",
+      "D": "This option evaluates an undefined variable before $LENGTH can inspect it."
+    },
+    {
+      "A": "This option uses the wrong error category.",
+      "B": "This option substitutes numeric zero for a missing encoded element.",
+      "D": "This option treats a list element as an array subscript; direct $LIST raises NULL VALUE."
+    },
+    {
+      "B": "This option invents recursion in an iterative loop.",
+      "C": "This option uses the much larger string-size limit instead of the encoded-key limit.",
+      "D": "This option assumes database capacity is reached before the key becomes invalid; exact key limits depend on configuration/version."
+    },
+    {
+      "B": "This option uses the supported empty traversal sentinel.",
+      "D": "This option rejects legal negative numeric subscripts.",
+      "E": "This option confuses a name-length restriction with encoded subscript/key limits; an empty global subscript failure depends on configuration."
+    },
+    {
+      "A": "This option rejects supported extended-reference syntax.",
+      "C": "This option invents a compulsory name prefix.",
+      "D": "This option invents a three-argument requirement; resolve the destination and its permissions instead."
+    },
+    {
+      "A": "This option changes the public method signature rather than initializing its local accumulator.",
+      "C": "This option still reads an undefined value.",
+      "D": "This option does not initialize total and may be invalid inside a procedure block; SET total=0 supplies the missing value."
+    },
+    {
+      "A": "This option requests an optional value output unrelated to the mistyped name.",
+      "C": "This option assumes missing source data without evidence.",
+      "D": "This option rejects a legal unbounded loop; city and City are distinct locals."
+    },
+    {
+      "B": "This option interprets an IRIS authorization error as a kernel memory fault.",
+      "D": "This option confuses an undefined variable with a missing class.",
+      "E": "This option confuses process storage exhaustion with database disk capacity."
+    },
+    {
+      "A": "This option assumes the absent variadic count is defined as zero, so it reaches division too soon in its trace.",
+      "C": "This option rejects supported variadic syntax.",
+      "D": "This option invents a mandatory first variadic argument."
+    },
+    {
+      "A": "This option grows the call stack although the code only iterates.",
+      "C": "This option assumes repeated valid subscripts become invalid.",
+      "D": "This option assumes a missing next node despite a closed cycle of existing nodes."
+    },
+    {
+      "A": "This option treats assigned empty text as an undefined variable.",
+      "C": "This option assumes the deletion leaves a protection lock error.",
+      "D": "This option assumes reading a missing object ID directly raises a subscript error; the subsequent property access lacks a valid oref."
+    }
+  ],
+  "T5.1": [
+    {
+      "A": "This option does not account for the explicitly named missing macro.",
+      "B": "This option assumes an unreported system update.",
+      "C": "This option concerns a runtime string; macro resolution happens before the method can process that value."
+    },
+    {
+      "A": "One include name does not require parentheses.",
+      "C": "Include is valid class-definition syntax before Class.",
+      "D": "The class-level directive belongs before Class, not inside its braces."
+    },
+    {
+      "A": "This option discards fractional precision.",
+      "C": "This option describes formatted clock text rather than a counter.",
+      "D": "This option forbids supported subtraction of two $ZH values; their difference is a numeric elapsed duration."
+    },
+    {
+      "B": "This option confuses the local date/time variable with CPU time.",
+      "C": "This option invents millisecond units.",
+      "D": "This option assumes a loop resets the clock."
+    },
+    {
+      "B": "This option opens a separate dashboard instead of starting the named routine.",
+      "C": "This option and D invent start entry points for this utility; %SYS.PTools is a SQL analysis framework, not the PERFMON routine launcher.",
+      "D": "This option and D invent start entry points for this utility; %SYS.PTools is a SQL analysis framework, not the PERFMON routine launcher."
+    },
+    {
+      "A": "This option invents a reserved-name restriction on PatientName.",
+      "C": "This option forbids valid % package data types.",
+      "D": "This option imposes lowercase on a case-insensitive keyword; the actual error is the misspelled type name."
+    },
+    {
+      "A": "This option discards valid source without fixing compilation order.",
+      "C": "This option marks deployment rather than supplying a compiled superclass.",
+      "D": "This option moves packages unnecessarily; a superclass may be in a different package."
+    },
+    {
+      "A": "This option concerns network measurements.",
+      "C": "This option general routine memory.",
+      "D": "This option journal storage throughput."
+    },
+    {
+      "A": "This option assumes statistics collection on every execution without evidence.",
+      "B": "This option assigns execution styles to percentiles, which are statistical ranks rather than SQL categories.",
+      "D": "This option invents random optimizer behavior."
+    },
+    {
+      "B": "This option contradicts command case insensitivity.",
+      "C": "This option rejects a valid Return command.",
+      "D": "This option invents a %RegisteredObject restriction; returning a method value does not depend on that superclass."
+    },
+    {
+      "A": "This option substitutes alphabetical order for dependency handling.",
+      "C": "This option can work for a manually known chain but does not automatically include indirect prerequisites omitted from the list.",
+      "D": "This option names no supported /sort=dependency qualifier."
+    },
+    {
+      "B": "This option and D concern class structure rather than missing macro symbols or malformed preprocessor directives.",
+      "D": "This option and D concern class structure rather than missing macro symbols or malformed preprocessor directives.",
+      "E": "This option is legal: an empty include file does not cause an MPP error merely because it defines no macros."
+    },
+    {
+      "A": "This option and C postpone macro lookup until runtime, but macros are resolved during compilation.",
+      "C": "This option and C postpone macro lookup until runtime, but macros are resolved during compilation.",
+      "D": "This option concerns a missing superclass, whereas the diagnostic concerns the undefined DbName macro."
+    },
+    {
+      "A": "This option measures logical work, which may be served from memory.",
+      "B": "This option measures code execution and does not establish physical I/O.",
+      "D": "This option ignores that cache efficiency relates global references to physical block reads and writes."
+    },
+    {
+      "A": "This option describes system-wide monitoring, not line attribution, and also gives the wrong PERFMON routine name.",
+      "B": "This option measures only chosen block boundaries.",
+      "C": "This option targets SQL execution plans, not individual ObjectScript source lines."
+    }
+  ]
+}

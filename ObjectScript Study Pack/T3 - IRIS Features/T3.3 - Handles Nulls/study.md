@@ -41,6 +41,8 @@ The two rules to remember (from the official InterSystems SQL reference):
 
 #### Empty String in ObjectScript is SQL NULL
 
+See [T3.2: ObjectScript and SQL features](#topic=T3.2) for embedded and dynamic SQL, host variables, SQLCODE and select modes. This chapter explains how those interfaces preserve the distinction between SQL NULL and an SQL empty string.
+
 In ObjectScript, the empty string `""` is the default initial value of any unset variable or property. It is a zero-length string. When you access a property that has never been set, you get `""`:
 
 ```objectscript
