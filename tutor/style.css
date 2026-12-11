@@ -166,13 +166,12 @@ button.primary:disabled { background: var(--quiet); border-color: var(--line); c
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: clamp(1rem, 4vw, 3rem);
-  max-width: 66rem;
+  width: 100%;
   margin: auto;
   padding: clamp(1rem, 3.2vw, 2.6rem) clamp(1rem, 4vw, 3rem);
 }
 .layout:has(> .sidebar:not([hidden])) {
   grid-template-columns: clamp(12rem, 26vw, 17rem) minmax(0, 1fr);
-  max-width: 83rem;
 }
 .sidebar {
   display: flex;
@@ -422,7 +421,7 @@ h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin: 0 0 .65rem; }
 h3 { font-size: 1.05rem; margin: 1.15rem 0 .35rem; }
 h4 { font-size: 1rem; margin: 1rem 0 .35rem; }
 .chapter-location, .session-status { color: var(--muted); font-weight: 650; font-size: .85rem; margin: 0; }
-.lead { color: var(--muted); margin: 0; max-width: 69ch; line-height: 1.65; }
+.lead { color: var(--muted); margin: 0; line-height: 1.65; }
 .lead + .lead { margin-top: .8rem; }
 .chapter-location + .lead { margin-top: .65rem; }
 .phases { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .8rem; border-bottom: 1px solid var(--line); }
@@ -432,7 +431,6 @@ h4 { font-size: 1rem; margin: 1rem 0 .35rem; }
 .phases :is(button, a)[aria-current]:not(.chapter-button) { background: var(--selected); border-bottom-color: var(--accent); font-weight: 700; }
 .phases :is(button, a) span { color: var(--accent); margin-right: .15rem; font-variant-numeric: tabular-nums; }
 .panel { padding-block: .8rem 1.5rem; overflow-wrap: anywhere; }
-.panel p, .reading li { max-width: 72ch; }
 .sections { margin-top: 1.1rem; }
 summary {
   display: grid;
@@ -497,7 +495,7 @@ figcaption { font-size: .8rem; color: var(--muted); padding-top: .35rem; }
 .diagram-example + .diagram-example { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1rem; }
 .diagram-example h3 { margin-top: 0; }
 .diagram-example h4 { font-size: .9rem; }
-.diagram-example h4 + p { margin: .25rem 0 0; max-width: 72ch; }
+.diagram-example h4 + p { margin: .25rem 0 0; }
 .question-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; margin-bottom: .75rem; }
 .question-meta h2 { margin: 0; }
 .question-picker { margin-bottom: 1rem; }
@@ -546,7 +544,6 @@ figcaption { font-size: .8rem; color: var(--muted); padding-top: .35rem; }
 .quiz-table tr > :last-child { border-inline-end: 0; }
 .quiz-table tbody tr:last-child > * { border-bottom: 0; }
 .prompt { border: 1px solid var(--line); border-radius: .45rem; padding: .75rem .9rem; background: var(--quiet); }
-.question-prompt { max-width: 72ch; }
 .question-prompt + form { margin-top: 1rem; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 legend { font-weight: 650; margin-bottom: .45rem; }
@@ -657,7 +654,6 @@ code { font-size: .9em; }
 #progress-transfer-status:empty { display: none; }
 
 
-.study-notes { max-width: 82ch; }
 .study-notes h3 { margin-top: 1.2rem; }
 .study-notes h4 { margin-top: 1rem; }
 .study-table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
@@ -860,7 +856,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .pdf-download-status p { margin: 0 0 .65rem; overflow-wrap: anywhere; }
 
 /* Keep the study text foremost; reference material opens on demand. */
-.chapter-overview { margin-block: .6rem; max-width: 72ch; }
+.chapter-overview { margin-block: .6rem; }
 .chapter-overview > summary { padding: .5rem 1.8rem .5rem 0; color: var(--accent); }
 .concept-heading { display: inline; margin: 0; font-size: 1rem; font-weight: 700; }
 .phase-short-label { display: none; }
