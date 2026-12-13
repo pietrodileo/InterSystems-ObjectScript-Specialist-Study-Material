@@ -253,3 +253,21 @@ test('T5.3 covers additional errors and explains the recursive call in Q10', asy
   assert.match(feedback.explanation, /iterative/i);
   assert.match(feedback.alternatives.B, /key/i);
 });
+
+test('T5.3 study notes stand alone and distinguish list reads from invalid keys', async () => {
+  const read = path => readFile(new URL(packPath(path), import.meta.url), 'utf8');
+  const chapter = (await loadCourse(read)).find(item => item.topic === 'T5.3');
+  const guide = await read(chapter.folder + '/study.md');
+  for (const folder of ['01 - SUBSCRIPT errors', '10 - Other important errors to remember']) {
+    const page = await read(chapter.folder + '/' + folder + '/study.md');
+    assert.ok(guide.includes(page.slice(page.indexOf('\n## ')).trim()));
+  }
+  const first = chapter.sections[0];
+  assert.match(first.detail, /\$List\(fruits,5\).*<NULL VALUE>/);
+  assert.match(first.detail, /items\(2\).*<UNDEFINED>/);
+  const section = chapter.sections[9];
+  const notes = [section.prose, ...section.points, section.detail].join('\n');
+  assert.doesNotMatch(notes, /\b(?:Q\d+|quiz|question\s*\d+|practice|assessment)\b/i);
+  for (const error of ['MAXSTRING', 'LIST', 'SELECT']) assert.ok(notes.includes(`<${error}>`));
+  assert.equal(section.detail.match(/^#### 10\.\d+ /gm)?.length, 6);
+});

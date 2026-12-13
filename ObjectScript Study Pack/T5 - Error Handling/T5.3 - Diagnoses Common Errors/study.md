@@ -31,140 +31,63 @@ Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscrip
 
 ### Key Points
 
-- **Accessing undefined subscript**: Referencing a global or local array node that does not exist
-- **Out-of-range $LIST access**: Using $LIST or $LISTGET with a position beyond the list length
-- **Empty string as subscript**: Global subscripts cannot be the empty string ""
-- **Wrong number of arguments**: Passing fewer arguments than expected can cause subscript errors in called code
-- **$DATA and $GET**: Use these to check existence before accessing subscripts
-- **$LISTLENGTH**: Check list length before accessing specific positions
+- An invalid subscript or an oversized encoded key can raise `<SUBSCRIPT>`.
+- Check whether the database permits empty global subscripts.
+- A valid array node with no assigned value can raise `<UNDEFINED>` when read directly.
+- A single-element `$LIST` read beyond the end of a valid list raises `<NULL VALUE>`.
 
 ### Detailed Notes
 
-#### Overview
+Validate the key before looking up the value. A global reference must satisfy the database rules for subscripts and fit within the encoded key length limit. A valid reference can still point to a node with no stored value.
 
-`<SUBSCRIPT>` errors occur when code attempts to use an invalid subscript to reference a global or local array node, or when `$LIST` operations reference positions that do not exist in a list structure. These are among the most common runtime errors in ObjectScript.
+#### Empty global subscript
 
-A subscript error concerns the expression used to locate a node, not simply a missing record. For example, an empty `orderId` may be an invalid global subscript when null subscripts are disabled; validate it before evaluating `^Orders(orderId)`. For a valid key with no stored value, `$GET` can supply a default, but a default should not hide a malformed key.
-
-#### Accessing Undefined Subscript Nodes
+When null subscripts are disabled, evaluating `^Orders("")` can raise `<SUBSCRIPT>`. If an order ID must be nonempty, check it before constructing the reference.
 
 ```objectscript
-// ERROR: Accessing a subscript that doesn't exist
-Kill ^Data
-Set ^Data(1) = "First"
-Set ^Data(3) = "Third"
-
-// This causes <SUBSCRIPT> if ^Data(2) doesn't exist
-// and you use it in certain contexts
-Write ^Data(2)    // <SUBSCRIPT> error - node 2 doesn't exist
-
-// FIX: Use $GET with a default value
-Write $GET(^Data(2), "N/A"), !   // Returns "N/A" safely
-
-// FIX: Check with $DATA first
-If $DATA(^Data(2)) {
-    Write ^Data(2), !
-}
-Else {
-    Write "No data for subscript 2", !
+Set orderId=""
+If orderId="" {
+    Write "Missing order ID",!
+} Else {
+    Write $Get(^Orders(orderId),"Unknown order"),!
 }
 ```
 
-#### Empty String as Subscript
+`$GET` supplies a fallback for an absent value. IRIS must still evaluate the reference, so the fallback cannot protect against a malformed key.
+
+#### Encoded key length
+
+A global reference includes the global name and the encoded subscripts. If each level of a hierarchy appends more text to a path used as a key, the reference can grow too long even while the path fits in a string. Use a short identifier as the key and store the full path as the node value.
+
+#### Missing array node
 
 ```objectscript
-// ERROR: Empty string is not a valid global subscript
-Set key = ""
-Set ^Data(key) = "value"    // <SUBSCRIPT> error
-
-// FIX: Validate before use
-ClassMethod StoreValue(key As %String, value As %String) As %Status
-{
-    If key = "" {
-        Return $$$ERROR($$$GeneralError, "Key cannot be empty")
-    }
-    Set ^Data(key) = value
-    Return $$$OK
+New items
+Set items(1)="Apple",items(3)="Cherry"
+; Write items(2)                 ; <UNDEFINED>
+Write $Get(items(2),"Missing"),!  ; Missing
+If $Data(items(2))#2 {
+    Write items(2),!
 }
 ```
 
-#### Out-of-Range $LIST Access
+The subscript 2 is legal. The missing value causes the failure. The expression `$DATA(items(2))#2` checks whether the node itself has a value, even if it has descendants.
+
+#### List position beyond the end
+
+A list position identifies an element inside an encoded value. For a single-element read, `$LIST` raises `<NULL VALUE>` when the requested positive position exceeds the list length.
 
 ```objectscript
-// ERROR: $LIST with out-of-range position
-Set myList = $LISTBUILD("Apple", "Banana", "Cherry")
-// myList has 3 elements
-
-// Accessing position 5 causes <SUBSCRIPT> error with $LIST
-Write $LIST(myList, 5)    // <SUBSCRIPT> error
-
-// FIX: Use $LISTGET (returns "" for missing positions)
-Write $LISTGET(myList, 5), !          // Returns ""
-Write $LISTGET(myList, 5, "N/A"), !   // Returns "N/A"
-
-// FIX: Check length first
-If $LISTLENGTH(myList) >= 5 {
-    Write $LIST(myList, 5), !
-}
-Else {
-    Write "List has only ", $LISTLENGTH(myList), " elements", !
-}
+Set fruits=$ListBuild("Apple","Banana","Cherry")
+Write $ListGet(fruits,5,"N/A"),!  ; N/A
+Write $List(fruits,5)             ; <NULL VALUE>
 ```
 
-#### $LIST vs $LISTGET Comparison
-
-```objectscript
-Set list = $LISTBUILD("A", "B", "C")
-
-// $LIST - throws <SUBSCRIPT> if position invalid
-// Use when you KNOW the position exists
-Set first = $LIST(list, 1)      // "A" - safe
-// Set fifth = $LIST(list, 5)   // <SUBSCRIPT> error!
-
-// $LISTGET - returns default if position invalid
-// Use when position may not exist
-Set first = $LISTGET(list, 1)        // "A"
-Set fifth = $LISTGET(list, 5)        // "" (empty string)
-Set fifth = $LISTGET(list, 5, "?")   // "?" (custom default)
-```
-
-#### Wrong Number of Arguments
-
-```objectscript
-// ERROR: Method expects data in a subscripted array
-ClassMethod ProcessItems(ByRef items)
-{
-    // Expects items(1), items(2), etc.
-    For i = 1:1:items {
-        Write items(i), !  // <SUBSCRIPT> if items(i) doesn't exist
-    }
-}
-
-// Caller passes wrong structure
-ClassMethod CallerBug()
-{
-    Set data = 3           // Set count
-    Set data(1) = "Apple"
-    Set data(2) = "Banana"
-    // Forgot to set data(3)!
-    Do ..ProcessItems(.data)  // <SUBSCRIPT> at items(3)
-}
-
-// FIX: Defensive coding with $GET
-ClassMethod ProcessItemsSafe(ByRef items)
-{
-    For i = 1:1:$GET(items, 0) {
-        Set value = $GET(items(i), "")
-        If value '= "" {
-            Write value, !
-        }
-    }
-}
-```
+Use `$LISTGET` for an optional element or `$LISTDATA` to test whether a position contains a value. Even a position within the list length can be undefined.
 
 ### Documentation References
 
-- [&lt;SUBSCRIPT&gt; Error](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RERR_gen#RERR_SUBSCRIPT)
+- [&lt;SUBSCRIPT&gt; Error](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RERR_system)
 - [$GET Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
 - [$DATA Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
 - [$LIST Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flist)
@@ -1137,84 +1060,230 @@ ClassMethod IndirectionError()
 
 ### Key Points
 
-- `<STORE>` points to process memory. Check what the process keeps in local variables.
-- `<NULL VALUE>` and `<DIVIDE>` depend on the value used by a particular operation.
-- For `<FUNCTION>`, check the function and how it is used. For `<PARAMETER>`, compare the call with the label's formal parameter list.
+- `<STORE>` means the process has exhausted its available memory.
+- `<NULL VALUE>` can occur when a list operation requires a defined element.
+- `<FUNCTION>` identifies an unknown function or an invalid use of a function.
+- `<DIVIDE>` means the divisor evaluated to zero.
+- `<PARAMETER>` can occur when a call supplies more arguments than a routine label declares.
 
 ### Detailed Notes
 
-Start with the expression that failed. A long-running loop, for example, can run out of memory while collecting rows or fail on a single row whose divisor is zero.
+Start with the operation that failed and inspect its inputs. For example, a list lookup can fail because the input has the wrong format or because a particular element has no value. Each cause calls for a different fix.
 
-#### `<STORE>` — process memory exhausted
+#### 10.1 — `<STORE>` — Insufficient process memory
 
-Suppose an import saves every row in a local array. Even if each row is small, keeping all of them can exhaust the process's available memory. Watch `$STORAGE` at intervals and check which arrays keep growing. If you only need a total, keep a running sum.
+Local variables and arrays occupy process memory. A process can exhaust its allocation even when the computer has free memory and the database has plenty of disk space. Look for data that accumulates between iterations or batches.
+
+**Example — Measuring the cost of a local array**
 
 ```objectscript
-Set total = 0
-For i=1:1:1000 {
-    Set total = total + i
+New rows,i
+Write $Storage,!
+For i=1:1:100 {
+    Set rows(i)=$Justify("X",1000)
 }
-Write total  ; 500500
+Write $Storage,!
+Kill rows
+Write $Storage,!
 ```
 
-In Q10, writing to `^Tree` does not make a full database the meaning of `<STORE>`. Check the length of the global key separately.
+Each iteration adds a new 1,000-character value. The loop stops after 100 rows so you can compare the available storage before and after the batch. With no bound and no cleanup, the array could eventually cause `<STORE>`. An endless loop that reuses a single small value need not exhaust memory.
 
-#### `<NULL VALUE>` — a required value is missing
+`$STORAGE` reports the storage available to the process. `Kill rows` removes the local variable and its descendants, making their storage available for reuse. For a large import, process one batch at a time and release it before reading the next. If you only need a total, keep a running sum.
 
-In Q9, the two consecutive commas reserve a position without supplying a value. Compare that with the explicit empty string at position 4. A single-element read with `$LIST` requires a defined element.
+| Error | What grows | What to check |
+|---|---|---|
+| `<STORE>` | Total process memory in use | Local arrays and retained intermediate results |
+| `<MAXSTRING>` | One string beyond the supported length | Concatenation inside a loop, including intermediate results |
+| `<FRAMESTACK>` | Nested execution frames | Calls that keep nesting without returning |
+
+For example, repeatedly appending chunks to one string can hit the string length limit even when plenty of process memory remains. Use a stream for large text and process it in chunks.
+
+#### 10.2 — `<NULL VALUE>` — Missing required value
+
+A single-element read with `$LIST` requires a defined element. A list can contain an omitted position, an explicitly stored empty string and a numeric zero. Only the omitted position lacks a value.
 
 ```objectscript
-Set items = $ListBuild(10,20,,"")
-Write $ListGet(items,3,"missing")  ; missing
-Write $ListGet(items,4,"missing")  ; prints the empty string
-Write $List(items,3)               ; <NULL VALUE>
+Set values=$ListBuild("red",,"",0)
+Write $ListLength(values),!           ; 4
+Write $ListData(values,2),!           ; 0
+Write $ListData(values,3),!           ; 1
+Write $ListGet(values,2,"missing"),!  ; missing
+Write $ListGet(values,3,"missing"),!  ; prints a blank line
+Write $List(values,4),!               ; 0
 ```
 
-Use `$LISTGET` when a fallback makes sense. If the element is mandatory, validate it with `$LISTDATA` and report the missing input.
+The two consecutive commas reserve position 2. Position 3 contains a defined empty string, so the fallback does not apply. Counting positions with `$LISTLENGTH` alone cannot tell you whether an element is defined.
 
-#### `<DIVIDE>` — zero divisor
+**Example — Two ways a single-element read can fail**
 
-An empty batch has a count of zero. Decide what an average means for that batch before dividing. A total of zero with a positive count is a valid average of zero.
+Evaluate the following expressions separately using the list above.
 
 ```objectscript
-Set total=0, count=0
-If count>0 {
-    Write total/count
-} Else {
-    Write "No scores"
-}
+Write $List(values,2)  ; <NULL VALUE> because the element was omitted
+Write $List(values,5)  ; <NULL VALUE> because the list has only four positions
 ```
 
-#### `<FUNCTION>` — unknown or misused function
+Use `$LISTDATA` when a required value is missing and you need to report it. Use `$LISTGET` when a default is appropriate.
 
-Check the spelling and the calling convention. A single dollar sign introduces an intrinsic function. Two dollar signs call a user-written function. For example, if you defined a local label `Double(x)`, use `$$Double(4)`. Writing `$Double(4)` asks IRIS to find an intrinsic function and can be rejected when the code is parsed.
-
-#### `<PARAMETER>` — too many arguments for a label
-
-Here the function exists. Compare the number of values inside the call with the formal parameters on the label. The first call passes one value and returns 8. The second passes two values to a label that accepts one.
+**Distinguishing an invalid list from a missing element**
 
 ```objectscript
-Demo
-    Write $$Double(4),!
-    Write $$Double(4,5)  ; <PARAMETER>
+Set text="red,green,blue"
+Write $ListValid(text),!  ; 0
+; Write $List(text,2)     ; would raise <LIST>
+Set colors=$ListFromString(text,",")
+Write $List(colors,2),!   ; green
+```
+
+`<LIST>` means the input is not a valid encoded list. Check the format with `$LISTVALID` before reading unfamiliar input. Convert delimited text with `$LISTFROMSTRING` when that is the intended format. A fallback in `$LISTGET` handles a missing element in a valid list. It cannot repair malformed input.
+
+If the variable holding the list was never assigned, evaluating the variable itself can raise `<UNDEFINED>` before the list operation runs.
+
+#### 10.3 — `<FUNCTION>` — Invalid function usage
+
+Check the spelling, invocation syntax and permitted arguments. ObjectScript uses different syntax for built-in functions, user-written functions and methods.
+
+| Syntax | Meaning |
+|---|---|
+| `$Length(text)` | Intrinsic function |
+| `$$Double(5)` | Extrinsic function in the current routine |
+| `$$Double^MathUtils(5)` | Extrinsic function in another routine |
+| `..Double(5)` | Method in the current class context |
+| `##class(Demo.Math).Double(5)` | Class method |
+
+**Example — Calling a user-defined function**
+
+```objectscript
+Main
+    Write $Length("ObjectScript"),!  ; 12
+    Write $$Double(5),!              ; 10
     Quit
 Double(x)
     Quit x*2
 ```
 
-A variadic method that accepts zero or more arguments is a different case. An empty argument list alone does not establish a `<PARAMETER>` error.
+Writing `$Double(5)` would ask IRIS to resolve an intrinsic function. The second dollar sign tells IRIS to call the routine label. Some invalid calls are caught during compilation. For a runtime failure, inspect the exact error name because a function can have a more specific diagnostic.
+
+**Related error — `<SELECT>`**
+
+`$SELECT` evaluates conditions from left to right and returns the value paired with the first true condition. If all conditions are false, it raises `<SELECT>`.
+
+```objectscript
+Set temperature=18
+; Write $Select(temperature<0:"Freezing",temperature>30:"Hot")  ; <SELECT>
+Write $Select(temperature<0:"Freezing",temperature>30:"Hot",1:"Mild")
+```
+
+At 18 degrees neither comparison succeeds. The final condition `1` is always true, so the expression returns `"Mild"`. Put the fallback last so it cannot hide a more specific match.
+
+#### 10.4 — `<DIVIDE>` — Division by zero
+
+The divisor is the operand on the right. Ordinary division, integer division and modulo all require it to be nonzero. A zero numerator is valid when the divisor is nonzero.
+
+| Expression | Result |
+|---|---|
+| `0 / 10` | `0` |
+| `10 / 0` or `0 / 0` | `<DIVIDE>` |
+| `10 \ 0` | `<DIVIDE>` during integer division |
+| `10 # 0` | `<DIVIDE>` during modulo |
+| `10 / ""` or `10 / "ABC"` | `<DIVIDE>` after numeric conversion |
+| `10 / count` when count has no value | `<UNDEFINED>` while reading count |
+
+**Example — An empty batch**
+
+```objectscript
+Set total=0,count=0
+If count>0 {
+    Write total/count,!
+} Else {
+    Write "No readings",!
+}
+```
+
+With no readings there is no average. With three readings that add up to zero, the average is zero. Keeping the two outcomes distinct prevents an empty dataset from looking like a measurement.
+
+When the divisor comes from text, validate the input before arithmetic. An empty string and a string with no numeric prefix both evaluate numerically to zero. A check for an empty string alone misses values such as `"ABC"`.
+
+#### 10.5 — `<PARAMETER>` — Too many arguments
+
+A formal parameter is a variable declared on a label. An actual argument is a value supplied by the caller. Compare the call with the label definition, counting arguments in order.
+
+```objectscript
+Main
+    Do Display("Maya",25)           ; Maya 25
+    Do Display("Maya")              ; Maya Unknown
+    ; Do Display("Maya",25,"Rome")  ; <PARAMETER>
+    Quit
+Display(name,age)
+    Write name," ",$Get(age,"Unknown"),!
+    Quit
+```
+
+The label declares two parameters. The third call supplies three arguments, so IRIS cannot bind the extra value. Remove the extra argument or change the definition if the label really needs a third input.
+
+Omitting an argument is a different case. In the second call, reading `age` directly could raise `<UNDEFINED>`. Here `$GET` supplies a default because age is optional. Validate required arguments explicitly.
+
+**Example — An extrinsic function**
+
+```objectscript
+Main
+    Write $$Add(10,20),!       ; 30
+    ; Write $$Add(10,20,30)    ; <PARAMETER>
+    Quit
+Add(a,b)
+    Quit a+b
+```
+
+The same limit applies when calling a fixed-arity label with `$$`. A method declared with a variable-length argument list can accept a varying number of inputs.
+
+```objectscript
+ClassMethod DisplayValues(values...)
+{
+    For i=1:1:$Get(values,0) {
+        Write values(i),!
+    }
+}
+```
+
+Here the count controls the loop and the numbered nodes hold the supplied values. With no arguments, the default count of zero lets the loop finish without reading any elements.
+
+#### 10.6 — Quick diagnostic comparison
+
+| Error | First diagnostic check |
+|---|---|
+| `<STORE>` | Is the process retaining data across iterations? |
+| `<MAXSTRING>` | Is a single string growing beyond its limit? |
+| `<NULL VALUE>` | Does the requested list position contain a defined element? |
+| `<LIST>` | Is the input a valid encoded list? |
+| `<FUNCTION>` | Is the function name and invocation syntax valid? |
+| `<SELECT>` | Can all the conditions be false? |
+| `<DIVIDE>` | What is the numeric value of the divisor? |
+| `<PARAMETER>` | Does the call pass too many arguments to the label? |
+| `<UNDEFINED>` | Does the variable or array node have a value? |
+| `<FRAMESTACK>` | Which calls keep nesting? |
+| `<SUBSCRIPT>` | Is the subscript permitted and the encoded key within its limit? |
+
+Read the error name and location in `$ZERROR`, then isolate the failing expression. Inspect its inputs before changing the code. After correcting the cause, repeat the operation with a normal value and with the boundary value that triggered the failure.
 
 ### Documentation References
 
 - [System Errors (Angle Bracket Errors)](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RERR_system)
+- [$STORAGE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vstorage)
 - [$LIST](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flist)
+- [$LISTDATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistdata)
 - [$LISTGET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistget)
+- [$LISTVALID](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistvalid)
+- [$LISTFROMSTRING](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistfromstring)
+- [$SELECT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fselect)
+- [$GET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
+- [$ZERROR](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzerror)
 
 ## Exam Preparation Summary
 
 ### Critical Concepts to Master:
 
-1. : Know that $LIST throws  for out-of-range but $LISTGET returns "" safely
+1. Distinguish an invalid subscript (`<SUBSCRIPT>`) from a missing list element (`<NULL VALUE>` on a single-element `$LIST` read).
 2. : Understand the relationship between databases, resources, roles, and access permissions
 3. : Recognize infinite recursion (direct and indirect) as the primary cause
 4. : Know that reading (not setting) an undefined variable causes the error, and ex.Data contains the variable name
@@ -1230,7 +1299,7 @@ A variadic method that accepts zero or more arguments is a different case. An em
 
 ### Common Exam Scenarios:
 
-- Given code that accesses a global subscript, determine if a  error can occur
+- Given code that accesses a global subscript, determine if a `<SUBSCRIPT>` error can occur
 - Identifying the cause of a  error (read-only database, missing role, resource permission)
 - Spotting infinite recursion in code and identifying the fix (add base case)
 - Recognizing that a variable used in one branch of an IF but not another can cause
