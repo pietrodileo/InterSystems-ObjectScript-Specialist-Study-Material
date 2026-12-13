@@ -41,20 +41,29 @@ function glossaryBlocks({ folder, diagrams }) {
   return [source(`${folder}/study.md`, 'glossary'), ...diagrams.filter(diagram => diagram.glossary).map(image)];
 }
 
-function practiceBlocks({ quiz }) {
-  return quiz.flatMap(({ id, type, question, options, correct, explanation, feedback }) => [
+function questionBlocks({ id, type, question, options }) {
+  return [
     heading(`Question ${id}${type === 'multiple' ? ' · Multiple answers' : ''}`),
     ...quizText(question),
     ...options.flatMap((option, i) => quizText(option, `${String.fromCharCode(65 + i)}.`)),
-    { ...text(`Correct ${correct.length > 1 ? 'answers' : 'answer'}: ${correct.map(i => String.fromCharCode(65 + i)).join(', ')}`), bold: true },
-    markdown(feedback.explanation),
-    ...(feedback.example ? examples([[feedback.example.title, feedback.example.code, feedback.example.note]]) : []),
-    { type: 'links', links: feedback.references },
-    ...(feedback.diagram ? [text(`Related diagram in Apply · ${feedback.diagram.caption ?? feedback.diagram.alt}`)] : []),
-    ...(explanation && explanation.trim() !== feedback.explanation.trim() ? [
-      { ...text('Original quiz explanation'), bold: true }, ...quizText(explanation),
-    ] : []),
-  ]);
+  ];
+}
+
+function practiceBlocks({ quiz }) {
+  return quiz.flatMap(item => {
+    const { correct, explanation, feedback } = item;
+    return [
+      ...questionBlocks(item),
+      { ...text(`Correct ${correct.length > 1 ? 'answers' : 'answer'}: ${correct.map(i => String.fromCharCode(65 + i)).join(', ')}`), bold: true },
+      markdown(feedback.explanation),
+      ...(feedback.example ? examples([[feedback.example.title, feedback.example.code, feedback.example.note]]) : []),
+      { type: 'links', links: feedback.references },
+      ...(feedback.diagram ? [text(`Related diagram in Apply · ${feedback.diagram.caption ?? feedback.diagram.alt}`)] : []),
+      ...(explanation && explanation.trim() !== feedback.explanation.trim() ? [
+        { ...text('Original quiz explanation'), bold: true }, ...quizText(explanation),
+      ] : []),
+    ];
+  });
 }
 
 function applyBlocks(chapter) {
@@ -106,7 +115,22 @@ export function galleryPdf(items) {
   };
 }
 
-export function coursePdf(chapters) {
+const courseParts = {
+  study: { label: 'Study', blocks: studyBlocks },
+  questions: { label: 'Practice questions', blocks: chapter => chapter.quiz.flatMap(questionBlocks) },
+  glossary: { label: 'Glossary & Cheat Sheet', blocks: glossaryBlocks },
+};
+
+export function coursePdf(chapters, scope = 'full') {
+  if (scope !== 'full') {
+    const { label, blocks } = courseParts[scope];
+    return {
+      title: `InterSystems ObjectScript Specialist · ${label}`,
+      fileName: `objectscript-course-${scope}.pdf`,
+      contents: true,
+      sections: chapters.map(chapter => ({ title: chapter.title, blocks: blocks(chapter) })),
+    };
+  }
   return {
     title: 'InterSystems ObjectScript Specialist · Complete Study Pack',
     fileName: 'objectscript-complete-study-pack.pdf', contents: true,

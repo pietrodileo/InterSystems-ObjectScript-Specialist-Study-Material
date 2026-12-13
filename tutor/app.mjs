@@ -4,7 +4,7 @@ import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-gu
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import './sidebar-controls.mjs?v=chapter-layout-2';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
-import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=pdf-1';
+import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=course-parts-1';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=exports-1';
 import { galleryItems, searchCourse } from './content.mjs?v=chapter-revision-3';
 
@@ -471,7 +471,22 @@ function renderCourse() {
     <section class="panel study-outline">
       ${renderHomeChapters()}
     </section>
-    <div class="actions"><button type="button" data-pdf="course">Download full course PDF</button></div>`;
+    <section class="course-downloads" aria-labelledby="course-download-title">
+      <h2 id="course-download-title">Download course materials</h2>
+      <p class="muted">Choose one PDF covering all ${chapters.length} chapters.</p>
+      <div class="course-download-options">
+        ${[
+          ['full', 'Full course', 'Study, questions with solutions, applied cases and glossary'],
+          ['questions', 'Questions only', `${chapters.reduce((sum, item) => sum + item.quiz.length, 0)} questions with answer choices, no solutions`],
+          ['glossary', 'Glossary only', 'Key terms, cheat sheets and visual recaps'],
+          ['study', 'Study only', 'Theory, worked examples and study diagrams'],
+        ].map(([scope, label, description]) => `
+          <button type="button" data-pdf="course" data-part="${scope}">
+            <span><strong>${label}</strong><small>${description}</small></span>
+            <span class="course-pdf-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF</span>
+          </button>`).join('')}
+      </div>
+    </section>`;
 }
 
 function renderCourseIndex() {
@@ -1328,7 +1343,7 @@ lesson.addEventListener('click', async event => {
     if (scope === 'gallery') {
       const { items } = currentGalleryDownload();
       if (items.length) startDownload(galleryPdf(items));
-    } else if (scope === 'course') startDownload(coursePdf(chapters));
+    } else if (scope === 'course') startDownload(coursePdf(chapters, button.dataset.part));
     else if (chapter) startDownload(chapterPdf(chapter, scope));
   } else if (button.hasAttribute('data-complete-cases')) {
     state.worked[chapter.topic] ??= {};

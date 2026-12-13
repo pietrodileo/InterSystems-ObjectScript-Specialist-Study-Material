@@ -60,3 +60,34 @@ test('the PDF index links to every numbered study subsection', async () => {
   assert.equal(chapterPdf(chapters[0], 'study').contents, true);
   assert.equal(chapterPdf(chapters[0], 'glossary').contents, false);
 });
+
+test('course Study and Glossary exports match the corresponding chapter content in order', () => {
+  for (const scope of ['study', 'glossary']) {
+    const model = coursePdf(chapters, scope);
+    assert.equal(model.fileName, `objectscript-course-${scope}.pdf`);
+    assert.equal(model.contents, true);
+    assert.deepEqual(model.sections, chapters.map(chapter => ({
+      title: chapter.title, blocks: blocks(chapterPdf(chapter, scope)),
+    })));
+  }
+  assert.deepEqual(coursePdf(chapters, 'full'), coursePdf(chapters));
+});
+
+test('course questions include every prompt and choice, without solutions or feedback', () => {
+  const model = coursePdf(chapters, 'questions');
+  assert.deepEqual(model.sections.map(section => section.title), chapters.map(chapter => chapter.title));
+  for (const [index, chapter] of chapters.entries()) {
+    const practice = chapterPdf(chapter, 'full').sections.find(section => section.title === 'Practice');
+    const expected = [];
+    let include = false;
+    for (const block of practice.blocks) {
+      if (block.type === 'heading') include = true;
+      if (block.bold && /^Correct answers?:/.test(block.text)) include = false;
+      if (include) expected.push(block);
+    }
+    assert.equal(expected.filter(block => block.type === 'heading').length, chapter.quiz.length);
+    assert.deepEqual(model.sections[index].blocks, expected);
+  }
+  assert.ok(blocks(model).some(block => block.type === 'table'));
+  assert.ok(blocks(model).some(block => block.type === 'code'));
+});
