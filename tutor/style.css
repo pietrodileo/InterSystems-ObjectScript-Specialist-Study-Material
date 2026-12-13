@@ -798,7 +798,9 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .gallery-actions button:disabled { color: var(--muted); cursor: default; }
 .gallery-actions small { display: block; font-weight: 400; }
 #gallery-selection-count { padding-top: .75rem; border-top: 1px solid var(--line); font-weight: 700; }
-#gallery-download-status:empty { display: none; }
+[data-pdf]:disabled, #gallery-download:disabled { cursor: not-allowed; opacity: .65; }
+.download-status progress[hidden] { display: none; }
+.download-status progress { margin-bottom: .8rem; accent-color: var(--accent); }
 .gallery-card:has([data-gallery-select]:checked) { border-color: var(--accent); background: var(--selected); }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
 .gallery-card { border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; background: var(--white); content-visibility: auto; contain-intrinsic-size: auto 32rem; }
@@ -861,7 +863,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   text-align: center;
   text-decoration: none;
 }
-.pdf-download-status {
+.download-status {
   position: fixed;
   z-index: 4;
   inset-inline-end: 1rem;
@@ -873,7 +875,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   background: var(--white);
   box-shadow: 0 .4rem 1.8rem #0002;
 }
-.pdf-download-status p { margin: 0 0 .65rem; overflow-wrap: anywhere; }
+.download-status p { margin: 0 0 .65rem; overflow-wrap: anywhere; }
 
 /* Keep the study text foremost; reference material opens on demand. */
 .chapter-overview { margin-block: .6rem; }

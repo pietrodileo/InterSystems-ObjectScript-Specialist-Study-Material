@@ -4,10 +4,31 @@ self.onunhandledrejection = event => {
   self.postMessage({ error: String(event.reason) });
 };
 
+function report(status, completed, total) {
+  self.postMessage({ status, completed, total });
+}
+
+async function prepareZip(files, base) {
+  const { createZip } = await import('./gallery-download.mjs?v=2');
+  const entries = [];
+  for (const { name, path } of files) {
+    report(`Loading image ${entries.length + 1} of ${files.length}`, entries.length, files.length);
+    const response = await fetch(new URL(path, base));
+    if (!response.ok) throw new Error(`Could not load ${name}.`);
+    entries.push({ name, data: new Uint8Array(await response.arrayBuffer()) });
+  }
+  report('Building the ZIP archive…');
+  return createZip(entries);
+}
+
 self.onmessage = async ({ data: { model, base, imageSettings } }) => {
   try {
-    const { makePdfDocument } = await import('./pdf-document.mjs?v=pdf-1');
-    const definition = await makePdfDocument(model, base, status => self.postMessage({ status }), imageSettings);
+    if (model.files) {
+      self.postMessage({ blob: await prepareZip(model.files, base) });
+      return;
+    }
+    const { makePdfDocument } = await import('./pdf-document.mjs?v=exports-1');
+    const definition = await makePdfDocument(model, base, report, imageSettings);
     self.postMessage({ status: 'Laying out the PDF…' });
     importScripts('./vendor/pdfmake.min.js', './vendor/pdfmake-fonts.js');
     const font = await fetch('./vendor/DejaVuSansMono.ttf');

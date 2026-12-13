@@ -124,7 +124,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
 
   for (const [index, section] of model.sections.entries()) {
     if (section.title) {
-      progress(`Preparing section ${index + 1} of ${model.sections.length} · ${section.title}`);
+      progress(`Section ${index + 1} of ${model.sections.length} · ${section.title}`, Object.keys(images).length, imageCount);
       content.push({ ...heading(section.title, 1), tocItem: model.contents || undefined,
         pageBreak: model.contents && index === 0 ? 'before' : undefined });
     }
@@ -156,7 +156,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
       } else if (block.type === 'image') {
         if (Object.hasOwn(images, block.file)) continue;
         const number = Object.keys(images).length + 1;
-        progress(`Preparing image ${number} of ${imageCount}`);
+        progress(`Processing image ${number} of ${imageCount}`, number - 1, imageCount);
         images[block.file] = await jpeg(urlFor(block.file), imageSettings);
         content.push({
           ...(gallery && number > 1 ? { pageBreak: 'before' } : {}), unbreakable: true,

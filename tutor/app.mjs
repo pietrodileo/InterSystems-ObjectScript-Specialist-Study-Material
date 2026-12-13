@@ -3,9 +3,9 @@ import { assessmentAnswered, assessmentComplete, chapterStep, correctSelection, 
 import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import './sidebar-controls.mjs?v=chapter-layout-2';
-import { createZip, galleryDownloadPlan } from './gallery-download.mjs?v=2';
+import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=pdf-1';
-import { downloadPdf } from './pdf-download.mjs?v=pdf-1';
+import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=exports-1';
 import { galleryItems, searchCourse } from './content.mjs?v=chapter-revision-3';
 
 const lesson = document.querySelector('#lesson');
@@ -274,6 +274,7 @@ function render() {
   renderNavigation();
   if (!chapter) {
     renderCourse();
+    syncDownloadButtons();
     focusLesson();
     return;
   }
@@ -304,6 +305,7 @@ function render() {
   if (phase === 'quiz') renderQuiz(panel);
   if (phase === 'cases') renderCases(panel);
   if (phase === 'glossary') renderGlossary(panel);
+  syncDownloadButtons();
   focusLesson();
 }
 
@@ -578,7 +580,6 @@ function renderGallery() {
         <button type="button" class="primary" data-pdf="gallery" aria-describedby="gallery-selection-count">Download PDF<small>One document</small></button>
         <button type="button" class="primary" id="gallery-download" aria-describedby="gallery-selection-count">Download ZIP<small>Original images</small></button>
       </div>
-      <p id="gallery-download-status" role="status"></p>
     </section>
     <div id="gallery-grid" class="gallery-grid"></div>`;
   lesson.querySelector('#gallery-search').value = browseRoutes.gallery?.q ?? '';
@@ -615,46 +616,23 @@ function currentGalleryDownload(items = galleryItems(chapters), visible = filter
 }
 
 function updateGallerySelection(plan = currentGalleryDownload()) {
-  const zip = lesson.querySelector('#gallery-download');
   lesson.querySelector('#gallery-selection-count').textContent = plan.summary;
   lesson.querySelector('#gallery-clear-selection').disabled = !selectedGalleryImages.size;
   lesson.querySelector('#gallery-select-all').disabled = !plan.canSelect;
-  lesson.querySelector('[data-pdf="gallery"]').disabled = !plan.items.length;
-  zip.disabled = !plan.items.length || zip.hasAttribute('aria-busy');
-  if (!zip.hasAttribute('aria-busy')) lesson.querySelector('#gallery-download-status').textContent = '';
+  for (const button of lesson.querySelectorAll('[data-pdf="gallery"], #gallery-download')) {
+    button.toggleAttribute('data-empty', !plan.items.length);
+  }
+  syncDownloadButtons();
 }
 
-async function downloadGallery() {
+function downloadGallery() {
   const { items, summary } = currentGalleryDownload();
   if (!items.length || !window.confirm(summary + '\nDownload as ZIP?')) return;
-  const button = lesson.querySelector('#gallery-download');
-  const status = lesson.querySelector('#gallery-download-status');
-  button.setAttribute('aria-busy', 'true');
-  button.disabled = true;
-  status.textContent = `Preparing ZIP with ${items.length} images…`;
-  try {
-    const files = [];
-    for (const item of items) {
-      const response = await fetch(packPath(item.file));
-      if (!response.ok) throw new Error('An image could not be loaded.');
-      files.push({ name: `${item.topic}/${item.file.split('/').at(-1)}`, data: new Uint8Array(await response.arrayBuffer()) });
-      status.textContent = `Preparing ZIP: ${files.length} of ${items.length} images…`;
-    }
-    const url = URL.createObjectURL(createZip(files));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'objectscript-gallery.zip';
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    status.textContent = `Download started: ${items.length} images in objectscript-gallery.zip.`;
-  } catch {
-    status.textContent = 'The ZIP could not be created. Please try again.';
-  } finally {
-    button.removeAttribute('aria-busy');
-    if (button.isConnected) button.disabled = !currentGalleryDownload().items.length;
-  }
+  const files = items.map(({ topic, file }) => ({
+    name: `${topic}/${file.split('/').at(-1)}`,
+    path: packPath(file),
+  }));
+  startDownload({ fileName: 'objectscript-gallery.zip', files });
 }
 
 function filteredGallery(items = galleryItems(chapters)) {
@@ -1349,9 +1327,9 @@ lesson.addEventListener('click', async event => {
     const scope = button.dataset.pdf;
     if (scope === 'gallery') {
       const { items } = currentGalleryDownload();
-      if (items.length) downloadPdf(galleryPdf(items));
-    } else if (scope === 'course') downloadPdf(coursePdf(chapters));
-    else if (chapter) downloadPdf(chapterPdf(chapter, scope));
+      if (items.length) startDownload(galleryPdf(items));
+    } else if (scope === 'course') startDownload(coursePdf(chapters));
+    else if (chapter) startDownload(chapterPdf(chapter, scope));
   } else if (button.hasAttribute('data-complete-cases')) {
     state.worked[chapter.topic] ??= {};
     for (const item of chapter.cases) state.worked[chapter.topic][item.file] = true;

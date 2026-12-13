@@ -8,10 +8,10 @@
   <title>ObjectScript Certification Tutor</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=gallery-2">
+  <link rel="stylesheet" href="./style.css?v=exports-1">
   <script type="module" src="./sidebar-controls.mjs?v=chapter-layout-2"></script>
   <script type="module" src="./image-viewer.mjs?v=study-usability-2"></script>
-  <script type="module" src="./app.mjs?v=gallery-2"></script>
+  <script type="module" src="./app.mjs?v=exports-1"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to content</a>
@@ -149,10 +149,11 @@
       <p role="status">Loading the Study Pack… If you opened this file directly, follow the launch instructions in the README.</p>
     </main>
   </div>
-  <div id="pdf-download-status" class="panel pdf-download-status" hidden>
+  <div id="download-status" class="panel download-status" hidden>
     <p role="status" aria-live="polite" aria-atomic="true"></p>
-    <button type="button" data-pdf-cancel>Cancel PDF</button>
-    <button type="button" data-pdf-dismiss hidden>Dismiss</button>
+    <progress aria-label="Download preparation"></progress>
+    <button type="button" data-download-cancel>Cancel</button>
+    <button type="button" data-download-dismiss hidden>Dismiss</button>
   </div>
 </body>
 </html>
