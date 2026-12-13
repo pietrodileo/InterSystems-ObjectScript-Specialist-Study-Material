@@ -295,7 +295,7 @@ function render() {
     </header>
     <nav class="phases" aria-label="Chapter steps">
       ${Object.entries(phases).map(([id, label], i) => `
-        <a class="nav-link" data-phase="${id}" ${phase === id ? 'aria-current="step"' : ''} href="${escape(routeHref({ phase: id, topic: chapter.topic }))}"><span>${i + 1}</span> ${id === 'glossary' ? '<span class="phase-full-label">Glossary &amp; Cheat Sheet</span><span class="phase-short-label">Glossary</span>' : label}</a>
+        <a class="nav-link" data-phase="${id}" ${phase === id ? 'aria-current="step"' : ''} href="${escape(routeHref({ phase: id, topic: chapter.topic }))}"><span class="phase-number">${i + 1}</span> ${id === 'glossary' ? '<span class="phase-full-label">Glossary &amp; Cheat Sheet</span><span class="phase-short-label">Glossary</span>' : label}</a>
       `).join('')}
     </nav>
     <section id="panel" class="panel"></section>`;

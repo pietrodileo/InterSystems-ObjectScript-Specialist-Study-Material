@@ -1683,9 +1683,9 @@
       "D": "This option treats a list element as an array subscript; direct $LIST raises NULL VALUE."
     },
     {
-      "B": "This option invents recursion in an iterative loop.",
+      "B": "The recursion is real, but the growing key reaches its limit before the stack fills in this example.",
       "C": "This option uses the much larger string-size limit instead of the encoded-key limit.",
-      "D": "This option assumes database capacity is reached before the key becomes invalid; exact key limits depend on configuration/version."
+      "D": "<STORE> means the process ran out of memory. A full database is a different problem."
     },
     {
       "B": "This option uses the supported empty traversal sentinel.",

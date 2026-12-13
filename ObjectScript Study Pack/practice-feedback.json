@@ -2943,7 +2943,7 @@
         ]
       },
       "10": {
-        "explanation": "The loop expands the key until it exceeds the encoded subscript limit. At that point the global reference is invalid and raises <SUBSCRIPT>. Store long data as a node value and use a bounded key.",
+        "explanation": "BuildTree is recursive. Each call starts another call to the same method and waits for it to return. Starting at A, the left calls use A, A.L, A.L.L and so on. With no base case, the first left call never returns normally, so the right branch never starts.\n\nAn iterative version could use a WHILE loop to append .L to the same variable. It would reuse the current call frame. Both versions grow the key, but only the recursive version adds a pending call at each step.\n\nIn this example the encoded global reference reaches its length limit first, so the answer is <SUBSCRIPT>. Recursion with a fixed key could instead exhaust the call stack (<FRAMESTACK>). A depth check bounds the calls, and short node IDs keep keys small.",
         "sources": [
           "RERR_gen",
           "GGBL_limits"

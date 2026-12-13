@@ -11,7 +11,7 @@ test('course search finds chapters and concept text and preserves concept positi
   const chapters = await loadCourse(path => readFile(new URL(packPath(path), import.meta.url), 'utf8'));
   const all = searchCourse(chapters, '  ');
   assert.equal(all.length, 22);
-  assert.equal(all.flatMap(match => match.sections).length, 93);
+  assert.equal(all.flatMap(match => match.sections).length, 94);
   assert.deepEqual(searchCourse(chapters, ' t1.1 ').map(match => match.item.topic), ['T1.1']);
   const matches = searchCourse(chapters, '  STORAGE   definitions ');
   assert.ok(matches.some(match => match.item.topic === 'T1.1'));
@@ -50,7 +50,7 @@ test('the real study pack supplies every lesson, question, and worked case', asy
   const packFile = path => new URL(packPath(path), import.meta.url);
   const chapters = await loadCourse(path => readFile(packFile(path), 'utf8'));
   assert.equal(chapters.length, 22);
-  assert.equal(chapters.flatMap(chapter => chapter.sections).length, 93);
+  assert.equal(chapters.flatMap(chapter => chapter.sections).length, 94);
   assert.equal(chapters.flatMap(chapter => chapter.quiz).length, 358);
   assert.equal(chapters.flatMap(chapter => chapter.cases).length, 66);
   assert.equal(chapters.flatMap(chapter => chapter.diagrams).filter(diagram => !diagram.glossary).length, 45);
@@ -239,4 +239,17 @@ test('approved T1.1 images appear in gallery and their chapter sections', async 
     assert.equal(image.caption, title);
     assert.ok(image.locations.some(location => location.startsWith('Study · ' + section + '.')));
   }
+});
+
+test('T5.3 covers additional errors and explains the recursive call in Q10', async () => {
+  const chapters = await loadCourse(path => readFile(new URL(packPath(path), import.meta.url), 'utf8'));
+  const chapter = chapters.find(item => item.topic === 'T5.3');
+  const section = chapter.sections[9];
+  for (const error of ['STORE', 'NULL VALUE', 'FUNCTION', 'DIVIDE', 'PARAMETER']) {
+    assert.ok(section.detail.includes(`<${error}>`));
+  }
+  const { feedback } = chapter.quiz.find(item => item.id === 10);
+  assert.match(feedback.explanation, /recursive/i);
+  assert.match(feedback.explanation, /iterative/i);
+  assert.match(feedback.alternatives.B, /key/i);
 });

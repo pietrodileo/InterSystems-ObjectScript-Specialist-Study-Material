@@ -20,5 +20,6 @@
 7. [07. &lt;METHOD DOES NOT EXIST&gt; errors](07%20-%20METHOD%20DOES%20NOT%20EXIST%20errors/study.md)
 8. [08. &lt;PROPERTY DOES NOT EXIST&gt; errors](08%20-%20PROPERTY%20DOES%20NOT%20EXIST%20errors/study.md)
 9. [09. &lt;SYNTAX&gt; errors](09%20-%20SYNTAX%20errors/study.md)
+10. [10. Other important errors to remember](10%20-%20Other%20important%20errors%20to%20remember/study.md)
 
 Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscript/knowledge/T5.3.html). Reference links require internet access.

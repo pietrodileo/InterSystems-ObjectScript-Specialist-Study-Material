@@ -429,7 +429,7 @@ h4 { font-size: 1rem; margin: 1rem 0 .35rem; }
 .phases a:visited { color: var(--ink); }
 .phases :is(button, a):not(.chapter-button):hover { background: var(--quiet); }
 .phases :is(button, a)[aria-current]:not(.chapter-button) { background: var(--selected); border-bottom-color: var(--accent); font-weight: 700; }
-.phases :is(button, a) span { color: var(--accent); margin-right: .15rem; font-variant-numeric: tabular-nums; }
+.phases .phase-number { color: var(--accent); margin-right: .15rem; font-variant-numeric: tabular-nums; }
 .panel { padding-block: .8rem 1.5rem; overflow-wrap: anywhere; }
 .sections { margin-top: 1.1rem; }
 summary {
