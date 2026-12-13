@@ -1,13 +1,26 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { crc32 } from 'node:zlib';
-import { createZip, galleryDownloadItems } from './gallery-download.mjs';
+import { createZip, galleryDownloadPlan } from './gallery-download.mjs';
 
-test('ZIP download includes all images unless a subset is selected', () => {
-  const items = [{ file: 'one.png' }, { file: 'two.png' }, { file: 'three.png' }];
-  assert.deepEqual(galleryDownloadItems(items, new Set()), items);
-  assert.deepEqual(galleryDownloadItems(items, new Set(['two.png'])), [items[1]]);
-  assert.deepEqual(galleryDownloadItems(items, new Set(['three.png', 'one.png'])), [items[0], items[2]]);
+test('PDF and ZIP use the visible results until images are selected', () => {
+  const all = [{ file: 'one.png' }, { file: 'two.png' }, { file: 'three.png' }];
+  const visible = [all[1]];
+  const selected = new Set();
+  assert.deepEqual(galleryDownloadPlan(all, all, selected).items, all);
+  assert.deepEqual(galleryDownloadPlan(all, visible, selected), {
+    items: visible, summary: 'Download 1 filtered image', canSelect: true,
+  });
+  selected.add('three.png').add('one.png');
+  const plan = galleryDownloadPlan(all, visible, selected);
+  assert.deepEqual(plan.items, [all[0], all[2]]);
+  assert.match(plan.summary, /2 selected images .*2 hidden by filters/);
+  selected.add('two.png');
+  assert.equal(galleryDownloadPlan(all, visible, selected).canSelect, false);
+  assert.deepEqual(galleryDownloadPlan(all, [], selected).items, all);
+  selected.clear();
+  assert.deepEqual(galleryDownloadPlan(all, visible, selected).items, visible);
+  assert.deepEqual(galleryDownloadPlan(all, [], selected).items, []);
 });
 
 test('ZIP preserves binary images, UTF-8 names, checksums and directory offsets', async () => {

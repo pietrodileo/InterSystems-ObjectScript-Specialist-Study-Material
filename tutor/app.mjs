@@ -3,7 +3,7 @@ import { assessmentAnswered, assessmentComplete, chapterStep, correctSelection, 
 import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import './sidebar-controls.mjs?v=chapter-layout-2';
-import { createZip, galleryDownloadItems } from './gallery-download.mjs';
+import { createZip, galleryDownloadPlan } from './gallery-download.mjs?v=2';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=pdf-1';
 import { downloadPdf } from './pdf-download.mjs?v=pdf-1';
 import { galleryItems, searchCourse } from './content.mjs?v=chapter-revision-3';
@@ -558,22 +558,28 @@ function renderGallery() {
   lesson.innerHTML = `
     <header class="lesson-header">
       <h1 tabindex="-1">Gallery</h1>
-      <p class="lead">Open an image to zoom or download the original. Select images for a ZIP download, or leave none selected to download all originals. The PDF includes the images shown by the current filters.</p>
+      <p class="lead">Open an image to zoom or download the original.</p>
     </header>
     <section class="panel gallery-filters" aria-label="Filter images">
       <label>Search images<input id="gallery-search" type="search" placeholder="Caption, chapter or section"></label>
       <label>Chapter<select id="gallery-chapter"><option value="">All chapters</option>${chapters.map(item => `<option value="${escape(item.topic)}">${escape(item.title)}</option>`).join('')}</select></label>
       <label>Course step<select id="gallery-phase"><option value="">All steps</option><option value="theory">Study</option><option value="quiz">Practice</option><option value="cases">Apply</option><option value="glossary">Glossary</option></select></label>
+      <p id="gallery-count" class="muted" role="status"></p>
     </section>
-    <div class="actions">
-      <button type="button" data-pdf="gallery">Download visible images as PDF</button>
-      <button type="button" id="gallery-download">Download all images as ZIP</button>
-      <button type="button" id="gallery-select-all" title="Select every gallery image, including those hidden by filters">Select all for ZIP</button>
-      <button type="button" id="gallery-clear-selection">Clear selection</button>
-    </div>
-    <p id="gallery-selection-count" class="muted" role="status"></p>
-    <p id="gallery-download-status" role="status"></p>
-    <p id="gallery-count" class="muted" role="status"></p>
+    <section class="gallery-downloads" aria-labelledby="gallery-download-title">
+      <h2 id="gallery-download-title">Download materials</h2>
+      <p class="muted">Select images below or leave all unchecked to download the current results.</p>
+      <div class="gallery-actions">
+        <button type="button" id="gallery-select-all">Select visible</button>
+        <button type="button" id="gallery-clear-selection">Clear selection</button>
+      </div>
+      <p id="gallery-selection-count" role="status"></p>
+      <div class="gallery-actions">
+        <button type="button" class="primary" data-pdf="gallery" aria-describedby="gallery-selection-count">Download PDF<small>One document</small></button>
+        <button type="button" class="primary" id="gallery-download" aria-describedby="gallery-selection-count">Download ZIP<small>Original images</small></button>
+      </div>
+      <p id="gallery-download-status" role="status"></p>
+    </section>
     <div id="gallery-grid" class="gallery-grid"></div>`;
   lesson.querySelector('#gallery-search').value = browseRoutes.gallery?.q ?? '';
   lesson.querySelector('#gallery-chapter').value = browseRoutes.gallery?.chapter ?? '';
@@ -587,7 +593,7 @@ function renderGallery() {
   }
   lesson.querySelector('#gallery-download').addEventListener('click', downloadGallery);
   lesson.querySelector('#gallery-select-all').addEventListener('click', () => {
-    for (const item of galleryItems(chapters)) selectedGalleryImages.add(item.file);
+    for (const item of filteredGallery()) selectedGalleryImages.add(item.file);
     renderGalleryGrid();
   });
   lesson.querySelector('#gallery-clear-selection').addEventListener('click', () => {
@@ -604,18 +610,26 @@ function renderGallery() {
   renderGalleryGrid();
 }
 
-function updateGallerySelection() {
-  const count = selectedGalleryImages.size;
-  lesson.querySelector('#gallery-selection-count').textContent = `${count} images selected (including any hidden by filters)`;
-  lesson.querySelector('#gallery-download').textContent = count ? `Download ${count} selected as ZIP` : 'Download all images as ZIP';
-  lesson.querySelector('#gallery-clear-selection').disabled = !count;
+function currentGalleryDownload(items = galleryItems(chapters), visible = filteredGallery(items)) {
+  return galleryDownloadPlan(items, visible, selectedGalleryImages);
+}
+
+function updateGallerySelection(plan = currentGalleryDownload()) {
+  const zip = lesson.querySelector('#gallery-download');
+  lesson.querySelector('#gallery-selection-count').textContent = plan.summary;
+  lesson.querySelector('#gallery-clear-selection').disabled = !selectedGalleryImages.size;
+  lesson.querySelector('#gallery-select-all').disabled = !plan.canSelect;
+  lesson.querySelector('[data-pdf="gallery"]').disabled = !plan.items.length;
+  zip.disabled = !plan.items.length || zip.hasAttribute('aria-busy');
+  if (!zip.hasAttribute('aria-busy')) lesson.querySelector('#gallery-download-status').textContent = '';
 }
 
 async function downloadGallery() {
-  const items = galleryDownloadItems(galleryItems(chapters), selectedGalleryImages);
-  if (!items.length || !window.confirm(`Start downloading ${items.length} ${selectedGalleryImages.size ? 'selected' : 'gallery'} images as a ZIP file?`)) return;
+  const { items, summary } = currentGalleryDownload();
+  if (!items.length || !window.confirm(summary + '\nDownload as ZIP?')) return;
   const button = lesson.querySelector('#gallery-download');
   const status = lesson.querySelector('#gallery-download-status');
+  button.setAttribute('aria-busy', 'true');
   button.disabled = true;
   status.textContent = `Preparing ZIP with ${items.length} images…`;
   try {
@@ -638,7 +652,8 @@ async function downloadGallery() {
   } catch {
     status.textContent = 'The ZIP could not be created. Please try again.';
   } finally {
-    button.disabled = false;
+    button.removeAttribute('aria-busy');
+    if (button.isConnected) button.disabled = !currentGalleryDownload().items.length;
   }
 }
 
@@ -654,9 +669,7 @@ function filteredGallery(items = galleryItems(chapters)) {
 function renderGalleryGrid() {
   const items = galleryItems(chapters);
   const visible = filteredGallery(items);
-  const pdfButton = lesson.querySelector('[data-pdf="gallery"]');
-  pdfButton.disabled = !visible.length;
-  lesson.querySelector('#gallery-count').textContent = `${visible.length} of ${items.length} images`;
+  lesson.querySelector('#gallery-count').textContent = `Showing ${visible.length} of ${items.length} images`;
   lesson.querySelector('#gallery-grid').innerHTML = visible.length ? visible.map(item => {
     const url = escape(packPath(item.file));
     return `<figure class="gallery-card">
@@ -676,7 +689,7 @@ function renderGalleryGrid() {
       ${renderDiagramDescription(item.description, item.caption)}
     </figure>`;
   }).join('') : '<p>No images match these filters. Try another chapter or search term.</p>';
-  updateGallerySelection();
+  updateGallerySelection(currentGalleryDownload(items, visible));
 }
 
 
@@ -1334,8 +1347,10 @@ lesson.addEventListener('click', async event => {
     window.location.reload();
   } else if (button.dataset.pdf) {
     const scope = button.dataset.pdf;
-    if (scope === 'gallery') downloadPdf(galleryPdf(filteredGallery()));
-    else if (scope === 'course') downloadPdf(coursePdf(chapters));
+    if (scope === 'gallery') {
+      const { items } = currentGalleryDownload();
+      if (items.length) downloadPdf(galleryPdf(items));
+    } else if (scope === 'course') downloadPdf(coursePdf(chapters));
     else if (chapter) downloadPdf(chapterPdf(chapter, scope));
   } else if (button.hasAttribute('data-complete-cases')) {
     state.worked[chapter.topic] ??= {};

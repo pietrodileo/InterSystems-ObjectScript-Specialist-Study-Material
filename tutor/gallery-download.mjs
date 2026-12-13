@@ -1,5 +1,17 @@
-export function galleryDownloadItems(items, selected) {
-  return selected.size ? items.filter(item => selected.has(item.file)) : items;
+export function galleryDownloadPlan(all, visible, selected) {
+  const items = selected.size ? all.filter(item => selected.has(item.file)) : visible;
+  const count = items.length;
+  const visibleSelected = visible.filter(item => selected.has(item.file)).length;
+  const hidden = selected.size ? count - visibleSelected : 0;
+  const noun = count === 1 ? 'image' : 'images';
+  let summary = 'No matching images to download';
+  if (selected.size) {
+    summary = `Download only ${count} selected ${noun}`;
+    if (hidden) summary += ` (includes ${hidden} hidden by filters)`;
+  } else if (count) {
+    summary = count === all.length ? `Download all ${count} gallery ${noun}` : `Download ${count} filtered ${noun}`;
+  }
+  return { items, summary, canSelect: visibleSelected < visible.length };
 }
 
 // PNGs are already compressed; ZIP's stored format needs no compression library.
