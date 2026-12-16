@@ -1,6 +1,7 @@
 import { quizBlocks } from './content.mjs?v=glossary-tab-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import { caseFocus, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
+import { elapsedMs, formatDuration, simulationItems, simulationStats } from './simulation.mjs';
 
 const heading = text => ({ type: 'heading', text });
 const text = text => ({ type: 'text', text });
@@ -112,6 +113,62 @@ export function galleryPdf(items) {
   return {
     title: 'ObjectScript · Gallery', fileName: 'objectscript-gallery.pdf', gallery: true,
     sections: [{ blocks: items.map(item => image({ ...item, caption: `${item.topic} · ${item.caption}` })) }],
+  };
+}
+
+export function simulationPdf(chapters, attempt, errorsOnly = false) {
+  if (attempt.finishedAt === null) throw new Error('Finish the simulation before exporting the report.');
+  const stats = simulationStats(chapters, attempt);
+  const date = new Date(attempt.finishedAt).toISOString();
+  const labels = { correct: 'Correct', incorrect: 'Incorrect', unanswered: 'Unanswered' };
+  const items = simulationItems(chapters, attempt).filter(item => !errorsOnly || item.status !== 'correct');
+  const letters = selected => selected.length ? selected.map(index => String.fromCharCode(65 + index)).join(', ') : 'Not answered';
+  return {
+    title: `ObjectScript · Simulation report${errorsOnly ? ' · Errors & unanswered' : ''}`,
+    fileName: `objectscript-simulation-${date.replace(/[:.]/g, '-')}${errorsOnly ? '-errors' : ''}.pdf`,
+    contents: true,
+    sections: [
+      { title: 'Attempt summary', blocks: [
+        text(`Completed: ${date} (UTC)`),
+        text(`Mode: ${attempt.mode === 'timed' ? `Timed · ${formatDuration(attempt.limitMs)} limit` : 'Free pace'}`),
+        text(`Duration: ${formatDuration(elapsedMs(attempt))}`),
+        text(attempt.finishReason === 'timeout' ? 'Time limit reached. Answers submitted automatically.' : 'Submitted manually.'),
+        { ...text(`Score: ${stats.percent}% · ${stats.correct}/${stats.total} correct`), bold: true },
+        text(`${stats.correct} correct · ${stats.incorrect} incorrect · ${stats.unanswered} unanswered`),
+        text('The score uses all questions. No penalty for incorrect answers. Unanswered questions receive no credit.'),
+        text('Questions are drawn from the chapter practice bank, balanced across all 22 chapters, without repeats in this attempt.'),
+        ...(errorsOnly ? [text('This report includes only incorrect and unanswered questions. Summary totals describe the full attempt.')] : []),
+        heading('Results by exam area'),
+        { type: 'table', header: ['Exam area', 'Correct', 'Incorrect', 'Unanswered', 'Total'],
+          rows: stats.areas.map(area => [`${area.code} · ${area.name}`, String(area.correct), String(area.incorrect), String(area.unanswered), String(area.total)]) },
+      ] },
+      ...items.map(({ chapter, question, selected, status, index, note, flagged }) => ({
+        title: `Question ${index + 1} · ${labels[status]}`,
+        blocks: [
+          { ...text(chapter.title), bold: true },
+          text(`Source: ${chapter.topic}, chapter practice question ${question.id}${flagged ? ' · Flagged for review' : ''}`),
+          ...quizText(question.question),
+          text(question.type === 'multiple' ? 'Multiple answers' : 'Single answer'),
+          ...question.options.flatMap((option, optionIndex) => [
+            ...quizText(option, `${String.fromCharCode(65 + optionIndex)}.`),
+            text([question.correct.includes(optionIndex) ? 'Correct answer' : 'Incorrect option',
+              selected.includes(optionIndex) ? 'Your choice' : 'Not selected'].join(' · ')),
+          ]),
+          { ...text(`Your answer: ${letters(selected)}`), bold: true },
+          { ...text(`Correct answer: ${letters(question.correct)}`), bold: true },
+          heading('Answer explanation'), markdown(question.feedback.explanation),
+          heading('Why the other answers are incorrect'),
+          ...Object.entries(question.feedback.alternatives).map(([letter, reason]) => text(`${letter}: ${reason}`)),
+          ...(question.feedback.example ? examples([[question.feedback.example.title, question.feedback.example.code, question.feedback.example.note]]) : []),
+          ...(question.explanation && question.explanation.trim() !== question.feedback.explanation.trim() ? [
+            heading('Original quiz explanation'), ...quizText(question.explanation),
+          ] : []),
+          { type: 'links', links: question.feedback.references },
+          ...(question.feedback.diagram ? [image(question.feedback.diagram)] : []),
+          ...(note ? [heading('Your notes'), text(note)] : []),
+        ],
+      })),
+    ],
   };
 }
 

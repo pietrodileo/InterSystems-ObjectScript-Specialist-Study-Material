@@ -1,5 +1,6 @@
 import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
-import { assessmentAnswered, assessmentComplete, chapterStep, correctSelection, finalQuestionRefs, loadCourse, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, topics } from './content.mjs?v=chapter-revision-3';
+import { chapterStep, correctSelection, loadCourse, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, topics } from './content.mjs?v=chapter-revision-3';
+import { createSimulationView } from './simulation-view.mjs?v=simulation-1';
 import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import './sidebar-controls.mjs?v=chapter-layout-2';
@@ -60,11 +61,19 @@ state.results ||= {};
 state.studied ||= {};
 state.worked ||= {};
 state.history ||= {};
-state.assessments ||= [];
+// Simulations are deliberately ephemeral, including legacy saved assessments.
+delete state.final;
+delete state.assessments;
+delete state.assessmentIndex;
 state.drafts ||= {};
 state.openTopics ??= [state.topic?.split('.')[0] ?? 'T1'];
 
 let chapters, chapter, phase, cursor, practiceMode, drafts, checked;
+const simulation = createSimulationView({
+  getChapters: () => chapters, escape, quizText, questionExplanation, questionPrompt,
+  theoryHref: topic => routeHref({ topic, phase: 'theory' }),
+  download: startDownload, syncDownloads: syncDownloadButtons,
+});
 const browseRoutes = {};
 const selectedGalleryImages = new Set();
 const results = item => state.results[item.topic] ?? {};
@@ -130,7 +139,7 @@ function renderNavigation() {
     `${done}/${chapters.length} chapters complete.${storageWorks ? '' : ' Progress could not be saved in this browser. Export a backup before leaving.'}`;
   document.querySelector('#quiz-progress-label').textContent =
     `Practice: ${seen - errors}/${total} correct · ${seen}/${total} answered${errors ? ` · ${errors} to review` : ''}`;
-  courseMenu.innerHTML = Object.entries({ roadmap: 'Home', index: 'Course Index', gallery: 'Gallery', review: 'Answer review', final: 'Final assessment' }).map(([page, label]) =>
+  courseMenu.innerHTML = Object.entries({ roadmap: 'Home', index: 'Course Index', gallery: 'Gallery', review: 'Answer review', final: 'Simulation' }).map(([page, label]) =>
     `<a class="nav-link" data-course="${page}" ${phase === page ? 'aria-current="page"' : ''} href="${escape(routeHref({ page, ...browseRoutes[page] }))}">${label}</a>`).join('');
   const activeArea = phase === 'area' ? state.area : chapter?.topic.split('.')[0];
   nav.innerHTML = Object.entries(topics).map(([code, name]) => {
@@ -144,6 +153,7 @@ function renderNavigation() {
 }
 
 function openChapter(item, nextPhase = step(item) ?? 'theory', mode = 'learn', questionId) {
+  if (typeof simulation !== 'undefined' && !simulation.leave()) return;
   chapter = item;
   phase = nextPhase;
   practiceMode = mode;
@@ -163,6 +173,7 @@ function openChapter(item, nextPhase = step(item) ?? 'theory', mode = 'learn', q
 }
 
 function openCourse(page) {
+  if (page !== 'final' && !simulation.leave()) return;
   chapter = null;
   phase = page;
   state.phase = page;
@@ -172,6 +183,7 @@ function openCourse(page) {
 
 function openArea(code) {
   if (!Object.hasOwn(topics, code)) return;
+  if (!simulation.leave()) return;
   chapter = null;
   phase = 'area';
   state.area = code;
@@ -191,12 +203,9 @@ function restoreRoute() {
     else {
       if (route.page === 'index' || route.page === 'gallery') browseRoutes[route.page] = route;
       if (route.page === 'past') {
-        if (!state.assessments[route.assessment]) {
-          window.history.replaceState(null, '', routeHref({ page: 'review' }));
-          openCourse('review');
-          return true;
-        }
-        state.assessmentIndex = route.assessment;
+        window.history.replaceState(null, '', routeHref({ page: 'final' }));
+        openCourse('final');
+        return true;
       }
       openCourse(route.page);
     }
@@ -266,8 +275,7 @@ function focusLesson() {
 
 function render() {
   const href = routeHref(chapter ? { topic: chapter.topic, phase, mode: practiceMode, question: phase === 'quiz' ? chapter.quiz[cursor]?.id : undefined } :
-    { ...browseRoutes[phase], page: phase, area: phase === 'area' ? state.area : undefined,
-      assessment: phase === 'past' ? state.assessmentIndex : undefined });
+    { ...browseRoutes[phase], page: phase, area: phase === 'area' ? state.area : undefined });
   if (!restoringRoute && window.location.hash !== href) {
     window.history[window.location.hash ? 'pushState' : 'replaceState'](null, '', href);
   }
@@ -349,7 +357,7 @@ function renderHomeChapters(matches, searching = false) {
     <h2>${matches ? 'Course chapters' : 'Chapters to complete'}</h2>
     <p class="muted">${matches ? 'Expand an exam area to browse its chapters and concepts.' : 'All unfinished chapters are listed here. Choose any one to work on its current step.'}</p>
     ${allComplete
-      ? `<div class="home-all-complete"><p>All chapters are complete. The final assessment is ready.</p><a class="nav-link primary" data-course="final" href="${escape(routeHref({ page: 'final' }))}">Start final assessment</a></div>`
+      ? `<div class="home-all-complete"><p>All chapters are complete. You are ready for a simulation.</p><a class="nav-link primary" data-course="final" href="${escape(routeHref({ page: 'final' }))}">Start simulation</a></div>`
       : sections}
   </section>`;
 }
@@ -429,16 +437,15 @@ function renderCourse() {
     renderReview();
     return;
   }
-  if (phase === 'final' || phase === 'past') {
+  if (phase === 'final') {
     lesson.innerHTML = `
       <header class="lesson-header">
-        <h1 tabindex="-1">Final assessment</h1>
-        <p class="lead">Answer one question from each chapter in shuffled order. Review your answers when you finish.</p>
+        <h1 tabindex="-1">Simulation</h1>
+        <p class="lead">A balanced mix from all 22 chapters, at your pace or against the clock.</p>
       </header>
       <section id="panel" class="panel"></section>`;
     const panel = document.querySelector('#panel');
-    if (phase === 'past') renderAssessmentSummary(panel, state.assessments[state.assessmentIndex]);
-    else renderFinal(panel);
+    simulation.mount(panel);
     return;
   }
 
@@ -460,11 +467,11 @@ function renderCourse() {
     </header>
     <section class="study-start" aria-label="Continue studying">
       <div>
-        <h2>${resume ? 'Continue your course' : 'Ready for the final assessment'}</h2>
+        <h2>${resume ? 'Continue your course' : 'Ready for a simulation'}</h2>
         <p class="muted">${resume ? `${escape(resume.title)} · ${phases[resumePhase]}` : 'All chapters are complete. Check your understanding.'}</p>
       </div>
       <div class="actions">
-        <a class="nav-link primary" href="${escape(routeHref(resume ? { topic: resume.topic, phase: resumePhase, mode: state.resume?.topic === resume.topic ? state.resume.mode : undefined, question: resumePhase === 'quiz' && state.resume?.topic === resume.topic ? state.resume.question : undefined } : { page: 'final' }))}">${resume ? `Resume · ${escape(resume.topic)} · ${phases[resumePhase]}` : 'Start final assessment'}</a>
+        <a class="nav-link primary" href="${escape(routeHref(resume ? { topic: resume.topic, phase: resumePhase, mode: state.resume?.topic === resume.topic ? state.resume.mode : undefined, question: resumePhase === 'quiz' && state.resume?.topic === resume.topic ? state.resume.question : undefined } : { page: 'final' }))}">${resume ? `Resume · ${escape(resume.topic)} · ${phases[resumePhase]}` : 'Start simulation'}</a>
         ${chapters.some(missed) ? `<a class="nav-link" href="${escape(routeHref({ page: 'review' }))}">Review missed answers</a>` : ''}
       </div>
     </section>
@@ -515,7 +522,7 @@ function renderCourseIndex() {
         <li><strong>Practice.</strong> Answer the chapter quiz, read why each answer is right or wrong, and retry missed questions from Answer review.</li>
         <li><strong>Apply.</strong> Work through each case and try its variation before opening the solution. Check off the case when you finish.</li>
       </ol>
-      <p>After the final assessment, use Answer review to decide what to revisit.</p>
+      <p>Use Answer review for chapter practice, or start a Simulation to check your understanding across all chapters.</p>
       <div class="actions"><a class="nav-link" data-course="review" href="${escape(routeHref({ page: 'review' }))}">Open answer review</a></div>
     </section>
     <p id="course-count" class="muted" role="status"></p>
@@ -952,12 +959,9 @@ function renderReview() {
       </details>`).join('')}
       <div class="actions">
         <a class="nav-link" data-course="roadmap" href="${escape(routeHref({ page: 'roadmap' }))}">Back to study plan</a>
-        <a class="nav-link" data-course="final" href="${escape(routeHref({ page: 'final' }))}">Final assessment results</a>
+        <a class="nav-link" data-course="final" href="${escape(routeHref({ page: 'final' }))}">Open simulation</a>
       </div>
-      ${state.assessments.length ? `<h3>Past assessments</h3>
-        <ol class="roadmap">${state.assessments.map((final, index) => `<li><a class="nav-link" href="${escape(routeHref({ page: 'past', assessment: index }))}">
-          Attempt ${index + 1} · ${final.answers.filter(passedAnswer).length}/${final.refs.length} correct
-        </a></li>`).join('')}</ol>` : ''}
+
     </section>`;
 }
 
@@ -985,22 +989,21 @@ function practiceAnswer(id) {
   return checked.get(id) ?? (practiceMode === 'learn' ? state.history[chapter.topic]?.[id]?.at(-1) : undefined);
 }
 
-function renderQuestionNav(panel, final) {
-  const questions = final ? final.refs : chapter.quiz;
-  const index = final ? final.cursor : cursor;
-  const count = final ? assessmentAnswered(final) : attempted(chapter);
-  const errors = final ? 0 : missed(chapter);
+function renderQuestionNav(panel) {
+  const questions = chapter.quiz;
+  const index = cursor;
+  const count = attempted(chapter);
+  const errors = missed(chapter);
   panel.querySelector('.question-picker').innerHTML = `
     <p class="session-status">${count} of ${questions.length} answered${errors ? ` · ${errors} to review` : ''}</p>
     <div class="question-numbers">${questions.map((item, i) => {
-      const answered = final ? final.answers[i] != null : Object.hasOwn(results(chapter), item.id);
-      const needsReview = !final && results(chapter)[item.id] === false;
-      const number = final ? i + 1 : item.id;
+      const answered = Object.hasOwn(results(chapter), item.id);
+      const needsReview = results(chapter)[item.id] === false;
+      const number = item.id;
       const status = needsReview ? 'to review' : answered ? 'answered' : '';
       return `<button type="button" data-question="${i}" ${i === index ? 'aria-current="step"' : ''}
         class="${needsReview ? 'needs-review' : answered ? 'answered' : ''}" aria-label="Question ${number}${status ? `, ${status}` : ''}">${number}</button>`;
     }).join('')}</div>`;
-  if (final) panel.querySelector('[data-finish-final]').disabled = count !== questions.length;
 }
 
 function renderQuizSummary(panel) {
@@ -1028,22 +1031,20 @@ function focusQuestion(panel) {
   panel.scrollIntoView({ block: 'start' });
 }
 
-function renderQuiz(panel, final = null) {
-  const index = final ? final.cursor : cursor;
-  const ref = final?.refs[index];
-  const item = ref ? chapters.find(candidate => candidate.topic === ref.topic) : chapter;
-  const question = ref ? item.quiz.find(q => q.id === ref.id) : item.quiz[index];
+function renderQuiz(panel) {
+  const index = cursor;
+  const question = chapter.quiz[index];
   const { id, options, type, correct } = question;
-  const attempt = final ? final.answers[index] : drafts.has(id) ? undefined : practiceAnswer(id);
-  const selected = attempt?.selected ?? (final ? [] : drafts.get(id) ?? []);
-  const graded = !final && attempt !== undefined;
+  const attempt = drafts.has(id) ? undefined : practiceAnswer(id);
+  const selected = attempt?.selected ?? drafts.get(id) ?? [];
+  const graded = attempt !== undefined;
   const inputType = type === 'multiple' ? 'checkbox' : 'radio';
 
   panel.innerHTML = `
     <nav class="question-picker" aria-label="Jump to question"></nav>
     <div class="question-meta">
-      <h2 tabindex="-1">Question ${final ? index + 1 : id}</h2>
-      ${!final && practiceMode !== 'review' && missed(chapter) ? `<a class="nav-link" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz', mode: 'review' }))}">Retry missed questions</a>` : ''}
+      <h2 tabindex="-1">Question ${id}</h2>
+      ${practiceMode !== 'review' && missed(chapter) ? `<a class="nav-link" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz', mode: 'review' }))}">Retry missed questions</a>` : ''}
     </div>
     <div class="question-prompt quiz-text">${quizText(question.question, true)}</div>
     <form autocomplete="off">
@@ -1060,41 +1061,33 @@ function renderQuiz(panel, final = null) {
         ${questionExplanation(question)}
       </section>` : ''}
       <section class="controls-panel" aria-labelledby="quiz-controls-title">
-        <h3 id="quiz-controls-title">${final ? 'Assessment controls' : 'Quiz controls'}</h3>
+        <h3 id="quiz-controls-title">Quiz controls</h3>
         <div class="controls-row">
-          ${final ? '<button type="button" class="primary" data-finish-final>Finish assessment</button>'
-            : graded ? '<button type="button" data-edit-answer>Edit answer</button>'
+          ${graded ? '<button type="button" data-edit-answer>Edit answer</button>'
             : '<button type="submit" class="primary">Check answer</button>'}
           <nav class="controls-row" aria-label="Question navigation">
             ${index > 0 ? `<button type="button" data-question="${index - 1}">Previous question</button>` : ''}
-            ${index + 1 < (final?.refs ?? chapter.quiz).length ? `<button type="button" data-question="${index + 1}">Next question</button>` : ''}
-            ${final ? '' : '<button type="button" data-quiz-summary>Quiz summary</button>'}
+            ${index + 1 < chapter.quiz.length ? `<button type="button" data-question="${index + 1}">Next question</button>` : ''}
+            <button type="button" data-quiz-summary>Quiz summary</button>
           </nav>
         </div>
-        ${final ? '<p class="muted">Your choices save as you go. Answer every question to finish.</p>' : ''}
       </section>
     </form>`;
-  renderQuestionNav(panel, final);
+  renderQuestionNav(panel);
 
   const form = panel.querySelector('form');
   const selection = () => new FormData(form).getAll('option').map(Number);
   form.addEventListener('change', () => {
     const chosen = selection();
     form.querySelector('.validation').textContent = '';
-    if (!final) {
-      drafts.set(id, chosen);
-      state.drafts[chapter.topic] = Object.fromEntries(drafts);
-      save();
-      renderNavigation();
-      return;
-    }
-    final.answers[index] = chosen.length ? { passed: correctSelection(correct, chosen), selected: chosen } : null;
+    drafts.set(id, chosen);
+    state.drafts[chapter.topic] = Object.fromEntries(drafts);
     save();
-    renderQuestionNav(panel, final);
+    renderNavigation();
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (final || graded) return;
+    if (graded) return;
     const chosen = selection();
     if (!chosen.length) {
       form.querySelector('.validation').textContent = 'Select at least one answer before submitting.';
@@ -1111,60 +1104,6 @@ function renderQuiz(panel, final = null) {
     renderQuiz(panel);
     panel.querySelector('.feedback-status').focus();
   });
-}
-
-function renderFinal(panel) {
-  const final = state.final;
-  if (!final) {
-    const left = chapters.filter(step).length;
-    panel.innerHTML = `
-      <h2 tabindex="-1">Before you start</h2>
-      <p>${chapters.length} single- or multiple-answer questions from the Study Pack.
-        At the end, review your results by exam area and compare your choices with the solutions.</p>
-      ${left ? `<p>You have ${left} chapters left. Resume the study plan to pick up at the first unfinished step.</p>` : ''}
-      <div class="actions">
-        ${left ? '<button type="button" class="primary" data-continue>Resume study plan</button>' : ''}
-        ${chapters.some(missed) ? '<button type="button" data-review-next>Retry missed questions</button>' : ''}
-        <button type="button" ${left ? '' : 'class="primary"'} data-start-final>Start assessment</button>
-      </div>`;
-    return;
-  }
-
-  if (!assessmentComplete(final)) {
-    final.submitted ??= false;
-    final.cursor ??= Math.max(0, final.refs.findIndex((_, i) => final.answers[i] == null));
-    renderQuiz(panel, final);
-    return;
-  }
-  renderAssessmentSummary(panel, final);
-}
-
-function renderAssessmentSummary(panel, final) {
-  const correct = final.answers.filter(passedAnswer).length;
-  const ordered = final.refs.map((ref, index) => ({ ref, attempt: final.answers[index] }))
-    .sort((a, b) => Number(passedAnswer(a.attempt)) - Number(passedAnswer(b.attempt)));
-  panel.innerHTML = `
-    <h2 tabindex="-1">${phase === 'past' ? `Assessment attempt ${state.assessmentIndex + 1}` : 'Assessment results'}</h2>
-    <p class="result-line"><strong class="correct-text">${correct} correct</strong>
-      <strong class="incorrect-text">${final.refs.length - correct} incorrect</strong></p>
-    <ul class="roadmap">${Object.entries(topics).map(([code, name]) => {
-      const area = final.answers.filter((_, i) => final.refs[i].topic.startsWith(`${code}.`));
-      return `<li><strong>${code} · ${name}</strong> · ${area.filter(passedAnswer).length}/${area.length} correct</li>`;
-    }).join('')}</ul>
-    <h3>Review your answers</h3>
-    ${ordered.map(({ ref, attempt }) => {
-      const item = chapters.find(candidate => candidate.topic === ref.topic);
-      const question = item.quiz.find(q => q.id === ref.id);
-      return `<section class="assessment-item">
-        <div class="result-line"><strong>${escape(item.title)}</strong>
-          <a class="nav-link" data-topic="${item.topic}" data-phase="theory" href="${escape(routeHref({ topic: item.topic, phase: 'theory' }))}">Review theory</a></div>
-        ${answerDetails(question, [attempt])}
-      </section>`;
-    }).join('')}
-    <div class="actions">
-      ${phase === 'final' ? '<button type="button" data-start-final>Start a new assessment</button>' : `<a class="nav-link" href="${escape(routeHref({ page: 'final' }))}">Current assessment</a>`}
-      <a class="nav-link" data-course="review" href="${escape(routeHref({ page: 'review' }))}">Open answer review</a>
-    </div>`;
 }
 
 function renderCases(panel) {
@@ -1252,7 +1191,7 @@ function renderCaseProgress() {
   const completeAll = lesson.querySelector('[data-complete-cases]');
   completeAll.disabled = completed === chapter.cases.length;
   completeAll.textContent = completeAll.disabled ? 'All cases complete' : 'Mark all complete';
-  button.textContent = next ? `Continue · ${next.topic} · ${phases[step(next)]}` : 'Go to final assessment';
+  button.textContent = next ? `Continue · ${next.topic} · ${phases[step(next)]}` : 'Go to simulation';
 }
 
 function readCaseDraft(field) {
@@ -1376,17 +1315,11 @@ lesson.addEventListener('click', async event => {
   } else if (button.dataset.question !== undefined) {
     const panel = document.querySelector('#panel');
     const index = Number(button.dataset.question);
-    const final = phase === 'final' ? state.final : null;
-    if (final) {
-      final.cursor = index;
-      save();
-    } else {
-      cursor = index;
-      state.resume = { topic: chapter.topic, phase, mode: practiceMode, question: chapter.quiz[cursor].id };
-      save();
-      window.history.pushState(null, '', routeHref(state.resume));
-    }
-    renderQuiz(panel, final);
+    cursor = index;
+    state.resume = { topic: chapter.topic, phase, mode: practiceMode, question: chapter.quiz[cursor].id };
+    save();
+    window.history.pushState(null, '', routeHref(state.resume));
+    renderQuiz(panel);
     focusQuestion(panel);
   } else if (button.hasAttribute('data-edit-answer')) {
     const id = chapter.quiz[cursor].id;
@@ -1398,15 +1331,6 @@ lesson.addEventListener('click', async event => {
     panel.querySelector('input:checked, input').focus();
   } else if (button.hasAttribute('data-quiz-summary')) {
     renderQuizSummary(document.querySelector('#panel'));
-  } else if (button.hasAttribute('data-finish-final')) {
-    if (assessmentAnswered(state.final) !== state.final.refs.length) return;
-    state.final.submitted = true;
-    save();
-    render();
-  } else if (button.hasAttribute('data-start-final')) {
-    if (state.final && assessmentComplete(state.final)) state.assessments.push(state.final);
-    state.final = { refs: finalQuestionRefs(chapters), answers: [], submitted: false };
-    openCourse('final');
   } else if (button.dataset.phase) {
     if (button.hasAttribute('data-study')) state.studied[chapter.topic] = true;
     openChapter(chapter, button.dataset.phase, button.dataset.mode);
@@ -1436,7 +1360,6 @@ try {
       openCourse('roadmap');
     }
     else if (previous && Object.hasOwn(phases, state.phase)) openChapter(previous, state.phase);
-    else if (state.phase === 'past' && state.assessments[state.assessmentIndex]) openCourse('past');
     else if (state.phase === 'area' && Object.hasOwn(topics, state.area)) openArea(state.area);
     else openCourse(['final', 'review', 'profile', 'gallery', 'index'].includes(state.phase) ? state.phase : 'roadmap');
   }
@@ -1449,7 +1372,7 @@ const backupFormat = 'objectscript-certification-tutor-progress';
 const backupVersion = 1;
 
 function progressSnapshot() {
-  const keys = ['results', 'studied', 'worked', 'history', 'assessments', 'openTopics', 'topic', 'phase', 'area', 'assessmentIndex', 'final', 'sidebarOpen', 'drafts', 'resume'];
+  const keys = ['results', 'studied', 'worked', 'history', 'openTopics', 'topic', 'phase', 'area', 'sidebarOpen', 'drafts', 'resume'];
   return {
     ...Object.fromEntries(keys.filter(key => Object.hasOwn(state, key)).map(key => [key, state[key]])),
     profile: { firstName: profile.firstName ?? '', lastName: profile.lastName ?? '', role: profile.role ?? '' },
@@ -1471,7 +1394,7 @@ function validateProgressBackup(backup) {
   if (!isRecord(backup) || backup.format !== backupFormat || backup.version !== backupVersion || !isRecord(backup.progress)) return null;
   const saved = backup.progress;
   if (!isRecord(saved.results) || !isRecord(saved.studied) || !isRecord(saved.worked) || !isRecord(saved.history) ||
-      !Array.isArray(saved.assessments) || !Array.isArray(saved.openTopics)) return null;
+      !Array.isArray(saved.openTopics)) return null;
 
   const byTopic = new Map(chapters.map(item => [item.topic, {
     questions: new Map(item.quiz.map(question => [String(question.id), question])),
@@ -1504,24 +1427,11 @@ function validateProgressBackup(backup) {
   if (!validProfile || (saved.area !== undefined && !Object.hasOwn(topics, saved.area)) ||
       (saved.phase === 'area' && !Object.hasOwn(topics, saved.area))) return null;
 
-  const validFinal = final => {
-    if (!isRecord(final) || !Array.isArray(final.refs) || !Array.isArray(final.answers) || final.refs.length !== final.answers.length ||
-        (final.submitted !== undefined && typeof final.submitted !== 'boolean') ||
-        (final.cursor !== undefined && (!Number.isInteger(final.cursor) || final.cursor < 0 || final.cursor >= final.refs.length))) return false;
-    return final.refs.every((ref, index) => {
-      if (!isRecord(ref) || typeof ref.topic !== 'string') return false;
-      const question = byTopic.get(ref.topic)?.questions.get(String(ref.id));
-      const answer = final.answers[index];
-      return Boolean(question && (answer === null || isValidAttempt(answer, question)));
-    });
-  };
-  if (!saved.assessments.every(validFinal) || (saved.final !== undefined && !validFinal(saved.final))) return null;
   if (saved.topic !== undefined && !byTopic.has(saved.topic)) return null;
   if (saved.phase !== undefined && !['theory', 'quiz', 'cases', 'glossary', 'roadmap', 'review', 'final', 'past', 'profile', 'area', 'gallery', 'index'].includes(saved.phase)) return null;
-  if (saved.assessmentIndex !== undefined && (!Number.isInteger(saved.assessmentIndex) || saved.assessmentIndex < 0 || saved.assessmentIndex >= saved.assessments.length)) return null;
   if (saved.sidebarOpen !== undefined && typeof saved.sidebarOpen !== 'boolean') return null;
 
-  const restored = Object.fromEntries(['results', 'studied', 'worked', 'history', 'assessments', 'openTopics', 'topic', 'phase', 'area', 'assessmentIndex', 'final', 'sidebarOpen', 'drafts', 'resume']
+  const restored = Object.fromEntries(['results', 'studied', 'worked', 'history', 'openTopics', 'topic', 'phase', 'area', 'sidebarOpen', 'drafts', 'resume']
     .filter(key => Object.hasOwn(saved, key)).map(key => [key, saved[key]]));
   if (saved.profile !== undefined) restored.profile = {
     firstName: saved.profile.firstName ?? '', lastName: saved.profile.lastName ?? '', role: saved.profile.role ?? '',
