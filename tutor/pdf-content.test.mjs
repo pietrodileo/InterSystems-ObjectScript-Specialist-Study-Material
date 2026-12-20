@@ -74,9 +74,47 @@ test('the PDF index links to every numbered study subsection', async () => {
     const headings = chapter.sections.map(section => markdownPdf(`## ${section.title}`, url)[0].text);
     assert.deepEqual(entries.map(node => node.text), headings);
     assert.ok(entries.every(node => node.tocMargin[0] === 24));
+    const { study } = chapterPdf(chapter, 'full').chapter;
+    const destinations = markdownPdf(markdown, url, undefined, study).filter(node => node.id);
+    assert.deepEqual(destinations.map(node => node.id), study.map(node => node.id));
+    assert.deepEqual(destinations.map(node => node.text), headings);
   }
   assert.equal(chapterPdf(chapters[0], 'study').contents, true);
   assert.equal(chapterPdf(chapters[0], 'glossary').contents, false);
+});
+
+test('the full course groups chapter and phase bookmarks under the five exam areas', () => {
+  const model = coursePdf(chapters);
+  const areas = model.outline.filter(entry => entry.children);
+  assert.deepEqual(areas.map(entry => entry.id), ['area-T1', 'area-T2', 'area-T3', 'area-T4', 'area-T5']);
+  const chapterBookmarks = areas.flatMap(entry => entry.children);
+  const chapterPages = model.sections.filter(section => section.chapter);
+  assert.deepEqual(chapterBookmarks.map(entry => entry.title), chapters.map(chapter => chapter.title));
+  assert.deepEqual(chapterBookmarks.map(entry => entry.id), chapterPages.map(section => section.chapter.id));
+  for (const [index, section] of chapterPages.entries()) {
+    const phases = chapterBookmarks[index].children;
+    assert.deepEqual(phases.map(entry => entry.title), ['Study', 'Practice', 'Apply', 'Glossary & Cheat Sheet']);
+    assert.deepEqual(phases.map(entry => entry.id), section.blocks.filter(block => block.id).map(block => block.id));
+  }
+});
+
+test('the full chapter opens with clickable links and uses a single chapter contents list', async context => {
+  const model = chapterPdf(chapters[0], 'full');
+  const study = model.sections[0];
+  const block = study.blocks.find(item => item.part === 'study');
+  context.mock.method(globalThis, 'fetch', async url => new Response(await readFile(url)));
+  const document = await makePdfDocument(
+    { ...model, sections: [{ ...study, blocks: [block] }, ...model.sections.slice(1).map(section => ({ ...section, blocks: [] }))] },
+    new URL('./index.html', import.meta.url),
+  );
+  const opening = document.content[0];
+  assert.equal(opening.pageBreak, undefined);
+  assert.deepEqual(opening.stack.find(node => node.columnGap).columns.map(node => node.linkToDestination),
+    model.chapter.phases.map(entry => entry.id));
+  assert.deepEqual(opening.stack.filter(node => node.columns && !node.columnGap)
+    .map(node => node.columns[1].pageReference), model.chapter.study.map(entry => entry.id));
+  assert.equal(document.content[1].id, study.id);
+  assert.doesNotMatch(JSON.stringify(document.content.slice(1)), /"text":"Contents"/);
 });
 
 test('course Study and Glossary exports match the corresponding chapter content in order', () => {

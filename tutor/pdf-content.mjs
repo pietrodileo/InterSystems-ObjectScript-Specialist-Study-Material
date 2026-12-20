@@ -1,4 +1,4 @@
-import { quizBlocks } from './content.mjs?v=glossary-tab-1';
+import { quizBlocks, topics } from './content.mjs?v=glossary-tab-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import { caseFocus, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { elapsedMs, formatDuration, simulationItems, simulationStats } from './simulation.mjs';
@@ -97,15 +97,30 @@ const chapterSections = chapter => [
   { title: 'Glossary & Cheat Sheet', blocks: glossaryBlocks(chapter) },
 ];
 
+function fullChapter(chapter) {
+  const id = 'chapter-' + chapter.topic;
+  const sections = chapterSections(chapter).map((section, index) => ({ ...section, id: `${id}-phase-${index + 1}` }));
+  const navigation = {
+    id, title: chapter.title,
+    phases: sections.map(({ id, title }) => ({ id, title })),
+    study: chapter.sections.map(({ title }, index) => ({ id: `${id}-study-${index + 1}`, title })),
+  };
+  return { sections, navigation };
+}
+
 export function chapterPdf(chapter, scope) {
   const labels = { study: 'Study', glossary: 'Glossary & Cheat Sheet', full: 'Full chapter' };
+  const full = scope === 'full' ? fullChapter(chapter) : null;
   return {
     title: `${chapter.title} · ${labels[scope]}`,
     fileName: `objectscript-${chapter.topic.toLowerCase()}-${scope}.pdf`,
-    sections: scope === 'full' ? chapterSections(chapter) : [{
+    sections: full?.sections ?? [{
       title: labels[scope], blocks: scope === 'study' ? studyBlocks(chapter) : glossaryBlocks(chapter),
     }],
     contents: scope !== 'glossary',
+    ...(full ? { chapter: full.navigation, outline: [{
+      id: full.navigation.id, title: full.navigation.title, children: full.navigation.phases,
+    }] } : {}),
   };
 }
 
@@ -188,24 +203,35 @@ export function coursePdf(chapters, scope = 'full') {
       sections: chapters.map(chapter => ({ title: chapter.title, blocks: blocks(chapter) })),
     };
   }
+  const about = { id: 'about', title: 'About the Study Pack', blocks: [source('README.md')] };
+  const appendix = {
+    id: 'illustrated-guide-notes', title: 'Illustrated guide notes and supplementary plate',
+    blocks: [
+      source('visual-technical-notes.md'),
+      // The pack retains this previous edition outside the Gallery and chapter diagrams.
+      image({ file: 'T2 - Basic Programming/T2.2 - Tracks Application Data/visual-guide-01-v2.png',
+        caption: 'T2.2 · Previous illustrated guide retained in the Study Pack' }),
+    ],
+  };
+  const areas = new Map();
+  const chapterPages = chapters.map(chapter => {
+    const areaCode = chapter.topic.split('.')[0];
+    const { sections, navigation } = fullChapter(chapter);
+    const firstInArea = !areas.has(areaCode);
+    if (firstInArea) {
+      areas.set(areaCode, { id: 'area-' + areaCode, title: `${areaCode} · ${topics[areaCode]}`, children: [] });
+    }
+    const { id, title, children } = areas.get(areaCode);
+    children.push({ id: navigation.id, title: navigation.title, children: navigation.phases });
+    return {
+      title: chapter.title, chapter: navigation, ...(firstInArea ? { area: { id, title } } : {}),
+      blocks: sections.flatMap(section => [{ ...heading(section.title), id: section.id }, ...section.blocks]),
+    };
+  });
   return {
     title: 'InterSystems ObjectScript Specialist · Complete Study Pack',
     fileName: 'objectscript-complete-study-pack.pdf', contents: true,
-    sections: [
-      { title: 'About the Study Pack', blocks: [source('README.md')] },
-      ...chapters.map(chapter => ({
-        title: chapter.title,
-        studyTocIndent: 24,
-        blocks: chapterSections(chapter).flatMap(section => [
-          { ...heading(section.title), tocIndent: 12 }, ...section.blocks,
-        ]),
-      })),
-      { title: 'Illustrated guide notes and supplementary plate', blocks: [
-        source('visual-technical-notes.md'),
-        // The pack retains this previous edition outside the Gallery and chapter diagrams.
-        image({ file: 'T2 - Basic Programming/T2.2 - Tracks Application Data/visual-guide-01-v2.png',
-          caption: 'T2.2 · Previous illustrated guide retained in the Study Pack' }),
-      ] },
-    ],
+    sections: [about, ...chapterPages, appendix],
+    outline: [about, ...areas.values(), appendix].map(({ id, title, children }) => ({ id, title, children })),
   };
 }

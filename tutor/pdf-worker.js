@@ -27,7 +27,7 @@ self.onmessage = async ({ data: { model, base, imageSettings } }) => {
       self.postMessage({ blob: await prepareZip(model.files, base) });
       return;
     }
-    const { makePdfDocument } = await import('./pdf-document.mjs?v=study-pack-en-1');
+    const { makePdfDocument, pdfBlob } = await import('./pdf-document.mjs?v=pdf-navigation-1');
     const definition = await makePdfDocument(model, base, report, imageSettings);
     self.postMessage({ status: 'Laying out the PDF…' });
     importScripts('./vendor/pdfmake.min.js', './vendor/pdfmake-fonts.js');
@@ -40,7 +40,8 @@ self.onmessage = async ({ data: { model, base, imageSettings } }) => {
       Roboto: { normal: 'Roboto-Regular.ttf', bold: 'Roboto-Medium.ttf', italics: 'Roboto-Italic.ttf', bolditalics: 'Roboto-MediumItalic.ttf' },
       Mono: { normal: mono, bold: mono, italics: mono, bolditalics: mono },
     };
-    pdfMake.createPdf(definition, undefined, fonts, fontFiles).getBlob(blob => self.postMessage({ blob }));
+    const pdf = pdfMake.createPdf(definition, undefined, fonts, fontFiles);
+    self.postMessage({ blob: await pdfBlob(pdf, model.outline) });
   } catch (error) {
     self.postMessage({ error: error instanceof Error ? error.message : String(error) });
   }

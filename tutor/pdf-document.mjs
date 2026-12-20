@@ -43,15 +43,18 @@ function table(header, rows) {
   };
 }
 
-function markdownNodes(tokens, base, studyTocIndent) {
+function markdownNodes(tokens, base, studyTocIndent, studyLinks) {
   return tokens.flatMap(token => {
     switch (token.type) {
       case 'space': case 'hr': case 'def': return [];
-      case 'heading': return {
-        ...heading(inline(token.tokens, base), token.depth),
-        ...(studyTocIndent !== undefined && token.depth === 2 && /^\d+\. /.test(token.text)
-          ? tocEntry(studyTocIndent) : {}),
-      };
+      case 'heading': {
+        const number = token.depth === 2 && /^(\d+)\. /.exec(token.text)?.[1];
+        return {
+          ...heading(inline(token.tokens, base), token.depth),
+          ...(number && studyTocIndent !== undefined ? tocEntry(studyTocIndent) : {}),
+          id: number ? studyLinks?.[Number(number) - 1]?.id : undefined,
+        };
+      }
       case 'code': return codeNode(token.text);
       case 'list': return {
         [token.ordered ? 'ol' : 'ul']: token.items.map(item => ({ stack: markdownNodes(item.tokens, base) })),
@@ -73,8 +76,54 @@ function markdownNodes(tokens, base, studyTocIndent) {
   });
 }
 
-export function markdownPdf(text, base, studyTocIndent) {
-  return markdownNodes(marked.lexer(text), base, studyTocIndent);
+export function markdownPdf(text, base, studyTocIndent, studyLinks) {
+  return markdownNodes(marked.lexer(text), base, studyTocIndent, studyLinks);
+}
+
+function indexRow({ id, title }, { inset = 0, bold = false, size = 10 } = {}) {
+  return {
+    columns: [
+      { text: plain(title), linkToDestination: id, color: color.link, bold },
+      { pageReference: id, linkToDestination: id, width: 35, alignment: 'right', color: color.muted },
+    ],
+    fontSize: size, margin: [inset, 0, 0, 3], unbreakable: true,
+  };
+}
+
+function courseIndex(model) {
+  return [
+    { text: model.title, style: 'title' },
+    { text: 'Contents', style: 'heading', margin: [0, 0, 0, 12] },
+    ...model.outline.map(entry => ({
+      stack: [
+        indexRow(entry, { bold: true }),
+        ...(entry.children ?? []).map(chapter => indexRow(chapter, { inset: 14 })),
+      ],
+      unbreakable: true,
+      margin: [0, 0, 0, 7],
+    })),
+  ];
+}
+
+function chapterOpening(chapter, area, newPage) {
+  return {
+    pageBreak: newPage ? 'before' : undefined,
+    unbreakable: true,
+    stack: [
+      ...(area ? [{ text: area.title, id: area.id, style: 'chapterArea' }] : []),
+      { text: chapter.title, id: chapter.id, style: 'title', margin: [0, 0, 0, 10] },
+      { text: 'In this chapter', style: 'chapterIndexHeading' },
+      {
+        columns: chapter.phases.map(({ id, title }) => ({
+          text: title, linkToDestination: id, color: color.link, decoration: 'underline', bold: true, width: 'auto',
+        })),
+        columnGap: 16, fontSize: 10, margin: [0, 0, 0, 8],
+      },
+      { text: 'Study topics', style: 'chapterIndexHeading' },
+      ...chapter.study.map(entry => indexRow(entry, { size: 9.5 })),
+    ],
+    margin: [0, 0, 0, 12],
+  };
 }
 
 async function resource(url, type) {
@@ -117,7 +166,11 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
     return reads.get(url.href);
   };
   const gallery = model.gallery;
-  if (!gallery) {
+  if (model.chapter) {
+    content.push(chapterOpening(model.chapter));
+  } else if (model.outline) {
+    content.push(...courseIndex(model));
+  } else if (!gallery) {
     content.push({ text: model.title, style: 'title' });
     if (model.contents) content.push({ toc: { title: { text: 'Contents', style: 'heading' } } });
   }
@@ -125,8 +178,11 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
   for (const [index, section] of model.sections.entries()) {
     if (section.title) {
       progress(`Section ${index + 1} of ${model.sections.length} · ${section.title}`, Object.keys(images).length, imageCount);
-      content.push({ ...heading(section.title, 1), tocItem: model.contents || undefined,
-        pageBreak: model.contents && index === 0 ? 'before' : undefined });
+      content.push(section.chapter ? chapterOpening(section.chapter, section.area, true) : {
+        ...heading(section.title, 1), id: section.id,
+        tocItem: model.outline ? undefined : model.contents,
+        pageBreak: (model.outline ? !model.chapter : model.contents && index === 0) ? 'before' : undefined,
+      });
     }
     // Fetch one section's small source files together. Decode full-size images one at a time.
     const sources = section.blocks.filter(block => block.type === 'source');
@@ -147,8 +203,15 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
           // Practice already includes the original question and answer; keep the additional analysis.
           source = source.replace(/^## Exercise Prompt[ \t]*\n[\s\S]*?(?=^## (?:Related Learning Paths|Reference Documentation|Documentation)[ \t]*$|(?![\s\S]))/m, '');
         }
-        const studyTocIndent = model.contents && block.part === 'study' ? section.studyTocIndent ?? 12 : undefined;
-        content.push(...markdownPdf(source, url, studyTocIndent));
+        const isStudy = block.part === 'study';
+        const studyTocIndent = isStudy && model.contents && !model.outline ? 12 : undefined;
+        const studyLinks = isStudy ? (section.chapter ?? model.chapter)?.study : undefined;
+        if (studyLinks) {
+          // The chapter opening already provides the title and links to the numbered topics.
+          source = source.replace(/^# [^\n]*\n/m, '')
+            .replace(/^### Contents[ \t]*\n[\s\S]*?(?=^#{1,6} |(?![\s\S]))/m, '');
+        }
+        content.push(...markdownPdf(source, url, studyTocIndent, studyLinks));
         if (block.part === 'study' && /\]\(revision-examples\.md(?:[#)])/u.test(source)) {
           const revision = new URL('revision-examples.md', url);
           content.push(...markdownPdf(await read(revision), revision));
@@ -169,7 +232,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
       } else if (block.type === 'markdown') content.push(...markdownPdf(block.text, base));
       else if (block.type === 'code') content.push(codeNode(block.text));
       else if (block.type === 'heading') content.push({
-        ...heading(block.text), ...(model.contents && block.tocIndent !== undefined ? tocEntry(block.tocIndent) : {}),
+        ...heading(block.text, block.id ? 1 : 2), id: block.id,
       });
       else if (block.type === 'table') content.push(table(block.header, block.rows));
       else if (block.type === 'links') content.push({ ul: block.links.map(({ url, label }) => ({ text: label, ...pdfLink(url, base) })), margin: [4, 0, 0, 6] });
@@ -189,9 +252,31 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
       paragraph: { margin: [0, 0, 0, 5] },
       caption: { fontSize: 9, color: color.muted, margin: [0, 7, 0, 0] },
       code: { fontSize: 8.5, color: color.blue, preserveLeadingSpaces: true, margin: [8, 4, 0, 7] },
+      chapterArea: { fontSize: 10, color: color.muted, bold: true, margin: [0, 0, 0, 6] },
+      chapterIndexHeading: { fontSize: 10, color: color.blue, bold: true, margin: [0, 0, 0, 4] },
     },
     footer: (page, total) => ({ columns: [
       { text: model.title, width: '*' }, { text: `${page} / ${total}`, width: 'auto', alignment: 'right' },
     ], fontSize: 8, color: color.muted, margin: [42, 10, 42, 0] }),
   };
+}
+
+export function pdfBlob(pdf, outline = []) {
+  const stream = pdf.getStream();
+  function addBookmarks(parent, entries) {
+    for (const { id, title, children } of entries) {
+      const bookmark = parent.addItem(title);
+      // PDFKit defaults to the current page. Use the same named destination as the printed index.
+      bookmark.outlineData.Dest = new String(id);
+      if (children) addBookmarks(bookmark, children);
+    }
+  }
+  addBookmarks(stream.outline, outline);
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    stream.on('data', chunk => chunks.push(chunk));
+    stream.on('error', reject);
+    stream.on('end', () => resolve(new Blob(chunks, { type: 'application/pdf' })));
+    stream.end();
+  });
 }
