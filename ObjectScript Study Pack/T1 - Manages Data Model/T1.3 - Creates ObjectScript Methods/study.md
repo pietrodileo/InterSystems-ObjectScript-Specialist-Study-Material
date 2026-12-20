@@ -2,7 +2,7 @@
 
 # T1.3: Creates ObjectScript Methods
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscript/knowledge/T1.3.html). Reference links require internet access.
 

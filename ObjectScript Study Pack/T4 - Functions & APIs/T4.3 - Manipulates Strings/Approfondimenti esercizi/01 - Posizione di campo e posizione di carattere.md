@@ -1,12 +1,12 @@
-# T4.3 · 01 — Posizione di campo e posizione di carattere
+# T4.3 · 01 — Field position and character position
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q15](../quiz.md#question-15-single) · [Q17](../quiz.md#question-17-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q15](../quiz.md#question-15-single) · [Q17](../quiz.md#question-17-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Smith^John^New York^NY ha quattro campi. Cambiare il terzo non richiede di calcolare gli offset dei caratteri.
+Smith^John^New York^NY has four fields. Changing the third does not require to calculate character offsets.
 
 ```objectscript
 set rec="Smith^John^New York^NY"
@@ -15,38 +15,38 @@ write rec
 write $PIECE("A-B-C-D-E","-",2,4)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Il record diventa Smith^John^Boston^NY. L’intervallo 2..4 restituisce B-C-D, estremi inclusi. $EXTRACT(9,16) seleziona invece otto caratteri: in un formato a larghezza fissa anche gli spazi fanno parte dell’output.
+The record becomes Smith^John^Boston^NY. The inclusive range 2..4 returns B-C-D. $EXTRACT(9,16) selects eight characters. In a fixed-width format, spaces are part of the output.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Applicare l’indice del campo come se fosse un offset di carattere oppure rimuovere mentalmente gli spazi del record fisso.
+Apply the field index as if it were a character offset or mentally remove the spaces of the fixed record.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Prima di manipolare il testo, definisci l’unità di posizione: campo o carattere.
+Before manipulating the text, define the position unit: field or character.
 
-![Schema dei tre approfondimenti di T4.3; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T4.3; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
 Quanti caratteri include l’intervallo 9..16?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
 Otto: 16-9+1.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$PIECE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fpiece)
 - [$EXTRACT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fextract)
 - [$TRANSLATE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ftranslate)
 - [$REPLACE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_freplace)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -1,44 +1,44 @@
-# T5.3 — Approfondimenti dagli esercizi
+# T5.3 — Further Insights from the Exercises
 
-## Tutte le 18 domande approfondite
+## In-Depth Analysis of All 18 Questions
 
-[Apri le schede domanda per domanda](<Domanda per domanda/README.md>) · [Tavole spiegate in inglese](tavole-esercizi.md)
+[Open the Question-by-Question Analysis](<Domanda per domanda/README.md>) · [Diagrams and Panel Explanations](tavole-esercizi.md)
 
-Ogni domanda dispone ora di un commento specifico, un concetto ulteriore e una variante con soluzione. I tre casi seguenti sono percorsi tematici aggiuntivi. Le immagini sono in inglese.
+Each question now has a specific comment, a further concept and a variant with solution.The following three cases are additional thematic paths.The images are in English.
 
 
-[Teoria](../study.md) · [Quiz](../quiz.md) · [Tutti gli approfondimenti](../../../approfondimenti-esercizi.md)
+[Study](../study.md) · [Quiz](../quiz.md) · [All Exercise Insights](../../../approfondimenti-esercizi.md)
 
-Tre percorsi trasversali, da affiancare alle schede individuali, per capire il meccanismo dietro le risposte: scenario, ragionamento, distrattore, regola riutilizzabile e variante con soluzione. I riferimenti Q rimandano al quiz scaricato; la numerazione è locale al capitolo.
+Three cross paths, to be added to the individual cards, to understand the mechanism behind the answers: scenario, reasoning, distractor, reusable rule and variant with solution. Q references refer to the downloaded quiz; the numbering is local to the chapter.
 
-![T5.3 — tre schemi applicati agli esercizi](schema-esercizi.png)
+![T5.3 — three diagrams applied to the exercises](schema-esercizi.png)
 
 ![Further exercise insights](schema-esercizi-extra.png)
 
-[Leggi esempi e spiegazioni dei pannelli](tavole-esercizi.md).
+[Read examples and explanations of panels](tavole-esercizi.md).
 
-## Percorso consigliato
+## Suggested Learning Path
 
-1. [La prima causa si cerca nel nome e nel valore effettivi](<01 - La prima causa si cerca nel nome e nel valore effettivi.md>) — Q2, Q3, Q5, Q6, Q8, Q13, Q14, Q18
-2. [Un algoritmo deve avere un’uscita e un dominio valido](<02 - Un algoritmo deve avere un’uscita e un dominio valido.md>) — Q4, Q16, Q17
-3. [Un valore opzionale richiede una politica esplicita](<03 - Un valore opzionale richiede una politica esplicita.md>) — Q1, Q7, Q9, Q10, Q11, Q12, Q15
+1. [The first cause is searched in the actual name and value](<01 - La prima causa si cerca nel nome e nel valore effettivi.md>) — Q2, Q3, Q5, Q6, Q8, Q13, Q14, Q18
+2. [An algorithm must have a valid output and domain](<02 - Un algoritmo deve avere un’uscita e un dominio valido.md>) — Q4, Q16, Q17
+3. [An optional value requires an explicit policy](<03 - Un valore opzionale richiede una politica esplicita.md>) — Q1, Q7, Q9, Q10, Q11, Q12, Q15
 
-[Indice di tutte le 18 domande del capitolo](mappa-domande.md). I percorsi sono tematici; ogni domanda ha inoltre una scheda individuale nella sottocartella dedicata.
+[Index of all 18 questions of the chapter](mappa-domande.md). The paths are thematic; each question also has an individual tab in the dedicated subfolder.
 
-## Precisazioni rispetto al quiz
+## Clarifications on the Quiz
 
-Q3: l’esito dell’accesso data("") dipende anche dalle regole dei subscript nulli del processo; distinguere un nodo senza valore da un subscript vietato. Q7: PROTECT può derivare sia da privilegi insufficienti sia da un database read-only; verificare entrambe le cause. Q16: leggere un conteggio variadico non definito può produrre UNDEFINED; per l’insieme vuoto usare $GET(scores,0) e gestire n=0 prima della divisione. Non usare 511 byte come limite universale: locali, global e PPG hanno limiti diversi.
+Q3: Access to data("") also depends on the rules for null subscripts. Distinguish a node without a value from a prohibited subscript. Q7: PROTECT can indicate insufficient privileges or a read-only database. Check both. Q16: Reading an undefined variadic count can raise UNDEFINED. Use $GET(scores,0) for an empty set and handle n=0 before dividing. Locals, globals, and PPG have different limits. Avoid assuming a universal 511-byte limit.
 
-Queste precisazioni si applicano agli approfondimenti nuovi. Il testo delle risposte scaricate rimane una testimonianza della fonte e non viene riscritto silenziosamente.
+These clarifications apply to new insights. These clarifications apply to the study commentary. The original answers are available for comparison.
 
-## Documentazione
+## Documentation
 
-- [Diagnosi degli errori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzerror)
+- [Diagnosis of errors](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzerror)
 - [$GET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
 - [$LISTGET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistget)
 - [FOR](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cfor)
 - [Namespace e database, incluso read-only](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
-- [Definizione e chiamata dei metodi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
-- [Limiti di sistema](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits)
+- [Definition and call of methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
+- [System Limits](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits)
 
-Gli snippet sono frammenti didattici: quando usano classi di esempio o macro, presuppongono le relative definizioni e include. Non costituiscono implementazioni complete né sono stati eseguiti in IRIS.
+Snippets are didactic fragments: when using sample or macro classes, they assume their definitions and include. They do not constitute complete implementations or have been performed in IRIS.

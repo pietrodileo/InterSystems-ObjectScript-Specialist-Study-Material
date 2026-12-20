@@ -2,7 +2,7 @@
 
 # T4.5: Decision and Control Structures
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Open the visual study guides](visuals.md)
 

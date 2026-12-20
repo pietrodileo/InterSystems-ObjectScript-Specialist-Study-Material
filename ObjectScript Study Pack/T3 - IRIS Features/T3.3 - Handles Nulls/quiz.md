@@ -2,7 +2,7 @@
 
 # T3.3: Handles Nulls — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following ObjectScript code:
@@ -37,7 +37,7 @@ $CHAR(0) produces a single character (the NUL character, ASCII code 0\) with $LE
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 A developer sets a property to empty string in ObjectScript and then queries it via SQL:
@@ -67,7 +67,7 @@ In InterSystems IRIS, the ObjectScript empty string "" IS the representation of 
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 Consider the following ObjectScript code:
@@ -96,7 +96,7 @@ $CHAR(0) has $LENGTH \= 1 (it is one character). $ASCII($CHAR(0)) \= 0 (the NUL 
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 A table has three rows inserted as follows:
@@ -129,7 +129,7 @@ In InterSystems IRIS, SQL '' (zero-length string) and SQL NULL are different val
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 Consider the following ObjectScript code:
@@ -165,7 +165,7 @@ In ObjectScript, the if command evaluates expressions numerically. The empty str
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A developer writes a SQL query with COALESCE:
@@ -192,7 +192,7 @@ In InterSystems IRIS, SQL '' (zero-length string) is NOT the same as SQL NULL. C
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 Consider the following table and query:
@@ -228,7 +228,7 @@ SQL aggregate functions (except COUNT(\*)) ignore NULL values. SUM(Score) \= 10\
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer stores data using $CHAR(0) as a delimiter:
@@ -255,7 +255,7 @@ $CHAR(0) is a valid single character (NUL, ASCII 0\) and works perfectly as a de
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 Consider this SQL query using IFNULL:
@@ -285,7 +285,7 @@ MiddleName was inserted as the SQL zero-length string '' (stored in ObjectScript
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A developer writes the following ObjectScript code to check for null values:
@@ -317,7 +317,7 @@ write ##class(MyApp.Utils).IsEmpty(0)
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 Consider a table with nullable columns:
@@ -344,7 +344,7 @@ In SQL, any arithmetic operation involving NULL returns NULL. 100 \- NULL \= NUL
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A developer needs to distinguish between a property that was never set and one explicitly set to empty. They write:
@@ -380,7 +380,7 @@ In InterSystems IRIS, a property that was never set defaults to "" (empty string
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 Consider the following SQL query on a table where some City values are NULL:
@@ -406,7 +406,7 @@ In SQL, NULL \<\> 'Boston' evaluates to UNKNOWN (not TRUE). Rows where the compa
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer writes a method that processes global data and encounters $CHAR(0):
@@ -434,7 +434,7 @@ $CHAR(0) is a single character, so "Hello" (5) \+ $CHAR(0) (1) \+ "World" (5) \=
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 Consider the following SQL statements:

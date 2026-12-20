@@ -1,44 +1,44 @@
-# T5.2 · 03 — Un errore composto richiede una rappresentazione strutturata
+# T5.2 · 03 — A composite error requires a structured representation
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q3](../quiz.md#question-3-single) · [Q14](../quiz.md#question-14-single) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q3](../quiz.md#question-3-single) · [Q14](../quiz.md#question-14-single) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-La validazione raccoglie più problemi. %Status non va trattato come una frase singola da concatenare a mano.
+Validation collects more problems. %Status should not be treated as a single sentence to be chained by hand.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Usa le API di composizione e decomposizione degli status per conservare i singoli errori. Per mostrare all’utente usa la conversione in testo prevista; per prendere decisioni mantieni il risultato strutturato. L’oggetto restituito da %New e lo status di %Save appartengono ancora a canali differenti.
+Use the API of composition and decomposition of status to keep individual errors. To show the user uses the required text conversion; to make decisions keep the structured result. The object returned by %New and the status of %Save still belong to different channels.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Concatenare testi e poi provare a ricavarne affidabilmente codici e campi, oppure accedere a una proprietà di un oref vuoto.
+Concatenate texts and then try to reliably obtain codes and fields, or access a property of an empty oref.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Separare formato macchina, presentazione e validità del riferimento evita errori secondari che mascherano il primo.
+Separating machine format, presentation and validity of the reference avoids secondary errors that mask the first.
 
-![Schema dei tre approfondimenti di T5.2; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T5.2; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Due vincoli falliscono. È sufficiente mostrare solo l’ultima stringa di errore ignorando il primo?
+Two constraints fail. Is it enough to show only the last string of error by ignoring the first?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No, se il contratto richiede una validazione completa: conserva e presenta entrambi in modo strutturato.
+No, if the contract requires a complete validation: it retains and presents both in a structured manner.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [%Status](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_status)
 - [$STACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fstack)
 - [TRY/CATCH](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrycatch)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

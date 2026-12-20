@@ -1,12 +1,12 @@
-# T2.2 · 01 — Un ramo può esistere senza valore nel nodo
+# T2.2 · 01 — A branch can exist without value in the knot
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q3](../quiz.md#question-3-single) · [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-single) · [Q11](../quiz.md#question-11-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q3](../quiz.md#question-3-single) · [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-single) · [Q11](../quiz.md#question-11-multiple). This analysis explains the underlying concept and adds a variation.
 
-## Il caso concreto
+## Scenario
 
-Phone ha figli 1 e 2 ma nessun valore assegnato esattamente a Phone.
+Phone has children 1 and 2 but no value assigned exactly to Phone.
 
 ```objectscript
 set data("Phone",1) = "555-0100"
@@ -14,37 +14,37 @@ set data("Phone",2) = "555-0200"
 write $DATA(data("Phone"))
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Il risultato è 10: esistono discendenti, non un valore diretto. $DATA distingue due proprietà indipendenti. Se assegni anche data("Phone")="home", il risultato diventa 11. Una lettura diretta del ramo senza valore non è equivalente a leggerne i figli.
+The result is 10: there are descendants, not a direct value. $DATA distinguishes two independent properties. If you also check the date("Phone")="home", the result becomes 11. A direct reading of the valueless branch is not equivalent to reading its children.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare IF $DATA(node) come prova sufficiente che WRITE node sia valido: anche 10 è vero, ma il valore diretto manca.
+Use IF $DATA(node) as sufficient proof that WRITE node is valid: even 10 is true, but the direct value is missing.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Per testare la presenza del valore usa la componente unità, per esempio $DATA(node)#2.
+To test the presence of the value, use the unit component, for example $DATA(node)#2.
 
-![Schema dei tre approfondimenti di T2.2; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T2.2; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un nodo ha un valore e nessun figlio. Quanto restituisce $DATA? E dopo aver aggiunto un figlio?
+A knot has a value and no son. How much does $DATA return? And after you added a son?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Prima 1, poi 11.
+First 1, then 11.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$DATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
-- [Global e dati di processo](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
+- [Global and process data](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

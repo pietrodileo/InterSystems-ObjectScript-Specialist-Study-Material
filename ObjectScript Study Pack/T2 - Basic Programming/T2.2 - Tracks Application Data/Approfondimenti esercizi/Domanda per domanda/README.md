@@ -1,23 +1,23 @@
-# T2.2 — Tutte le domande, una per una
+# T2.2 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**15 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**15 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [PPG e durata del log](Q01.md) |
-| Q02 | [Database risolto dal mapping](Q02.md) |
-| Q03 | [Nodo contenitore senza valore](Q03.md) |
-| Q04 | [Identità della voce e timestamp](Q04.md) |
-| Q05 | [Diagnostica specifica del componente](Q05.md) |
-| Q06 | [Isolamento fra processi e riuso nello stesso processo](Q06.md) |
-| Q07 | [Ordine delle chiavi del log](Q07.md) |
+| Q01 | [PPG and log duration](Q01.md) |
+| Q02 | [Database solved by mapping](Q02.md) |
+| Q03 | [Node container without value](Q03.md) |
+| Q04 | [Identity of voice and timestamp](Q04.md) |
+| Q05 | [Specific component diagnostics](Q05.md) |
+| Q06 | [Isolation between processes and reuse in the same process](Q06.md) |
+| Q07 | [Order of log keys](Q07.md) |
 | Q08 | [Osservare l’intero albero](Q08.md) |
-| Q09 | [Lista codificata e vista leggibile](Q09.md) |
-| Q10 | [Misurare una durata](Q10.md) |
-| Q11 | [Requisito dell’interfaccia di osservazione](Q11.md) |
-| Q12 | [Filtrare il giorno da un timestamp](Q12.md) |
-| Q13 | [Contatore cumulativo e differenza di campioni](Q13.md) |
-| Q14 | [Scegliere la lente di profiling](Q14.md) |
-| Q15 | [Metriche di sistema e cause locali](Q15.md) |
+| Q09 | [List encoded and readable view](Q09.md) |
+| Q10 | [Measure a duration](Q10.md) |
+| Q11 | [Observation interface requirement](Q11.md) |
+| Q12 | [Filter the day by a timestamp](Q12.md) |
+| Q13 | [Cumulative counter and sample difference](Q13.md) |
+| Q14 | [Choose the profiling lens](Q14.md) |
+| Q15 | [System metrics and local causes](Q15.md) |

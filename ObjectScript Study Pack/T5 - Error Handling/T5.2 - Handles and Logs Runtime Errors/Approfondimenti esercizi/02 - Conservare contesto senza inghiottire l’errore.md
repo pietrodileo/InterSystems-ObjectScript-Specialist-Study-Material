@@ -1,53 +1,53 @@
-# T5.2 · 02 — Conservare contesto senza inghiottire l’errore
+# T5.2 · 02 — Keep context without swallowing error
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q5](../quiz.md#question-5-single) · [Q8](../quiz.md#question-8-single) · [Q10](../quiz.md#question-10-single) · [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-multiple) · [Q17](../quiz.md#question-17-multiple) · [Q18](../quiz.md#question-18-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q5](../quiz.md#question-5-single) · [Q8](../quiz.md#question-8-single) · [Q10](../quiz.md#question-10-single) · [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-multiple) · [Q17](../quiz.md#question-17-multiple) · [Q18](../quiz.md#question-18-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Il gestore vuole registrare il fallimento e poi lasciare al chiamante la decisione finale.
+The manager wants to record the failure and then leave the caller the final decision.
 
 ```objectscript
 try {
-  ; operazione che può lanciare un’eccezione
+  ; Operation that may throw an exception
 } catch ex {
-  ; registrare nome, posizione e contesto utile
+  ; Log the name, location, and relevant context
   throw ex
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Rilanciare lo stesso oggetto mantiene le informazioni dell’eccezione meglio che restituire sempre un generico successo. Messaggio, Location, identità del lavoro e stack disponibile rispondono a domande diverse. Evita di registrare dati sensibili non necessari. Per lo stack scegli esplicitamente contesto corrente o informazioni d’errore disponibili.
+Relaunching the same object keeps the exception information better than always returning a generic success. Message, Location, work identity and stack available answer different questions. Avoid registering sensitive data unnecessary. For the stack you explicitly choose current context or error information available.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Catturare tutto e continuare come se il risultato fosse valido, oppure sostituire la causa originale con un messaggio senza posizione.
+Capture everything and continue as if the result was valid, or replace the original cause with a message without position.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Un log utile accompagna la propagazione; non la sostituisce implicitamente.
+A useful log accompanies propagation; it does not implicitly replace it.
 
-![Schema dei tre approfondimenti di T5.2; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T5.2; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Hai loggato l’errore ma restituisci OK. Il chiamante può distinguere il lavoro fallito da quello completato?
+You log the error but return OK. Can the caller distinguish the failed job from the completed one?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: il contratto gli comunica successo, a meno che esista un altro canale esplicito.
+No: the contract gives him success, unless there is another explicit channel.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [%Status](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_status)
 - [$STACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fstack)
 - [TRY/CATCH](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrycatch)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

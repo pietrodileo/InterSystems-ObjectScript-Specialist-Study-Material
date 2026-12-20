@@ -2,7 +2,7 @@
 
 # T2.3: Security Features — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following class method:
@@ -94,7 +94,7 @@ The Requires keyword is the correct mechanism for enforcing resource-based secur
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 A developer writes the following method:
@@ -124,7 +124,7 @@ When a method has the Requires keyword, the system checks the caller's privilege
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer needs to check at runtime whether the current user has the "AppAdmin" role. They write:
@@ -152,7 +152,7 @@ The \[ (contains) operator checks if the right operand is a substring of the lef
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 A developer writes two versions of a sensitive method:
@@ -191,7 +191,7 @@ Both check permissions at runtime. The key difference is the failure behavior: R
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 A web application accepts a patient name from user input and searches the database:
@@ -228,7 +228,7 @@ This is a classic SQL injection attack. The user input is concatenated directly 
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 Consider the following two implementations of a patient search:
@@ -264,7 +264,7 @@ Version B concatenates user input directly into the SQL string, allowing SQL inj
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 A developer stores sensitive query results during processing:
@@ -300,7 +300,7 @@ Process-private globals (^\|\|) are visible only to the creating process. Using 
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer needs to programmatically check if the current user can access the %DB_PRODUCTION database resource before attempting an operation:
@@ -330,7 +330,7 @@ $SYSTEM.Security.Check(resource, permission) returns 1 if the current user has t
 
 ## Question 9 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 A developer needs to protect a method that manages user accounts. Which of the following are valid approaches to restrict execution?
 
@@ -358,7 +358,7 @@ All four approaches provide different levels of protection. Requires enforces re
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 A database administrator needs to grant a nurse role the ability to read patient data but not modify it. Which SQL statement is correct?
 
@@ -378,7 +378,7 @@ GRANT SELECT ON Patient TO NurseRole grants read-only access. SELECT is the SQL 
 
 ## Question 11 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 A database administrator executes the following SQL statements:
@@ -415,7 +415,7 @@ All four of the statements shown are valid: several privileges can be granted in
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A developer writes Embedded SQL that updates patient records:
@@ -441,7 +441,7 @@ Embedded SQL does NOT check SQL privileges. The InterSystems documentation state
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 A developer writes the following code to revoke excessive privileges:
@@ -467,7 +467,7 @@ REVOKE removes specific privileges. ALL PRIVILEGES on a table includes %ALTER, S
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer writes a search method that accepts user input:
@@ -499,7 +499,7 @@ Embedded SQL host variables (prefixed with :) are treated as parameterized input
 
 ## Question 15 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 Which of the following are security best practices when developing ObjectScript applications that access databases?
 

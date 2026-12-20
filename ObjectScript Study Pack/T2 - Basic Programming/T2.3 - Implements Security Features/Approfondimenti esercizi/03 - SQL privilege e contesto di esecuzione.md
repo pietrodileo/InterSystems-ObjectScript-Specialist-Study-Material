@@ -1,44 +1,44 @@
-# T2.3 · 03 — SQL privilege e contesto di esecuzione
+# T2.3 · 03 — SQL privilege and execution context
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q7](../quiz.md#question-7-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-multiple) · [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q7](../quiz.md#question-7-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-multiple) · [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-L’utente ha SELECT ma non UPDATE. Il quiz propone un UPDATE Embedded SQL: i privilegi SQL non vengono verificati automaticamente in questo percorso.
+The user has SELECT but not UPDATE. The quiz offers a UPDATE Embedded SQL: SQL privileges are not automatically verified on this path.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-La documentazione attribuisce all’applicazione il controllo dei privilegi per Embedded SQL. L’assenza del controllo automatico SQL non annulla le altre autorizzazioni del sistema. Per Dynamic SQL ordinario i privilegi SQL sono invece applicati. Un REVOKE parziale da ALL non dimostra che resti soltanto SELECT.
+The application is responsible for checking privileges in Embedded SQL. The absence of automatic SQL checking leaves other system permissions in effect. Ordinary Dynamic SQL enforces SQL privileges. A partial REVOKE from ALL does not establish that SELECT is the only privilege left.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Generalizzare “l’utente non ha UPDATE” a ogni percorso di esecuzione o credere che ALL meno tre privilegi equivalga sempre a sola lettura.
+Generalize “the user does not have UPDATE” to each execution path or believe that ALL minus three privileges always equals read-only.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-L’autorizzazione dipende anche dal percorso; verifica i privilegi effettivi e il punto in cui sono applicati.
+Authorization also depends on the path; check actual privileges and the point where they are applied.
 
-![Schema dei tre approfondimenti di T2.3; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T2.3; this file corresponds to panel 3](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Una host variable :status rende un UPDATE Embedded SQL immune da ogni problema di autorizzazione?
+Does a host variable :status make a UPDATE Embedded SQL immune to any authorization problem?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: binding dei valori e controllo dei privilegi risolvono problemi separati.
+No: binding values and control of privileges solve separate problems.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Privilegi SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
+- [SQL Privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
 - [Dynamic SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql)
 - [Requires](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_method_requires)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

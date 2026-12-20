@@ -1,12 +1,12 @@
-# T5.1 · 02 — Il timer deve misurare un intervallo reale
+# T5.1 · 02 — The timer must measure a real interval
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Una trasformazione va cronometrata con un contatore di secondi, non con la rappresentazione data,orario usata come numero.
+A transformation must be timed with a second counter, not with the date representation, time used as a number.
 
 ```objectscript
 set start=$ZHOROLOG
@@ -14,37 +14,37 @@ set start=$ZHOROLOG
 set elapsed=$ZHOROLOG-start
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-$ZH abbrevia $ZHOROLOG e comprende frazioni di secondo dall’avvio. La sottrazione di due $HOROLOG forza invece una conversione del prefisso giorno e perde la componente oraria: non rappresenta la durata voluta. Documenta anche la piattaforma e il carico se il benchmark deve essere ripetibile.
+$ZH shorts $ZHOROLOG and includes fractions of a second from startup. The subtraction of two $HOROLOG forces instead a conversion of the prefix day and loses the hourly component: it does not represent the desired duration. It also documents the platform and the load if the benchmark must be repeatable.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare il formato di stampa di una data come se fosse un cronometro o attribuire significato a un numero senza unità.
+Use the print format of a date as if it were a chronometer or attribute meaning to a number without units.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Prima della sottrazione verifica che i due operandi siano grandezze nella stessa unità.
+Before subtraction verify that the two operands are size in the same unit.
 
-![Schema dei tre approfondimenti di T5.1; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T5.1; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Inizio 100,250 secondi dall’avvio e fine 100,875: quanto dura il blocco?
+Start 100,250 seconds from start and end 100,875: how long does the block last?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-0,625 secondi. I numeri qui sono espressi come quantità decimali, non come coppie $HOROLOG.
+0,625 seconds. The numbers here are expressed as decimal quantities, not as $HOROLOG. pairs
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
 - [Macro](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros)
-- [Monitoraggio prestazioni](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_perfmon)
+- [Performance Monitoring](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_perfmon)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

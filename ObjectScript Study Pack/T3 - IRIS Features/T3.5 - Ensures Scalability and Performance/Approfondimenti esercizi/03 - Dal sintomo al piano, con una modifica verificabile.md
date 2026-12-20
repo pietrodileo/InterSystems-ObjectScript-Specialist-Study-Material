@@ -1,44 +1,44 @@
-# T3.5 · 03 — Dal sintomo al piano, con una modifica verificabile
+# T3.5 · 03 — From the symptom to the plane, with a verifiable change
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q2](../quiz.md#question-2-single) · [Q7](../quiz.md#question-7-single) · [Q8](../quiz.md#question-8-single) · [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q2](../quiz.md#question-2-single) · [Q7](../quiz.md#question-7-single) · [Q8](../quiz.md#question-8-single) · [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-multiple). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-In sviluppo la query è rapida; in produzione i dati sono più numerosi e distribuiti diversamente.
+In development the query is rapid; in production the data are more numerous and distributed differently.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Raccogli piano e statistiche sul carico rappresentativo. Individua scansioni grandi, candidati intermedi e accessi ripetuti; formula un’ipotesi concreta. Applica una modifica alla volta e confronta risultati e costo. L’ordine testuale delle clausole non dimostra da solo l’ordine fisico di esecuzione.
+It identifies large scans, intermediate candidates and repeated accesses; formulates a concrete hypothesis. Apply a change at a time and compares results and costs. The text order of the clauses does not demonstrate alone the physical order of execution.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Aggiungere indici indiscriminatamente o leggere WHERE dopo JOIN nel testo come prova che il motore filtri per forza soltanto alla fine.
+Add indiscriminate indexes or read WHERE after JOIN in the text as proof that the engine will only filter at the end.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-La diagnosi collega un costo osservato a una causa testabile, non a una regola stilistica.
+Diagnosis connects a cost observed to a testable cause, not to a stylistic rule.
 
-![Schema dei tre approfondimenti di T3.5; questo file corrisponde al pannello 3](schema-esercizi.png)
+![T3.5 wallpaper diagram; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un nuovo indice rallenta le scritture e non riduce il tempo della query. Basta il fatto che venga usato per tenerlo?
+A new index slows down the scripts and does not reduce the time of the query. Just the fact that it's used to keep it?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: valuta il beneficio complessivo e il costo di manutenzione.
+No: evaluate the overall benefit and maintenance cost.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable)
 - [Piani e query SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_queries)
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

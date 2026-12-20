@@ -2,7 +2,7 @@
 
 # T3.5: Ensures Scalability and Performance
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Open the visual study guides](visuals.md)
 

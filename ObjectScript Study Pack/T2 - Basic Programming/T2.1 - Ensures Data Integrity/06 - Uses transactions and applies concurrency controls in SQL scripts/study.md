@@ -110,18 +110,30 @@ For a two-session exercise, A explicitly locks `Account` in exclusive mode. B tr
 
 #### Checking SQL Permissions Within Transactions
 
-SQL operations within transactions respect the same privilege model. Combine transaction management with error handling for privilege failures:
+Embedded SQL uses the same explicit privilege check inside or outside a transaction. Check the `INSERT` privilege before starting work, then roll back any unsuccessful insert. ObjectScript transaction commands cover SQL changes made by the same process.
 
 ```objectscript
- &sql(START TRANSACTION)
- &sql(INSERT INTO SensitiveData (PatientId, Diagnosis) VALUES (:pid, :diag))
- IF SQLCODE = -99 {
-     &sql(ROLLBACK)
+ &sql(%CHECKPRIV INSERT ON SensitiveData)
+ IF SQLCODE = 100 {
      WRITE "Insufficient SQL privileges", !
      QUIT
  }
- &sql(COMMIT)
+ IF SQLCODE '= 0 {
+     WRITE "Privilege check failed: ", SQLCODE, " - ", %msg, !
+     QUIT
+ }
+
+ TSTART
+ &sql(INSERT INTO SensitiveData (PatientId, Diagnosis) VALUES (:pid, :diag))
+ IF SQLCODE '= 0 {
+     TROLLBACK 1
+     WRITE "Insert failed: ", SQLCODE, " - ", %msg, !
+     QUIT
+ }
+ TCOMMIT
 ```
+
+`TROLLBACK 1` rolls back the transaction level started by this code. See [%CHECKPRIV](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv) and [transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp).
 
 ### Documentation References
 

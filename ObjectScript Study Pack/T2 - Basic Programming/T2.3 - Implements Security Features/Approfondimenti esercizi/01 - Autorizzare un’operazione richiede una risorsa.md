@@ -1,52 +1,52 @@
-# T2.3 · 01 — Autorizzare un’operazione richiede una risorsa
+# T2.3 · 01 — Authorizing an operation requires a resource
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-multiple). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-AppAdmin cercato come sottostringa corrisponde anche a SuperAppAdmin. Il controllo non prova l’appartenenza esatta al ruolo né il privilegio richiesto.
+AppAdmin sought as a substrand also corresponds to SuperAppAdmin. Control does not prove the exact membership of the role or privilege required.
 
 ```objectscript
 ClassMethod Manage() As %Status [ Requires = "%App_Manage:RW" ]
 {
-  ; corpo del metodo protetto dalla risorsa
+  ; Method body protected by the resource permission
   return $$$OK
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Requires esprime il requisito di risorsa e viene controllato prima del corpo. Un controllo programmatico delle autorizzazioni permette invece di decidere come rappresentare il fallimento. Se cerchi un ruolo, usa un confronto esatto degli elementi e non una ricerca di sottostringa.
+Requires expresses the resource requirement and is checked before the body. A programmatic control of permissions allows instead to decide how to represent the failure. If you are looking for a role, use an exact comparison of the elements and not a search for substring.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Equivalere il nome di un ruolo al permesso effettivo, oppure ignorare la differenza fra eccezione e status restituito.
+Equire the name of a role to the actual permission, or ignore the difference between exception and status returned.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Definisci prima la capacità richiesta dall’operazione; poi scegli il punto e il modo in cui negarla.
+First define the capacity required by the operation; then choose the point and the way to deny it.
 
-![Schema dei tre approfondimenti di T2.3; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T2.3; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-“SuperAppAdmin” contiene “AppAdmin”: è una prova valida del ruolo AppAdmin?
+“SuperAppAdmin” contains “AppAdmin”: is it a valid test of the AppAdmin role?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No. È solo una corrispondenza testuale parziale.
+No, it's just a partial textual correspondence.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Privilegi SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
+- [SQL Privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
 - [Dynamic SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql)
 - [Requires](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_method_requires)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

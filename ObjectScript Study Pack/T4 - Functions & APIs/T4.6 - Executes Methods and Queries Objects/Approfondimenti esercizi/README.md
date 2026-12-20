@@ -1,41 +1,41 @@
-# T4.6 — Approfondimenti dagli esercizi
+# T4.6 — Further Insights from the Exercises
 
-## Tutte le 15 domande approfondite
+## In-Depth Analysis of All 15 Questions
 
-[Apri le schede domanda per domanda](<Domanda per domanda/README.md>) · [Tavole spiegate in inglese](tavole-esercizi.md)
+[Open the Question-by-Question Analysis](<Domanda per domanda/README.md>) · [Diagrams and Panel Explanations](tavole-esercizi.md)
 
-Ogni domanda dispone ora di un commento specifico, un concetto ulteriore e una variante con soluzione. I tre casi seguenti sono percorsi tematici aggiuntivi. Le immagini sono in inglese.
+Each question now has a specific comment, a further concept and a variant with solution.The following three cases are additional thematic paths.The images are in English.
 
 
-[Teoria](../study.md) · [Quiz](../quiz.md) · [Tutti gli approfondimenti](../../../approfondimenti-esercizi.md)
+[Study](../study.md) · [Quiz](../quiz.md) · [All Exercise Insights](../../../approfondimenti-esercizi.md)
 
-Tre percorsi trasversali, da affiancare alle schede individuali, per capire il meccanismo dietro le risposte: scenario, ragionamento, distrattore, regola riutilizzabile e variante con soluzione. I riferimenti Q rimandano al quiz scaricato; la numerazione è locale al capitolo.
+Three cross paths, to be added to the individual cards, to understand the mechanism behind the answers: scenario, reasoning, distractor, reusable rule and variant with solution. Q references refer to the downloaded quiz; the numbering is local to the chapter.
 
-![T4.6 — tre schemi applicati agli esercizi](schema-esercizi.png)
+![T4.6 — three diagrams applied to exercises](schema-esercizi.png)
 
 ![Further exercise insights](schema-esercizi-extra.png)
 
-[Leggi esempi e spiegazioni dei pannelli](tavole-esercizi.md).
+[Read examples and explanations of panels](tavole-esercizi.md).
 
-## Percorso consigliato
+## Suggested Learning Path
 
-1. [Validare un riferimento prima di interrogarne la classe](<01 - Validare un riferimento prima di interrogarne la classe.md>) — Q1, Q2, Q5, Q6, Q10, Q11
-2. [Il dispatch dinamico cambia il nome, non il contratto](<02 - Il dispatch dinamico cambia il nome, non il contratto.md>) — Q3, Q4, Q7, Q12, Q15
-3. [Definizione e classe compilata sono viste diverse](<03 - Definizione e classe compilata sono viste diverse.md>) — Q8, Q9, Q13, Q14
+1. [Validate a reference before questioning the class](<01 - Validare un riferimento prima di interrogarne la classe.md>) — Q1, Q2, Q5, Q6, Q10, Q11
+2. [Dynamic dispatch changes the name, not the contract](<02 - Il dispatch dinamico cambia il nome, non il contratto.md>) — Q3, Q4, Q7, Q12, Q15
+3. [Definition and compiled class are different views](<03 - Definizione e classe compilata sono viste diverse.md>) — Q8, Q9, Q13, Q14
 
-[Indice di tutte le 15 domande del capitolo](mappa-domande.md). I percorsi sono tematici; ogni domanda ha inoltre una scheda individuale nella sottocartella dedicata.
+[Index of all 15 questions of the chapter](mappa-domande.md). The paths are thematic; each question also has an individual tab in the dedicated subfolder.
 
-## Precisazioni rispetto al quiz
+## Clarifications on the Quiz
 
-Un controllo %IsA richiede prima che il valore sia un oggetto. I nomi dinamici sono una superficie di scelta da limitare. Metadati dichiarati e compilati rispondono a domande diverse, soprattutto per i membri ereditati.
+%IsA control requires that the value be an object. Dynamic names are an area of choice to limit. Declared and compiled metadata answer different questions, especially for inherited members.
 
-Queste precisazioni si applicano agli approfondimenti nuovi. Il testo delle risposte scaricate rimane una testimonianza della fonte e non viene riscritto silenziosamente.
+These clarifications apply to new insights. These clarifications apply to the study commentary. The original answers are available for comparison.
 
-## Documentazione
+## Documentation
 
-- [API degli oggetti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
+- [Object APIs](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
 - [$METHOD](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fmethod)
 - [$PROPERTY](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fproperty)
 - [Riferimento classi e metadati](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ)
 
-Gli snippet sono frammenti didattici: quando usano classi di esempio o macro, presuppongono le relative definizioni e include. Non costituiscono implementazioni complete né sono stati eseguiti in IRIS.
+Snippets are didactic fragments: when using sample or macro classes, they assume their definitions and include. They do not constitute complete implementations or have been performed in IRIS.

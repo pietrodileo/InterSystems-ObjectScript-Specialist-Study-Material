@@ -1,49 +1,49 @@
-# T2.2 · 02 — Un log ha bisogno di identità e durata
+# T2.2 · 02 — A log needs identity and duration
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q12](../quiz.md#question-12-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q12](../quiz.md#question-12-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Il quiz usa un process-private global per un log di lavoro e confronta $INCREMENT con chiavi casuali.
+The quiz uses a global process-private for a work log and compares $INCREMENT with random keys.
 
 ```objectscript
 set id = $INCREMENT(^||queryLog)
 set ^||queryLog(id) = $LISTBUILD($HOROLOG,"query completata")
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Il contatore alloca identificativi senza collisioni fra gli inserimenti sullo stesso nodo. Una chiave casuale non esclude la sovrascrittura. ^||queryLog isola il processo e viene eliminato alla sua terminazione: utile per lavoro temporaneo, inadatto come unica traccia di un crash da investigare dopo.
+The identification meter without collision between the insertions on the same node. A random key does not exclude overwriting. ^|queryLog isolates the process and is eliminated at its termination: useful for temporary work, unsuitable as the only trace of a crash to investigate after.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Confondere “privato” con “persistente”, oppure scegliere una struttura temporanea per un audit da conservare.
+Confuse “private” with “persistent”, or choose a temporary structure for an audit to be kept.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Prima del formato del log decidi chi deve leggerlo e fino a quando deve sopravvivere.
+Before the log format, decide who has to read it and until it has to survive.
 
-![Schema dei tre approfondimenti di T2.2; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T2.2; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Devi analizzare un batch domani, dopo la fine del processo. Il solo ^||queryLog basta?
+You need to analyze a batch tomorrow, after the process has ended. Is ^||queryLog sufficient on its own?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: esporta o scrivi gli eventi necessari in uno storage con durata adeguata.
+No: export or write the necessary events in a storage with proper duration.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$DATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
-- [Global e dati di processo](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
+- [Global and process data](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

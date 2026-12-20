@@ -1,12 +1,12 @@
-# T4.6 · 01 — Validare un riferimento prima di interrogarne la classe
+# T4.6 · 01 — Validate a reference before questioning the class
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q10](../quiz.md#question-10-multiple) · [Q11](../quiz.md#question-11-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q10](../quiz.md#question-10-multiple) · [Q11](../quiz.md#question-11-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-x="Hello" non è un oggetto; emp è un’istanza di Employee che eredita da Person ed Entity.
+x="Hello" is not an object; emp is an instance of Employee who inherits from Person and Entity.
 
 ```objectscript
 if $ISOBJECT(obj) {
@@ -14,38 +14,38 @@ if $ISOBJECT(obj) {
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-$ISOBJECT evita di chiamare un metodo su un valore che non è un oref valido. %IsA esamina la compatibilità nella gerarchia, non soltanto il nome esatto della classe concreta. Un Employee può soddisfare più controlli di appartenenza.
+$ISOBJECT avoids calling a method on a value that is not a valid oref. %IsA examines compatibility in the hierarchy, not only the exact name of the concrete class. A Employee can meet multiple membership controls.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Chiamare %IsA per verificare se qualcosa è un oggetto: la chiamata presuppone già un riferimento valido.
+Call %IsA to check if something is an object: the call already assumes a valid reference.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Separa validità del riferimento e compatibilità del tipo.
+Separate validity of reference and type compatibility.
 
-![Schema dei tre approfondimenti di T4.6; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T4.6; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Employee estende Person. Un Employee può avere %IsA("App.Person")=1 pur chiamandosi Employee?
+Employee extends Person. Can a Employee have %IsA("App.Person")=1 while calling Employee?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Sì: il test segue l’ereditarietà.
+Yes: the test follows heredity.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [API degli oggetti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
+- [Object APIs](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
 - [$METHOD](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fmethod)
 - [$PROPERTY](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fproperty)
 - [Riferimento classi e metadati](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

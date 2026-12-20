@@ -1,12 +1,12 @@
-# T1.4 · 02 — Gli array JSON partono da zero e sono condivisi per riferimento
+# T1.4 · 02 — JSON arrays start from scratch and are shared by reference
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q2](../quiz.md#question-2-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q2](../quiz.md#question-2-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-obj.values è [10,20,30]. Assegnarlo ad arr non clona l’array. %Set(1,99) modifica il secondo elemento.
+obj.values is [10,20,30]. Assign it to arr does not clone the array. %Set(1,99) modifies the second element.
 
 ```objectscript
 set obj = {"values":[10,20,30]}
@@ -15,36 +15,36 @@ do arr.%Set(1,99)
 write obj.%ToJSON()
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Gli indici sono 0,1,2. arr e obj.values identificano la stessa struttura; dopo la scrittura entrambi mostrano [10,99,30]. La serializzazione JSON descrive lo stato corrente, non una fotografia precedente all’assegnazione.
+The indices are 0, 1, and 2. arr and obj.values refer to the same structure. After the write, both show [10,99,30]. The JSON serialization describes the current state.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare la numerazione uno-based delle liste $LIST per un %DynamicArray o presumere una copia profonda.
+Use the one-based numbering of $LIST lists for a %DynamicArray or presume a deep copy.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Tipo di contenitore e semantica del riferimento determinano l’effetto della mutazione.
+Type of container and semantics of the reference determine the effect of mutation.
 
-![Schema dei tre approfondimenti di T1.4; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T1.4; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Con [10,20,30], quale elemento cambia con %Set(0,7)?
+With [10,20,30], what element changes with %Set(0,7)?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Il primo; il risultato è [7,20,30].
+The first; the result is [7,20,30].
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Creazione JSON dinamico](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create)
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Dynamic JSON creation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

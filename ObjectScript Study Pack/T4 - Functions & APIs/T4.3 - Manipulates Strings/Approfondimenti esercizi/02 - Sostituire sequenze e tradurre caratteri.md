@@ -1,50 +1,50 @@
-# T4.3 · 02 — Sostituire sequenze e tradurre caratteri
+# T4.3 · 02 — Replace sequences and translating characters
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q8](../quiz.md#question-8-single) · [Q18](../quiz.md#question-18-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q8](../quiz.md#question-8-single) · [Q18](../quiz.md#question-18-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-banana viene trasformata con $REPLACE e $TRANSLATE usando gli stessi caratteri, ma le due funzioni hanno unità diverse.
+banana is transformed with $REPLACE and $TRANSLATE using the same characters, but the two functions have different units.
 
 ```objectscript
 write $REPLACE("banana","an","X"), !
 write $TRANSLATE("banana","an","XY")
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-$REPLACE riconosce la sequenza an e la sostituisce con X: bXXa. $TRANSLATE mappa ogni a in X e ogni n in Y: bXYXYX. Una ricerca di parola o sequenza non è quindi equivalente a una tabella di trasformazione dei singoli caratteri.
+$REPLACE recognizes the sequence an and replaces it with X: bXXa. $TRANSLATE map each to in X and each n in Y: bXYXYX. A word or sequence search is therefore not equivalent to a single character transformation table.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Trattare XY come una singola sostituzione di an dentro $TRANSLATE.
+Treat XY as a single replacement of an inside $TRANSLATE.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Chiediti se l’operazione agisce su sottostringhe o su caratteri indipendenti.
+Ask yourself if the operation acts on substrings or independent characters.
 
-![Schema dei tre approfondimenti di T4.3; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T4.3; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Con $TRANSLATE("banana","an","") che cosa rimane?
+With $TRANSLATE("banana","an","") what remains?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-b: vengono eliminati tutti gli a e tutti gli n.
+b: all a and all n.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$PIECE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fpiece)
 - [$EXTRACT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fextract)
 - [$TRANSLATE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ftranslate)
 - [$REPLACE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_freplace)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -1,26 +1,26 @@
-# T4.1 — Tutte le domande, una per una
+# T4.1 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**18 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**18 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [Chiavi numeriche prima delle stringhe](Q01.md) |
-| Q02 | [Due livelli, due cursori](Q02.md) |
-| Q03 | [Numero e codice alfanumerico](Q03.md) |
-| Q04 | [Valore del contenitore e figli](Q04.md) |
-| Q05 | [Separare chiave visitata e valore stampato](Q05.md) |
-| Q06 | [Scansione inversa](Q06.md) |
-| Q07 | [Chiave e valore nella stessa scansione](Q07.md) |
-| Q08 | [Zero è una chiave valida](Q08.md) |
-| Q09 | [Due informazioni in $DATA](Q09.md) |
-| Q10 | [Maiuscole e collazione](Q10.md) |
-| Q11 | [Refuso nel nome della variabile](Q11.md) |
-| Q12 | [Discendenti senza valore intermedio](Q12.md) |
-| Q13 | [Forma canonica di una chiave numerica](Q13.md) |
-| Q14 | [Ricreare i figli dopo KILL](Q14.md) |
-| Q15 | [Sentinel prima della dereferenziazione](Q15.md) |
-| Q16 | [Un livello per chiamata](Q16.md) |
-| Q17 | [Default di lettura non è scrittura](Q17.md) |
-| Q18 | [Contare gli avanzamenti sul giusto insieme](Q18.md) |
+| Q01 | [Numerical keys before strings](Q01.md) |
+| Q02 | [Two levels, two sliders](Q02.md) |
+| Q03 | [Number and alphanumeric code](Q03.md) |
+| Q04 | [Value of container and children](Q04.md) |
+| Q05 | [Separate visited key and printed value](Q05.md) |
+| Q06 | [Inverted scanning](Q06.md) |
+| Q07 | [Key and value in the same scan](Q07.md) |
+| Q08 | [Zero is a valid key](Q08.md) |
+| Q09 | [Two informations in $DATA](Q09.md) |
+| Q10 | [Shift and collation](Q10.md) |
+| Q11 | [Refused in the name of the variable](Q11.md) |
+| Q12 | [Discenters without intermediate value](Q12.md) |
+| Q13 | [canonical form of a numeric key](Q13.md) |
+| Q14 | [Recreate children after KILL](Q14.md) |
+| Q15 | [Sentinel before dereferencing](Q15.md) |
+| Q16 | [A level per call](Q16.md) |
+| Q17 | [Reading Default is not writing](Q17.md) |
+| Q18 | [Counting progress on the right together](Q18.md) |

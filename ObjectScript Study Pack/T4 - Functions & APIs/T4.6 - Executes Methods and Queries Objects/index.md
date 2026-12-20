@@ -2,7 +2,7 @@
 
 # T4.6: Executes Methods and Queries Objects
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Open the visual study guides](visuals.md)
 

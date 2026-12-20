@@ -1,44 +1,44 @@
-# T3.5 · 01 — Un indice selettivo risparmia candidati, non ogni lettura
+# T3.5 · 01 — A selective index saves candidates, not every reading
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q9](../quiz.md#question-9-single) · [Q11](../quiz.md#question-11-single) · [Q14](../quiz.md#question-14-multiple) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q9](../quiz.md#question-9-single) · [Q11](../quiz.md#question-11-single) · [Q14](../quiz.md#question-14-multiple) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Su 100 righe, Active ricorre 80 volte: una media astratta di un terzo per stato nasconde una distribuzione molto sbilanciata.
+On 100 lines, Active recurs 80 times: an abstract average of one third per state hides a very unbalanced distribution.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Un indice che restituisce 80 ID può ancora richiedere molte letture della riga se le colonne richieste non sono coperte. Un valore raro può avere un costo molto diverso. Valuta righe candidate, copertura, ordine richiesto e distribuzione. Un bitmap AND combina insiemi di ID ma non rende automaticamente gratuita la proiezione finale.
+An index that returns 80 ID can still require many row readings if required columns are not covered. A rare value can have a very different cost. Evaluate candidate rows, cover, order required and distribution. A AND bitmap combines ID sets but does not automatically make the final projection free.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Dedurre il costo dalla sola presenza di un indice o usare la selettività media come se tutti i valori fossero equiprobabili.
+Deduce the cost from the sole presence of an index or use the average selectivity as if all values were equivalent.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-La domanda corretta è quanti candidati e quanti accessi effettivi produce questo piano per questo valore.
+The correct question is how many candidates and how many actual accesses produce this plan for this value.
 
-![Schema dei tre approfondimenti di T3.5; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T3.5; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Status raro trova 2 righe, Active ne trova 80. Puoi aspettarti costi identici dallo stesso indice?
+Rare status finds 2 lines, Active finds 80. Can you expect identical costs from the same index?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: distribuzione, copertura e letture delle righe possono rendere i costi diversi.
+No: distribution, coverage and readings of rows can make different costs.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable)
 - [Piani e query SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_queries)
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -1,12 +1,12 @@
-# T4.4 · 03 — Data civile, orario e durata hanno rappresentazioni diverse
+# T4.4 · 03 — Civil date, time and duration have different representations
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q7](../quiz.md#question-7-single) · [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-multiple) · [Q10](../quiz.md#question-10-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-multiple) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q7](../quiz.md#question-7-single) · [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-multiple) · [Q10](../quiz.md#question-10-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-multiple) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-$HOROLOG rappresenta giorno,secondi. $ZTIMESTAMP descrive data/ora UTC con frazioni; $ZHOROLOG è un contatore di secondi dall’avvio.
+$HOROLOG represents day, second. $ZTIMESTAMP describes date/time UTC with fractions; $ZHOROLOG is a second counter from startup.
 
 ```objectscript
 set h=$HOROLOG
@@ -14,38 +14,38 @@ set day=$PIECE(h,",",1)
 set seconds=$PIECE(h,",",2)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-I componenti di h non sono una singola durata numerica. Per aggiungere giorni a una sola data opera sul componente giorno; per mantenere un timestamp ricomponi anche l’orario. Al passaggio di mezzanotte i secondi si azzerano e il giorno aumenta. La scelta UTC/local va resa esplicita.
+The h components are not a single numeral duration. To add days to a single date work on the day component; to maintain a timestamp also recomposes the time. At midnight pass the seconds will clear and the day increases. The UTC/local choice must be made explicit.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Sottrarre due stringhe giorno,secondi e chiamare il risultato “secondi trascorsi”.
+Subtract two day strings,seconds and call the result “second traverses”.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Scegli la rappresentazione a partire dall’operazione: calendario, istante o intervallo.
+Choose the representation from the operation: calendar, instant or interval.
 
-![Schema dei tre approfondimenti di T4.4; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T4.4; this file corresponds to panel 3](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-23:59:50 più 20 secondi: basta tenere lo stesso giorno e scrivere 00:00:10?
+23:59:50 plus 20 seconds: just hold the same day and write 00:00:10?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: serve incrementare il giorno.
+No, you need to increase the day.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [Operatori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators)
 - [$HOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vhorolog)
 - [$ZTIMESTAMP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vztimestamp)
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

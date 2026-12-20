@@ -2,7 +2,7 @@
 
 # T4.1: Traverses and Sorts Arrays
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Open the visual study guides](visuals.md)
 

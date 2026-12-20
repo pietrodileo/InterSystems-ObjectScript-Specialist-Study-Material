@@ -1,6 +1,6 @@
 # T1.3: Creates ObjectScript Methods — visual study guides
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Chapter contents](index.md) · [Full guide](study.md) · [Practice questions](quiz.md)
 

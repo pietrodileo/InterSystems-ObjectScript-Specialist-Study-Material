@@ -1,45 +1,45 @@
-# T4.6 · 03 — Definizione e classe compilata sono viste diverse
+# T4.6 · 03 — Definition and compiled class are different views
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-single) · [Q13](../quiz.md#question-13-single) · [Q14](../quiz.md#question-14-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-single) · [Q13](../quiz.md#question-13-single) · [Q14](../quiz.md#question-14-multiple). This analysis explains the underlying concept and adds a variation.
 
-## Il caso concreto
+## Scenario
 
-Vuoi generare una tabella dei membri e includere anche metodi ereditati dalla classe compilata.
+You want to generate a membership table and also include methods inherited from the compiled class.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-La definizione descrive ciò che è dichiarato nella sorgente; i metadati compilati descrivono il risultato dopo compilazione e risoluzione dell’ereditarietà. Scegli la vista in funzione della domanda. Per ogni proprietà distingui nome ObjectScript, tipo, Required e nome della colonna SQL: non sono tutti la stessa stringa.
+The definition describes what is stated in the source; the compiled metadata describes the result after compilation and resolution of inheritance. Choose the view according to the question. For each property distinguishes the name ObjectScript, type, Required and name of the SQL column: they are not all the same string.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare la sola definizione sorgente per dichiarare che un membro ereditato non esiste o assumere identità fra nome proprietà e nome SQL.
+Use the only source definition to declare that an inherited member does not exist or assume identity between property name and name SQL.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Chiedi se stai documentando la dichiarazione locale o il contratto effettivo compilato.
+Ask if you are documenting the local statement or the actual contract completed.
 
-![Schema dei tre approfondimenti di T4.6; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T4.6; this file corresponds to panel 3](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un metodo è ereditato e non appare come dichiarazione locale. Questo prova che l’istanza non possa chiamarlo?
+A method is inherited and does not appear as a local statement. Does this prove that the instance cannot call it?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: la vista compilata e la gerarchia possono includerlo.
+No: the compiled view and hierarchy can include it.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [API degli oggetti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
+- [Object APIs](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
 - [$METHOD](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fmethod)
 - [$PROPERTY](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fproperty)
 - [Riferimento classi e metadati](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -1,50 +1,50 @@
-# T2.2 · 03 — Misurare durata, quantità e costo separatamente
+# T2.2 · 03 — Measure duration, quantity and cost separately
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q10](../quiz.md#question-10-single) · [Q13](../quiz.md#question-13-multiple) · [Q14](../quiz.md#question-14-multiple) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q10](../quiz.md#question-10-single) · [Q13](../quiz.md#question-13-multiple) · [Q14](../quiz.md#question-14-multiple) · [Q15](../quiz.md#question-15-single). This analysis explains the underlying concept and adds a variation.
 
-## Il caso concreto
+## Scenario
 
-Un blocco dura meno di un secondo; la sola ora intera non consente una misura utile.
+A block lasts less than a second; the only full hour does not allow a useful measure.
 
 ```objectscript
 set start = $ZHOROLOG
-; eseguire il blocco da misurare
+; Run the code being measured
 set elapsed = $ZHOROLOG - start
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-$ZHOROLOG rappresenta secondi dall’avvio con frazioni e attraversa il confine di giornata senza dover scomporre date. La durata non spiega da sola la causa: confrontala con conteggi di operazioni, letture e profilo delle righe. Ripeti con input rappresentativi e separa il riscaldamento dalla fase misurata.
+$ZHOROLOG is second to start with fractions and crosses the boundary of the day without having to dispose of dates. The duration does not explain alone: compare it with counts of operations, readings and row profile. Repeat with representative input and separate heating from the measured phase.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare un timestamp formattato come numero o attribuire la lentezza alla CPU dal solo tempo totale.
+Use a timestamp formatted as number or assign slowness to the CPU from only total time.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Un’unità di misura esplicita e un carico riproducibile rendono confrontabili le osservazioni.
+An explicit measurement unit and a reproducible load make observations comparable.
 
-![Schema dei tre approfondimenti di T2.2; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T2.2; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-100 esecuzioni impiegano 2,5 secondi. Qual è la media, senza confonderla con un percentile?
+100 executions take 2.5 seconds. What is the average, without confusing it with a percentile?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-0,025 secondi, cioè 25 ms. La media non descrive da sola le code di latenza.
+0.025 seconds, i.e. 25 ms. The average does not describe the latency queues alone.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$DATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
-- [Global e dati di processo](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
+- [Global and process data](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

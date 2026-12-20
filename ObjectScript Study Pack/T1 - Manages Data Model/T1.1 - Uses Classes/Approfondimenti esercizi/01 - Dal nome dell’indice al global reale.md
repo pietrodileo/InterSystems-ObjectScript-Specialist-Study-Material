@@ -1,12 +1,12 @@
-# T1.1 · 01 — Dal nome dell’indice al global reale
+# T1.1 · 01 — From the index name to the real global
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-single) · [Q16](../quiz.md#question-16-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-single) · [Q16](../quiz.md#question-16-multiple). This analysis explains the underlying concept and adds a variation.
 
-## Il caso concreto
+## Scenario
 
-Nel quiz BME è l’indice bitmap di estensione. La sua posizione è dichiarata nello storage: un nome intuitivo non sostituisce quella mappa.
+BME is the bitmap extent index. Its location is declared in storage: an intuitive name does not replace that map.
 
 ```xml
 <Index name="BME">
@@ -14,37 +14,37 @@ Nel quiz BME è l’indice bitmap di estensione. La sua posizione è dichiarata 
 </Index>
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Segui tre passaggi: identifica BME nella classe; cerca lo stesso nome nello storage; leggi Location. Solo dopo risolvi il mapping del global dal namespace al database. La risposta è ^EW3K.DuIo.3 nello scenario, indipendentemente dal suffisso normalmente usato dalle classi di esempio.
+Find BME in the class, locate the same name in the storage definition, and read its Location. Then resolve the global mapping from namespace to database. In this example the answer is ^EW3K.DuIo.3 regardless of the suffix used in other sample classes.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Scegliere ^Sample.PatientI perché termina con I, oppure confondere DefaultData con un database. DefaultData nomina una definizione di dati.
+Choose ^Sample.PatientI because it ends with I, or confuse DefaultData with a database. DefaultData names a data definition.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Il modello logico, il global e il database sono tre livelli distinti. Una diagnosi fisica richiede tutti e tre.
+The logical model, the global and the database are three distinct levels. A physical diagnosis requires all three.
 
-![Schema dei tre approfondimenti di T1.1; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T1.1; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Se SKUIdx ha Location ^A1B2.C3D4.3 ma IndexLocation termina con .I, dove cerchi SKUIdx?
+If SKUIdx has Location ^A1B2.C3D4.3 but IndexLocation ends with .I, where are you looking for SKUIdx?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Nella Location specifica ^A1B2.C3D4.3; il valore generico non scavalca il mapping esplicito.
+In the specific location ^A1B2.C3D4.3; the generic value does not override the explicit mapping.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Storage delle classi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
-- [Oggetti persistenti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
-- [API degli oggetti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
+- [Class Storage](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
+- [Persistent Objects](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
+- [Object APIs](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

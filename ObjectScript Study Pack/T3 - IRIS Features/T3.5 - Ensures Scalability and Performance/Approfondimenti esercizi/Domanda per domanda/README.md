@@ -1,23 +1,23 @@
-# T3.5 — Tutte le domande, una per una
+# T3.5 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**15 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**15 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [P99 come sintomo da correlare](Q01.md) |
-| Q02 | [Quando aggiornare le statistiche](Q02.md) |
-| Q03 | [Statistiche non sono misure di latenza](Q03.md) |
-| Q04 | [Scansione completa nel contesto](Q04.md) |
-| Q05 | [Indice e recupero delle colonne](Q05.md) |
-| Q06 | [Cronometro con unità esplicite](Q06.md) |
-| Q07 | [Purge non sempre necessario](Q07.md) |
-| Q08 | [Ridurre lavoro prima del join](Q08.md) |
-| Q09 | [Filtro e ordinamento insieme](Q09.md) |
-| Q10 | [Benchmark completo fino al consumo](Q10.md) |
-| Q11 | [Distribuzione media e valore dominante](Q11.md) |
-| Q12 | [Ottimizzazione come verifica di ipotesi](Q12.md) |
-| Q13 | [Join e moltiplicazione del lavoro](Q13.md) |
-| Q14 | [Contare il bitmap senza espanderlo](Q14.md) |
-| Q15 | [Misura osservata e complessità](Q15.md) |
+| Q01 | [P99 as a symptom to correlate](Q01.md) |
+| Q02 | [When updating statistics](Q02.md) |
+| Q03 | [Statistics are not latency measures](Q03.md) |
+| Q04 | [Full scan in the context](Q04.md) |
+| Q05 | [Columns index and recovery](Q05.md) |
+| Q06 | [Chronometer with explicit unit](Q06.md) |
+| Q07 | [Purge not always necessary](Q07.md) |
+| Q08 | [Reduce work before join](Q08.md) |
+| Q09 | [Filter and sorting together](Q09.md) |
+| Q10 | [Comprehensive Benchmark up to consumption](Q10.md) |
+| Q11 | [Average distribution and dominant value](Q11.md) |
+| Q12 | [Optimization as an hypothesis verification](Q12.md) |
+| Q13 | [Join and multiplication of work](Q13.md) |
+| Q14 | [Count the bitmap without expanding it](Q14.md) |
+| Q15 | [Observed measurement and complexity](Q15.md) |

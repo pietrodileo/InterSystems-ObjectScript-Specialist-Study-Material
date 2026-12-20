@@ -1,12 +1,12 @@
-# T4.2 · 03 — Una lista codificata evita l’ambiguità dei delimitatori
+# T4.2 · 03 — An encoded list avoids the ambiguity of delimiters
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q2](../quiz.md#question-2-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q7](../quiz.md#question-7-single) · [Q9](../quiz.md#question-9-single) · [Q10](../quiz.md#question-10-single) · [Q13](../quiz.md#question-13-single) · [Q14](../quiz.md#question-14-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q2](../quiz.md#question-2-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q7](../quiz.md#question-7-single) · [Q9](../quiz.md#question-9-single) · [Q10](../quiz.md#question-10-single) · [Q13](../quiz.md#question-13-single) · [Q14](../quiz.md#question-14-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Il valore di un elemento può contenere il carattere che una stringa delimitata usa come separatore.
+The value of an element may contain the character that a delimited string uses as a separator.
 
 ```objectscript
 set x=$LISTBUILD("A|B","C")
@@ -14,37 +14,37 @@ write $LISTLENGTH(x), !
 write $LISTGET(x,1)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-La lista contiene due elementi e il primo è A|B. Se la converti in una stringa con separatore | senza un protocollo di escaping, A|B|C non permette di ricostruire univocamente i due elementi originali. Le posizioni delle funzioni $LIST sono uno-based; un range 2..4 comprende tre elementi.
+The list has two elements and the first is A|B. If you use | as the delimiter without escaping the values, A|B|C cannot uniquely represent the two original elements. The $LIST functions use 1-based positions. The range 2..4 contains three elements.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Pensare che convertire in testo delimitato e riconvertire sia sempre reversibile oppure usare indici JSON zero-based.
+Think that converting to delimited text and reverting is always reversible or using JSON zero-based indices.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Il formato del contenitore fa parte del significato dei dati: non scegliere soltanto quello più leggibile a occhio.
+The format of the container is part of the meaning of the data: not to choose only the most readable one to the eye.
 
-![Schema dei tre approfondimenti di T4.2; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T4.2; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-A|B e C diventano A|B|C. Quanti campi vede un parser ingenuo a delimitatore |?
+A|B and C become A|B|C. How many fields do you see a naive parser to delimiter |?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Tre, perdendo la struttura originale a due elementi.
+Three, losing the original structure to two elements.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$LISTGET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistget)
 - [$LISTNEXT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistnext)
 - [$LIST](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flist)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

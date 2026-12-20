@@ -1,12 +1,12 @@
-# Imparare dagli esercizi
+# Further Insights from the Exercises
 
-[Indice generale](index.md) · [Schemi della teoria](visual-index.md)
+[General index](index.md) · [Study Diagrams](visual-index.md)
 
-**22 capitoli, 358 analisi individuali delle domande e 66 percorsi tematici. Le immagini degli esercizi sono in inglese e spiegano passaggi, motivazioni ed errori comuni.** I commenti didattici sono in italiano; testo originale dei quiz e immagini sono in inglese. Identificatori e codice mantengono la sintassi ObjectScript.
+**22 chapters, 358 individual question analyses, and 66 related learning paths.** The exercise diagrams illustrate the reasoning, the steps to solve each case, and common mistakes.
 
-Ogni capitolo contiene `Approfondimenti esercizi/`, con la sottocartella `Domanda per domanda/`: una scheda per ogni domanda, non più soltanto tre approfondimenti per quiz. Ogni scheda offre un commento specifico, uno spunto ulteriore e una variante con soluzione a scomparsa, oltre al testo e alla spiegazione originali per confronto. Le due tavole del capitolo raggruppano i concetti con esempi e spiegazioni visive; la guida ai pannelli indica le domande collegate.
+Each chapter includes a page for every question and three related learning paths. Each question page explains the reasoning, develops a related concept, and offers a variation with a worked solution. It also includes the original question and explanation for comparison. The two exercise diagrams group the chapter concepts, and the panel guide lists the related questions.
 
-| Capitolo | Cartella | Percorsi tematici | Analisi individuali |
+| Chapter | Topic | Related Learning Paths | Individual Analyses |
 | --- | --- | --- | --- |
 | T1.1 | [Uses Classes](<T1 - Manages Data Model/T1.1 - Uses Classes/Approfondimenti esercizi/README.md>) | 3 | 18 |
 | T1.2 | [Creates Properties and Indexes](<T1 - Manages Data Model/T1.2 - Creates Properties and Indexes/Approfondimenti esercizi/README.md>) | 3 | 18 |
@@ -31,26 +31,26 @@ Ogni capitolo contiene `Approfondimenti esercizi/`, con la sottocartella `Domand
 | T5.2 | [Handles and Logs Runtime Errors](<T5 - Error Handling/T5.2 - Handles and Logs Runtime Errors/Approfondimenti esercizi/README.md>) | 3 | 18 |
 | T5.3 | [Diagnoses Common Errors](<T5 - Error Handling/T5.3 - Diagnoses Common Errors/Approfondimenti esercizi/README.md>) | 3 | 18 |
 
-## Metodo e limiti
+## Methodology and Limitations
 
-Gli approfondimenti sono rielaborazioni didattiche basate sui quiz già salvati nel progetto. Ai 66 percorsi trasversali si aggiungono 358 schede con commenti individuali. Le risposte della fonte restano riconoscibili e consultabili; non sono confuse con il nuovo ragionamento didattico.
+The analyses build on the quizzes included in the Study Pack. They include 66 related learning paths and 358 question pages. Each page identifies the original answer separately from the study commentary.
 
-Le cartelle dei capitoli segnalano le imprecisioni rilevate e riportano documentazione ufficiale. I testi sorgente restano identificabili; dove una risposta dipende da configurazione o versione, il nuovo approfondimento esplicita quella dipendenza. Gli esempi non sono stati eseguiti in un’istanza IRIS. Non è una revisione completa di ogni risposta della fonte.
+Chapter notes explain specific corrections and link to the official documentation. They flag answers that depend on the IRIS version or configuration. The examples have not been comprehensively tested on IRIS.
 
-I nuovi schemi rappresentano esempi concreti e transizioni di stato; i dettagli normativi rimangono nel Markdown. Le immagini sono generate con lo strumento ImageGen integrato, salvate nella cartella del capitolo e collegate con percorsi relativi. [Prompt e provenienza](exercise-image-prompts.json).
+The diagrams illustrate concrete examples and state transitions. The Markdown contains the detailed rules. ImageGen produced the diagrams, which are stored with each chapter and linked by relative paths. [Prompt e provenienza](exercise-image-prompts.json).
 
-## Distinzioni verificate nella documentazione
+## Distinctions verified in the documentation
 
-- Il punto nel chiamante controlla il passaggio per riferimento; ByRef/Output nella firma documentano l’intenzione: [metodi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods).
-- Il puntatore di $LISTNEXT non è un contatore e gli elementi omessi richiedono una gestione esplicita: [$LISTNEXT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistnext).
-- $ZHOROLOG misura secondi dall’avvio con frazioni: [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog).
-- TUNE TABLE può riottimizzare i piani cache quando cambiano le statistiche: [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable).
-- Privilegi SQL e percorso Embedded/Dynamic vanno distinti: [autorizzazioni SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges).
-- La modalità read-only del database può produrre PROTECT: [namespace e database](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro).
+- The point in the caller controls the pass by reference; ByRef/Output in the signature document the intention: [Methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods).
+- The $LISTNEXT pointer is not a counter and the omitted elements require explicit management: [$LISTNEXT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistnext).
+- $ZHOROLOG includes fractional seconds in the time since local midnight: [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog).
+- TUNE TABLE updates table statistics, which can affect cached query plans: [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable).
+- Dynamic SQL enforces SQL privileges by default. Embedded SQL relies on an explicit application check: [SQL permissions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges).
+- The read-only mode of the database can produce PROTECT: [Namespaces and Databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro).
 
 
-## Copertura della nuova espansione
+## Question Coverage
 
-Ogni riga del quiz apre anche la scheda individuale tramite il collegamento “Analisi guidata di questa domanda”. Le domande simili non sono eliminate: ciascuna mette in evidenza il proprio scenario, il punto di errore e una variante. Le tavole visualizzano i concetti condivisi, mentre il dettaglio di ogni domanda resta nel Markdown.
+Each quiz question links to its companion page through “Guided Analysis of This Question.” Related questions keep their own analysis so readers can compare the scenarios, common errors, and variations. The diagrams group related questions by concept.
 
-La raccolta segnala anche contraddizioni o assunzioni troppo forti della fonte, per esempio su include, `$CLASSNAME`, concorrenza ottimistica, ritorni di successo dopo rollback, cache SQL e lettura completa degli stream. Gli esempi non sono stati eseguiti in IRIS.
+These notes flag contradictions or overgeneralizations in the source about include files, `$CLASSNAME`, optimistic concurrency, successful returns after rollback, SQL caching, and reading complete streams. The examples have not been run on IRIS.

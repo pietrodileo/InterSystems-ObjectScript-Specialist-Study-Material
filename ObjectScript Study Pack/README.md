@@ -2,7 +2,7 @@
 
 [Certification tutor](../README.md#certification-tutor) — interactive English study plan, practice, and answer review.
 
-[Approfondimenti dagli esercizi](approfondimenti-esercizi.md) — casi commentati, varianti e nuovi schemi.
+[Further Insights from the Exercises](approfondimenti-esercizi.md) — worked cases, variations, and diagrams.
 
 Open [index.md](index.md) to browse the material. Files are Markdown and can be read in Codex, VS Code, Obsidian, or any Markdown viewer.
 

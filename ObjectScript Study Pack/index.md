@@ -1,6 +1,6 @@
 # InterSystems ObjectScript Specialist
 
-[Approfondimenti dagli esercizi](approfondimenti-esercizi.md) — casi commentati, varianti e nuovi schemi.
+[Further Insights from the Exercises](approfondimenti-esercizi.md) — worked cases, variations, and diagrams.
 
 [Visual study index — 33 illustrated guides](visual-index.md)
 

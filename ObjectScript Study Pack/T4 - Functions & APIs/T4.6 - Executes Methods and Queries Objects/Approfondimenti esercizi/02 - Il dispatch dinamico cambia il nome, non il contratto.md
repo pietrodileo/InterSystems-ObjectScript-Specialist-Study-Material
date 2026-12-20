@@ -1,12 +1,12 @@
-# T4.6 · 02 — Il dispatch dinamico cambia il nome, non il contratto
+# T4.6 · 02 — Dynamic dispatch changes the name, not the contract
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q7](../quiz.md#question-7-single) · [Q12](../quiz.md#question-12-single) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q7](../quiz.md#question-7-single) · [Q12](../quiz.md#question-12-single) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Un metodo Add viene scelto tramite una stringa e invocato con 10 e 20; una proprietà Timeout viene selezionata per nome.
+An Add method is chosen by a string and invoked with 10 and 20; a Timeout property is selected by name.
 
 ```objectscript
 set methodName="Add"
@@ -14,38 +14,38 @@ set result=$METHOD(obj,methodName,10,20)
 set $PROPERTY(config,"Timeout")=30
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-La chiamata dinamica restituisce 30 se Add ha il contratto descritto. L’API non rende corretto qualunque nome ricevuto dall’esterno: controlla il set di metodi/proprietà ammessi e gli argomenti. La scrittura dinamica agisce sulla stessa istanza config.
+The dynamic call returns 30 if Add has the contract described. The API does not correct any name received from the outside: it controls the set of allowed methods/properties and arguments. Dynamic writing acts on the same config instance.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Confondere riflessione con assenza di validazione o considerare una stringa qualsiasi un metodo sicuro da esporre.
+Confuse reflection with no validation or consider a string any safe method to expose.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Il nome può essere deciso a runtime, ma i confini dell’operazione restano espliciti.
+The name can be decided at runtime, but the boundaries of the operation remain explicit.
 
-![Schema dei tre approfondimenti di T4.6; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T4.6; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un utente sceglie liberamente il nome del metodo amministrativo da invocare. Basta che il metodo esista?
+A user freely chooses the name of the administrative method to invoke. As long as the method exists?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: serve limitare e autorizzare le operazioni esposte.
+No, it is necessary to limit and authorize the operations on display.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [API degli oggetti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
+- [Object APIs](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
 - [$METHOD](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fmethod)
 - [$PROPERTY](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fproperty)
 - [Riferimento classi e metadati](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -2,7 +2,7 @@
 
 # T1.1: Uses Classes — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following class and storage definitions.
@@ -82,7 +82,7 @@ The bitmap extent index is named BME in the class definition. Looking at the sto
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 Consider the following class definition.
@@ -118,7 +118,7 @@ Since "JTE810" is a value of the MessageId property (not the object ID), you can
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer writes the following code to create and save a new patient record.
@@ -152,7 +152,7 @@ When %Save() succeeds on a new persistent object, the system serializes the prop
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 Consider the following two class definitions.
@@ -197,7 +197,7 @@ InterSystems IRIS supports multiple inheritance. The order in the Extends clause
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 Consider the following storage definition for a class that does NOT use USEEXTENTSET.
@@ -246,7 +246,7 @@ In standard persistent storage, the top node of the DataLocation global (which i
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A developer writes the following code:
@@ -278,7 +278,7 @@ Which of the following is true about %OpenId()?
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 Consider the following class.
@@ -308,7 +308,7 @@ A developer wants to delete all experiment records. Which of the following appro
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 Consider the following class definitions.
@@ -352,7 +352,7 @@ Triple-slash (///) comments placed immediately before a class keyword, property,
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 A developer writes the following code to create a Patient object.
@@ -393,7 +393,7 @@ What happens when %New("John Smith") is called?
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 Consider the following storage definition with USEEXTENTSET enabled.
@@ -443,7 +443,7 @@ With USEEXTENTSET \= 1, each index is assigned its own hashed global name. The s
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 A developer is troubleshooting a data issue and wants to find the physical database where the data for class Sales.Order is stored. The storage definition shows:
@@ -469,7 +469,7 @@ To determine the physical storage location, first identify the data global from 
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 Consider the following class.
@@ -511,7 +511,7 @@ What happens when c.%Save() is called?
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 Consider the following class hierarchy.
@@ -546,7 +546,7 @@ With default storage (no USEEXTENTSET), a subclass does NOT get its own separate
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer examines the following code that another team member wrote.
@@ -581,7 +581,7 @@ The third argument to %OpenId() is an Output parameter that receives a %Status v
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 Consider the following two classes.
@@ -629,7 +629,7 @@ When a subclass defines a method with the same name as a parent class method, th
 
 ## Question 16 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 ```text
 Consider the following storage definition.
@@ -671,7 +671,7 @@ Which of the following are correctly described elements of this storage definiti
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 ```text
 A developer needs to implement a utility class that provides shared helper methods for date formatting. No state needs to be maintained between calls.
@@ -735,7 +735,7 @@ For a stateless utility class that only contains ClassMethods and no properties 
 
 ## Question 18 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
 
 ```text
 Consider the following code that a developer uses to manage a batch process.

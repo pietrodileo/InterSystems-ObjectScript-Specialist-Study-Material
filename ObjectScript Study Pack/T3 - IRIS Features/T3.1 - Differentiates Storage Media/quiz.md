@@ -2,7 +2,7 @@
 
 # T3.1: Storage Media Types — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 While reviewing an application's code, you come across the following line:
@@ -37,7 +37,7 @@ The ^\|\| prefix denotes a process-private global (PPG). PPGs are visible only t
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 A batch process needs to accumulate intermediate results across multiple method calls within a single process, then discard them. The data volume is approximately 200MB. Consider the following approaches:
@@ -66,7 +66,7 @@ For 200MB of single-process temporary data, process-private globals (^\|\|) are 
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 Process A executes the following code:
@@ -100,7 +100,7 @@ Process-private globals are completely isolated per process. Process B has its o
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 Consider the following code that runs in a web application where multiple CSP sessions must share progress data:
@@ -134,7 +134,7 @@ In a web application, each HTTP request may be handled by a different process fr
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 A developer writes the following code to cache computed values:
@@ -161,7 +161,7 @@ Temporary globals like ^IRIS.Temp.\* are mapped to the IRISTEMP database, which 
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 Consider the following method that processes a large file:
@@ -199,7 +199,7 @@ Process-private globals are stored in the IRISTEMP database, which is not journa
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 Two concurrent processes need to build a shared work queue. Process A writes:
@@ -229,7 +229,7 @@ Temporary globals (^IRIS.Temp.\*) are visible to all processes, unlike PPGs. $IN
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer examines the following code and needs to identify which variables will survive a system restart:
@@ -261,7 +261,7 @@ Only ^AppData("key") survives a restart because it is a persistent global stored
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 Consider the following mirror failover scenario. Before failover, Process X on the primary member executes:
@@ -289,7 +289,7 @@ Mirroring replicates journal data. Only persistent globals in mirrored databases
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A developer writes a utility that must track execution counts across all processes in a namespace. They write:
@@ -323,7 +323,7 @@ Since ^\|\| is a process-private global, each process maintains its own independ
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 Consider the following code executed in a Terminal session:
@@ -351,7 +351,7 @@ When the Terminal process ends, local variable x and PPG ^\|\|temp are both dest
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 A developer needs to store session-specific state for a long-running background job. The data must persist across method calls within the same process but should not be visible to other processes. The total data is approximately 50MB. Which code pattern is most appropriate?
 
@@ -371,7 +371,7 @@ A PPG (^\|\|) is the best fit: it is process-private (not visible to others), pe
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 Consider this code that attempts to use a temporary global for inter-process communication:
@@ -412,7 +412,7 @@ The ^CacheTemp\* naming pattern is a legacy convention (from Cache) recognized b
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer debugging a production issue adds the following logging code:
@@ -438,7 +438,7 @@ When a process terminates (normally or abnormally), all its process-private glob
 
 ## Question 15 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 Consider the following storage comparison table:

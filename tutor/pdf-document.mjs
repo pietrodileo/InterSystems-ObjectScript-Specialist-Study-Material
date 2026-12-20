@@ -145,7 +145,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
         }
         if (block.part === 'analysis') {
           // Practice already includes the original question and answer; keep the additional analysis.
-          source = source.replace(/^## Testo dell.esercizio\s*\n[\s\S]*?(?=^## (?:Percorsi collegati|Documentazione)|(?![\s\S]))/m, '');
+          source = source.replace(/^## Exercise Prompt[ \t]*\n[\s\S]*?(?=^## (?:Related Learning Paths|Reference Documentation|Documentation)[ \t]*$|(?![\s\S]))/m, '');
         }
         const studyTocIndent = model.contents && block.part === 'study' ? section.studyTocIndent ?? 12 : undefined;
         content.push(...markdownPdf(source, url, studyTocIndent));

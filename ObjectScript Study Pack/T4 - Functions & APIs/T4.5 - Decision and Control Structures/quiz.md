@@ -2,7 +2,7 @@
 
 # T4.5: Uses Post-Conditionals and Control Flow — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 While reviewing code you notice the following statement:
@@ -37,7 +37,7 @@ The post-conditional Set:condition executes the SET command only when the condit
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 A developer is confused about Boolean evaluation. Which of the following values is considered TRUE (non-zero) in an ObjectScript Boolean context?
 
@@ -57,7 +57,7 @@ ObjectScript evaluates Boolean values by converting to numeric. Empty string con
 
 ## Question 3 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 You are auditing code for Boolean logic bugs. Which of the following ObjectScript values evaluate to FALSE (0)? (Select all that apply)
 
@@ -89,7 +89,7 @@ All are false except 1\. Empty string, 0, "0", and "0.0" are all numerically zer
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 You are categorizing values using post-conditionals. Consider:
@@ -118,7 +118,7 @@ x\=10. The first post-conditional x\>5 is true, so result is set to "big". The s
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 You need to understand the difference between QUIT and RETURN. Consider:
@@ -150,7 +150,7 @@ RETURN exits the entire method immediately, regardless of how many nested loops 
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 You are tracing the execution of a loop with a post-conditional quit. Consider:
@@ -180,7 +180,7 @@ The loop writes 1 (i\=1), then writes 2 (i\=2). When i\=3, the post-conditional 
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 You are using post-conditionals with the Write command. Consider:
@@ -208,7 +208,7 @@ Post-conditionals work with Write and most other commands. Write:status\="active
 
 ## Question 8 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 Which ObjectScript commands support post-conditionals (command:condition)? (Select all that apply)
 
@@ -238,7 +238,7 @@ Most ObjectScript commands support post-conditionals: SET, DO, QUIT, WRITE, KILL
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 You are counting odd numbers using Continue with a post-conditional. Consider:
@@ -269,7 +269,7 @@ Continue:i#2\=0 skips the rest of the loop body when i is even (i modulo 2 equal
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 You encounter a value with mixed numeric and string content in a Boolean context. Consider:
@@ -300,7 +300,7 @@ ObjectScript converts "3.5abc" to numeric by extracting the leading numeric port
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 You are testing whether a Do post-conditional skips execution. Consider:
@@ -333,7 +333,7 @@ Do:x evaluates x as a Boolean condition. Since x\="" which converts to 0 (false)
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 You are using $SELECT for a compact conditional. Consider:
@@ -360,7 +360,7 @@ $SELECT evaluates conditions left to right and returns the value associated with
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 A developer forgot the default case in $SELECT. Consider:
@@ -386,7 +386,7 @@ If no condition in $SELECT evaluates to true, ObjectScript throws a \<SELECT\> e
 
 ## Question 14 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 Which of the following values evaluate to TRUE in an ObjectScript Boolean context? (Select all that apply)
 
@@ -416,7 +416,7 @@ In ObjectScript, a value is TRUE if its numeric interpretation is nonzero. 1 is 
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 You are debugging a loop that uses QUIT incorrectly. Consider:

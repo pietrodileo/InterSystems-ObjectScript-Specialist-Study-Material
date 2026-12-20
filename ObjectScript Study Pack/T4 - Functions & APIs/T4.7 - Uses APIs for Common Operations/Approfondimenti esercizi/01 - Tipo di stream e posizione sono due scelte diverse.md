@@ -1,12 +1,12 @@
-# T4.7 · 01 — Tipo di stream e posizione sono due scelte diverse
+# T4.7 · 01 — Type of stream and location are two different choices
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-multiple). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Leggere un file di testo, memorizzare un PDF e copiare un contenuto richiedono API simili ma rappresentazioni diverse.
+Read a text file, store a PDF and copy a content require similar API but different representations.
 
 ```objectscript
 do stream.Rewind()
@@ -16,38 +16,38 @@ while 'stream.AtEnd {
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Character è per testo, Binary per byte che non devono subire conversioni testuali. File e Global decidono il supporto, non il tipo dei contenuti. Rewind rende esplicita la posizione. La copia deve dichiarare quale posizione sorgente intende usare e controllare lo status disponibile.
+Character is by text, Binary by bytes that do not have to undergo textual conversions. Files and Global decide support, not the type of content. Rewind makes explicit the location. The copy must declare which source position it intends to use and control the available status.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare Character per un PDF o supporre che ogni ReadLine riparta dalla prima riga.
+Use Character for a PDF or assume that each ReadLine starts from the first line.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Scegli prima contenuto e supporto, poi gestisci il cursore.
+Choose first content and support, then manage the cursor.
 
-![Schema dei tre approfondimenti di T4.7; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T4.7; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un PDF deve essere trattato come testo perché alla fine è comunque un file?
+A PDF must be treated as a text because it is eventually a file?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: usa una rappresentazione binaria per preservarne i byte.
+No: Use a binary representation to preserve the bytes.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 - [Client HTTP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_http)
-- [Posta elettronica](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_email)
+- [Electronic mail](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_email)
 - [FTP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_ftp)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -1,23 +1,23 @@
-# T3.1 — Tutte le domande, una per una
+# T3.1 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**15 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**15 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [Durata del processo e dati temporanei](Q01.md) |
-| Q02 | [Volume e visibilità come criteri distinti](Q02.md) |
-| Q03 | [Stesso nome, contenitori diversi](Q03.md) |
-| Q04 | [Processo web e sessione utente](Q04.md) |
+| Q01 | [Duration of the process and temporary data](Q01.md) |
+| Q02 | [Volume and visibility as distinct criteria](Q02.md) |
+| Q03 | [Same name, different containers](Q03.md) |
+| Q04 | [Web process and user session](Q04.md) |
 | Q05 | [Cache e mapping temporaneo](Q05.md) |
-| Q06 | [Ricostruibilità dei dati intermedi](Q06.md) |
-| Q07 | [Allocazione atomica e coda completa](Q07.md) |
+| Q06 | [Reconstructibility of intermediate data](Q06.md) |
+| Q07 | [Atomic allocation and complete queue](Q07.md) |
 | Q08 | [Persistenza e journaling](Q08.md) |
 | Q09 | [Failover e database replicato](Q09.md) |
-| Q10 | [Contatore condiviso senza riscrittura residua](Q10.md) |
-| Q11 | [Cambio di processo e identità del dato](Q11.md) |
-| Q12 | [Stato lungo il processo](Q12.md) |
-| Q13 | [Temporaneo condiviso e protocollo di coordinamento](Q13.md) |
-| Q14 | [Debug che sopravvive all’errore](Q14.md) |
-| Q15 | [Matrice di durata, visibilità e recupero](Q15.md) |
+| Q10 | [Shared counter without residual rewriting](Q10.md) |
+| Q11 | [Change of process and identity of data](Q11.md) |
+| Q12 | [State along the process](Q12.md) |
+| Q13 | [Shared Temporary and Coordination Protocol](Q13.md) |
+| Q14 | [Debug surviving error](Q14.md) |
+| Q15 | [Matrix of durability, visibility and recovery](Q15.md) |

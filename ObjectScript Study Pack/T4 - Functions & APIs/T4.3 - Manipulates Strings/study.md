@@ -2,7 +2,7 @@
 
 # T4.3: Manipulates Strings
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscript/knowledge/T4.3.html). Reference links require internet access.
 
@@ -484,18 +484,22 @@ Use `$MATCH` when the whole value must satisfy a format, such as two uppercase l
 
 #### $LOCATE: Search Within String
 
+`$LOCATE` returns the 1-based position of the first match. The output variable `end` is exclusive. It gives the position of the first character after the match.
+
 ```objectscript
  SET text = "The price is $42.50 today"
 
  // Find a number pattern
  SET pos = $LOCATE(text, "\d+\.?\d*")
- WRITE "Found at position: ", pos, !              // 16
+ WRITE "Found at position: ", pos, !              // 15
 
  // With start position, end position, and matched value
  SET start = 1
  SET pos = $LOCATE(text, "\d+\.?\d*", start, .end, .matched)
  WRITE "Match: ", matched, !                      // 42.50
- WRITE "Start: ", pos, " End: ", end, !           // Start: 16 End: 21
+ WRITE "Search start: ", start, !                 // 1
+ WRITE "Match start: ", pos, !                    // 15
+ WRITE "Match end: ", end, !                      // 20 (exclusive)
 
  // Find all matches in a loop
  SET text = "abc 123 def 456 ghi 789"

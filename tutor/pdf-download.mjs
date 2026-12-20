@@ -57,7 +57,7 @@ export function startDownload(model) {
   const fail = () => finish(`The ${format} could not be created. Please try again.`);
   cancel.onclick = () => finish(`${format} download cancelled.`);
   try {
-    const worker = new Worker(new URL('./pdf-worker.js?v=exports-1', import.meta.url));
+    const worker = new Worker(new URL('./pdf-worker.js?v=study-pack-en-1', import.meta.url));
     job.worker = worker;
     worker.onerror = worker.onmessageerror = fail;
     worker.onmessage = ({ data }) => {

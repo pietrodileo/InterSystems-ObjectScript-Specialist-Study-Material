@@ -1,39 +1,39 @@
-# T1.4 — Approfondimenti dagli esercizi
+# T1.4 — Further Insights from the Exercises
 
-## Tutte le 15 domande approfondite
+## In-Depth Analysis of All 15 Questions
 
-[Apri le schede domanda per domanda](<Domanda per domanda/README.md>) · [Tavole spiegate in inglese](tavole-esercizi.md)
+[Open the Question-by-Question Analysis](<Domanda per domanda/README.md>) · [Diagrams and Panel Explanations](tavole-esercizi.md)
 
-Ogni domanda dispone ora di un commento specifico, un concetto ulteriore e una variante con soluzione. I tre casi seguenti sono percorsi tematici aggiuntivi. Le immagini sono in inglese.
+Each question now has a specific comment, a further concept and a variant with solution.The following three cases are additional thematic paths.The images are in English.
 
 
-[Teoria](../study.md) · [Quiz](../quiz.md) · [Tutti gli approfondimenti](../../../approfondimenti-esercizi.md)
+[Study](../study.md) · [Quiz](../quiz.md) · [All Exercise Insights](../../../approfondimenti-esercizi.md)
 
-Tre percorsi trasversali, da affiancare alle schede individuali, per capire il meccanismo dietro le risposte: scenario, ragionamento, distrattore, regola riutilizzabile e variante con soluzione. I riferimenti Q rimandano al quiz scaricato; la numerazione è locale al capitolo.
+Three cross paths, to be added to the individual cards, to understand the mechanism behind the answers: scenario, reasoning, distractor, reusable rule and variant with solution. Q references refer to the downloaded quiz; the numbering is local to the chapter.
 
-![T1.4 — tre schemi applicati agli esercizi](schema-esercizi.png)
+![T1.4 — three diagrams applied to the exercises](schema-esercizi.png)
 
 ![Further exercise insights](schema-esercizi-extra.png)
 
-[Leggi esempi e spiegazioni dei pannelli](tavole-esercizi.md).
+[Read examples and explanations of panels](tavole-esercizi.md).
 
-## Percorso consigliato
+## Suggested Learning Path
 
-1. [Il parser JSON e ObjectScript parlano linguaggi diversi](<01 - Il parser JSON e ObjectScript parlano linguaggi diversi.md>) — Q1, Q3, Q7
-2. [Gli array JSON partono da zero e sono condivisi per riferimento](<02 - Gli array JSON partono da zero e sono condivisi per riferimento.md>) — Q2, Q5, Q6, Q12, Q14
-3. [Uno stream si legge dalla posizione corrente](<03 - Uno stream si legge dalla posizione corrente.md>) — Q8, Q9, Q10, Q11, Q13, Q15
+1. [The JSON and ObjectScript parser speak different languages](<01 - Il parser JSON e ObjectScript parlano linguaggi diversi.md>) — Q1, Q3, Q7
+2. [JSON arrays start from scratch and are shared by reference](<02 - Gli array JSON partono da zero e sono condivisi per riferimento.md>) — Q2, Q5, Q6, Q12, Q14
+3. [A stream reads from the current position](<03 - Uno stream si legge dalla posizione corrente.md>) — Q8, Q9, Q10, Q11, Q13, Q15
 
-[Indice di tutte le 15 domande del capitolo](mappa-domande.md). I percorsi sono tematici; ogni domanda ha inoltre una scheda individuale nella sottocartella dedicata.
+[Index of all 15 questions of the chapter](mappa-domande.md). The paths are thematic; each question also has an individual tab in the dedicated subfolder.
 
-## Precisazioni rispetto al quiz
+## Clarifications on the Quiz
 
-Q10: la dimensione riportata, 65, è coerente con le stringhe mostrate. Per isolare il tema del cursore, negli esempi qui viene usato Rewind esplicito. I literal JSON true/null non sono variabili ObjectScript predefinite.
+Q10: the size reported, 65, is consistent with the strings shown. To isolate the slider theme, in the examples here is used explicit Rewind. JSON true/null literal are not predefined ObjectScript variables.
 
-Queste precisazioni si applicano agli approfondimenti nuovi. Il testo delle risposte scaricate rimane una testimonianza della fonte e non viene riscritto silenziosamente.
+These clarifications apply to new insights. These clarifications apply to the study commentary. The original answers are available for comparison.
 
-## Documentazione
+## Documentation
 
-- [Creazione JSON dinamico](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create)
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Dynamic JSON creation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 
-Gli snippet sono frammenti didattici: quando usano classi di esempio o macro, presuppongono le relative definizioni e include. Non costituiscono implementazioni complete né sono stati eseguiti in IRIS.
+Snippets are didactic fragments: when using sample or macro classes, they assume their definitions and include. They do not constitute complete implementations or have been performed in IRIS.

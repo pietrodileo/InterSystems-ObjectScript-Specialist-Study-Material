@@ -1,44 +1,44 @@
-# T3.2 · 03 — Un cursore richiede stato, controllo e chiusura
+# T3.2 · 03 — A slider requires status, control and closure
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q7](../quiz.md#question-7-single) · [Q10](../quiz.md#question-10-single) · [Q14](../quiz.md#question-14-single) · [Q16](../quiz.md#question-16-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q7](../quiz.md#question-7-single) · [Q10](../quiz.md#question-10-single) · [Q14](../quiz.md#question-14-single) · [Q16](../quiz.md#question-16-single). This analysis explains the underlying concept and adds a variation.
 
-## Il caso concreto
+## Scenario
 
-Cinque FETCH riusciti vengono seguiti da un FETCH con SQLCODE=100. Il codice non deve elaborare una sesta riga inesistente.
+Five successful FETCH are followed by a FETCH with SQLCODE=100. The code should not process a sixth non-existent line.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Per ogni FETCH controlla SQLCODE prima di usare gli host variable. 0 indica successo, 100 fine dati, un valore negativo un errore SQL. Nel caso del quiz il conteggio delle righe recuperate è 5. Gestisci OPEN e CLOSE anche nel percorso di errore; in Dynamic SQL osserva il risultato dell’oggetto, non assumere che tutti gli indicatori siano variabili locali Embedded SQL.
+For each FETCH, check SQLCODE before using host variables. Zero indicates success, 100 indicates the end of data, and a negative value indicates a SQL error. The quiz retrieves 5 rows. Handle OPEN and CLOSE on the error path too. With Dynamic SQL, read the status from the result object. Local indicators apply to Embedded SQL.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Leggere i valori dopo il FETCH fallito o interpretare SQLCODE=100 come la stessa cosa di un errore negativo.
+Read values after the failed FETCH or interpret SQLCODE=100 as the same as a negative error.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-La condizione di terminazione deve precedere l’elaborazione del valore corrente.
+The termination condition must precede the processing of the current value.
 
-![Schema dei tre approfondimenti di T3.2; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T3.2; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Il primo FETCH restituisce 100. Quante righe elabori?
+The first FETCH returns 100. How many lines do you process?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Zero. Non usare i precedenti valori delle variabili come se fossero una riga valida.
+Zero. Do not use the previous variable values as if they were a valid line.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [Operatori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators)
 - [Macro](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros)
-- [Variabili di contesto SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_variables)
+- [SQL context variables](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_variables)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -59,21 +59,55 @@ Use %CHECKPRIV in embedded SQL to verify a user's privileges before attempting a
 
 #### Handling Privilege Failures (SQLCODE -99)
 
-When a Dynamic SQL operation fails due to missing privileges, SQLCODE is set to -99 (this does NOT apply to Embedded SQL, which bypasses privilege checks):
+Embedded SQL requires an explicit privilege check. `%CHECKPRIV` returns `SQLCODE=0` when the current user holds the privilege and `SQLCODE=100` when the privilege is missing. Proceed only on zero.
 
 ```objectscript
+ SET username = $USERNAME
+ &sql(%CHECKPRIV INSERT ON MyApp.AuditLog)
+ IF SQLCODE = 100 {
+     WRITE "Insufficient SQL privileges", !
+     QUIT
+ }
+ IF SQLCODE '= 0 {
+     WRITE "Privilege check failed: ", SQLCODE, " - ", %msg, !
+     QUIT
+ }
+
  &sql(INSERT INTO MyApp.AuditLog (Action, Username, Timestamp)
       VALUES ('LOGIN', :username, CURRENT_TIMESTAMP))
- IF SQLCODE = -99 {
-     // Privilege error -- handle gracefully
-     WRITE "Insufficient SQL privileges for audit logging", !
-     // Log through alternative mechanism
-     DO ##class(MyApp.Logger).Log("WARN", "SQL privilege denied for " _ $USERNAME)
- }
- ELSEIF SQLCODE < 0 {
+ IF SQLCODE < 0 {
      WRITE "SQL error: ", SQLCODE, " - ", %msg, !
  }
 ```
+
+With Dynamic SQL, privilege enforcement is enabled by default. Check the `%Status` from `%Prepare()` before calling `%Execute()`, then check the execution result for SQL errors, including privilege violation `-99`.
+
+```objectscript
+ SET stmt = ##class(%SQL.Statement).%New()
+ SET sc = stmt.%Prepare("INSERT INTO MyApp.AuditLog (Action, Username, Timestamp) VALUES ('LOGIN', ?, CURRENT_TIMESTAMP)")
+ IF $SYSTEM.Status.IsError(sc) {
+     DO $SYSTEM.Status.DisplayError(sc)
+     QUIT
+ }
+
+ SET result = stmt.%Execute($USERNAME)
+ IF result.%SQLCODE = -99 {
+     WRITE "Insufficient SQL privileges", !
+ }
+ ELSEIF result.%SQLCODE < 0 {
+     WRITE "SQL error: ", result.%SQLCODE, " - ", result.%Message, !
+ }
+```
+
+| Mechanism | What it checks | When access is denied |
+| --- | --- | --- |
+| Dynamic SQL (default settings) | SQL privileges automatically | SQL privilege violation `-99` |
+| Ordinary Embedded SQL | Application is responsible for checking SQL privileges | Application handles the explicit check |
+| `%CHECKPRIV` | SQL privilege held by the current user | `SQLCODE=100` |
+| `$SYSTEM.Security.Check()` | Resource permission | Returns `0` |
+| `Requires` | Resource permission | Raises `<PROTECT>` |
+
+See [Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql), [Dynamic SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql), and [%CHECKPRIV](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv).
 
 #### GRANT and REVOKE in Embedded SQL
 

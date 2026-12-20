@@ -1,12 +1,12 @@
-# T4.2 · 02 — Iterare non significa incrementare un numero di posizione
+# T4.2 · 02 — Iterare does not mean increasing a position number
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-single) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-single) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Per una scansione sequenziale $LISTNEXT aggiorna un puntatore interno passato per riferimento.
+For a sequential scan $LISTNEXT updates an internal pointer passed by reference.
 
 ```objectscript
 set ptr=0
@@ -16,37 +16,37 @@ while $LISTNEXT(items,ptr,value) {
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-ptr va inizializzato a zero e lasciato alla funzione. Il valore di ritorno indica se è stato incontrato un elemento; non garantisce che l’elemento avesse un valore definito. Il controllo su value mantiene corretto il ciclo anche con omissioni. Il codice presuppone items come lista valida.
+ptr is to be initialized to zero and left to function. The return value indicates whether an element has been encountered; it does not guarantee that the element has a defined value. Value control keeps the cycle correct even with omissions. The code assumes items as a valid list.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Fare ptr=ptr+1 o stampare value senza gestire gli elementi omessi.
+Do ptr=ptr+1 or print value without managing the omitted elements.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Un cursore di formato è diverso dall’indice logico dell’elemento.
+A format slider is different from the element’s logical index.
 
-![Schema dei tre approfondimenti di T4.2; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T4.2; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Vuoi anche numerare gli elementi visitati. Devi usare ptr come contatore?
+You also want to number the items you visit. Do you have to use ptr as a counter?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: mantieni un contatore separato, incrementato a ogni visita.
+No: Keep a separate counter, increased at each visit.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$LISTGET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistget)
 - [$LISTNEXT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistnext)
 - [$LIST](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flist)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

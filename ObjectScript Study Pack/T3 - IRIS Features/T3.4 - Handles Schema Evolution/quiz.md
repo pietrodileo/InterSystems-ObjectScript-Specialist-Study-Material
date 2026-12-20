@@ -2,7 +2,7 @@
 
 # T3.4: Schema Evolution — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 A developer adds a new index to a class with 500,000 existing rows:
@@ -46,7 +46,7 @@ Compiling a class with a new index only creates the index definition and generat
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 A developer needs to build only the StatusIdx index on a large table without affecting other indexes. Which code is correct?
 
@@ -66,7 +66,7 @@ A developer needs to build only the StatusIdx index on a large table without aff
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer renames a property in a persistent class:
@@ -100,7 +100,7 @@ When a property is renamed, the compiler treats FullName as a new property and a
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 A developer renamed a property from Name to FullName in a persistent class with 100,000 rows. After compiling, FullName returns empty for all existing rows. The developer examines the storage definition and sees:
@@ -131,7 +131,7 @@ The fix is to edit the storage definition to map FullName to slot 2 (where the o
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 A developer changes a property's datatype on a table with existing data:
@@ -163,7 +163,7 @@ Changing a property's datatype and recompiling does NOT modify the underlying gl
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A developer adds a new property to a class that already has 50,000 rows and compiles:
@@ -194,7 +194,7 @@ InitialExpression is only applied when a NEW object is created with %New(). Exis
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 A developer adds a bitmap index to an existing class, compiles, and builds it:
@@ -228,7 +228,7 @@ Bitmap indexes and standard indexes have fundamentally different data structures
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer uses CREATE INDEX via SQL DDL:
@@ -255,7 +255,7 @@ The CREATE INDEX DDL statement both creates the index definition in the class an
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 A developer modifies a persistent class by adding a column and recompiles. They then notice that some dynamic SQL queries return stale results. What should they do?
 
@@ -275,7 +275,7 @@ When a table structure changes, cached query plans may become stale. While IRIS 
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 Consider the following sequence of operations:
@@ -314,7 +314,7 @@ The IRIS compiler preserves existing storage slots by default. When Price is rem
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 A developer needs to rebuild indexes on a 10-million-row table on a live production system. Which approach does InterSystems recommend?
 
@@ -334,7 +334,7 @@ InterSystems recommends using the BUILD INDEX SQL command for live systems. BUIL
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A developer changes the collation of a property that has an existing index:
@@ -366,7 +366,7 @@ Index entries are stored using the collation in effect at build time. Changing f
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 A developer runs TUNE TABLE on a frequently queried table. What happens to existing cached queries for that table?
 
@@ -386,7 +386,7 @@ TUNE TABLE automatically recompiles all existing cached queries for the specifie
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer removes a property from a class and recompiles:
@@ -425,7 +425,7 @@ When a property is removed, InterSystems IRIS preserves the existing storage def
 
 ## Question 15 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 A developer performs the following schema evolution steps on a production table with 1 million rows:
@@ -462,7 +462,7 @@ All four steps are needed: (A) New indexes must be built for existing data. (B) 
 
 ## Question 16 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 A developer adds a new index to a production table and runs BUILD INDEX to populate it. TUNE TABLE is also run and confirms updated statistics. However, a critical query that should benefit from the new index still uses the old query plan. What is the most likely cause?
 
@@ -482,7 +482,7 @@ Frozen plans are retained across compiles, TUNE TABLE, and even system upgrades.
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 A DBA wants to protect all query plans for a critical table before a system upgrade, so that query performance is not affected. Which approach is correct?
 

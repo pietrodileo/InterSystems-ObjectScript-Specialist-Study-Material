@@ -2,7 +2,7 @@
 
 # T2.2: Tracks Application Data — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 While reviewing an application's code, you come across the following line:
@@ -37,7 +37,7 @@ The ^\|\| prefix designates a process-private global (PPG). ^\|\|queryLog is vis
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 A developer needs to determine the physical location of data stored for a %Persistent class. The class uses the following storage definition:
@@ -68,7 +68,7 @@ To determine the physical location of persistent class data, you must first iden
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 Given the following global structure:
@@ -99,7 +99,7 @@ $DATA returns information about whether a node exists, has data, and/or has desc
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 A developer writes the following code to log debug messages:
@@ -129,7 +129,7 @@ $INCREMENT(^Debug) atomically increments the top-level value of ^Debug and retur
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 A production support engineer needs to enable diagnostic logging for troubleshooting a web service integration. They execute:
@@ -155,7 +155,7 @@ What effect does this have?
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A developer writes a method that stores temporary calculation results:
@@ -193,7 +193,7 @@ Process-private globals (^\|\|) are visible only to the creating process. If mul
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 A developer wants to iterate through all top-level subscripts of a global and print each value. They write:
@@ -229,7 +229,7 @@ $ORDER traverses subscripts in canonical (collation) order. For numeric subscrip
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer needs to display the contents of a complex local variable for debugging:
@@ -258,7 +258,7 @@ ZWRITE displays a variable and all of its subscripts with their values in a stru
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 A developer writes the following code:
@@ -285,7 +285,7 @@ ZWRITE displays $LIST values in $LB() notation, showing the internal list repres
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A developer wants to measure the execution time of a critical section of code:
@@ -314,7 +314,7 @@ $ZHOROLOG provides a high-resolution timestamp with fractional seconds, making i
 
 ## Question 11 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 A developer needs to inspect the contents of a global from the IRIS Terminal. Which of the following are valid approaches?
 
@@ -338,7 +338,7 @@ The question asks specifically about inspecting a global from the IRIS Terminal,
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A developer creates a custom error logging global:
@@ -368,7 +368,7 @@ There is no WHERE clause for ZWRITE, no SQL access to globals with that syntax, 
 
 ## Question 13 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 You want to monitor how many global references a specific process is making during a performance investigation. Which of the following are valid approaches?
 
@@ -392,7 +392,7 @@ Two approaches work: System Operation \> Processes in the Management Portal show
 
 ## Question 14 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 A performance analyst wants to identify where time is being spent in a slow method. Which of the following are valid profiling approaches?
 
@@ -418,7 +418,7 @@ $ZHOROLOG provides high-resolution timestamps for manual profiling of code secti
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 A developer needs to collect system-level performance metrics including global references per second and disk read/write rates. Which utility should they use?
 

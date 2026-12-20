@@ -2,7 +2,7 @@
 
 # T4.2: Manipulates Lists — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following list:
@@ -37,7 +37,7 @@ $LISTGET uses 1-based indexing. $LISTGET(x, 3, "default value") returns the elem
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 You are building a patient demographics record. Consider:
@@ -64,7 +64,7 @@ $LISTGET retrieves an element by its 1-based position. Position 2 of the list ("
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A data import routine encounters missing fields. Consider:
@@ -91,7 +91,7 @@ In $LISTBUILD("OrderA",,"Shipped"), position 2 is undefined (null) \- not an emp
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 You are converting data between list and delimited formats. Consider:
@@ -119,7 +119,7 @@ $LISTTOSTRING converts a $LISTBUILD list into a delimited string. The second arg
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 A CSV file parser needs to convert a line into a list. Consider:
@@ -147,7 +147,7 @@ $LISTFROMSTRING converts a delimited string into a $LISTBUILD list. Using "," as
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 You need to iterate through a list of error messages as efficiently as possible. Which code is correct?
 
@@ -192,7 +192,7 @@ $LISTNEXT requires the pointer to be initialized to 0 before the first call. Eac
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 You are merging two lists of permissions. Consider:
@@ -221,7 +221,7 @@ Concatenating two $LISTBUILD lists with the \_ operator produces a valid combine
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A data correction routine needs to update a list element in place. Consider:
@@ -249,7 +249,7 @@ SET $LIST(list, position) \= value modifies the list in place, replacing the ele
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 You need to extract a sublist from a larger list. Consider:
@@ -277,7 +277,7 @@ $LIST(list, from, to) extracts a sublist from position 'from' to position 'to' i
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 You are searching for a specific role in a user's role list. Consider:
@@ -304,7 +304,7 @@ $LISTFIND searches for an element in a list and returns its 1-based position. "V
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 A developer reports that accessing a null list element throws an error. Consider:
@@ -331,7 +331,7 @@ Position 2 in $LB("A",,"C") is undefined (null). Unlike $LISTGET which returns a
 
 ## Question 12 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 A colleague asks about the advantages of $LISTBUILD lists over delimited strings. Which of the following are true? (Select all that apply)
 
@@ -359,7 +359,7 @@ $LISTBUILD lists use a binary encoded format that preserves data types, supports
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 You need to verify whether an incoming value is a valid list before processing. Consider:
@@ -386,7 +386,7 @@ $LISTVALID returns 1 if the value is a valid $LISTBUILD list and 0 otherwise. A 
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 You are comparing two lists that were built differently. Consider:
@@ -414,7 +414,7 @@ $LISTSAME compares two lists element by element. Both list1 and list2 contain th
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 You are processing a multi-value HL7 field stored as a list. Consider:

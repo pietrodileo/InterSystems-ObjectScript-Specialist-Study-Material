@@ -1,48 +1,48 @@
-# T3.1 · 03 — Un contatore condiviso non rende atomico l’intero lavoro
+# T3.1 · 03 — A shared counter does not make the whole work atomic
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q7](../quiz.md#question-7-single) · [Q9](../quiz.md#question-9-single) · [Q11](../quiz.md#question-11-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q7](../quiz.md#question-7-single) · [Q9](../quiz.md#question-9-single) · [Q11](../quiz.md#question-11-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Più worker vogliono assegnare un identificativo a ogni elemento della coda.
+More workers want to assign an identifier to each element of the tail.
 
 ```objectscript
 set id = $INCREMENT(^QueueCounter)
 set ^Queue(id) = payload
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-$INCREMENT coordina l’allocazione sullo stesso nodo; il successivo SET è un’altra operazione. Un crash fra le due righe può lasciare un ID allocato senza elemento. La sopravvivenza di coda e contatore dipende dal database, dal journaling e dalla strategia di recupero, non dal solo incremento.
+$INCREMENT coordinates the allocation on the same node; the next SET is another operation. A crash between the two rows can leave a ID allocated without element. The survival of the tail and counter depends on the database, journaling and recovery strategy, not only on the increase.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Scambiare l’atomicità di una singola allocazione con una transazione completa o con una sequenza senza buchi.
+Exchange the atomity of a single allocation with a complete transaction or with a sequence without holes.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Definisci separatamente identità, atomicità del payload e durata.
+Define separately identity, atomicity of payload and duration.
 
-![Schema dei tre approfondimenti di T3.1; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T3.1; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un worker alloca 8 e termina prima del SET. Il prossimo ID deve per forza essere 8?
+A worker allocates 8 and exits before SET. Does the next ID have to be 8?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: l’allocazione può lasciare un buco; non costruire il conteggio dei lavori dal massimo ID.
+No: the allocation can leave a hole; do not build the count of the works from the maximum ID.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Global e dati di processo](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
+- [Global and process data](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
 - [Variabili e scope](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

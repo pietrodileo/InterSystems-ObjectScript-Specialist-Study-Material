@@ -1,40 +1,40 @@
-# T5.2 — Approfondimenti dagli esercizi
+# T5.2 — Further Insights from the Exercises
 
-## Tutte le 18 domande approfondite
+## In-Depth Analysis of All 18 Questions
 
-[Apri le schede domanda per domanda](<Domanda per domanda/README.md>) · [Tavole spiegate in inglese](tavole-esercizi.md)
+[Open the Question-by-Question Analysis](<Domanda per domanda/README.md>) · [Diagrams and Panel Explanations](tavole-esercizi.md)
 
-Ogni domanda dispone ora di un commento specifico, un concetto ulteriore e una variante con soluzione. I tre casi seguenti sono percorsi tematici aggiuntivi. Le immagini sono in inglese.
+Each question now has a specific comment, a further concept and a variant with solution.The following three cases are additional thematic paths.The images are in English.
 
 
-[Teoria](../study.md) · [Quiz](../quiz.md) · [Tutti gli approfondimenti](../../../approfondimenti-esercizi.md)
+[Study](../study.md) · [Quiz](../quiz.md) · [All Exercise Insights](../../../approfondimenti-esercizi.md)
 
-Tre percorsi trasversali, da affiancare alle schede individuali, per capire il meccanismo dietro le risposte: scenario, ragionamento, distrattore, regola riutilizzabile e variante con soluzione. I riferimenti Q rimandano al quiz scaricato; la numerazione è locale al capitolo.
+Three cross paths, to be added to the individual cards, to understand the mechanism behind the answers: scenario, reasoning, distractor, reusable rule and variant with solution. Q references refer to the downloaded quiz; the numbering is local to the chapter.
 
-![T5.2 — tre schemi applicati agli esercizi](schema-esercizi.png)
+![T5.2 — three diagrams applied to the exercises](schema-esercizi.png)
 
 ![Further exercise insights](schema-esercizi-extra.png)
 
-[Leggi esempi e spiegazioni dei pannelli](tavole-esercizi.md).
+[Read examples and explanations of panels](tavole-esercizi.md).
 
-## Percorso consigliato
+## Suggested Learning Path
 
-1. [Uno status di errore non salta da solo nel CATCH](<01 - Uno status di errore non salta da solo nel CATCH.md>) — Q2, Q4, Q6, Q7, Q9, Q11, Q16
-2. [Conservare contesto senza inghiottire l’errore](<02 - Conservare contesto senza inghiottire l’errore.md>) — Q1, Q5, Q8, Q10, Q12, Q13, Q17, Q18
-3. [Un errore composto richiede una rappresentazione strutturata](<03 - Un errore composto richiede una rappresentazione strutturata.md>) — Q3, Q14, Q15
+1. [An error status does not jump alone in the CATCH](<01 - Uno status di errore non salta da solo nel CATCH.md>) — Q2, Q4, Q6, Q7, Q9, Q11, Q16
+2. [Keep context without swallowing error](<02 - Conservare contesto senza inghiottire l’errore.md>) — Q1, Q5, Q8, Q10, Q12, Q13, Q17, Q18
+3. [A composite error requires a structured representation](<03 - Un errore composto richiede una rappresentazione strutturata.md>) — Q3, Q14, Q15
 
-[Indice di tutte le 18 domande del capitolo](mappa-domande.md). I percorsi sono tematici; ogni domanda ha inoltre una scheda individuale nella sottocartella dedicata.
+[Index of all 18 questions of the chapter](mappa-domande.md). The paths are thematic; each question also has an individual tab in the dedicated subfolder.
 
-## Precisazioni rispetto al quiz
+## Clarifications on the Quiz
 
-Q17 è impreciso: $STACK restituisce la profondità corrente; $STACK(-1) riguarda il livello più alto con informazioni, anche di errore, e non è sempre un sinonimo. Registrare lo stack nel CATCH non va presentato come ricostruzione garantita di ogni frame già svolto.
+Q17 is imprecise. $STACK returns the current depth. $STACK(-1) refers to the highest level that has information, including error information. Logging the stack in CATCH cannot guarantee reconstruction of every frame already unwound.
 
-Queste precisazioni si applicano agli approfondimenti nuovi. Il testo delle risposte scaricate rimane una testimonianza della fonte e non viene riscritto silenziosamente.
+These clarifications apply to new insights. These clarifications apply to the study commentary. The original answers are available for comparison.
 
-## Documentazione
+## Documentation
 
 - [%Status](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_status)
 - [$STACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fstack)
 - [TRY/CATCH](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrycatch)
 
-Gli snippet sono frammenti didattici: quando usano classi di esempio o macro, presuppongono le relative definizioni e include. Non costituiscono implementazioni complete né sono stati eseguiti in IRIS.
+Snippets are didactic fragments: when using sample or macro classes, they assume their definitions and include. They do not constitute complete implementations or have been performed in IRIS.

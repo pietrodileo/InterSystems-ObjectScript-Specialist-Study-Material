@@ -2,7 +2,7 @@
 
 # T1.3: Methods — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following class definition.
@@ -45,7 +45,7 @@ Instance methods like Area() have access to the current object context and can r
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 An application provides utility methods that return tax information for a city. The tax rate may change occasionally.
@@ -124,7 +124,7 @@ Option A is correct. Using a Parameter for the tax rate is the most efficient ap
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 Consider the following class.
@@ -167,7 +167,7 @@ Class methods CAN call other class methods in the same class using the .. syntax
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 Consider the following method signature.
@@ -199,7 +199,7 @@ Both ByRef and Output are passed by reference, and neither keyword affects runti
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 Consider the following code.
@@ -245,7 +245,7 @@ Passing an array by reference (with the dot prefix .lines) sends the entire subs
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 Consider the following code.
@@ -283,7 +283,7 @@ In ObjectScript, when you pass an object to a method (even without ByRef), the o
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 Consider the following class hierarchy.
@@ -332,7 +332,7 @@ What is the output?
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 Consider the following code.
@@ -374,7 +374,7 @@ The Divide method receives a\=10, b\=3. Since b is not 0, it sets result (which 
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 Consider the following class.
@@ -421,7 +421,7 @@ ValidatePerson is called with name \= "John" (not empty, passes first check) and
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 Consider the following code.
@@ -462,7 +462,7 @@ The method signature includes a default value: amount As %Integer \= 1\. When ca
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 Consider the following class.
@@ -505,7 +505,7 @@ The array is passed by reference using the dot prefix (.items), which gives the 
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 Consider the following class hierarchy.
@@ -558,7 +558,7 @@ The execution flow is: App.Extended.Validate() calls ##super() which runs App.Ba
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 Consider the following class.
@@ -601,7 +601,7 @@ App.AuditLogger inherits the Log() method from App.Logger. When Log() is called 
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 Consider the following classes.
@@ -662,7 +662,7 @@ The %IsA() method checks whether an object is an instance of a specified class O
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 Consider the following method.
@@ -719,7 +719,7 @@ With ByRef, the caller's variable (including all subscripts) is passed to the me
 
 ## Question 16 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 ```text
 Consider the following class with an abstract method.
@@ -769,7 +769,7 @@ The Process() method calls ..FetchData(). Since the actual object is an App.File
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 ```text
 Consider the following code.
@@ -815,7 +815,7 @@ The method iterates through the arr subscripts (1, 2, 3\) using $Order and build
 
 ## Question 18 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
 
 ```text
 Consider the following class.

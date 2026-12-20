@@ -2,7 +2,7 @@
 
 # T4.3: Manipulates Strings — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 You are parsing an HL7 PID segment. Consider:
@@ -38,7 +38,7 @@ $PIECE extracts a delimited piece from a string. Counting pipe-delimited pieces:
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 A data correction routine needs to update the city field in a delimited record. Consider:
@@ -66,7 +66,7 @@ SET $PIECE can modify a string by replacing a specific delimited piece. Setting 
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 You need to extract a range of pieces from a delimited string. Consider:
@@ -93,7 +93,7 @@ $PIECE with four arguments extracts pieces from position 2 to position 4 inclusi
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 You are extracting a substring from a fixed-width record. Consider:
@@ -122,7 +122,7 @@ $EXTRACT extracts characters by position (1-based, inclusive). Characters 9-16 o
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 You need to replace characters in a fixed-width string. Consider:
@@ -150,7 +150,7 @@ SET $EXTRACT(str, from, to) \= value replaces characters at positions from throu
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A template engine needs to replace placeholders. Consider:
@@ -179,7 +179,7 @@ $REPLACE replaces all occurrences of a substring with a replacement. The first c
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 You are sanitizing a phone number by removing all non-digit characters. Consider:
@@ -207,7 +207,7 @@ $TRANSLATE performs character-by-character replacement. When the third argument 
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 You need to obfuscate vowels in a string. Consider:
@@ -234,7 +234,7 @@ $TRANSLATE performs character-by-character mapping. 'a' at position 1 maps to '\
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 You are cleaning user input by stripping leading and trailing whitespace. Consider:
@@ -262,7 +262,7 @@ $ZSTRIP removes characters matching a mask. '\<' strips from the left, '\>' stri
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A data cleansing routine needs to remove ALL whitespace from a string, including embedded spaces. Consider:
@@ -290,7 +290,7 @@ The '\*' mask in $ZSTRIP means strip from everywhere — leading, trailing, AND 
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 You are normalizing user input for case-insensitive comparison. Consider:
@@ -317,7 +317,7 @@ $ZCONVERT with "U" converts a string to uppercase. Other options: "L" for lowerc
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A developer needs to embed a quote character inside a string for a SQL query. Which line correctly produces the string:
@@ -343,7 +343,7 @@ In ObjectScript, you embed a literal double-quote character by doubling it: "" i
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 You encounter a puzzling expression in legacy code. Consider:
@@ -371,7 +371,7 @@ The \+ operator performs numeric addition in ObjectScript. Strings are coerced t
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 You are building a validation routine using regular expressions. Consider:
@@ -398,7 +398,7 @@ $MATCH tests whether a string matches a regular expression pattern and returns 1
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 You are counting delimited fields in a data record. Consider:
@@ -424,7 +424,7 @@ The two-argument form of $LENGTH counts the number of delimited pieces (not char
 
 ## Question 16 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 ```text
 A web application needs to encode user input for safe HTML output. Consider:
@@ -451,7 +451,7 @@ $ZCONVERT with "O" (output) and "HTML" encoding converts special HTML characters
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 ```text
 You are parsing a CSV record that has an empty field. Consider:
@@ -478,7 +478,7 @@ The string has two consecutive commas between "Smith" and "42". $PIECE(row, ",",
 
 ## Question 18 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
 
 ```text
 You need to understand the difference between $REPLACE and $TRANSLATE. Consider:

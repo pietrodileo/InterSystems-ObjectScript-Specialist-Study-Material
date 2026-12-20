@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { galleryItems, loadCourse } from './content.mjs';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs';
-import { markdownPdf } from './pdf-document.mjs';
+import { makePdfDocument, markdownPdf } from './pdf-document.mjs';
 
 const pack = new URL('../ObjectScript%20Study%20Pack/', import.meta.url);
 const chapters = await loadCourse(file => readFile(new URL(file, pack), 'utf8'));
@@ -46,6 +46,24 @@ test('markup keeps clickable source text and code indentation in the PDF model',
   assert.equal(paragraph.text[0].text, 'LOCK guide');
   assert.equal(paragraph.text[0].bold, true);
   assert.equal(code.text, '  LOCK +^Data:5');
+});
+
+test('PDF question analyses keep the English guidance and omit the duplicated original exercise', async context => {
+  const full = chapterPdf(chapters[0], 'full');
+  const analysis = blocks(full).find(block => block.part === 'analysis');
+  const source = await readFile(new URL(analysis.file, pack), 'utf8');
+  assert.match(source, /^## Exercise Prompt$/m);
+  assert.match(source, /^## Related Learning Paths$/m);
+  context.mock.method(globalThis, 'fetch', async () => new Response(source));
+
+  const document = await makePdfDocument(
+    { title: full.title, sections: [{ blocks: [analysis] }] },
+    new URL('./index.html', import.meta.url),
+  );
+  const rendered = JSON.stringify(document.content);
+  assert.match(rendered, /Key Step to Solve the Exercise/);
+  assert.match(rendered, /Related Learning Paths/);
+  assert.doesNotMatch(rendered, /Exercise Prompt|Consider the following class and storage definitions/);
 });
 
 test('the PDF index links to every numbered study subsection', async () => {

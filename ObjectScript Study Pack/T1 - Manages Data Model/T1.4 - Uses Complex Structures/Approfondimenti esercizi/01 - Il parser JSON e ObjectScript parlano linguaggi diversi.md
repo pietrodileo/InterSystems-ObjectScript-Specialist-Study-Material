@@ -1,12 +1,12 @@
-# T1.4 · 01 — Il parser JSON e ObjectScript parlano linguaggi diversi
+# T1.4 · 01 — The JSON and ObjectScript parser speak different languages
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q3](../quiz.md#question-3-single) · [Q7](../quiz.md#question-7-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q3](../quiz.md#question-3-single) · [Q7](../quiz.md#question-7-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-patient.active=true è un’assegnazione ObjectScript: true viene interpretato come nome di variabile. In un literal JSON è invece un booleano.
+Patient.active=true is a ObjectScript assignment: true is interpreted as a variable name. In a JSON literal it is a boolean instead.
 
 ```objectscript
 set patient = {"active":true,"address":null}
@@ -15,36 +15,36 @@ write patient.%IsDefined("phone")
 write patient.%GetTypeOf("address")
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Il primo controllo vale 1, il secondo 0, il tipo di address è null. Una proprietà presente con null non è una proprietà assente. Per impostare esplicitamente il tipo booleano tramite API usa %Set con tipo boolean.
+The first control is worth 1, the second 0, the type of address is null. A property present with null is not an absent property. To explicitly set the Boolean type via API uses %Set with boolean type.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Scrivere true fuori dal literal come se fosse una costante ObjectScript; usare il valore null come prova che la chiave non esiste.
+Write true out of the literal as if it were a constant ObjectScript; use the null value as proof that the key does not exist.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Distingui il linguaggio del codice, il formato serializzato e il tipo JSON della singola proprietà.
+Distinguish code language, serialized format and JSON type of single property.
 
-![Schema dei tre approfondimenti di T1.4; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T1.4; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-address:null e nessuna proprietà phone: %IsDefined restituisce lo stesso risultato per entrambe?
+address:null and no phone property: %IsDefined returns the same result for both?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: address esiste, phone no.
+No. The address property exists, but phone does not.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Creazione JSON dinamico](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create)
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Dynamic JSON creation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

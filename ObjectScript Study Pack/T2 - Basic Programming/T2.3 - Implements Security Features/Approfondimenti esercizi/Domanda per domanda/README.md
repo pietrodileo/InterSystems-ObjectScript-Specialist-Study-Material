@@ -1,23 +1,23 @@
-# T2.3 — Tutte le domande, una per una
+# T2.3 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**15 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**15 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [Privilegio sulla risorsa](Q01.md) |
-| Q02 | [Rifiuto prima degli effetti](Q02.md) |
-| Q03 | [Token di ruolo e sottostringhe](Q03.md) |
-| Q04 | [Eccezione e status di diniego](Q04.md) |
-| Q05 | [SQL costruito con dati non fidati](Q05.md) |
-| Q06 | [Binding nella fase giusta](Q06.md) |
-| Q07 | [Isolamento temporaneo non è un controllo completo](Q07.md) |
-| Q08 | [Permessi effettivi, risultato booleano](Q08.md) |
-| Q09 | [Incapsulamento e autorizzazione](Q09.md) |
-| Q10 | [Permesso minimo per la lettura](Q10.md) |
-| Q11 | [Delega e granularità del GRANT](Q11.md) |
-| Q12 | [Embedded SQL e responsabilità applicativa](Q12.md) |
-| Q13 | [Revoca parziale e privilegi residui](Q13.md) |
-| Q14 | [Host variable e struttura SQL](Q14.md) |
-| Q15 | [Comporre protezioni per problemi diversi](Q15.md) |
+| Q01 | [Privilege on the resource](Q01.md) |
+| Q02 | [Waste before effects](Q02.md) |
+| Q03 | [Role tokens and substrings](Q03.md) |
+| Q04 | [Exception and status of denial](Q04.md) |
+| Q05 | [SQL built with untrusted data](Q05.md) |
+| Q06 | [Binding in the right phase](Q06.md) |
+| Q07 | [Temporary insulation is not a complete control](Q07.md) |
+| Q08 | [Actual permits, boolean result](Q08.md) |
+| Q09 | [Encapsulation and authorisation](Q09.md) |
+| Q10 | [Minimum reading permit](Q10.md) |
+| Q11 | [GRANT delegation and granularity](Q11.md) |
+| Q12 | [Embedded SQL and application responsibility](Q12.md) |
+| Q13 | [Subtotal revocation and residual privileges](Q13.md) |
+| Q14 | [Host variable and structure SQL](Q14.md) |
+| Q15 | [Compose protections for different problems](Q15.md) |

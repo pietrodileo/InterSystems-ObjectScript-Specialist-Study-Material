@@ -1,12 +1,12 @@
-# T4.2 · 01 — Elemento omesso, stringa vuota e indice assente
+# T4.2 · 01 — Omitted element, blank string and absent index
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q3](../quiz.md#question-3-single) · [Q11](../quiz.md#question-11-single) · [Q12](../quiz.md#question-12-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q3](../quiz.md#question-3-single) · [Q11](../quiz.md#question-11-single) · [Q12](../quiz.md#question-12-multiple). This analysis explains the underlying concept and adds a variation.
 
-## Il caso concreto
+## Scenario
 
-x=$LISTBUILD("A",,"C") contiene una posizione omessa. La lettura stretta della seconda posizione solleva NULL VALUE.
+x=$LISTBUILD("A","C") contains an omitted position. The narrow reading of the second position raises NULL VALUE.
 
 ```objectscript
 set x=$LISTBUILD("A",,"C")
@@ -14,37 +14,37 @@ write $LISTGET(x,2,"N/A"), !
 write $LISTGET(x,5,"N/A")
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Entrambe le letture protette restituiscono N/A: una posizione omessa e una oltre la fine condividono il fallback. Un elemento esplicito "" è invece un valore definito vuoto e non va equiparato all’omissione. La lista deve comunque essere valida: il default non sanifica byte arbitrari.
+Both protected readings return N/A: an omitted position and one beyond the end share the fallback. An explicit element "" is instead a defined vacuum value and should not be equated to omission. The list must however be valid: the default does not sanction arbitrary bytes.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Supporre che ogni posizione inferiore a $LISTLENGTH contenga un valore leggibile con $LIST, o che il fallback distingua da solo tutte le cause.
+Suppose that each position below $LISTLENGTH contains a readable value with $LIST, or that the fallback distinguishes itself all causes.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Scegli l’API in base al contratto: lettura obbligatoria oppure valore opzionale con default.
+Choose the API according to the contract: mandatory reading or optional value with default.
 
-![Schema dei tre approfondimenti di T4.2; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T4.2; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-x=$LB("A","","C"). $LISTGET(x,2,"N/A") restituisce N/A?
+x=$LB("A",""C"). $LISTGET(x,2,"N/A") returns N/A?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: restituisce la stringa vuota esplicita.
+No: Returns the explicit blank string.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$LISTGET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistget)
 - [$LISTNEXT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistnext)
 - [$LIST](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flist)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

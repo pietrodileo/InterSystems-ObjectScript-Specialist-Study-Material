@@ -1,50 +1,50 @@
-# T4.4 · 02 — Quoziente e resto rispondono a domande diverse
+# T4.4 · 02 — Daily and rest answer different questions
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-47 elementi sono distribuiti in gruppi da 8. Il quoziente intero e il resto non sono intercambiabili.
+47 elements are distributed in groups of 8. The whole quotient and the rest are not interchangeable.
 
 ```objectscript
 write 47 \ 8, !
 write 47 # 8
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Il quoziente intero è 5 e il resto è 7: cinque gruppi completi da otto e sette elementi residui. Per valori negativi verifica la convenzione dell’operatore: nell’esempio -7#3 vale 2. Una formula per pagina o bucket deve dichiarare anche se parte da zero o da uno.
+The whole quotient is 5 and the rest is 7: five complete groups of eight and seven residual elements. For negative values, the operator’s convention: in example -7#3 is worth 2. A formula per page or bucket must declare even if it starts from zero or from one.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare il resto come numero della pagina o dimenticare il confine fra indice zero-based e numerazione umana.
+Use the rest as page number or forget the border between zero-based index and human numbering.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Collega ogni operatore a una quantità concreta e verifica i casi sul bordo esatto del gruppo.
+Connect each operator to a concrete amount and check the cases on the exact edge of the group.
 
-![Schema dei tre approfondimenti di T4.4; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T4.4; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Con 48 elementi e gruppi da 8, quanti gruppi completi e quanti residui?
+With 48 elements and groups of 8, how many complete groups and how many residues?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
 6 e 0.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [Operatori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators)
 - [$HOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vhorolog)
 - [$ZTIMESTAMP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vztimestamp)
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -1,12 +1,12 @@
-# T4.5 · 03 — Una scelta totale ha un caso di riserva
+# T4.5 · 03 — A total choice has a reserve case
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q4](../quiz.md#question-4-single) · [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q4](../quiz.md#question-4-single) · [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Due SET postcondizionali gestiscono x>5 e x<5. Con x=5 nessuno dei due assegna result.
+Two post-condition SET manage x>5 and x<5. With x=5 none of the two assigns result.
 
 ```objectscript
 set result="equal"
@@ -14,38 +14,38 @@ set:x>5 result="big"
 set:x<5 result="small"
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-L’inizializzazione esplicita rende definito l’esito del confine x=5. Analogamente una $SELECT che non trova condizioni vere genera un errore: un ramo finale 1:default rende totale la scelta quando il dominio richiede un fallback.
+The explicit initialization defines the outcome of the x=5 border. Similarly, a $SELECT that does not find true conditions generates an error: a final 1:default branch makes total choice when the domain requires a fallback.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Esaminare soltanto il caso 10 del quiz e non la soglia, oppure lasciare che un valore precedente di result mascheri il ramo mancante.
+Examine only the case 10 of the quiz and not the threshold, or let a previous result value mask the missing branch.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Per ogni selezione prova un valore sotto, uno sulla soglia e uno sopra.
+For each selection try a value below, one on the threshold and one above.
 
-![Schema dei tre approfondimenti di T4.5; questo file corrisponde al pannello 3](schema-esercizi.png)
+![T4.5 wallpaper diagram; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-x vale esattamente 5. Nel frammento qual è result?
+x is worth exactly 5. In the fragment what is result?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-equal. Senza inizializzazione potrebbe restare un valore precedente o risultare non definita.
+EQ. Without initialization it may remain a previous or undefined value.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [RETURN](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_creturn)
 - [QUIT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cquit)
 - [$SELECT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fselect)
 - [Operatori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

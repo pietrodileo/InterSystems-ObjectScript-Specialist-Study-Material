@@ -1,12 +1,12 @@
-# T1.3 · 02 — Lo stato spiega la sequenza delle risposte
+# T1.3 · 02 — The state explains the sequence of answers
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q10](../quiz.md#question-10-single) · [Q14](../quiz.md#question-14-single) · [Q17](../quiz.md#question-17-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q10](../quiz.md#question-10-single) · [Q14](../quiz.md#question-14-single) · [Q17](../quiz.md#question-17-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Counter.Value parte da 0 e Increment ha amount=1 come valore predefinito. Le chiamate sono Increment(), Increment(5), Increment().
+Counter.Value starts from 0 and Increment has amount=1 as default. Calls are Increment(), Increment(5), Increment().
 
 ```objectscript
 set c = ##class(App.Counter).%New()
@@ -15,37 +15,37 @@ write c.Increment(5), " "
 write c.Increment()
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Traccia la proprietà dopo ogni chiamata: 0+1=1; 1+5=6; 6+1=7. Il default riguarda l’argomento omesso, non il reset dello stato. Un metodo d’istanza opera sul proprio oggetto; un ClassMethod non riceve automaticamente quell’istanza.
+Trace the property after each call: 0+1=1; 1+5=6; 6+1=7. The default concerns the omitted argument, not the reset of the state. An instance method works on its object; a ClassMethod does not automatically receive that instance.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Ricominciare da zero a ogni chiamata o pensare che un metodo di classe abbia accesso implicito alla proprietà dell’oggetto creato altrove.
+Recommend from zero to every call or think that a class method has implicit access to the property of the object created elsewhere.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Per prevedere un output, costruisci una tabella prima/dopo di ogni effetto sullo stato.
+To predict an output, build a table before/after any effect on the state.
 
-![Schema dei tre approfondimenti di T1.3; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T1.3; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un secondo oggetto d parte da 0. Dopo le tre chiamate su c, d.Increment() cosa restituisce?
+A second object from 0. After the three calls on c, d.Increment() what returns?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-1: le due istanze hanno stato separato.
+1: the two instances have been separated.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Definizione e chiamata dei metodi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
-- [Invocazione e argomenti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_invoking)
-- [Passaggio per riferimento](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TOS_PassByRef)
+- [Definition and call of methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
+- [Invocation and arguments](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_invoking)
+- [Transition by reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TOS_PassByRef)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

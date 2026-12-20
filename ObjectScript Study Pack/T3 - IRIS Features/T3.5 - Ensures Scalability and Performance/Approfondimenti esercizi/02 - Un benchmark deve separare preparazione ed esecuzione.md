@@ -1,52 +1,52 @@
-# T3.5 · 02 — Un benchmark deve separare preparazione ed esecuzione
+# T3.5 · 02 — A benchmark must separate preparation and execution
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q6](../quiz.md#question-6-single) · [Q10](../quiz.md#question-10-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q6](../quiz.md#question-6-single) · [Q10](../quiz.md#question-10-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Vuoi confrontare il costo ripetuto di una query. Prepararla dentro ogni iterazione misura anche la preparazione.
+You want to compare the repeated cost of a query. Prepare it in each iteration also measures the preparation.
 
 ```objectscript
 set start = $ZHOROLOG
 for i=1:1:100 {
-  ; eseguire query già preparata e consumare i risultati
+  ; Execute the prepared query and consume the results
 }
 set avg = ($ZHOROLOG - start) / 100
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Definisci cosa misuri: prepare, execute, fetch o l’intero percorso utente. Esegui lo stesso lavoro e consuma i risultati in entrambe le alternative. La media di 100 prove non descrive il caso peggiore. Cache fredda e calda sono condizioni diverse da riportare.
+Define what mistresses: prepare, execute, fetch or the entire user path. Run the same job and consume the results in both alternatives. The average of 100 tests does not describe the worst case. Cold and warm cases are different conditions to report.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Confrontare una query che legge tutti i risultati con una che restituisce soltanto il primo, oppure confondere una compilazione sporadica con il costo costante.
+Compare a query that reads all results with one that returns only the first, or confuse a sporadic compilation with the constant cost.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Il confronto è valido solo se include lo stesso confine operativo e lo stesso carico.
+The comparison is valid only if it includes the same operating boundary and the same load.
 
-![Schema dei tre approfondimenti di T3.5; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T3.5; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-A impiega 10 ms per execute ma altri 90 per fetch; B 30 e 20. Chi completa prima i dati?
+It takes 10 ms for execute but another 90 for fetch; B 30 and 20. Who completes the data first?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-B: 50 ms contro 100 ms. Il solo execute avrebbe suggerito il contrario.
+B: 50 ms versus 100 ms. The only execute would have suggested the opposite.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable)
 - [Piani e query SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_queries)
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

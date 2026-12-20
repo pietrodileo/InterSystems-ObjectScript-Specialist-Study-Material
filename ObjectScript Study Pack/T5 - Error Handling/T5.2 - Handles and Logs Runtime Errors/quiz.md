@@ -2,7 +2,7 @@
 
 # T5.2: Runtime Error Handling — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Your application logs the following runtime error at random:
@@ -39,7 +39,7 @@ $STACK(-1) returns the current call stack depth, and $STACK(level, "PLACE") retu
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 A developer writes the following error handler:
@@ -76,7 +76,7 @@ The AsStatus() method of %Exception.AbstractException converts the exception obj
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer writes:
@@ -107,7 +107,7 @@ When %OpenId cannot find the requested ID, it returns an empty string (""). The 
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 Consider this code that uses $$$ThrowOnError:
@@ -146,7 +146,7 @@ $$$ThrowOnError(sc) checks whether sc is an error %Status. If it is, it throws a
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 A method needs to display the full call stack when an error occurs:
@@ -177,7 +177,7 @@ $STACK(-1) returns the current depth of the call stack as an integer. By looping
 
 ## Question 6 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 Which of the following are valid ways to throw an exception in ObjectScript? (Select two)
 
@@ -201,7 +201,7 @@ Exceptions are thrown with the throw command and an exception object, or with th
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 What is the difference between %Exception.StatusException and %Exception.General?
 
@@ -221,7 +221,7 @@ What is the difference between %Exception.StatusException and %Exception.General
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer has this code:
@@ -250,7 +250,7 @@ $SYSTEM.Status.GetErrorText() converts an encoded %Status value into a human-rea
 
 ## Question 9 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 Which of the following macros are used to check whether a %Status value indicates success or failure? (Select two)
 
@@ -274,7 +274,7 @@ $$$ISOK(sc) returns 1 if the status indicates success, and $$$ISERR(sc) returns 
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A developer needs to catch only specific errors and re-throw others:
@@ -307,7 +307,7 @@ The 'throw' command re-throws an exception object, allowing it to propagate to a
 
 ## Question 11 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 A developer wants to create and throw a %Status-based exception. Which code is correct? (Select all that apply)
 
@@ -340,7 +340,7 @@ Both working forms go through a %Exception object: $$$ThrowStatus(sc) is the idi
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 What information does the Location property of a %Exception.AbstractException contain?
@@ -364,7 +364,7 @@ The Location property contains the execution location in the format label\+offse
 
 ## Question 13 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 Which of the following are properties of a %Exception.AbstractException object? (Select three)
 
@@ -390,7 +390,7 @@ Which of the following are properties of a %Exception.AbstractException object? 
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer writes a method that wraps multiple %Status-returning calls:
@@ -423,7 +423,7 @@ $$$ADDSC (Add Status Code) appends a new %Status to an existing one, combining m
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 Consider this error-handling pattern:
@@ -459,7 +459,7 @@ $SYSTEM.Status.DecomposeStatus(sc, .errors) breaks a compound %Status (which may
 
 ## Question 16 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 ```text
 A developer writes:
@@ -496,7 +496,7 @@ The 'If $$$ISERR(sc) Return sc' pattern returns the error status directly from t
 
 ## Question 17 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 Which of the following statements about $STACK are correct? (Select two)
 
@@ -520,7 +520,7 @@ $STACK(-1) returns the current call stack depth, and $STACK(level, "MCODE") retu
 
 ## Question 18 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
 
 ```text
 A developer writes a generic error logger:

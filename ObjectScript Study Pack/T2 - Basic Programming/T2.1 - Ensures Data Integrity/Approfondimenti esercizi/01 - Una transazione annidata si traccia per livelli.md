@@ -1,12 +1,12 @@
-# T2.1 · 01 — Una transazione annidata si traccia per livelli
+# T2.1 · 01 — A nested transaction is traced to levels
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q14](../quiz.md#question-14-single) · [Q15](../quiz.md#question-15-single) · [Q18](../quiz.md#question-18-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q14](../quiz.md#question-14-single) · [Q15](../quiz.md#question-15-single) · [Q18](../quiz.md#question-18-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Order.status viene scritto al livello 1; total e items al livello 2; TROLLBACK 1 annulla solo il livello interno; notes viene poi scritto al livello 1.
+Order.status is written at level 1; total and items at level 2; TROLLBACK 1 cancels only the internal level; notes are then written at level 1.
 
 ```objectscript
 TSTART
@@ -18,37 +18,37 @@ SET ^Order(101,"notes") = "Reviewed"
 TCOMMIT
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Assumendo un contesto iniziale senza transazioni, i livelli sono 0→1→2→1→0. Restano status e notes; total torna al valore precedente. Un TCOMMIT interno riduce l’annidamento: non rende autonome e irrevocabili le scritture rispetto a un rollback esterno.
+Assuming an initial context without transactions, the levels are 0→1→2→1→0. They remain status and notes; total returns to the previous value. An internal TCOMMIT reduces the annihilation: it does not make the writings autonomous and irrevocable compared to an external rollback.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Leggere il numero 1 di TROLLBACK come “annulla tutto”, oppure considerare un commit interno una transazione separata già definitiva.
+Read the number 1 of TROLLBACK as “nothing” or consider an internal commit a separate transaction already definitive.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Annota il livello e l’insieme delle scritture dopo ogni comando; così distingui rollback parziale e totale.
+Note the level and set of scripts after each command; thus distinguish partial and total rollback.
 
-![Schema dei tre approfondimenti di T2.1; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T2.1; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Se al posto di TROLLBACK 1 usi TROLLBACK senza argomento, qual è il livello finale subito dopo il comando?
+If instead of TROLLBACK 1 use TROLLBACK without argument, what is the final level immediately after the command?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-0: l’intera transazione aperta viene annullata, non soltanto il livello interno.
+0: the entire open transaction is canceled, not only the internal level.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback)
 - [LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock)
-- [Transazioni](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
+- [Transactions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

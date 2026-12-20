@@ -2,7 +2,7 @@
 
 # T2.3: Implements Security Features
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscript/knowledge/T2.3.html). Reference links require internet access.
 
@@ -370,21 +370,55 @@ Use %CHECKPRIV in embedded SQL to verify a user's privileges before attempting a
 
 #### Handling Privilege Failures (SQLCODE -99)
 
-When a Dynamic SQL operation fails due to missing privileges, SQLCODE is set to -99 (this does NOT apply to Embedded SQL, which bypasses privilege checks):
+Embedded SQL requires an explicit privilege check. `%CHECKPRIV` returns `SQLCODE=0` when the current user holds the privilege and `SQLCODE=100` when the privilege is missing. Proceed only on zero.
 
 ```objectscript
+ SET username = $USERNAME
+ &sql(%CHECKPRIV INSERT ON MyApp.AuditLog)
+ IF SQLCODE = 100 {
+     WRITE "Insufficient SQL privileges", !
+     QUIT
+ }
+ IF SQLCODE '= 0 {
+     WRITE "Privilege check failed: ", SQLCODE, " - ", %msg, !
+     QUIT
+ }
+
  &sql(INSERT INTO MyApp.AuditLog (Action, Username, Timestamp)
       VALUES ('LOGIN', :username, CURRENT_TIMESTAMP))
- IF SQLCODE = -99 {
-     // Privilege error -- handle gracefully
-     WRITE "Insufficient SQL privileges for audit logging", !
-     // Log through alternative mechanism
-     DO ##class(MyApp.Logger).Log("WARN", "SQL privilege denied for " _ $USERNAME)
- }
- ELSEIF SQLCODE < 0 {
+ IF SQLCODE < 0 {
      WRITE "SQL error: ", SQLCODE, " - ", %msg, !
  }
 ```
+
+With Dynamic SQL, privilege enforcement is enabled by default. Check the `%Status` from `%Prepare()` before calling `%Execute()`, then check the execution result for SQL errors, including privilege violation `-99`.
+
+```objectscript
+ SET stmt = ##class(%SQL.Statement).%New()
+ SET sc = stmt.%Prepare("INSERT INTO MyApp.AuditLog (Action, Username, Timestamp) VALUES ('LOGIN', ?, CURRENT_TIMESTAMP)")
+ IF $SYSTEM.Status.IsError(sc) {
+     DO $SYSTEM.Status.DisplayError(sc)
+     QUIT
+ }
+
+ SET result = stmt.%Execute($USERNAME)
+ IF result.%SQLCODE = -99 {
+     WRITE "Insufficient SQL privileges", !
+ }
+ ELSEIF result.%SQLCODE < 0 {
+     WRITE "SQL error: ", result.%SQLCODE, " - ", result.%Message, !
+ }
+```
+
+| Mechanism | What it checks | When access is denied |
+| --- | --- | --- |
+| Dynamic SQL (default settings) | SQL privileges automatically | SQL privilege violation `-99` |
+| Ordinary Embedded SQL | Application is responsible for checking SQL privileges | Application handles the explicit check |
+| `%CHECKPRIV` | SQL privilege held by the current user | `SQLCODE=100` |
+| `$SYSTEM.Security.Check()` | Resource permission | Returns `0` |
+| `Requires` | Resource permission | Raises `<PROTECT>` |
+
+See [Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql), [Dynamic SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql), and [%CHECKPRIV](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv).
 
 #### GRANT and REVOKE in Embedded SQL
 
@@ -483,8 +517,8 @@ Query the SQL security metadata to see what privileges exist:
 2. **$SYSTEM.Security.Check()**: The primary programmatic method for checking resource-level permissions; accepts resource name and permission type (READ/WRITE/USE)
 3. **$ROLES**: Contains comma-delimited list of current user's roles; use $LISTFIND for precise checking rather than the contains operator ([)
 4. **Parameterized queries**: Always use ? with %SQL.Statement or :variable with embedded SQL; never concatenate user input into SQL strings
-5. **%CHECKPRIV**: Embedded SQL command to verify SQL privileges before executing operations
-6. **SQLCODE -99**: The specific error code for privilege violations in SQL operations
+5. **%CHECKPRIV**: Explicit SQL privilege check for the current user. In Embedded SQL, proceed only when it sets SQLCODE to 0. A missing privilege sets SQLCODE to 100.
+6. **SQLCODE -99**: The privilege-violation error used by Dynamic SQL when privilege enforcement is enabled.
 
 ### Common Exam Scenarios:
 
@@ -494,7 +528,7 @@ Query the SQL security metadata to see what privileges exist:
 - Fixing insecure code patterns (global indirection with user input, exposed global names)
 - Implementing GRANT/REVOKE statements for role-based SQL access
 - Determining the correct location for authorization checks (method level with Requires vs programmatic)
-- Recognizing SQLCODE -99 and implementing appropriate error handling
+- Handling Dynamic SQL privilege violations and explicit Embedded SQL privilege checks
 
 ### Hands-On Practice Recommendations:
 
@@ -503,7 +537,7 @@ Query the SQL security metadata to see what privileges exist:
 - Use $ROLES and $SYSTEM.Security.Check() in Terminal with different user accounts
 - Set up SQL privileges with GRANT and test access with %CHECKPRIV
 - Create process-private globals and verify they are invisible from other processes using a second Terminal session
-- Attempt SQL operations without proper privileges to observe SQLCODE -99 behavior
+- Attempt an operation through Dynamic SQL without the required privilege to observe the privilege violation. Run %CHECKPRIV on the same operation to observe SQLCODE 100.
 - Practice column-level GRANT to restrict access to sensitive fields (SSN, diagnosis codes)
 
 ## Glossary & Cheat Sheet
@@ -534,7 +568,8 @@ Query the SQL security metadata to see what privileges exist:
   - **GRANT and REVOKE** — Assign and remove SQL privileges.
   - `WITH GRANT OPTION` — Permits the grantee to delegate a privilege.
   - **:hostVariable** — Binds an ObjectScript variable in Embedded SQL.
-  - **Application privilege check** — Guards embedded operations where the application must enforce authorization.
+  - `%CHECKPRIV` — Explicitly checks a SQL privilege before Embedded SQL. `SQLCODE=0` means the current user has the privilege and `SQLCODE=100` means it is missing.
+  - **Dynamic SQL privilege enforcement** — Enabled by default. A privilege violation uses SQLCODE `-99`.
 - **ObjectScript commands**
   - `CATCH` — Receives the exception raised in the corresponding TRY block.
   - `DO` — Invokes a routine, label or method.

@@ -1,12 +1,12 @@
-# T3.2 · 02 — Le macro appartengono alla compilazione
+# T3.2 · 02 — Macros belong to compilation
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q3](../quiz.md#question-3-single) · [Q6](../quiz.md#question-6-single) · [Q12](../quiz.md#question-12-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q3](../quiz.md#question-3-single) · [Q6](../quiz.md#question-6-single) · [Q12](../quiz.md#question-12-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-TaxRate viene definita nell’include e sostituita nel codice prima dell’esecuzione.
+TaxRate is defined in the include and replaced in the code before execution.
 
 ```objectscript
 Include MyApp.Constants
@@ -20,37 +20,37 @@ ClassMethod GetTax(amount As %Numeric) As %Numeric
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Con #Define TaxRate 0.07 nel file include, la formula compilata usa 0.07. La chiamata con 100 restituisce 7. Se cambia il testo dell’include, il codice già compilato non diventa automaticamente una lettura dinamica di quel file: va gestita la ricompilazione dei dipendenti.
+With #Define TaxRate 0.07 in the file includes, the compiled formula uses 0.07. The call with 100 returns 7. If the include text changes, the code already compiled does not automatically become a dynamic reading of that file.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Cercare una variabile runtime TaxRate oppure mettere un include nel punto sbagliato e credere di aver reso disponibile la macro a tutta la classe.
+Look for a TaxRate runtime variable or put an included in the wrong point and believe that you have made the macro available to the whole class.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Distingui tempo di compilazione e tempo di esecuzione; gli errori di macro si diagnosticano nel primo.
+Distinguish compile time and execution time; macro errors diagnose in the first.
 
-![Schema dei tre approfondimenti di T3.2; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T3.2; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Modifichi la macro a 0.08 ma non ricompili la classe. Puoi assumere che il prossimo GetTax usi il nuovo valore?
+Modify the macro to 0.08 but do not recompile the class. Can you assume that the next GetTax uses the new value?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: la sostituzione è avvenuta nella compilazione precedente.
+No: the replacement took place in the previous compilation.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [Operatori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators)
 - [Macro](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros)
-- [Variabili di contesto SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_variables)
+- [SQL context variables](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_variables)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

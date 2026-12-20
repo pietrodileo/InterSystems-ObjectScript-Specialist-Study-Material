@@ -1,26 +1,26 @@
-# T1.2 — Tutte le domande, una per una
+# T1.2 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**18 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**18 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [MAXLEN è un contratto da controllare](Q01.md) |
-| Q02 | [Testo grande e luogo di conservazione](Q02.md) |
-| Q03 | [Validazione di vincoli indipendenti](Q03.md) |
-| Q04 | [Valore derivato e dipendenze](Q04.md) |
+| Q01 | [MAXLEN is a contract to control](Q01.md) |
+| Q02 | [Great text and place of conservation](Q02.md) |
+| Q03 | [Validation of independent constraints](Q03.md) |
+| Q04 | [derived value and dependencies](Q04.md) |
 | Q05 | [Calculated non significa formula inventata](Q05.md) |
 | Q06 | [Bitslice e aggregati](Q06.md) |
 | Q07 | [Aprire tramite indice univoco](Q07.md) |
-| Q08 | [Intersezione di insiemi](Q08.md) |
-| Q09 | [Vincolo referenziale e ordine delle operazioni](Q09.md) |
-| Q10 | [Parametro e configurazione applicativa](Q10.md) |
-| Q11 | [Ordine delle chiavi composte](Q11.md) |
-| Q12 | [Calcolo mantenuto da più interfacce](Q12.md) |
-| Q13 | [Default non significa obbligatorietà](Q13.md) |
-| Q14 | [Stream e ritorni a capo](Q14.md) |
+| Q08 | [Intersection of sets](Q08.md) |
+| Q09 | [Referential wine and order of operations](Q09.md) |
+| Q10 | [Parameter and application configuration](Q10.md) |
+| Q11 | [Order of composite keys](Q11.md) |
+| Q12 | [Calculation maintained by multiple interfaces](Q12.md) |
+| Q13 | [Default does not mean mandatory](Q13.md) |
+| Q14 | [Streams and Line Breaks](Q14.md) |
 | Q15 | [Tre dimensioni dell’indice](Q15.md) |
-| Q16 | [Assegnazione e validazione](Q16.md) |
-| Q17 | [Timestamp iniziale e unicità](Q17.md) |
-| Q18 | [Nessun MAXLEN non significa infinito](Q18.md) |
+| Q16 | [Assignment and validation](Q16.md) |
+| Q17 | [Initial Timestamp and Uniqueness](Q17.md) |
+| Q18 | [No MAXLEN does not mean infinite](Q18.md) |

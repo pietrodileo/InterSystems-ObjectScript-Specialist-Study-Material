@@ -1,12 +1,12 @@
-# T4.1 · 01 — Si ordinano le chiavi, poi si leggono i valori
+# T4.1 · 01 — You order the keys, then you read the values
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q3](../quiz.md#question-3-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-single) · [Q10](../quiz.md#question-10-single) · [Q13](../quiz.md#question-13-single) · [Q18](../quiz.md#question-18-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q3](../quiz.md#question-3-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-single) · [Q10](../quiz.md#question-10-single) · [Q13](../quiz.md#question-13-single) · [Q18](../quiz.md#question-18-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-arr(1)=A, arr(3)=B, arr(10)=C, arr(2)=D. L’inserimento non stabilisce l’ordine di attraversamento.
+arr(1)=A, arr(3)=B, arr(10)=C, arr(2)=D. The insert does not set the crossing order.
 
 ```objectscript
 set key=""
@@ -17,37 +17,37 @@ for {
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Le chiavi numeriche canoniche vengono percorse 1,2,3,10. Leggendo i valori associati ottieni ADBC. Nello scenario con 1.10 numerico, quel subscript equivale a 1.1, non a una versione “uno punto dieci”.
+The canonical numerical keys are crossed 1,2,3,10. Reading the associated values you get ADBC. In the scenario with 1.10 numerical, that subscript is equivalent to 1.1, not to a version “one point ten”.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Stampare AB​CD perché si ricorda l’ordine del codice oppure confrontare numeri come testi arbitrari.
+Print AB CD because you remember the code order or compare numbers as arbitrary texts.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Costruisci una tabella chiave→valore e ordinala secondo le regole del contenitore prima di calcolare l’output.
+Build a key table→value and order it according to the rules of the container before calculating the output.
 
-![Schema dei tre approfondimenti di T4.1; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T4.1; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Quali chiavi precedono 10: 2 e 3, oppure soltanto 1?
+Which keys precede 10: 2 and 3, or only 1?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Anche 2 e 3: nell’ordinamento numerico 1<2<3<10.
+Also 2 and 3: in the numerical order 1<2<3<10.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$ORDER](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_forder)
 - [$DATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
 - [$GET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

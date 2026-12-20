@@ -2,7 +2,7 @@
 
 # T2.1: Ensures Data Integrity — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 A developer writes the following method to transfer funds between accounts:
@@ -42,7 +42,7 @@ TSTART/TCOMMIT ensures that both global modifications are treated as a single at
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 Consider the following code:
@@ -75,7 +75,7 @@ TROLLBACK 1 rolls back only the innermost transaction level (the second TSTART),
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer is debugging a method and adds logging:
@@ -110,7 +110,7 @@ After the first TSTART, $TLEVEL \= 1\. After the second TSTART, $TLEVEL \= 2\. T
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 If process A executes this line of code:
@@ -136,7 +136,7 @@ Locks in InterSystems IRIS are advisory (cooperative). LOCK \+^x only blocks oth
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 Process A executes:
@@ -168,7 +168,7 @@ Locks in IRIS are advisory. Process B never attempted to LOCK ^Patient(42), so t
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A method attempts to acquire a lock with a timeout:
@@ -199,7 +199,7 @@ When a LOCK command includes a timeout (the :5 suffix), the process waits up to 
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 Consider the following two code blocks:
@@ -233,7 +233,7 @@ The #"S" flag acquires a shared lock. Multiple processes can hold shared locks o
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer runs the following SQL update within a transaction:
@@ -263,7 +263,7 @@ Lock escalation is a mechanism of the InterSystems SQL engine, not of ObjectScri
 
 ## Question 9 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 Which of the following are consequences of SQL lock escalation in InterSystems IRIS?
 
@@ -289,7 +289,7 @@ SQL lock escalation replaces many individual row locks with a single table-level
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A web application lets users edit patient records. Two users open the same patient record at the same time. The developer implements the following strategy:
@@ -323,7 +323,7 @@ This is optimistic concurrency. The record is read without locks, and before sav
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 A developer implements pessimistic concurrency for an order processing system:
@@ -363,7 +363,7 @@ This is a well-structured pessimistic concurrency pattern. The lock is acquired 
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 Consider the following code:
@@ -393,7 +393,7 @@ LOCK ^Patient(42) (without \+) is a simple lock: it releases ALL previously held
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 Consider the following code:
@@ -421,7 +421,7 @@ LOCK \+^Order(1) acquires an incremental lock. LOCK \+^Order(2) adds another inc
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 What does TROLLBACK (with no argument) do when $TLEVEL is 3?
 
@@ -441,7 +441,7 @@ TROLLBACK with no argument performs a full rollback of ALL transaction levels, r
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 A developer writes the following Embedded SQL code inside a transaction:
@@ -474,7 +474,7 @@ In InterSystems IRIS, Embedded SQL and ObjectScript share the same transaction c
 
 ## Question 16 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 ```text
 A developer writes the following lock acquisition with a timeout:
@@ -506,7 +506,7 @@ LOCK \+^Resource(resId):0 is a non-blocking lock attempt. It tries to acquire th
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 What happens if a process terminates abnormally (e.g., a JOB crashes) while holding locks and an open transaction at $TLEVEL \= 2?
 
@@ -526,7 +526,7 @@ When a process terminates (normally or abnormally), InterSystems IRIS automatica
 
 ## Question 18 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
 
 ```text
 Consider the following method that uses Dynamic SQL within a transaction:

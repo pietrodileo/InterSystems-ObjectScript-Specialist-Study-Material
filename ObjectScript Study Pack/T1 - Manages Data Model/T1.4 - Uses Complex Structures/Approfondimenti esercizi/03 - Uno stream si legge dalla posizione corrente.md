@@ -1,12 +1,12 @@
-# T1.4 · 03 — Uno stream si legge dalla posizione corrente
+# T1.4 · 03 — A stream reads from the current position
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-single) · [Q13](../quiz.md#question-13-single) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q8](../quiz.md#question-8-single) · [Q9](../quiz.md#question-9-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-single) · [Q13](../quiz.md#question-13-single) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Più Write producono una sequenza di caratteri. Per leggere dall’inizio, il punto chiave è rendere esplicito il riavvolgimento.
+More Writes produce a sequence of characters. To read from the beginning, the key point is to make rewinding explicit.
 
 ```objectscript
 set s = ##class(%Stream.GlobalCharacter).%New()
@@ -17,36 +17,36 @@ write s.Read(3)
 write s.Read(3)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Dopo Rewind, la prima lettura restituisce ABC e la seconda DEF. Size descrive la dimensione complessiva, non i caratteri rimasti. AtEnd riguarda la posizione. Una riga include inoltre una convenzione di terminazione diversa da una lettura a numero di caratteri.
+After Rewind, the first reading returns ABC and the second DEF. Size describes the overall size, not the remaining characters. AtEnd affects the location. A row also includes a termination convention other than a number of characters reading.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Confondere dimensione con cursore, oppure aspettarsi che ogni Read riparta dall’inizio.
+Confuse size with slider, or expect each Read to start again.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Disegna il cursore come parte dello stato del contenitore, esattamente come per un iteratore.
+Draw the cursor as part of the condition of the container, exactly as for an iterator.
 
-![Schema dei tre approfondimenti di T1.4; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T1.4; this file corresponds to panel 3](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Dopo aver letto ABC, Rewind e poi Read(2): che cosa ottieni?
+After reading ABC, Rewind and then Read(2): what do you get?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-AB: Rewind riporta la lettura all’inizio.
+AB: Rewind brings the reading back to the beginning.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Creazione JSON dinamico](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create)
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Dynamic JSON creation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

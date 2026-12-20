@@ -1,26 +1,26 @@
-# T4.3 — Tutte le domande, una per una
+# T4.3 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**18 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**18 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [Indice del pezzo e numero del campo HL7](Q01.md) |
-| Q02 | [Aggiornamento di un campo delimitato](Q02.md) |
-| Q03 | [Intervallo di campi, delimitatori conservati](Q03.md) |
-| Q04 | [Larghezza fissa e spazi significativi](Q04.md) |
-| Q05 | [Sostituzione di un intervallo di caratteri](Q05.md) |
-| Q06 | [REPLACE e reinserimento dei risultati](Q06.md) |
-| Q07 | [Rimozione selettiva di caratteri](Q07.md) |
-| Q08 | [Mappa di caratteri incompleta](Q08.md) |
-| Q09 | [Trim ai soli bordi](Q09.md) |
-| Q10 | [Rimuovere tutto il whitespace](Q10.md) |
-| Q11 | [Normalizzazione del caso](Q11.md) |
-| Q12 | [Due livelli di quoting](Q12.md) |
-| Q13 | [Addizione tollerante](Q13.md) |
-| Q14 | [Regex come verifica sintattica](Q14.md) |
-| Q15 | [Numero di campi e numero di caratteri](Q15.md) |
-| Q16 | [Encoding adatto al contesto di output](Q16.md) |
-| Q17 | [Campo vuoto e CSV completo](Q17.md) |
-| Q18 | [Sottostringa contro singoli caratteri](Q18.md) |
+| Q01 | [HL7 Workpiece and Field Number Index](Q01.md) |
+| Q02 | [Update of a delimited field](Q02.md) |
+| Q03 | [Field range, preserved delimiters](Q03.md) |
+| Q04 | [Fixed width and significant spaces](Q04.md) |
+| Q05 | [Replacement of a font range](Q05.md) |
+| Q06 | [REPLACE and re-insertion of results](Q06.md) |
+| Q07 | [Selective removal of characters](Q07.md) |
+| Q08 | [Incomplete character map](Q08.md) |
+| Q09 | [Trim at the edges only](Q09.md) |
+| Q10 | [Remove all whitespace](Q10.md) |
+| Q11 | [Normalization of the case](Q11.md) |
+| Q12 | [Two quoting levels](Q12.md) |
+| Q13 | [Tolerance Addition](Q13.md) |
+| Q14 | [Regex as Syntactic Verification](Q14.md) |
+| Q15 | [Number of fields and number of characters](Q15.md) |
+| Q16 | [Encoding suitable for the output context](Q16.md) |
+| Q17 | [Vacuum field and CSV complete](Q17.md) |
+| Q18 | [Subsequent to individual characters](Q18.md) |

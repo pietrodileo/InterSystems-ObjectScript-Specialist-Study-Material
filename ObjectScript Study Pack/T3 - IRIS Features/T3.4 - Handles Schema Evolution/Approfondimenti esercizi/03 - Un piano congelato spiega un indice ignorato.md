@@ -1,44 +1,44 @@
-# T3.4 · 03 — Un piano congelato spiega un indice ignorato
+# T3.4 · 03 — A frozen plan explains an ignored index
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q9](../quiz.md#question-9-single) · [Q13](../quiz.md#question-13-single) · [Q16](../quiz.md#question-16-single) · [Q17](../quiz.md#question-17-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q9](../quiz.md#question-9-single) · [Q13](../quiz.md#question-13-single) · [Q16](../quiz.md#question-16-single) · [Q17](../quiz.md#question-17-single). This analysis explains the underlying concept and adds a variation.
 
-## Il caso concreto
+## Scenario
 
-Indice costruito e statistiche aggiornate non cambiano il piano della query critica: è congelato.
+Built index and updated statistics do not change the critical query plan: it is frozen.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Separa disponibilità dell’indice, qualità delle statistiche e libertà di riottimizzare. Un piano congelato conserva una scelta precedente. Confronta la nuova alternativa su carico rappresentativo e decidi se scongelare; non promettere che l’indice nuovo sia comunque più veloce.
+Separate index availability, quality of statistics and freedom to re-optimize. A frozen plan keeps a previous choice. Compare the new alternative on representative load and decide whether to defrost; do not promise that the new index is still faster.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Ripetere TUNE TABLE o un purge come ricetta universale senza controllare lo stato del piano.
+Repeat TUNE TABLE or a purge as a universal recipe without checking the floor status.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Una modifica della struttura rende possibili nuove scelte; non obbliga ogni query a usarle.
+A modification of the structure makes possible new choices; does not oblige any queries to use them.
 
-![Schema dei tre approfondimenti di T3.4; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T3.4; this file corresponds to panel 3](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Il piano nuovo usa un indice ma legge più blocchi del vecchio. Quale scegli?
+The new plan uses an index but reads more blocks than the old. Which one do you choose?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Quello che soddisfa meglio gli obiettivi misurati sul carico rappresentativo, non quello con il nome più nuovo.
+What better meets the targets measured on the representative load, not the one with the newest name.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Storage delle classi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
+- [Class Storage](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
 - [CREATE INDEX](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_createindex)
 - [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

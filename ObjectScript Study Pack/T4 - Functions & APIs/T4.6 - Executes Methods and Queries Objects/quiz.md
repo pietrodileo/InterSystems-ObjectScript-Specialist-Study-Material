@@ -2,7 +2,7 @@
 
 # T4.6: Uses Object and Class APIs — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following class definitions:
@@ -72,7 +72,7 @@ Option (b) uses %IsA, which returns 1 if the object is an instance of the specif
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 You need to inspect the class of an object at runtime. Consider:
@@ -99,7 +99,7 @@ What is the output?
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A plugin system needs to call class methods dynamically based on configuration. Consider:
@@ -127,7 +127,7 @@ $CLASSMETHOD dynamically invokes a class method. First argument is the class nam
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 You need to dynamically invoke an instance method. Consider:
@@ -156,7 +156,7 @@ $METHOD dynamically invokes an instance method by name. $METHOD(obj, "Add", 10, 
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 You are writing a factory method that creates objects dynamically. Consider:
@@ -184,7 +184,7 @@ $CLASSMETHOD(className, "%New") dynamically calls %New on the User.Person class,
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 You are validating input and need to check if a variable holds an object reference. Consider:
@@ -212,7 +212,7 @@ $ISOBJECT returns 1 if the variable contains a valid object reference (OREF) and
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 You are building a generic data exporter that reads property values dynamically. Consider:
@@ -241,7 +241,7 @@ $PROPERTY(obj, propName) dynamically accesses a property by name. Since propName
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 You need to introspect a class definition at runtime. Which code correctly opens the class definition for User.Person?
 
@@ -261,7 +261,7 @@ You need to introspect a class definition at runtime. Which code correctly opens
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 You are building a documentation generator that lists all properties of a class. Consider:
@@ -292,7 +292,7 @@ The code opens the class definition, accesses the Properties collection, and ite
 
 ## Question 10 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 Which of the following are valid ways to check the type or class of an object in ObjectScript? (Select all that apply)
 
@@ -324,7 +324,7 @@ Which of the following are valid ways to check the type or class of an object in
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 A class hierarchy has three levels. Consider:
@@ -357,7 +357,7 @@ What is the output?
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 You need to dynamically set a property on an object. Consider:
@@ -386,7 +386,7 @@ SET $PROPERTY(obj, propName) \= value dynamically sets a property by name, simil
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 Which %Dictionary class would you use to inspect the compiled methods of a class, including inherited methods?
 
@@ -406,7 +406,7 @@ Which %Dictionary class would you use to inspect the compiled methods of a class
 
 ## Question 14 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 Which properties are available on a %Dictionary.PropertyDefinition object for introspection? (Select all that apply)
 
@@ -434,7 +434,7 @@ Which properties are available on a %Dictionary.PropertyDefinition object for in
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 A routing engine dispatches requests to handler classes. Consider:

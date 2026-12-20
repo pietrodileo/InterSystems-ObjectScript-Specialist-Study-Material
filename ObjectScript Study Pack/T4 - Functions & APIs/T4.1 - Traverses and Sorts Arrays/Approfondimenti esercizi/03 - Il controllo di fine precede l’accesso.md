@@ -1,44 +1,44 @@
-# T4.1 · 03 — Il controllo di fine precede l’accesso
+# T4.1 · 03 — End control precedes access
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q2](../quiz.md#question-2-single) · [Q7](../quiz.md#question-7-single) · [Q11](../quiz.md#question-11-single) · [Q15](../quiz.md#question-15-single) · [Q16](../quiz.md#question-16-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q2](../quiz.md#question-2-single) · [Q7](../quiz.md#question-7-single) · [Q11](../quiz.md#question-11-single) · [Q15](../quiz.md#question-15-single) · [Q16](../quiz.md#question-16-multiple). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Un attraversamento multidimensionale richiede un cursore per ogni livello. Quando $ORDER restituisce "", il ciclo è terminato.
+A multidimensional crossing requires a slider for each level. When $ORDER returns ", the cycle is finished.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Aggiorna la chiave, verifica il terminatore e soltanto allora leggi il valore. Nel ciclo annidato reimposta il cursore interno per ogni chiave esterna. Un typo ordKey invece di key introduce una variabile diversa, non un nuovo nome equivalente.
+Update the key, check the terminator and only then read the value. In the nested cycle reset the internal cursor for each external key. A ordKey typo instead of key introduces a different variable, not a new equivalent name.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare una chiave non inizializzata o leggere arr(key) prima di verificare key="".
+Use an uninitialized key or read arr(key) before checking key="".
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-La sentinella descrive lo stato del cursore; non è una normale riga da elaborare.
+The sentinel describes the status of the cursor; it is not a normal line to process.
 
-![Schema dei tre approfondimenti di T4.1; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T4.1; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Al primo passo $ORDER restituisce "". Quante letture di arr(key) deve fare il ciclo corretto?
+At the first step $ORDER returns "". How many readings of arr(key) must do the correct cycle?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
 Zero.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$ORDER](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_forder)
 - [$DATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
 - [$GET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

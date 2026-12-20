@@ -1,44 +1,44 @@
-# T3.3 · 03 — UNKNOWN non passa un filtro WHERE
+# T3.3 · 03 — UNKNOWN does not pass a WHERE filter
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q5](../quiz.md#question-5-single) · [Q8](../quiz.md#question-8-single) · [Q11](../quiz.md#question-11-single) · [Q13](../quiz.md#question-13-single) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q5](../quiz.md#question-5-single) · [Q8](../quiz.md#question-8-single) · [Q11](../quiz.md#question-11-single) · [Q13](../quiz.md#question-13-single) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Su 100 persone, 30 hanno Boston, 20 City NULL e 50 una città diversa. City<>Boston seleziona solo 50 righe.
+On 100 people, 30 have Boston, 20 City NULL and 50 a different city. City<>Boston selects only 50 rows.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Una comparazione con NULL produce UNKNOWN, non TRUE. WHERE conserva solo TRUE. Per includere chi non ha la città, scrivi la condizione esplicita City<>'Boston' OR City IS NULL. Per un calcolo Total-Discount, COALESCE(Discount,0) sceglie un default solo se semanticamente corretto.
+The comparison with NULL yields UNKNOWN instead of TRUE. WHERE keeps only TRUE. To include rows with no city, write City<>'Boston' OR City IS NULL. When calculating Total-Discount, use COALESCE(Discount,0) only if zero is the appropriate default.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Interpretare “non Boston” come complemento automatico di Boston includendo NULL, oppure aspettarsi che NOT trasformi UNKNOWN in TRUE.
+Play “non Boston” as a Boston auto complement including NULL, or expect NOT to turn UNKNOWN into TRUE.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Un dato sconosciuto richiede una regola esplicita: escluderlo, includerlo o sostituirlo con un valore giustificato.
+An unknown data requires an explicit rule: exclude it, include it or replace it with a justified value.
 
-![Schema dei tre approfondimenti di T3.3; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T3.3; this file corresponds to panel 3](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Con 30 Boston,20 NULL,50 altre città, quante righe produce City<>Boston OR City IS NULL?
+With 30 Boston,20 NULL,50 other cities, how many lines does City<>Boston OR City IS NULL?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-70: 50 città diverse più 20 valori mancanti.
+70: 50 different cities plus 20 missing values.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Elementi del linguaggio SQL e NULL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_langelements)
+- [Elements of SQL and NULL language](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_langelements)
 - [AVG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_avg)
 - [COALESCE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_coalesce)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

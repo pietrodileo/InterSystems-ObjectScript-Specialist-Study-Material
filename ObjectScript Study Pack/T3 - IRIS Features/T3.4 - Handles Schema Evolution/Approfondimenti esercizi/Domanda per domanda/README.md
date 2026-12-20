@@ -1,25 +1,25 @@
-# T3.4 — Tutte le domande, una per una
+# T3.4 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**17 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**17 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [Definire non è popolare](Q01.md) |
-| Q02 | [Ricostruzione selettiva](Q02.md) |
-| Q03 | [Rinomina logica e posizione fisica](Q03.md) |
-| Q04 | [Riutilizzare uno slot consapevolmente](Q04.md) |
-| Q05 | [Restringere un tipo richiede analisi dei dati](Q05.md) |
-| Q06 | [Default per nuovi oggetti, backfill per vecchie righe](Q06.md) |
-| Q07 | [Formato dell’indice e ricostruzione](Q07.md) |
-| Q08 | [DDL e ciclo di build](Q08.md) |
-| Q09 | [Cache e invalidazione mirata](Q09.md) |
-| Q10 | [Rimuovere una proprietà non cancella i valori storici](Q10.md) |
-| Q11 | [Build su sistema attivo](Q11.md) |
-| Q12 | [Collazione come parte della chiave](Q12.md) |
-| Q13 | [Statistiche nuove e piani dipendenti](Q13.md) |
-| Q14 | [Stabilità degli slot dopo una rimozione](Q14.md) |
-| Q15 | [Deployment composto, verifiche separate](Q15.md) |
-| Q16 | [Piano congelato e ottimizzazione nuova](Q16.md) |
-| Q17 | [Stabilità misurata dopo l’upgrade](Q17.md) |
+| Q01 | [Defining is not popular](Q01.md) |
+| Q02 | [Selective reconstruction](Q02.md) |
+| Q03 | [Rename logic and physical position](Q03.md) |
+| Q04 | [Reuse a slot consciously](Q04.md) |
+| Q05 | [Shrinking a type requires data analysis](Q05.md) |
+| Q06 | [Default for new items, backfills for old lines](Q06.md) |
+| Q07 | [Index format and reconstruction](Q07.md) |
+| Q08 | [DDL and build cycle](Q08.md) |
+| Q09 | [Cache and targeted disability](Q09.md) |
+| Q10 | [Remove a property does not erase historical values](Q10.md) |
+| Q11 | [Build on active system](Q11.md) |
+| Q12 | [Collation as part of the key](Q12.md) |
+| Q13 | [New statistics and employee plans](Q13.md) |
+| Q14 | [Stabilities of slots after removal](Q14.md) |
+| Q15 | [Check Deployment Stages Separately](Q15.md) |
+| Q16 | [Frozen plan and new optimization](Q16.md) |
+| Q17 | [Measured stability after upgrade](Q17.md) |

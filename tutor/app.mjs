@@ -5,8 +5,8 @@ import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-gu
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import './sidebar-controls.mjs?v=chapter-layout-2';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
-import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=course-parts-1';
-import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=exports-1';
+import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=study-pack-en-1';
+import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=study-pack-en-1';
 import { galleryItems, searchCourse } from './content.mjs?v=chapter-revision-3';
 
 const lesson = document.querySelector('#lesson');

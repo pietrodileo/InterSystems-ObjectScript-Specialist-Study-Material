@@ -1,44 +1,44 @@
-# T1.2 · 02 — Un indice risponde a una domanda specifica
+# T1.2 · 02 — An index responds to a specific question
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q8](../quiz.md#question-8-single) · [Q11](../quiz.md#question-11-single) · [Q15](../quiz.md#question-15-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q8](../quiz.md#question-8-single) · [Q11](../quiz.md#question-11-single) · [Q15](../quiz.md#question-15-multiple). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Due bitmap rappresentano gli ID con Status=Shipped e Region=North. L’intersezione individua i candidati; un indice composto serve invece un diverso tipo di ricerca.
+Two bitmaps represent the ID with Status=Shipped and Region=North. The intersection identifies candidates; a composite index instead serves a different type of research.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Usa insiemi concreti: Shipped={1,3,5}, North={3,4,5}; AND={3,5}. Un indice composto (SensorId,ReadingTime) può essere utile per SensorId uguale a un valore e intervallo temporale sul secondo campo. L’ordine dei campi conta. La lettura finale della riga dipende dalle colonne richieste e dalla copertura del piano.
+Use concrete sets: Shipped={1,3,5}, North={3,4,5}; AND={3,5}. A composite index (SensorId,ReadingTime) can be useful for SensorId equal to a value and time interval on the second field. The order of the fields counts. The final reading of the row depends on the required columns and the floor cover.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Dire che qualunque bitmap evita sempre ogni lettura dei dati, o che l’ordine delle colonne di un indice composto non cambia nulla.
+Say that any bitmap always avoids any reading of the data, or that the order of the columns of a composite index does not change anything.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Parti da filtro, cardinalità e colonne restituite; poi scegli la struttura di accesso.
+Filter parts, cardinality and columns returned; then choose the access structure.
 
-![Schema dei tre approfondimenti di T1.2; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T1.2; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Con Shipped={2,4,6} e North={1,4,6}, quali ID soddisfano entrambe le condizioni?
+With Shipped={2,4,6} and North={1,4,6}, which ID meet both conditions?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-{4,6}. Per ottenere proprietà non coperte dal piano possono servire letture delle righe.
+{4, 6}. Reading the rows may be necessary to retrieve properties the plan does not cover.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Tipi di dato e vincoli](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_datatypes)
-- [Tabelle e indici](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_tables)
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Types of data and constraints](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_datatypes)
+- [Tables and indices](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_tables)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

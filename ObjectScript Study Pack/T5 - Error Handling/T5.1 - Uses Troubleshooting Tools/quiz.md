@@ -2,7 +2,7 @@
 
 # T5.1: Troubleshooting Tools — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following class:
@@ -52,7 +52,7 @@ When #Include is placed inside a method body rather than at the class level (bef
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 A developer compiles a class and receives the following error:
@@ -90,7 +90,7 @@ The MPP5610 error means the preprocessor found the include file but could not lo
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer wants to measure the execution time of a data transformation. They write:
@@ -119,7 +119,7 @@ $ZH ($ZHOROLOG) returns a high-resolution timestamp in seconds with fractional p
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 A developer benchmarks two approaches for processing 100,000 records:
@@ -148,7 +148,7 @@ $HOROLOG returns a value in the format 'days,seconds' (e.g., '66818,45123'). Whe
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 Which of the following is a valid way to start the ^PERFMON performance monitoring utility (must be run from the %SYS namespace)?
 
@@ -168,7 +168,7 @@ Which of the following is a valid way to start the ^PERFMON performance monitori
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A developer compiles a class and receives:
@@ -198,7 +198,7 @@ The type name '%Strig' is a typo for '%String'. The compiler reports 'not a vali
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 A developer compiles several classes and one fails with:
@@ -224,7 +224,7 @@ When the superclass source exists but its compiled definition is unavailable, co
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 What does the %SYS.PTools SQL Performance Tools class help diagnose?
 
@@ -244,7 +244,7 @@ What does the %SYS.PTools SQL Performance Tools class help diagnose?
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 Consider the following snippet of SQL performance metrics:
@@ -273,7 +273,7 @@ When the query cache is purged, the next execution must recompile the query plan
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A developer writes the following class method and compiles it successfully:
@@ -302,7 +302,7 @@ ObjectScript commands are case-insensitive — \`Return\`, \`return\`, and \`RET
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 A developer needs to compile interdependent classes, including prerequisite classes not explicitly present in classList. Which approach automatically includes dependency predecessors recursively before compiling the requested classes?
 
@@ -322,7 +322,7 @@ The 'r' (Recursive) flag instructs the compiler to compile all classes that are 
 
 ## Question 12 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 A class compilation fails with multiple MPP (Macro Pre-Processor) errors. Which of the following could cause MPP errors? (Select two)
 
@@ -346,7 +346,7 @@ MPP errors come from the preprocessing phase, before the compiler proper: refere
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 A developer has an include file AppMacros.inc:
@@ -395,7 +395,7 @@ Macros are resolved at compile time by the Macro Pre-Processor (MPP). If a macro
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A system administrator notices high response times. In the Management Portal under System Operation > System Dashboard, they observe:
@@ -423,7 +423,7 @@ Cache Efficiency is global references divided by physical block reads plus write
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 A developer needs to profile the performance of individual lines in a routine to find bottlenecks. Which tool is most appropriate?

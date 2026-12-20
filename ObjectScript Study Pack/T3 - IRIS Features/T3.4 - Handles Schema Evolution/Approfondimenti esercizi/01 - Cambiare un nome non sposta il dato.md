@@ -1,44 +1,44 @@
-# T3.4 · 01 — Cambiare un nome non sposta il dato
+# T3.4 · 01 — Changing a name does not move the data
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q10](../quiz.md#question-10-single) · [Q14](../quiz.md#question-14-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q3](../quiz.md#question-3-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q10](../quiz.md#question-10-single) · [Q14](../quiz.md#question-14-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Name occupa lo slot 2. La proprietà rinominata FullName viene associata a un nuovo slot vuoto: il dato originale può essere ancora presente nello slot 2.
+Name occupies the slot 2. The renamed property FullName is associated with a new blank slot: the original data can still be present in the slot 2.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Distingui lo schema che descrive una proprietà dai byte già salvati. Una nuova associazione legge una posizione diversa, non converte le righe passate. Prima di correggere lo storage verifica la definizione completa, i sottotipi e i percorsi SQL/oggetto. Un cambio di tipo richiede inoltre una decisione sui valori incompatibili.
+Distinguish the pattern that describes a property from the already saved bytes. A new association reads a different position, does not convert past rows. Before correcting the storage, verify the complete definition, subtypes and SQL/object paths. A change of type also requires a decision on incompatible values.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Credere che ricompilare migri tutti i valori o che un campo apparentemente vuoto dimostri la perdita fisica del vecchio contenuto.
+To believe that recompiling mimics all values or that a seemingly empty field demonstrates the physical loss of the old content.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Una modifica di schema deve dichiarare anche il destino dei dati preesistenti.
+A schema change must also declare the fate of pre-existing data.
 
-![Schema dei tre approfondimenti di T3.4; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T3.4; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Aggiungi Phone con InitialExpression="N/A". I vecchi record vengono tutti aggiornati automaticamente?
+Add Phone with InitialExpression="N/A".The old records are all updated automatically?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: il default di creazione non equivale a un backfill dei dati esistenti.
+No: the default creation is not equivalent to a backfill of existing data.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Storage delle classi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
+- [Class Storage](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
 - [CREATE INDEX](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_createindex)
 - [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

@@ -1,12 +1,12 @@
-# T1.1 · 03 — Creare, salvare e controllare il risultato
+# T1.1 · 03 — Create, save and control the result
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q3](../quiz.md#question-3-single) · [Q6](../quiz.md#question-6-single) · [Q9](../quiz.md#question-9-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q3](../quiz.md#question-3-single) · [Q6](../quiz.md#question-6-single) · [Q9](../quiz.md#question-9-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Il quiz alterna API che restituiscono un oggetto e API che restituiscono %Status. Sono due canali di risultato diversi.
+The API alternating quiz that return an object and API that return %Status. They are two different result channels.
 
 ```objectscript
 set obj = ##class(Clinic.Patient).%New("John Smith")
@@ -16,37 +16,37 @@ if $ISOBJECT(obj) {
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-%New crea l’istanza e richiama %OnNew con gli argomenti; restituisce un riferimento se la costruzione riesce. %Save valida e salva un oggetto persistente, restituendo %Status. Un ID disponibile dopo il save non sostituisce il controllo dello status. Per %OpenId usa anche lo status di uscita quando serve distinguere un fallimento di caricamento.
+%New creates the instance and recalls %OnNew with arguments; it returns a reference if the construction succeeds. %Save validates and saves a persistent object, returning %Status. A ID available after the save does not replace status control. %OpenId also uses output status when it is necessary to distinguish a load failure.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Controllare %New come se fosse %Status, chiamare proprietà su "", oppure chiamare %Save su una classe che estende soltanto %RegisteredObject.
+Check %New as if it were %Status, call ownership on ", or call %Save on a class that only extends %RegisteredObject.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Separa esistenza dell’oggetto, esito dell’operazione e confine della transazione.
+Separate existence of the object, outcome of the transaction and border of the transaction.
 
-![Schema dei tre approfondimenti di T1.1; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T1.1; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un oggetto è stato creato con %New ma non è stato salvato. Ha già una riga persistente per il solo fatto di esistere?
+An object was created with %New but was not saved. Does it already have a persistent line for the only fact that it exists?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No. La costruzione in memoria e la scrittura persistente sono operazioni separate.
+No. The construction in memory and persistent writing are separate operations.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Storage delle classi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
-- [Oggetti persistenti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
-- [API degli oggetti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
+- [Class Storage](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
+- [Persistent Objects](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
+- [Object APIs](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

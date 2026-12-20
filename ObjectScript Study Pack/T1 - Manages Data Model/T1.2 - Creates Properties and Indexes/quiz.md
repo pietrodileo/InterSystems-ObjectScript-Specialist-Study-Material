@@ -2,7 +2,7 @@
 
 # T1.2: Properties, Indexes, and Class Members — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 A developer defines the following class.
@@ -42,7 +42,7 @@ The default MAXLEN for %String properties in InterSystems IRIS is 50 characters.
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 You are working on an application that needs to store text-based reports. Each report can take up to 5 megabytes of storage, and should be automatically compressed by IRIS if possible.
@@ -68,7 +68,7 @@ Which of the following property definitions is most appropriate?
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 Consider the following class definition.
@@ -107,7 +107,7 @@ How many validation errors will %Save() encounter?
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 Consider the following class with a computed property.
@@ -145,7 +145,7 @@ SqlComputeOnChange \= (Subtotal, TaxRate) means TotalAmount is recomputed and st
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 Consider the following class.
@@ -181,7 +181,7 @@ The Calculated keyword means the property value is never stored on disk. When re
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 Consider the following class with various index types.
@@ -219,7 +219,7 @@ A bitslice index decomposes numeric values into their binary representation acro
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 Consider the following class.
@@ -257,7 +257,7 @@ When a unique index is defined, the system generates helper methods including \<
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 Consider the following class.
@@ -295,7 +295,7 @@ Bitmap indexes excel at combining multiple conditions using bitwise operations. 
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 Consider the following class definitions.
@@ -333,7 +333,7 @@ Foreign key constraints in InterSystems IRIS are enforced during %Save() regardl
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 Consider the following class.
@@ -370,7 +370,7 @@ Class parameters can be accessed from outside the class using the ##class(ClassN
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 Consider the following class.
@@ -404,7 +404,7 @@ A compound index on (SensorId, ReadingTime) is organized first by SensorId, then
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A developer defines the following property with a triggered computed value.
@@ -444,7 +444,7 @@ SqlComputeOnChange \= Data means the DataLength value is automatically recompute
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 Consider the following class.
@@ -483,7 +483,7 @@ InitialExpression defines default values that are assigned to properties when %N
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 Consider the following class with a stream property.
@@ -530,7 +530,7 @@ Stream Write() appends data to the stream \-- it does not overwrite. WriteLine()
 
 ## Question 15 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 Consider the following class.
@@ -574,7 +574,7 @@ TitleIdx as a unique index generates Open/Exists/Delete helper methods. StatusId
 
 ## Question 16 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 ```text
 Consider the following class that uses a property parameter constraint.
@@ -614,7 +614,7 @@ MINVAL and MAXVAL are validation constraints that are enforced during %Save(). W
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 ```text
 Consider the following class.
@@ -646,7 +646,7 @@ When an InitialExpression is enclosed in curly braces { }, it is treated as an O
 
 ## Question 18 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
 
 ```text
 Consider the following class.

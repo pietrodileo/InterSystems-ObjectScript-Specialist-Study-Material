@@ -2,7 +2,7 @@
 
 # T3.5: Scalability and Performance — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following snippet of performance metrics for an SQL query:
@@ -42,7 +42,7 @@ When cached query plans are purged (e.g., by schema changes, system maintenance,
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 Which of the following is recommended as the best time to gather (or regather) table statistics for an IRIS SQL table?
 
@@ -62,7 +62,7 @@ Table statistics should be gathered on the live system when approximately 20% of
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer runs TUNE TABLE on a table with 1 million rows:
@@ -88,7 +88,7 @@ TUNE TABLE gathers statistical metadata about the table: extent size (row count)
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 A developer examines the query plan for this SQL:
@@ -119,7 +119,7 @@ What does this query plan indicate?
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 After adding an index and running %BuildIndices, the developer re-examines the query plan:
@@ -150,7 +150,7 @@ The plan shows a two-step access: first, the CityIdx index is used to find row I
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A developer wants to time how long a code block takes to execute:
@@ -181,7 +181,7 @@ $ZH ($ZHOROLOG) returns a high-resolution timestamp as a single number with frac
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 A developer runs the equivalent of TUNE TABLE from ObjectScript:
@@ -207,7 +207,7 @@ Gathering new statistics updates the metadata, but existing cached query plans w
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer profiles a slow query using %SYS.PTools:
@@ -242,7 +242,7 @@ The high global reference count in the JOIN step (250,000) suggests many rows ar
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 A query plan shows the following for a query with ORDER BY:
@@ -275,7 +275,7 @@ The optimizer must choose one access path. It selected StatusIdx to efficiently 
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A developer writes a performance test using $ZH:
@@ -312,7 +312,7 @@ This is a well-structured benchmark. Preparing the statement once outside the lo
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 A developer runs TUNE TABLE and examines the selectivity for a Status column that has 3 distinct values (Active, Pending, Closed) across 1 million rows:
@@ -340,7 +340,7 @@ Selectivity indicates what percentage of rows match each distinct value on avera
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 A developer notices that a query performs well in development (1,000 rows) but poorly in production (10 million rows). The query plan in both environments shows the same full table scan. What is the first optimization step?
 
@@ -360,7 +360,7 @@ The full table scan on 10 million rows is the root cause. The optimization seque
 
 ## Question 13 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 A developer examines the query plan for:
@@ -402,7 +402,7 @@ Three issues: (A) No index on Address.State forces a full scan. (B) For each mat
 
 ## Question 14 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer uses bitmap indexes for a reporting query:
@@ -441,7 +441,7 @@ Two things make the plan efficient: the bitmap AND combines both indexes with bi
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 A developer measures query performance before and after adding an index:

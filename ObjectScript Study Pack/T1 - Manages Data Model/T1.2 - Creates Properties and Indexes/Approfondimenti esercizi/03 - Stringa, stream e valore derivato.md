@@ -1,52 +1,52 @@
-# T1.2 · 03 — Stringa, stream e valore derivato
+# T1.2 · 03 — Strings, Streams, and Derived Values
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q2](../quiz.md#question-2-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q2](../quiz.md#question-2-single) · [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Un report di megabyte e un FullName ricavato da due nomi pongono due problemi distinti: volume del dato e origine del valore.
+A megabyte report and a FullName derived from two names pose two distinct problems: data volume and value origin.
 
 ```objectscript
-do report.Write("Introduzione")
+do report.Write("Introduction")
 do report.Write($CHAR(10))
 do report.Write("Risultati")
 do report.Rewind()
 set first = report.Read(12)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Per contenuti grandi usa l’API stream, leggendo e scrivendo a blocchi. Per un valore derivato chiediti chi lo calcola, quando viene aggiornato e se viene memorizzato: una formula SQL non è automaticamente un getter ObjectScript. Il codice è un frammento che presuppone report già inizializzato come stream.
+For large content, use the API stream, reading and writing blocks. For a derived value ask who calculates it, when it is updated and if it is stored: a SQL formula is not automatically a ObjectScript jetter. The code is a fragment that presupposes reports already initialized as a stream.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare %String come se avesse capacità illimitata o assumere che tutti i computed siano memorizzati e aggiornati nello stesso modo.
+Use %String as if it has unlimited capacity or assume that all computed are stored and updated in the same way.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Dimensione, posizione di lettura e politica di calcolo sono tre decisioni indipendenti.
+Size, reading position and calculation policy are three independent decisions.
 
-![Schema dei tre approfondimenti di T1.2; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T1.2; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Aggiungi un campo derivato a una tabella esistente. La sua formula dimostra che tutti i vecchi record sono già materializzati?
+Add a field derived from an existing table. Your formula shows that all old records are already materialized?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: occorre verificare le keyword e il meccanismo di aggiornamento, ed eventualmente ricostruire i dati.
+No: you need to check the keywords and the update mechanism, and possibly rebuild the data.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Tipi di dato e vincoli](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_datatypes)
-- [Tabelle e indici](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_tables)
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Types of data and constraints](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_datatypes)
+- [Tables and indices](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_tables)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

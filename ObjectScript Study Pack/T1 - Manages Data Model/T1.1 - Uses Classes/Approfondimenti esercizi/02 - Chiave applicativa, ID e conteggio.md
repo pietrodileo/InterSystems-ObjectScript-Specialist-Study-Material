@@ -1,48 +1,48 @@
-# T1.1 · 02 — Chiave applicativa, ID e conteggio
+# T1.1 · 02 — Application key, ID and counting
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q2](../quiz.md#question-2-single) · [Q5](../quiz.md#question-5-single) · [Q18](../quiz.md#question-18-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q2](../quiz.md#question-2-single) · [Q5](../quiz.md#question-5-single) · [Q18](../quiz.md#question-18-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-MessageId="JTE810" è una chiave applicativa univoca. Non è automaticamente l’ID interno del record. In un altro esempio il contatore ID vale 5 ma sono mostrate solo due righe.
+MessageId="JTE810" is a unique application key. It is not automatically the internal ID of the record. In another example, the ID meter is worth 5 but only two lines are shown.
 
 ```objectscript
 set sc = ##class(Sample.EmailMessage).MIIdxDelete("JTE810")
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-MIIdxDelete usa il valore dell’indice univoco per identificare il record. %DeleteId richiede invece un ID. Un contatore a 5 può portare alla prossima allocazione 6 nello schema mostrato, senza significare cinque righe presenti. Scorrere 1..contatore incontra quindi possibili buchi.
+MIIdxDelete identifies the record by the unique index value. %DeleteId takes a ID. In the example, a counter of 5 means the next allocated value may be 6. The table can contain fewer than five rows, and iterating from 1 to the counter may encounter gaps.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Passare una chiave di business a un metodo che accetta l’ID; interpretare il massimo ID come COUNT(*).
+Pass a business key to a method that accepts the ID; interpret the maximum ID as COUNT(*).
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Chiediti sempre quale identità richiede l’API: chiave, ID o riferimento in memoria. Non sono intercambiabili.
+Always ask yourself what identity the API requires: key, ID or reference in memory. They're not interchangeable.
 
-![Schema dei tre approfondimenti di T1.1; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T1.1; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Sono presenti gli ID 1, 2 e 8. Quante righe ci sono? Puoi assumere che l’ID 3 esista?
+ID 1, 2 and 8. How many lines are there? Can you assume that the ID 3 exists?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Tre righe; no. Gli ID non sono un intervallo garantito privo di buchi.
+Three rows; no. ID is not a guaranteed range without holes.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Storage delle classi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
-- [Oggetti persistenti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
-- [API degli oggetti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
+- [Class Storage](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage)
+- [Persistent Objects](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
+- [Object APIs](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_objapi)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

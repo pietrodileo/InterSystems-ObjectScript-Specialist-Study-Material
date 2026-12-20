@@ -1,44 +1,44 @@
-# T1.3 · 03 — Override e validazione non cancellano il contratto
+# T1.3 · 03 — Override and validation do not cancel the contract
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q7](../quiz.md#question-7-single) · [Q9](../quiz.md#question-9-single) · [Q12](../quiz.md#question-12-single) · [Q18](../quiz.md#question-18-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q7](../quiz.md#question-7-single) · [Q9](../quiz.md#question-9-single) · [Q12](../quiz.md#question-12-single) · [Q18](../quiz.md#question-18-single). This analysis explains the underlying concept and adds a variation.
 
-## Il caso concreto
+## Scenario
 
-Una sottoclasse ridefinisce una validazione: il controllo ereditato e quello specifico devono entrambi essere rispettati.
+A subclass redefines a validation: inherited and specific control must both be respected.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Nel quiz il metodo chiama prima ##super(). Se lo status ereditato segnala errore, lo propaga; altrimenti verifica Email. Email non vuota ma senza @ fallisce il controllo specifico. L’override sceglie il corpo eseguito, ma non rende irrilevanti le precondizioni del padre. Un metodo Final non è ridefinibile.
+In the quiz the method calls first ##super(). If the inherited status signals error, it propagates; otherwise it checks Email. Email is not empty but without @ fails specific control. The override chooses the executed body, but does not make the predictions of the father irrelevant.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Ignorare lo status restituito dal padre, oppure trattare override e overload come sinonimi.
+Ignore the status returned by the father, or treat override and overload as synonyms.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Una specializzazione valida aggiunge regole mantenendo il contratto necessario del comportamento ereditato.
+A valid specialization adds rules while maintaining the necessary contract of inherited behavior.
 
-![Schema dei tre approfondimenti di T1.3; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T1.3; this file corresponds to panel 3](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Il controllo del padre fallisce e il controllo email sarebbe valido. È corretto restituire successo?
+The control of the father fails and the email control would be valid. Is it correct to return success?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: il fallimento precedente deve essere propagato o gestito esplicitamente.
+No: the previous failure must be propagated or handled explicitly.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Definizione e chiamata dei metodi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
-- [Invocazione e argomenti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_invoking)
-- [Passaggio per riferimento](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TOS_PassByRef)
+- [Definition and call of methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
+- [Invocation and arguments](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_invoking)
+- [Transition by reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TOS_PassByRef)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

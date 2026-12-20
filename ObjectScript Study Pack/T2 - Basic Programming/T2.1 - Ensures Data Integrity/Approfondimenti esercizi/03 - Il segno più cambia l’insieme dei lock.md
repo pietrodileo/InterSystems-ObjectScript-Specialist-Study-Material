@@ -1,12 +1,12 @@
-# T2.1 · 03 — Il segno più cambia l’insieme dei lock
+# T2.1 · 03 — The more the sign changes the lock set
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q12](../quiz.md#question-12-single) · [Q13](../quiz.md#question-13-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Due acquisizioni incrementali sono seguite da una acquisizione semplice.
+Two incremental acquisitions are followed by a simple acquisition.
 
 ```objectscript
 LOCK +^Order(1)
@@ -14,37 +14,37 @@ LOCK +^Order(2)
 LOCK ^Order(3)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Dopo il primo comando l’insieme è {1}; dopo il secondo {1,2}; la forma senza + rilascia i lock precedenti e acquisisce 3. Rimane quindi soltanto {3}. La forma - rilascia invece la risorsa indicata, rispettando il conteggio di acquisizioni.
+After the first command the set is {1}; after the second {1,2}; the form without + releases the previous locks and acquires 3. It remains therefore only {3}. The form - instead releases the indicated resource, respecting the count of acquisitions.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Leggere LOCK ^Order(3) come una terza aggiunta. La mancanza del più modifica il significato del comando.
+Read LOCK ^Order(3) as a third addition. The lack of the most modifies the meaning of the command.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Non osservare soltanto il record corrente: controlla l’intero insieme di risorse possedute.
+Do not observe only the current record: check the entire set of assets possessed.
 
-![Schema dei tre approfondimenti di T2.1; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T2.1; this file corresponds to the 3 panel](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Sostituisci l’ultima riga con LOCK +^Order(3). Quali risorse restano possedute?
+Replace the last row with LOCK +^Order(3). What resources remain possessed?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-1,2,3, assumendo che tutte le acquisizioni riescano.
+1,2,3, assuming that all acquisitions succeed.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback)
 - [LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock)
-- [Transazioni](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
+- [Transactions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

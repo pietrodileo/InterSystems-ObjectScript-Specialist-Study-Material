@@ -1,40 +1,40 @@
-# T4.1 — Approfondimenti dagli esercizi
+# T4.1 — Further Insights from the Exercises
 
-## Tutte le 18 domande approfondite
+## In-Depth Analysis of All 18 Questions
 
-[Apri le schede domanda per domanda](<Domanda per domanda/README.md>) · [Tavole spiegate in inglese](tavole-esercizi.md)
+[Open the Question-by-Question Analysis](<Domanda per domanda/README.md>) · [Diagrams and Panel Explanations](tavole-esercizi.md)
 
-Ogni domanda dispone ora di un commento specifico, un concetto ulteriore e una variante con soluzione. I tre casi seguenti sono percorsi tematici aggiuntivi. Le immagini sono in inglese.
+Each question now has a specific comment, a further concept and a variant with solution.The following three cases are additional thematic paths.The images are in English.
 
 
-[Teoria](../study.md) · [Quiz](../quiz.md) · [Tutti gli approfondimenti](../../../approfondimenti-esercizi.md)
+[Study](../study.md) · [Quiz](../quiz.md) · [All Exercise Insights](../../../approfondimenti-esercizi.md)
 
-Tre percorsi trasversali, da affiancare alle schede individuali, per capire il meccanismo dietro le risposte: scenario, ragionamento, distrattore, regola riutilizzabile e variante con soluzione. I riferimenti Q rimandano al quiz scaricato; la numerazione è locale al capitolo.
+Three cross paths, to be added to the individual cards, to understand the mechanism behind the answers: scenario, reasoning, distractor, reusable rule and variant with solution. Q references refer to the downloaded quiz; the numbering is local to the chapter.
 
-![T4.1 — tre schemi applicati agli esercizi](schema-esercizi.png)
+![T4.1 — three diagrams applied to the exercises](schema-esercizi.png)
 
 ![Further exercise insights](schema-esercizi-extra.png)
 
-[Leggi esempi e spiegazioni dei pannelli](tavole-esercizi.md).
+[Read examples and explanations of panels](tavole-esercizi.md).
 
-## Percorso consigliato
+## Suggested Learning Path
 
-1. [Si ordinano le chiavi, poi si leggono i valori](<01 - Si ordinano le chiavi, poi si leggono i valori.md>) — Q1, Q3, Q5, Q6, Q8, Q10, Q13, Q18
-2. [Un nodo e i suoi figli sono informazioni indipendenti](<02 - Un nodo e i suoi figli sono informazioni indipendenti.md>) — Q4, Q9, Q12, Q14, Q17
-3. [Il controllo di fine precede l’accesso](<03 - Il controllo di fine precede l’accesso.md>) — Q2, Q7, Q11, Q15, Q16
+1. [You order the keys, then you read the values](<01 - Si ordinano le chiavi, poi si leggono i valori.md>) — Q1, Q3, Q5, Q6, Q8, Q10, Q13, Q18
+2. [A knot and its children are independent information](<02 - Un nodo e i suoi figli sono informazioni indipendenti.md>) — Q4, Q9, Q12, Q14, Q17
+3. [End control precedes access](<03 - Il controllo di fine precede l’accesso.md>) — Q2, Q7, Q11, Q15, Q16
 
-[Indice di tutte le 18 domande del capitolo](mappa-domande.md). I percorsi sono tematici; ogni domanda ha inoltre una scheda individuale nella sottocartella dedicata.
+[Index of all 18 questions of the chapter](mappa-domande.md). The paths are thematic; each question also has an individual tab in the dedicated subfolder.
 
-## Precisazioni rispetto al quiz
+## Clarifications on the Quiz
 
-Gli esempi di ordinamento presuppongono la collation dello scenario. Non confondere la chiave restituita da $ORDER con il valore del nodo; controllare la fine prima di dereferenziare.
+The sorting examples assume the collation of the scenario. Do not confuse the key returned by $ORDER with the value of the node; check the end before dereferencing.
 
-Queste precisazioni si applicano agli approfondimenti nuovi. Il testo delle risposte scaricate rimane una testimonianza della fonte e non viene riscritto silenziosamente.
+These clarifications apply to new insights. These clarifications apply to the study commentary. The original answers are available for comparison.
 
-## Documentazione
+## Documentation
 
 - [$ORDER](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_forder)
 - [$DATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
 - [$GET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
 
-Gli snippet sono frammenti didattici: quando usano classi di esempio o macro, presuppongono le relative definizioni e include. Non costituiscono implementazioni complete né sono stati eseguiti in IRIS.
+Snippets are didactic fragments: when using sample or macro classes, they assume their definitions and include. They do not constitute complete implementations or have been performed in IRIS.

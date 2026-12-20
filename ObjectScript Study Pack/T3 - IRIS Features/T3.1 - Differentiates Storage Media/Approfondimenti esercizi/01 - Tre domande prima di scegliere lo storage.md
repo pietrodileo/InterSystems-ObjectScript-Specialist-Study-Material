@@ -1,43 +1,43 @@
-# T3.1 · 01 — Tre domande prima di scegliere lo storage
+# T3.1 · 01 — Three questions before choosing storage
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-single) · [Q13](../quiz.md#question-13-single) · [Q15](../quiz.md#question-15-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-single) · [Q13](../quiz.md#question-13-single) · [Q15](../quiz.md#question-15-multiple). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Un parsing produce molti dati temporanei; una coda deve sopravvivere al processo. La dimensione non è l’unico criterio.
+A parsing produces many temporary data; a queue must survive the process. The size is not the only criterion.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Per ogni struttura specifica visibilità, durata e necessità di recupero. Un PPG permette dati di lavoro privati e viene eliminato a fine processo. Un global in database temporaneo può essere condiviso ma non offre durata attraverso il riavvio. Un global in database durevole è un candidato per una coda da conservare, con journaling e configurazione appropriati.
+For each specific structure visibility, duration and need for recovery. A PPG allows private work data and is eliminated at the end of the process. A global in temporary database can be shared but does not offer duration through reboot. A global in durable database is a candidate for a queue to be kept, with journaling and appropriate configuration.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Confondere condiviso con durevole o assumere che ogni nome con ^ significhi lo stesso tipo di persistenza.
+Confuse shared with durable or assume that each name with ^ means the same type of persistence.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Lo storage è una scelta di contratto: chi legge, quando viene eliminato, come si recupera.
+Storage is a contract choice: who reads, when deleted, how it recovers.
 
-![Schema dei tre approfondimenti di T3.1; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T3.1; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Due processi devono condividere una cache ricostruibile. PPG è la scelta corretta?
+Two processes must share a reconstructable cache. PPG is the correct choice?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: è privato. Serve uno spazio condiviso con una durata compatibile con la cache.
+No, it's private. It needs a shared space with a cache-compatible duration.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Global e dati di processo](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
+- [Global and process data](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
 - [Variabili e scope](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

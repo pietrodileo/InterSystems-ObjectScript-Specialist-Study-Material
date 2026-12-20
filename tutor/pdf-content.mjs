@@ -83,9 +83,9 @@ function applyBlocks(chapter) {
     source(`${exercise}/tavole-esercizi.md`),
     ...panels.slice(cases.length).flatMap(panel => examples(diagramExamples[`${topic}/${panel.title}`])),
     heading('Chapter note'), markdown(guides[topic][1]),
-    heading('Approfondimenti dagli esercizi'), source(`${exercise}/README.md`), source(`${exercise}/mappa-domande.md`),
+    heading('Further Insights from the Exercises'), source(`${exercise}/README.md`), source(`${exercise}/mappa-domande.md`),
     ...cases.map(item => source(`${exercise}/${item.file}`)),
-    heading('Domanda per domanda'), ...quiz.map(item => source(
+    heading('Question-by-Question Analysis'), ...quiz.map(item => source(
       `${exercise}/Domanda per domanda/Q${String(item.id).padStart(2, '0')}.md`, 'analysis')),
   ];
 }

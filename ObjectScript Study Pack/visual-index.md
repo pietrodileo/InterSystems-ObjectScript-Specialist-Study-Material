@@ -1,6 +1,6 @@
 # ObjectScript visual study index
 
-[Approfondimenti dagli esercizi](approfondimenti-esercizi.md) — casi commentati, varianti e nuovi schemi.
+[Further Insights from the Exercises](approfondimenti-esercizi.md) — worked cases, variations, and diagrams.
 
 82 study diagrams covering all 22 chapters and 93 numbered content sections. Open a chapter gallery or read the illustrated chapter guide.
 

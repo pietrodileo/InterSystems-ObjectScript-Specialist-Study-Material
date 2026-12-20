@@ -1,12 +1,12 @@
-# T5.3 · 01 — La prima causa si cerca nel nome e nel valore effettivi
+# T5.3 · 01 — The first cause is searched in the actual name and value
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-single) · [Q13](../quiz.md#question-13-single) · [Q14](../quiz.md#question-14-single) · [Q18](../quiz.md#question-18-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-single) · [Q13](../quiz.md#question-13-single) · [Q14](../quiz.md#question-14-single) · [Q18](../quiz.md#question-18-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-ordKey e key sono variabili diverse; City e city pure. Un ciclo che legge dopo la sentinella può inoltre tentare un nodo privo di valore.
+ordKey and key are different variables; City and City as well. A cycle that reads after the sentinel can also attempt a node without value.
 
 ```objectscript
 set key=""
@@ -17,41 +17,41 @@ for {
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Controlla il nome esatto e se il valore è stato definito lungo quel percorso. Il ciclo corretto esce prima di leggere data(""). Se manca soltanto il valore, la categoria è UNDEFINED; SUBSCRIPT riguarda invece un subscript non valido secondo il contesto. Prima di accedere a customer.Email verifica l’oref.
+Check the exact name and verify that the value is defined along that path. The correct loop exits before reading data(""). A missing value yields UNDEFINED, while SUBSCRIPT signals a subscript that is invalid in that context. Check the object reference before accessing customer.Email.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Correggere il dato nel database quando il codice usa un identificatore sbagliato, o assegnare sempre la stessa categoria d’errore a ogni accesso fallito.
+Correct the data in the database when the code uses a wrong identifier, or always assign the same error category to any failed access.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Riproduci la prima istruzione che fallisce e annota operando, valore e contesto.
+Play the first education that fails and annotates by operating, value and context.
 
-![Schema dei tre approfondimenti di T5.3; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T5.3; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Hai impostato city="Roma" ma leggi City. Sono la stessa variabile?
+You set city="Rome" but read City. Am I the same variable?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: i nomi delle variabili distinguono maiuscole e minuscole.
+No: variable names distinguish uppercases and lowercases.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Diagnosi degli errori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzerror)
+- [Diagnosis of errors](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzerror)
 - [$GET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
 - [$LISTGET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistget)
 - [FOR](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cfor)
 - [Namespace e database, incluso read-only](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
-- [Definizione e chiamata dei metodi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
-- [Limiti di sistema](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits)
+- [Definition and call of methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
+- [System Limits](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

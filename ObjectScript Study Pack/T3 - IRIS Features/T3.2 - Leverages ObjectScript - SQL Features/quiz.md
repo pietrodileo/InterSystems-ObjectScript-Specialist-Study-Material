@@ -2,7 +2,7 @@
 
 # T3.2: ObjectScript and SQL Features — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Which of the following is the result of this expression?
@@ -37,7 +37,7 @@ ObjectScript is weakly typed and the \+ operator is always arithmetic addition. 
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 Consider the following columns in a table:
@@ -66,7 +66,7 @@ The %ODBCOUT function can be applied to individual columns within a query to con
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 Consider the following class:
@@ -107,7 +107,7 @@ The #Include directive must be placed at the class level, not inside a method bo
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 What is the result of the following ObjectScript expression?
@@ -131,7 +131,7 @@ ObjectScript's weak typing converts strings to numbers by extracting the leading
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 Consider a table Sample.Person with an Email field. The following SQL statements were executed:
@@ -161,7 +161,7 @@ In InterSystems IRIS, SQL '' (zero-length string) and SQL NULL are NOT the same.
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A developer writes the following class:
@@ -196,7 +196,7 @@ $$$OK is a macro defined in the %occInclude include file (which itself includes 
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 Consider the following embedded SQL code:
@@ -229,7 +229,7 @@ When an embedded SQL SELECT INTO finds no matching rows, SQLCODE is set to 100\.
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer writes the following dynamic SQL:
@@ -260,7 +260,7 @@ The default SelectMode for Dynamic SQL (%SQL.Statement) is Logical mode (mode 0)
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 Consider the following class:
@@ -291,7 +291,7 @@ InterSystems IRIS projects persistent classes to SQL using the package name as t
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A developer executes the following code:
@@ -320,7 +320,7 @@ After a successful INSERT: SQLCODE \= 0 (success), %ROWCOUNT \= 1 (one row inser
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 What is the result of the following ObjectScript expressions?
@@ -347,7 +347,7 @@ ObjectScript extracts the leading numeric portion of a string for arithmetic. "3
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 Consider the following macro definitions and usage:
@@ -388,7 +388,7 @@ Macros are resolved at compile time by simple text substitution. $$$TaxRate is r
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 A developer needs to run a SQL query whose text is constructed from user input. They write:
@@ -418,7 +418,7 @@ This is Dynamic SQL using %SQL.Statement. While the Status value is safely param
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer writes a cursor-based query:
@@ -454,7 +454,7 @@ After a cursor FETCH loop, %ROWCOUNT contains the number of rows successfully fe
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 Consider the following code:
@@ -480,7 +480,7 @@ The \+ operator performs arithmetic: "5 apples" has numeric value 5 and "3 orang
 
 ## Question 16 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 ```text
 A developer writes the following embedded SQL:
@@ -508,7 +508,7 @@ After a successful UPDATE, SQLCODE \= 0 indicates success and %ROWCOUNT contains
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 ```text
 Consider the following class definition:

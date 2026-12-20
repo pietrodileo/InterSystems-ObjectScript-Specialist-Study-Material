@@ -2,7 +2,7 @@
 
 # T1.4: Uses Complex Structures
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Open the visual study guides](visuals.md)
 

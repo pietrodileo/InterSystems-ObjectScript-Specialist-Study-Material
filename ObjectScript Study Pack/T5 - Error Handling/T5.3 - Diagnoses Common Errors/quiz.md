@@ -2,7 +2,7 @@
 
 # T5.3: Common Runtime Errors — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 A background task running using the BackgroundDev role calls:
@@ -48,7 +48,7 @@ The \<PROTECT\> error with the database path shown indicates a security protecti
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 A class method copies order data from one global to another:
@@ -85,7 +85,7 @@ The variable 'ordKey' on line 4 was never assigned a value anywhere in the metho
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer runs the following code and gets a <SUBSCRIPT> error:
@@ -128,7 +128,7 @@ In the modified code, when $Order returns "" after the last node, the Write data
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 Consider this recursive method:
@@ -157,7 +157,7 @@ The method recurses infinitely because there is no base case to stop the recursi
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 What error does this code produce?
@@ -183,7 +183,7 @@ The variable 'agee' (with double 'e') was never defined. ObjectScript variable n
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 A developer sees this error in production:
@@ -209,7 +209,7 @@ The error format is: \<ErrorType\> label\+offset^routine \*variablename. So \<UN
 
 ## Question 7 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 Which of the following can cause a \<PROTECT\> error? (Select three)
 
@@ -235,7 +235,7 @@ Which of the following can cause a \<PROTECT\> error? (Select three)
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 A developer wants to prevent <UNDEFINED> errors when accessing a variable that might not be set. Which approach is correct?
@@ -262,7 +262,7 @@ $Get(variable, default) returns the value of the variable if defined, or the spe
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 A method processes a list but crashes:
@@ -296,7 +296,7 @@ In $ListBuild, a missing element (double comma: $LB(10,20,,40)) creates a null e
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 Consider this code:
@@ -327,7 +327,7 @@ Although there is no base case (which would eventually cause \<FRAMESTACK\>), th
 
 ## Question 11 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 Which of the following can cause a \<SUBSCRIPT\> error? (Select two)
 
@@ -351,7 +351,7 @@ Which of the following can cause a \<SUBSCRIPT\> error? (Select two)
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A developer tries to write to a global in the IRISSYS database:
@@ -377,7 +377,7 @@ The IRISSYS database contains system data and is protected. Application users ty
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 A developer writes:
@@ -415,7 +415,7 @@ The variable 'total' is used in the expression 'total \+ $Piece(line, ",", 3)' b
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 A developer writes code that processes patient records:
@@ -453,7 +453,7 @@ ObjectScript variables are case-sensitive. The code sets 'city' (lowercase c) bu
 
 ## Question 15 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 Which of the following runtime errors are correctly matched with their descriptions? (Select two)
 
@@ -477,7 +477,7 @@ Which of the following runtime errors are correctly matched with their descripti
 
 ## Question 16 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 ```text
 A developer debugs this code:
@@ -510,7 +510,7 @@ When a variadic method (scores...) is called with no arguments, the 'scores' var
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 ```text
 A developer writes a method that traverses a linked list stored in globals:
@@ -543,7 +543,7 @@ This is not recursive (no method calls itself), so \<FRAMESTACK\> does not apply
 
 ## Question 18 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
 
 ```text
 A method receives an object reference and processes it:

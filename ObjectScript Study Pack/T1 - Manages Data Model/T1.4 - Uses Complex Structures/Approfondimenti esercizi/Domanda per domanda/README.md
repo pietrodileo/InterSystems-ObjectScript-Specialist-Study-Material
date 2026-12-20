@@ -1,23 +1,23 @@
-# T1.4 — Tutte le domande, una per una
+# T1.4 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**15 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**15 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [Due parser, due significati di true](Q01.md) |
-| Q02 | [Indici JSON a base zero](Q02.md) |
-| Q03 | [Valore e tipo nella serializzazione](Q03.md) |
-| Q04 | [Iteratore come oggetto separato](Q04.md) |
-| Q05 | [Push e Pop con stato intermedio](Q05.md) |
-| Q06 | [Alias di un array annidato](Q06.md) |
-| Q07 | [Presente ma nullo](Q07.md) |
-| Q08 | [JSON grande e costo del consumatore](Q08.md) |
-| Q09 | [Copia del file nella proprietà stream](Q09.md) |
-| Q10 | [Dimensione totale e posizione di lettura](Q10.md) |
-| Q11 | [Media e caso vuoto](Q11.md) |
-| Q12 | [Rimuovere non equivale a oscurare](Q12.md) |
-| Q13 | [Copia indipendente del contenuto binario](Q13.md) |
-| Q14 | [Serializzazione del grafo annidato](Q14.md) |
-| Q15 | [Testo e terminatori di riga](Q15.md) |
+| Q01 | [Two parser, two meanings of true](Q01.md) |
+| Q02 | [Zero-Based JSON Indexes](Q02.md) |
+| Q03 | [Value and type in serialization](Q03.md) |
+| Q04 | [Iterator as separate object](Q04.md) |
+| Q05 | [Push and Pop with intermediate status](Q05.md) |
+| Q06 | [Alias of a nested array](Q06.md) |
+| Q07 | [Present but null](Q07.md) |
+| Q08 | [JSON large and consumer cost](Q08.md) |
+| Q09 | [File copy in the stream property](Q09.md) |
+| Q10 | [Total size and reading position](Q10.md) |
+| Q11 | [Medium and empty case](Q11.md) |
+| Q12 | [Remove is not equivalent to obscuring](Q12.md) |
+| Q13 | [Independent copy of binary content](Q13.md) |
+| Q14 | [Serialization of the nested graph](Q14.md) |
+| Q15 | [Text and line endings](Q15.md) |

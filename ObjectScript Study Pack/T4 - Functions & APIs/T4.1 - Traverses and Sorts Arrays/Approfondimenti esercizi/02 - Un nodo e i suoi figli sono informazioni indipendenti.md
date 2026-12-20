@@ -1,49 +1,49 @@
-# T4.1 · 02 — Un nodo e i suoi figli sono informazioni indipendenti
+# T4.1 · 02 — A knot and its children are independent information
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q4](../quiz.md#question-4-single) · [Q9](../quiz.md#question-9-multiple) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single) · [Q17](../quiz.md#question-17-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q4](../quiz.md#question-4-single) · [Q9](../quiz.md#question-9-multiple) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single) · [Q17](../quiz.md#question-17-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-warehouse ha sia valore Main sia figli aisle1 e aisle2.
+warehouse has both Main value and children aisle1 and aisle2.
 
 ```objectscript
 write $DATA(^inventory("warehouse"))
 set timeout=$GET(^settings("timeout"),30)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-$DATA restituisce 11 quando esistono valore e figli. $GET permette un default per un valore mancante senza affermare che manchino anche i discendenti. Per verificare solo la presenza del valore considera $DATA(node)#2. Il default 30 non viene scritto automaticamente nello storage.
+$DATA returns 11 when there are values and children. $GET allows a default for a missing value without claiming that descendants are missing. To check only the presence of the value considers $DATA(node)#2. The default 30 is not automatically written in the storage.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Pensare che $GET crei il nodo, o trattare $DATA=10 come prova che il valore del padre sia leggibile.
+Think that $GET creates the knot, or treat $DATA=10 as proof that the value of the father is legible.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Presenza del ramo, presenza del valore e assegnazione di un default sono operazioni diverse.
+Presence of the branch, presence of the value and assignment of a default are different operations.
 
-![Schema dei tre approfondimenti di T4.1; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T4.1; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-timeout non esiste. Dopo $GET(...,30), il global contiene automaticamente 30?
+timeout doesn't exist. After $GET(...,30), does global automatically contain 30?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: viene restituito un valore senza creare la configurazione persistente.
+No: a value is returned without creating the persistent configuration.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$ORDER](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_forder)
 - [$DATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
 - [$GET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

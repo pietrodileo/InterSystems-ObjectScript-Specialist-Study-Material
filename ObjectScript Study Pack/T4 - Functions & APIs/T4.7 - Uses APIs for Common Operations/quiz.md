@@ -2,7 +2,7 @@
 
 # T4.7: Uses Streams and Network APIs — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 You need to read a large log file line by line. Which class should you use?
 
@@ -31,7 +31,7 @@ You need to read a large log file line by line. Which class should you use?
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 You are writing a utility to create a text file. Which code correctly writes data and saves it?
 
@@ -76,7 +76,7 @@ The correct pattern for %Stream.FileCharacter: (1) Create a new instance, (2) se
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 You are reading an entire file stream. Which code correctly reads all content?
 
@@ -115,7 +115,7 @@ The standard stream reading pattern uses While 'stream.AtEnd (while NOT at end) 
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 A colleague's code reads a stream but needs to read it again from the beginning. Consider:
@@ -147,7 +147,7 @@ Rewind() resets the stream's read position to the beginning, allowing you to rea
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 You need to copy data from one stream to another. Consider:
@@ -178,7 +178,7 @@ CopyFrom() copies the entire contents of the source stream into the target strea
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 You are testing stream behavior. Consider:
@@ -208,7 +208,7 @@ Two Write calls append data sequentially to the stream: "Hello " then "World". A
 
 ## Question 7 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 Which of the following are valid stream classes in InterSystems IRIS? (Select all that apply)
 
@@ -236,7 +236,7 @@ IRIS provides four main stream types: FileCharacter and FileBinary for file-base
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 You need to make an HTTP GET request to retrieve data from a REST API. Which code is correct?
 
@@ -270,7 +270,7 @@ The correct pattern: (1) Create a %Net.HttpRequest object, (2) set the Server pr
 
 ## Question 9 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 ```text
 After making an HTTP request, you need to read the response body. Consider:
@@ -298,7 +298,7 @@ After an HTTP request, the response is in req.HttpResponse (a %Net.HttpResponse 
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 You are building an integration that sends JSON data via HTTP POST. Consider:
@@ -328,7 +328,7 @@ The code creates an HTTP POST request with Content-Type set to application/json.
 
 ## Question 11 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 Which HTTP methods are directly supported as methods on %Net.HttpRequest? (Select all that apply)
 
@@ -360,7 +360,7 @@ Which HTTP methods are directly supported as methods on %Net.HttpRequest? (Selec
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 You need to send an email notification. Which two classes are involved and what are their roles?
 
@@ -380,7 +380,7 @@ Two classes work together: %Net.MailMessage is used to compose the email (set To
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 You are writing an email-sending utility. Which code correctly sets up and sends an email?
 
@@ -429,7 +429,7 @@ The correct pattern: (1) Create a %Net.MailMessage and configure From, To (via T
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 Which class provides FTP client functionality for transferring files in ObjectScript?
 
@@ -449,7 +449,7 @@ Which class provides FTP client functionality for transferring files in ObjectSc
 
 ## Question 15 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 You need to configure an HTTPS request with custom headers. Which properties and methods of %Net.HttpRequest are valid? (Select all that apply)
 

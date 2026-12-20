@@ -1,12 +1,12 @@
-# T4.5 · 02 — Saltare, uscire dal ciclo e tornare al chiamante
+# T4.5 · 02 — Jump, get out of the cycle and go back to the caller
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-multiple) · [Q9](../quiz.md#question-9-single) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q8](../quiz.md#question-8-multiple) · [Q9](../quiz.md#question-9-single) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it not only reproduces the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Il quiz usa CONTINUE per saltare i pari e RETURN per terminare un metodo appena trova il risultato.
+The quiz uses CONTINUE to skip the peers and RETURN to finish a method just finds the result.
 
 ```objectscript
 set count=0
@@ -17,38 +17,38 @@ for i=1:1:10 {
 write count
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-I pari saltano il resto dell’iterazione; i dispari incrementano count, che arriva a 5. QUIT senza argomento esce dal ciclo nel contesto appropriato; RETURN termina il metodo con il risultato. Scrivere QUIT i dentro il FOR non è la forma corretta per restituire l’indice dal metodo.
+Even values skip the rest of the iteration. Odd values increment count, which reaches 5. An argumentless QUIT exits the loop in the appropriate context. RETURN exits the method with the result. To return the index from the method, avoid writing QUIT i inside the FOR.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Usare CONTINUE come se terminasse tutto il ciclo o usare QUIT con valore al posto di RETURN.
+Use CONTINUE as if it completes the cycle or use QUIT with value instead of RETURN.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Annota il bersaglio di ogni salto: iterazione, ciclo o metodo.
+Note the target of each jump: iteration, cycle or method.
 
-![Schema dei tre approfondimenti di T4.5; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T4.5; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-In un metodo trovi il target alla posizione 2 e vuoi restituire 2 subito. Quale comando esprime il ritorno?
+In one method you find the target to position 2 and you want to return 2 immediately. What command does the return express?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-RETURN 2 nel metodo.
+RETURN 2 in method.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [RETURN](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_creturn)
 - [QUIT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cquit)
 - [$SELECT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fselect)
 - [Operatori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

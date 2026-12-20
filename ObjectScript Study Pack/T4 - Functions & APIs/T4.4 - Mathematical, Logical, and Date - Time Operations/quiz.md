@@ -2,7 +2,7 @@
 
 # T4.4: Performs Mathematical Operations and Date/Time Manipulation — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Which of the following is the result of this expression:
@@ -37,7 +37,7 @@ In ObjectScript, the \+ operator always performs numeric addition. Non-numeric s
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 Which of the following expressions evaluates to 5?
@@ -66,7 +66,7 @@ Only option d equals 5\. (Reference: InterSystems Practice Q17; [Reference](http
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A junior developer is surprised by this result. Consider:
@@ -92,7 +92,7 @@ ObjectScript evaluates expressions strictly left-to-right with NO operator prece
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 You are calculating a hash bucket for load balancing. Consider:
@@ -119,7 +119,7 @@ The \# operator performs modulo (remainder) division. 47 \# 8: 47 divided by 8 i
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 You are calculating page numbers from a record offset. Consider:
@@ -146,7 +146,7 @@ The \\ operator performs integer division (truncates toward zero). 47 \\ 10 \= 4
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 You encounter the ObjectScript modulo operator with a negative number. Consider:
@@ -172,7 +172,7 @@ In ObjectScript, the modulo operator (#) always returns a result with the same s
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 What format does the $HOROLOG special variable use?
 
@@ -192,7 +192,7 @@ $HOROLOG contains the current local date and time as two comma-separated integer
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 You are writing a time display utility. Consider:
@@ -219,7 +219,7 @@ $PIECE(h, ",", 2\) extracts the seconds portion (3661). $ZTIME converts seconds 
 
 ## Question 9 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 You need to add 7 days to the current date and keep the result as a $HOROLOG day number. Which code does that?
 
@@ -243,7 +243,7 @@ $HOROLOG is "days,seconds" (for example 67669,34384). Applying \+ to it makes Ob
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 You are converting an ODBC date string to $HOROLOG format. Consider:
@@ -269,7 +269,7 @@ $ZDATEH is the inverse of $ZDATE \- it converts a date string to a $HOROLOG date
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 You are debugging a complex expression. Consider:
@@ -295,7 +295,7 @@ Left-to-right evaluation: 10 \- 2 \= 8, then 8 \* 3 \= 24, then 24 \+ 1 \= 25\. 
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A report generator needs today's date in ISO format. Consider:
@@ -321,7 +321,7 @@ $ZDATE format 3 returns a date in YYYY-MM-DD format (ODBC/ISO 8601). Common form
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 You are reviewing a billing calculation. Consider:
@@ -347,7 +347,7 @@ Left-to-right: 100 \- 10 \= 90, \* 2 \= 180, \+ 5 \= 185, \* 3 \= 555\. This is 
 
 ## Question 14 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 Which of the following are special variables related to date and time in ObjectScript? (Select all that apply)
 
@@ -371,7 +371,7 @@ $HOROLOG contains local date,time as integer days and seconds. $ZTIMESTAMP conta
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 A developer needs midnight represented as a time value. Consider:

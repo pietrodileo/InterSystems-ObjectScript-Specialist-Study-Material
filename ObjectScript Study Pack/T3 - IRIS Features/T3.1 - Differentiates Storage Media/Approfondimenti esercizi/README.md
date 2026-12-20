@@ -1,39 +1,39 @@
-# T3.1 — Approfondimenti dagli esercizi
+# T3.1 — Further Insights from the Exercises
 
-## Tutte le 15 domande approfondite
+## In-Depth Analysis of All 15 Questions
 
-[Apri le schede domanda per domanda](<Domanda per domanda/README.md>) · [Tavole spiegate in inglese](tavole-esercizi.md)
+[Open the Question-by-Question Analysis](<Domanda per domanda/README.md>) · [Diagrams and Panel Explanations](tavole-esercizi.md)
 
-Ogni domanda dispone ora di un commento specifico, un concetto ulteriore e una variante con soluzione. I tre casi seguenti sono percorsi tematici aggiuntivi. Le immagini sono in inglese.
+Each question now has a specific comment, a further concept and a variant with solution.The following three cases are additional thematic paths.The images are in English.
 
 
-[Teoria](../study.md) · [Quiz](../quiz.md) · [Tutti gli approfondimenti](../../../approfondimenti-esercizi.md)
+[Study](../study.md) · [Quiz](../quiz.md) · [All Exercise Insights](../../../approfondimenti-esercizi.md)
 
-Tre percorsi trasversali, da affiancare alle schede individuali, per capire il meccanismo dietro le risposte: scenario, ragionamento, distrattore, regola riutilizzabile e variante con soluzione. I riferimenti Q rimandano al quiz scaricato; la numerazione è locale al capitolo.
+Three cross paths, to be added to the individual cards, to understand the mechanism behind the answers: scenario, reasoning, distractor, reusable rule and variant with solution. Q references refer to the downloaded quiz; the numbering is local to the chapter.
 
-![T3.1 — tre schemi applicati agli esercizi](schema-esercizi.png)
+![T3.1 — three diagrams applied to the exercises](schema-esercizi.png)
 
 ![Further exercise insights](schema-esercizi-extra.png)
 
-[Leggi esempi e spiegazioni dei pannelli](tavole-esercizi.md).
+[Read examples and explanations of panels](tavole-esercizi.md).
 
-## Percorso consigliato
+## Suggested Learning Path
 
-1. [Tre domande prima di scegliere lo storage](<01 - Tre domande prima di scegliere lo storage.md>) — Q1, Q2, Q5, Q6, Q8, Q13, Q15
-2. [Un processo non coincide con una sessione utente](<02 - Un processo non coincide con una sessione utente.md>) — Q3, Q4, Q10, Q12, Q14
-3. [Un contatore condiviso non rende atomico l’intero lavoro](<03 - Un contatore condiviso non rende atomico l’intero lavoro.md>) — Q7, Q9, Q11
+1. [Three questions before choosing storage](<01 - Tre domande prima di scegliere lo storage.md>) — Q1, Q2, Q5, Q6, Q8, Q13, Q15
+2. [A process does not coincide with a user session](<02 - Un processo non coincide con una sessione utente.md>) — Q3, Q4, Q10, Q12, Q14
+3. [A shared counter does not make the whole work atomic](<03 - Un contatore condiviso non rende atomico l’intero lavoro.md>) — Q7, Q9, Q11
 
-[Indice di tutte le 15 domande del capitolo](mappa-domande.md). I percorsi sono tematici; ogni domanda ha inoltre una scheda individuale nella sottocartella dedicata.
+[Index of all 15 questions of the chapter](mappa-domande.md). The paths are thematic; each question also has an individual tab in the dedicated subfolder.
 
-## Precisazioni rispetto al quiz
+## Clarifications on the Quiz
 
-I mapping dei global temporanei dipendono dalla configurazione: un prefisso da solo non prova la destinazione fisica. Un locale non scompare a ogni QUIT: la durata dipende da scope/procedure/NEW. I PPG durano quanto il processo, non quanto una sessione web logica.
+The temporary global mappings depend on the configuration: a prefix alone does not prove the physical destination. A local does not disappear to every QUIT: the duration depends on brooms/procedures/NEW. PPG last as much as the process, not as a logical web session.
 
-Queste precisazioni si applicano agli approfondimenti nuovi. Il testo delle risposte scaricate rimane una testimonianza della fonte e non viene riscritto silenziosamente.
+These clarifications apply to new insights. These clarifications apply to the study commentary. The original answers are available for comparison.
 
-## Documentazione
+## Documentation
 
-- [Global e dati di processo](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
+- [Global and process data](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_globals)
 - [Variabili e scope](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables)
 
-Gli snippet sono frammenti didattici: quando usano classi di esempio o macro, presuppongono le relative definizioni e include. Non costituiscono implementazioni complete né sono stati eseguiti in IRIS.
+Snippets are didactic fragments: when using sample or macro classes, they assume their definitions and include. They do not constitute complete implementations or have been performed in IRIS.

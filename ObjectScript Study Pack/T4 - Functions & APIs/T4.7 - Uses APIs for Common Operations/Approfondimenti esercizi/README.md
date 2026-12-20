@@ -1,41 +1,41 @@
-# T4.7 — Approfondimenti dagli esercizi
+# T4.7 — Further Insights from the Exercises
 
-## Tutte le 15 domande approfondite
+## In-Depth Analysis of All 15 Questions
 
-[Apri le schede domanda per domanda](<Domanda per domanda/README.md>) · [Tavole spiegate in inglese](tavole-esercizi.md)
+[Open the Question-by-Question Analysis](<Domanda per domanda/README.md>) · [Diagrams and Panel Explanations](tavole-esercizi.md)
 
-Ogni domanda dispone ora di un commento specifico, un concetto ulteriore e una variante con soluzione. I tre casi seguenti sono percorsi tematici aggiuntivi. Le immagini sono in inglese.
+Each question now has a specific comment, a further concept and a variant with solution.The following three cases are additional thematic paths.The images are in English.
 
 
-[Teoria](../study.md) · [Quiz](../quiz.md) · [Tutti gli approfondimenti](../../../approfondimenti-esercizi.md)
+[Study](../study.md) · [Quiz](../quiz.md) · [All Exercise Insights](../../../approfondimenti-esercizi.md)
 
-Tre percorsi trasversali, da affiancare alle schede individuali, per capire il meccanismo dietro le risposte: scenario, ragionamento, distrattore, regola riutilizzabile e variante con soluzione. I riferimenti Q rimandano al quiz scaricato; la numerazione è locale al capitolo.
+Three cross paths, to be added to the individual cards, to understand the mechanism behind the answers: scenario, reasoning, distractor, reusable rule and variant with solution. Q references refer to the downloaded quiz; the numbering is local to the chapter.
 
-![T4.7 — tre schemi applicati agli esercizi](schema-esercizi.png)
+![T4.7 — three diagrams applied to the exercises](schema-esercizi.png)
 
 ![Further exercise insights](schema-esercizi-extra.png)
 
-[Leggi esempi e spiegazioni dei pannelli](tavole-esercizi.md).
+[Read examples and explanations of panels](tavole-esercizi.md).
 
-## Percorso consigliato
+## Suggested Learning Path
 
-1. [Tipo di stream e posizione sono due scelte diverse](<01 - Tipo di stream e posizione sono due scelte diverse.md>) — Q1, Q2, Q3, Q4, Q5, Q6, Q7
-2. [Una chiamata HTTP ha due livelli di esito](<02 - Una chiamata HTTP ha due livelli di esito.md>) — Q8, Q9, Q10, Q11, Q15
-3. [Messaggio e canale di invio hanno ruoli distinti](<03 - Messaggio e canale di invio hanno ruoli distinti.md>) — Q12, Q13, Q14
+1. [Type of stream and location are two different choices](<01 - Tipo di stream e posizione sono due scelte diverse.md>) — Q1, Q2, Q3, Q4, Q5, Q6, Q7
+2. [A HTTP call has two success levels](<02 - Una chiamata HTTP ha due livelli di esito.md>) — Q8, Q9, Q10, Q11, Q15
+3. [Message and sending channel have distinct roles](<03 - Messaggio e canale di invio hanno ruoli distinti.md>) — Q12, Q13, Q14
 
-[Indice di tutte le 15 domande del capitolo](mappa-domande.md). I percorsi sono tematici; ogni domanda ha inoltre una scheda individuale nella sottocartella dedicata.
+[Index of all 15 questions of the chapter](mappa-domande.md). The paths are thematic; each question also has an individual tab in the dedicated subfolder.
 
-## Precisazioni rispetto al quiz
+## Clarifications on the Quiz
 
-Gli snippet di rete sono esempi di flusso, non configurazioni complete. Https richiede anche la configurazione TLS appropriata. Successo di trasporto e codice HTTP sono controlli distinti; gli esempi non eseguono alcuna richiesta reale.
+The network snippets illustrate the sequence of operations. HTTPS also requires the appropriate TLS configuration. Check transport status and the HTTP code separately. The examples make no real requests.
 
-Queste precisazioni si applicano agli approfondimenti nuovi. Il testo delle risposte scaricate rimane una testimonianza della fonte e non viene riscritto silenziosamente.
+These clarifications apply to new insights. These clarifications apply to the study commentary. The original answers are available for comparison.
 
-## Documentazione
+## Documentation
 
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 - [Client HTTP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_http)
-- [Posta elettronica](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_email)
+- [Electronic mail](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_email)
 - [FTP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_ftp)
 
-Gli snippet sono frammenti didattici: quando usano classi di esempio o macro, presuppongono le relative definizioni e include. Non costituiscono implementazioni complete né sono stati eseguiti in IRIS.
+Snippets are didactic fragments: when using sample or macro classes, they assume their definitions and include. They do not constitute complete implementations or have been performed in IRIS.

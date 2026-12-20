@@ -1,26 +1,26 @@
-# T1.1 — Tutte le domande, una per una
+# T1.1 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**18 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**18 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [L’indice non si indovina dal suffisso](Q01.md) |
-| Q02 | [Cancellare per chiave applicativa](Q02.md) |
-| Q03 | [Salvataggio e conferma della transazione](Q03.md) |
-| Q04 | [Ereditarietà multipla e stato ereditato](Q04.md) |
-| Q05 | [Massimo ID e cardinalità](Q05.md) |
-| Q06 | [Caricamento e riferimento valido](Q06.md) |
-| Q07 | [Cancellazione con effetti applicativi](Q07.md) |
-| Q08 | [Documentazione come metadato](Q08.md) |
-| Q09 | [Costruzione con effetti collaterali](Q09.md) |
+| Q01 | [Find the Index in Its Storage Definition](Q01.md) |
+| Q02 | [Delete for application key](Q02.md) |
+| Q03 | [Saving and confirming the transaction](Q03.md) |
+| Q04 | [Multiple inheritance and inherited status](Q04.md) |
+| Q05 | [Maximum ID and cardinality](Q05.md) |
+| Q06 | [Loading and valid reference](Q06.md) |
+| Q07 | [Cancellation with application effects](Q07.md) |
+| Q08 | [Documentation as a metadata](Q08.md) |
+| Q09 | [Construction with side effects](Q09.md) |
 | Q10 | [Location specifica e fallback](Q10.md) |
-| Q11 | [Dal namespace al database](Q11.md) |
-| Q12 | [Oggetto in memoria e API persistente](Q12.md) |
-| Q13 | [Storage di una sottoclasse](Q13.md) |
-| Q14 | [Due canali di risultato nel caricamento](Q14.md) |
-| Q15 | [Override e salvataggio ignorato](Q15.md) |
-| Q16 | [Leggere la mappa dello storage](Q16.md) |
-| Q17 | [Utility senza istanza](Q17.md) |
-| Q18 | [Visitare record esistenti](Q18.md) |
+| Q11 | [From Namespace to Database](Q11.md) |
+| Q12 | [Item in memory and persistent API](Q12.md) |
+| Q13 | [Storage of a subclass](Q13.md) |
+| Q14 | [Two results channels in loading](Q14.md) |
+| Q15 | [Override and rescue ignored](Q15.md) |
+| Q16 | [Read the storage map](Q16.md) |
+| Q17 | [Utility without application](Q17.md) |
+| Q18 | [Visit Existing Records](Q18.md) |

@@ -1,44 +1,44 @@
-# T5.1 · 01 — Un errore di compilazione si risolve nel suo stadio
+# T5.1 · 01 — A compilation error is resolved in its stage
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-single) · [Q12](../quiz.md#question-12-multiple) · [Q13](../quiz.md#question-13-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-single) · [Q12](../quiz.md#question-12-multiple) · [Q13](../quiz.md#question-13-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-La macro LogError non è definita, oppure %Strig è scritto al posto di %String. Nessun controllo del runtime può completare quella compilazione.
+The LogError macro is not defined, or %Strig is written instead of %String. No runtime control can complete that compilation.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Classifica prima il messaggio: preprocessore e include, sintassi, risoluzione del tipo o dipendenza. Verifica che l’include effettivo contenga la macro e che le dipendenze siano compilabili. La maiuscola di Return non è il problema: i comandi ObjectScript non distinguono quel caso.
+First classify the message: pre-processor and includes, syntax, type resolution or dependency. Check that the actual include contains the macro and that dependencies can be compiled. Return capital is not the problem: ObjectScript commands do not distinguish that case.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Modificare il codice di gestione eccezioni quando l’errore impedisce ancora di produrre il codice eseguibile.
+Change the exception management code when the error still prevents you from producing the executable code.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-La fase che fallisce limita l’insieme delle cause possibili.
+The failing phase limits the set of possible causes.
 
-![Schema dei tre approfondimenti di T5.1; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T5.1; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Il compilatore segnala macro DbName non definita. Controllare il database a runtime è il primo passo utile?
+The compiler reports macro DbName undefined. Checking the database at runtime is the first useful step?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: verifica include, definizione della macro e preprocessing.
+No: verification includes, definition of macro and preprocessing.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [$ZHOROLOG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzhorolog)
 - [Macro](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_macros)
-- [Monitoraggio prestazioni](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_perfmon)
+- [Performance Monitoring](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_perfmon)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

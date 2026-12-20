@@ -1,23 +1,23 @@
-# T4.6 — Tutte le domande, una per una
+# T4.6 — Question-by-Question Analysis
 
-[Approfondimenti del capitolo](../README.md) · [Tavole illustrate](../tavole-esercizi.md)
+[Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**15 schede specifiche:** ogni domanda ha un ragionamento proprio, uno spunto aggiuntivo e una variante con risposta. I tre percorsi tematici precedenti rimangono disponibili come collegamenti trasversali. Le tavole raggruppano concetti: non viene promessa un’immagine distinta per ogni domanda.
+**15 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
-| Domanda | Spunto da approfondire |
+| Question | Topic for Further Study |
 | --- | --- |
-| Q01 | [Compatibilità e identità del nome](Q01.md) |
-| Q02 | [Nome breve e qualificato](Q02.md) |
-| Q03 | [Dispatch dinamico di classe](Q03.md) |
+| Q01 | [Name Compatibility and Identity](Q01.md) |
+| Q02 | [Short and qualified name](Q02.md) |
+| Q03 | [Class Dynamic Dispatch](Q03.md) |
 | Q04 | [Dispatch dinamico d’istanza](Q04.md) |
-| Q05 | [Factory con classe scelta a runtime](Q05.md) |
-| Q06 | [Validità dell’oref prima del tipo](Q06.md) |
-| Q07 | [Accesso dinamico a una proprietà](Q07.md) |
-| Q08 | [Aprire metadati già esistenti](Q08.md) |
-| Q09 | [Membri dichiarati e membri effettivi](Q09.md) |
-| Q10 | [Tre domande di introspezione](Q10.md) |
+| Q05 | [Factory with class choice at runtime](Q05.md) |
+| Q06 | [Validity of theoref before the type](Q06.md) |
+| Q07 | [Dynamic access to a property](Q07.md) |
+| Q08 | [Open existing metadata](Q08.md) |
+| Q09 | [Declared Members and Actual Members](Q09.md) |
+| Q10 | [Three introspection questions](Q10.md) |
 | Q11 | [Catena primaria transitiva](Q11.md) |
-| Q12 | [Scrittura dinamica e validazione successiva](Q12.md) |
-| Q13 | [Sorgente e modello compilato](Q13.md) |
-| Q14 | [Schema non è valore d’istanza](Q14.md) |
-| Q15 | [Routing configurabile con confini chiari](Q15.md) |
+| Q12 | [Dynamic writing and subsequent validation](Q12.md) |
+| Q13 | [Source and compiled model](Q13.md) |
+| Q14 | [Scheme is not an instance value](Q14.md) |
+| Q15 | [Configurable Routing with clear borders](Q15.md) |

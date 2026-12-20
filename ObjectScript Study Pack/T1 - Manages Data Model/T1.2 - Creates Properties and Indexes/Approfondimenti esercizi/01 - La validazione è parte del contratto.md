@@ -1,49 +1,49 @@
-# T1.2 · 01 — La validazione è parte del contratto
+# T1.2 · 01 — Validation is part of the contract
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q3](../quiz.md#question-3-single) · [Q13](../quiz.md#question-13-single) · [Q16](../quiz.md#question-16-single) · [Q17](../quiz.md#question-17-single) · [Q18](../quiz.md#question-18-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q3](../quiz.md#question-3-single) · [Q13](../quiz.md#question-13-single) · [Q16](../quiz.md#question-16-single) · [Q17](../quiz.md#question-17-single) · [Q18](../quiz.md#question-18-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Nel prodotto del quiz manca Name e Category vale Toys, escluso dalla VALUELIST; Price invece è nel range. Nell’impiegato Salary=25000 viola MINVAL=30000.
+Name and Category vale Toys are missing in the quiz product, excluding VALUELIST; Price is in the range. In the Salary=25000 purple MINVAL=30000.
 
 ```objectscript
 Property Name As %String(MAXLEN = 200) [ Required ];
 Property Salary As %Numeric(MINVAL = 30000);
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Valuta ogni proprietà separatamente. Required controlla un requisito diverso dal range numerico e dall’elenco dei valori. Il fatto che l’assegnazione in memoria sia avvenuta non prova che %Save avrà successo. InitialExpression agisce sulla nuova istanza, non corregge dati già persistiti.
+Required controls a requirement other than the numerical range and the list of values. The fact that the assignment in memory has occurred does not prove that %Save will succeed. InitialExpression acts on the new instance, it does not correct data already persisted.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Pensare che l’assenza di un’eccezione nell’assegnazione garantisca un salvataggio valido o che un default sia una migrazione.
+Think that the absence of an exception in the assignment guarantees a valid rescue or that a default is a migration.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Il risultato da osservare è lo status dell’operazione; i vincoli vanno controllati tutti, senza fermarsi al primo campo apparentemente plausibile.
+The result to be observed is the status of the operation; the constraints must be controlled all, without stopping at the first seemingly plausible field.
 
-![Schema dei tre approfondimenti di T1.2; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T1.2; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Name è presente, Category è valida, Salary=29999. Il solo fatto che Salary sia un numero rende valido il record?
+Name is present, Category is valid, Salary=29999. The only fact that Salary is a number makes the record valid?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: il tipo numerico e il vincolo MINVAL sono requisiti distinti.
+No: the numerical type and the MINVAL bond are distinct requirements.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Tipi di dato e vincoli](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_datatypes)
-- [Tabelle e indici](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_tables)
-- [Proprietà stream](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
+- [Types of data and constraints](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_datatypes)
+- [Tables and indices](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_tables)
+- [Stream Properties](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

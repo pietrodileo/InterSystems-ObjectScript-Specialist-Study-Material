@@ -1,12 +1,12 @@
-# T1.3 · 01 — Valore, riferimento e alias di un oggetto
+# T1.3 · 01 — Value, reference and alias of an object
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q4](../quiz.md#question-4-single) · [Q6](../quiz.md#question-6-single) · [Q15](../quiz.md#question-15-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q4](../quiz.md#question-4-single) · [Q6](../quiz.md#question-6-single) · [Q15](../quiz.md#question-15-single). The study reworks the concept and adds a variant; it does not only reproduce the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Il quiz confronta parametri scalari, un array passato con .myCount e due variabili che contengono lo stesso oref.
+The quiz compares scalar parameters, a past array with .myCount and two variables that contain the same oref.
 
 ```objectscript
 set myCount = 0
@@ -14,37 +14,37 @@ set myCount("extra") = 999
 set sc = ##class(App.Reports).GetStats(.myCount)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Nell’esempio GetStats scrive counts("total")=100 ma non tocca il valore al nodo radice né extra: restano 0 e 999. Per un oggetto, copiare l’oref crea un alias dello stesso oggetto: cambiare una proprietà attraverso un alias è osservabile dall’altro. Questo non equivale a sostituire la variabile del chiamante.
+In the example GetStats writes counts("total")=100 but does not touch the value to the root node or extra: 0 and 999 remain. For an object, copying the earf creates an alias of the same object: changing a property through an alias is observable from the other.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Confondere una copia dell’oref con una copia profonda dell’oggetto o credere che scrivere un figlio elimini gli altri nodi dell’array.
+Confuse a copy of the orph with a deep copy of the object or believe that writing a child eliminates the other nodes of the array.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Disegna separatamente la variabile, il riferimento e l’oggetto; per gli array indica esattamente i nodi modificati.
+Draw separately the variable, reference and object; for arrays it indicates exactly the modified nodes.
 
-![Schema dei tre approfondimenti di T1.3; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T1.3; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-a e b puntano allo stesso oggetto. b.Status="Active". Cosa legge a.Status? Se invece b viene riassegnata a un altro oref, a cambia bersaglio?
+a and b point to the same object. b.Status="Active". What does a.Status read? If b is reassigned to another oref, to change target?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-a.Status legge Active; riassegnare b non cambia il riferimento contenuto in a.
+a.Status Law Active; reassigning b does not change the reference contained in a.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Definizione e chiamata dei metodi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
-- [Invocazione e argomenti](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_invoking)
-- [Passaggio per riferimento](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TOS_PassByRef)
+- [Definition and call of methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
+- [Invocation and arguments](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_invoking)
+- [Transition by reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TOS_PassByRef)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

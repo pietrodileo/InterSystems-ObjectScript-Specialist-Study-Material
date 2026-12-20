@@ -1,13 +1,13 @@
-# T2.3 — Mappa delle domande
+# T2.3 — Map of questions
 
-[Analisi dedicata per ciascuna domanda](<Domanda per domanda/README.md>)
+[Individual Analysis for Each Question](<Domanda per domanda/README.md>)
 
 
-[Approfondimenti](README.md) · [Quiz integrale](../quiz.md)
+[Exercise Insights](README.md) · [Complete Quiz](../quiz.md)
 
-Le lettere riportano la soluzione della fonte, non una nuova certificazione di correttezza. Per le ambiguità leggi le [precisazioni](README.md#precisazioni-rispetto-al-quiz). I collegamenti agli approfondimenti indicano i temi trattati, senza affermare che ogni domanda sia analizzata singolarmente.
+The letters identify the answers given by the source. For qualifications and corrections, see the [clarifications](README.md#clarifications-on-the-quiz). The table links questions to related learning paths. Every question also has its own analysis.
 
-| Domanda | Risposta della fonte | Approfondimento collegato |
+| Question | Source Answer | Related Learning Path |
 | --- | --- | --- |
 | [Q1](../quiz.md#question-1-single) | C | [01](<01 - Autorizzare un’operazione richiede una risorsa.md>) |
 | [Q2](../quiz.md#question-2-single) | C | [01](<01 - Autorizzare un’operazione richiede una risorsa.md>) |

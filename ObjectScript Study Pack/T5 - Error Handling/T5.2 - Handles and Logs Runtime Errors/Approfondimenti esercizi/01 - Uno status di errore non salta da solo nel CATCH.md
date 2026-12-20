@@ -1,44 +1,44 @@
-# T5.2 · 01 — Uno status di errore non salta da solo nel CATCH
+# T5.2 · 01 — An error status does not jump alone in the CATCH
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q2](../quiz.md#question-2-single) · [Q4](../quiz.md#question-4-single) · [Q6](../quiz.md#question-6-multiple) · [Q7](../quiz.md#question-7-single) · [Q9](../quiz.md#question-9-multiple) · [Q11](../quiz.md#question-11-multiple) · [Q16](../quiz.md#question-16-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q2](../quiz.md#question-2-single) · [Q4](../quiz.md#question-4-single) · [Q6](../quiz.md#question-6-multiple) · [Q7](../quiz.md#question-7-single) · [Q9](../quiz.md#question-9-multiple) · [Q11](../quiz.md#question-11-multiple) · [Q16](../quiz.md#question-16-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Step1 restituisce un %Status di errore dentro TRY. Il chiamante può restituirlo subito oppure convertirlo in un’eccezione.
+Step1 returns an error %Status within TRY. The caller can return it immediately or convert it into an exception.
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-TRY intercetta eccezioni, non ogni valore che rappresenta un fallimento. Se il codice esegue IF $$$ISERR(sc) RETURN sc, termina normalmente con uno status d’errore e non entra nel CATCH. Una conversione esplicita con le API/macro previste permette invece di usare il percorso delle eccezioni.
+TRY intercepts exceptions, not every value that represents a failure. If the code executes IF $$$ISERR(sc) RETURN sc, it normally ends with an error status and does not enter the CATCH. An explicit conversion with the API/macro predicted allows instead to use the exception path.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Considerare TRY una verifica automatica di tutti i valori restituiti o confondere $$$ISERR con un comando che lancia errori.
+Consider TRY automatic verification of all values returned or confuse $$$ISERR with a command that launches errors.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Scegli un contratto e rendi esplicite le conversioni al confine fra status ed eccezioni.
+Choose a contract and make explicit conversions to the border between status and exceptions.
 
-![Schema dei tre approfondimenti di T5.2; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T5.2; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Un metodo restituisce sc di errore senza THROW. Il solo fatto che sia in TRY garantisce il CATCH?
+A method returns error sc without THROW. The only fact that it is in TRY guarantees the CATCH?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
 No.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [%Status](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_status)
 - [$STACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fstack)
 - [TRY/CATCH](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrycatch)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

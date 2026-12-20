@@ -1,12 +1,12 @@
-# T3.3 · 01 — Assente, vuoto e NUL non sono sinonimi
+# T3.3 · 01 — Absent, empty and NUL are not synonymous
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q6](../quiz.md#question-6-single) · [Q9](../quiz.md#question-9-single) · [Q10](../quiz.md#question-10-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q2](../quiz.md#question-2-single) · [Q3](../quiz.md#question-3-single) · [Q6](../quiz.md#question-6-single) · [Q9](../quiz.md#question-9-single) · [Q10](../quiz.md#question-10-single) · [Q12](../quiz.md#question-12-single) · [Q14](../quiz.md#question-14-single). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-ObjectScript "" ha lunghezza zero; $CHAR(0) ha lunghezza uno. La loro proiezione SQL è diversa.
+ObjectScript "" has zero length; $CHAR(0) has one length. Their SQL projection is different.
 
 ```objectscript
 write $LENGTH(""), !
@@ -14,37 +14,37 @@ write $LENGTH($CHAR(0)), !
 write $CHAR(0) = ""
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-I risultati sono 0,1,0. Nel mapping IRIS fra un valore SQL e ObjectScript, SQL NULL corrisponde a "", mentre SQL zero-length string corrisponde a $CHAR(0). Una variabile mai definita non ha neppure quel valore: leggerla direttamente può produrre UNDEFINED.
+The results are 0, 1, and 0. When mapping a IRIS value between SQL and ObjectScript, SQL NULL corresponds to "", while a SQL zero-length string corresponds to $CHAR(0). A variable that has never been defined has no value. Reading it directly may produce UNDEFINED.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Rendere equivalenti il byte NUL, una stringa senza caratteri e un identificatore mai assegnato.
+Make the NUL byte equivalent, a characterless string and an identifier never assigned.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Disegna il valore a livello applicativo e la sua rappresentazione; il nome “null” da solo è ambiguo.
+Draw the value at the application level and its representation; the name “null” alone is ambiguous.
 
-![Schema dei tre approfondimenti di T3.3; questo file corrisponde al pannello 1](schema-esercizi.png)
+![Scheme of the three depths of T3.3; this file corresponds to panel 1](schema-esercizi.png)
 
-*Leggi il pannello 1; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 1; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-SQL INSERT di due stringhe vuote e un NULL: quante righe soddisfano IS NULL?
+SQL INSERT of two blank strings and a NULL: how many rows satisfy IS NULL?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-Una. Le due stringhe SQL vuote restano valori non NULL.
+One. The two blank SQL strings remain non NULL values.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Elementi del linguaggio SQL e NULL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_langelements)
+- [Elements of SQL and NULL language](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_langelements)
 - [AVG](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_avg)
 - [COALESCE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_coalesce)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

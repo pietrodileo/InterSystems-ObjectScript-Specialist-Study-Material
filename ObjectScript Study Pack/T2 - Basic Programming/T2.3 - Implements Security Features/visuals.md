@@ -1,6 +1,6 @@
 # T2.3: Implements Security Features — visual study guides
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Chapter contents](index.md) · [Full guide](study.md) · [Practice questions](quiz.md)
 

@@ -1,52 +1,52 @@
-# T2.1 · 02 — LOCK è un protocollo tra partecipanti
+# T2.1 · 02 — LOCK is a protocol between participants
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-single) · [Q16](../quiz.md#question-16-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q4](../quiz.md#question-4-single) · [Q5](../quiz.md#question-5-single) · [Q6](../quiz.md#question-6-single) · [Q7](../quiz.md#question-7-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-single) · [Q16](../quiz.md#question-16-multiple). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-Il processo A ottiene un LOCK su ^Patient(42). Il processo B esegue SET senza tentare quel LOCK.
+The A process gets a LOCK on ^Patient(42). The B process performs SET without attempting that LOCK.
 
 ```objectscript
 LOCK +^Patient(42):5
 IF $TEST {
-  ; aggiornamento protetto fra processi cooperanti
+  ; Update protected across cooperating processes
   LOCK -^Patient(42)
 }
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-Il LOCK ordinario non intercetta magicamente ogni SET: B può scrivere se non rispetta il protocollo. Il timeout limita l’attesa e $TEST indica l’acquisizione. Lock e transazione risolvono problemi diversi: esclusione fra partecipanti e atomicità degli aggiornamenti.
+The ordinary LOCK does not magically intercept every SET: B can write if it does not respect the protocol. The timeout limits the waiting and $TEST indicates the acquisition. Lock and transaction solve different problems: exclusion between participants and atomicity of updates.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Pensare che il global diventi fisicamente non scrivibile, o usare TSTART come sostituto dell’esclusione richiesta dalla logica applicativa.
+Think that global becomes physically non-scriptivable, or use TSTART as a substitute for the exclusion required by application logic.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Tutti i percorsi concorrenti devono concordare sulla stessa risorsa e sull’ordine di acquisizione.
+All competitors must agree on the same resource and acquisition order.
 
-![Schema dei tre approfondimenti di T2.1; questo file corrisponde al pannello 2](schema-esercizi.png)
+![Scheme of the three depths of T2.1; this file corresponds to panel 2](schema-esercizi.png)
 
-*Leggi il pannello 2; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 2; the other two link the case to the other details of the chapter.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Due processi usano risorse LOCK diverse per modificare lo stesso record. La sola presenza di LOCK garantisce la serializzazione?
+Two processes use different LOCK resources to change the same record. The only presence of LOCK guarantees serialization?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: non c’è conflitto sulla stessa risorsa, quindi il protocollo non coordina quei percorsi.
+No: there is no conflict on the same resource, so the protocol does not coordinate those paths.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
 - [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback)
 - [LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock)
-- [Transazioni](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
+- [Transactions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

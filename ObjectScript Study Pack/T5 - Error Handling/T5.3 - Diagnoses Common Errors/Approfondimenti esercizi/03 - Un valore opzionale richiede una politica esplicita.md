@@ -1,53 +1,53 @@
-# T5.3 · 03 — Un valore opzionale richiede una politica esplicita
+# T5.3 · 03 — An optional value requires an explicit policy
 
-[Indice degli approfondimenti](README.md) · [Quiz originale](../quiz.md) · [Teoria](../study.md)
+[Exercise Insights Index](README.md) · [Original Quiz](../quiz.md) · [Study](../study.md)
 
-**Esercizi di partenza:** [Q1](../quiz.md#question-1-single) · [Q7](../quiz.md#question-7-multiple) · [Q9](../quiz.md#question-9-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-multiple) · [Q12](../quiz.md#question-12-single) · [Q15](../quiz.md#question-15-multiple). L’approfondimento rielabora il concetto e aggiunge una variante; non riproduce soltanto la risposta del quiz.
+**Source Exercises:** [Q1](../quiz.md#question-1-single) · [Q7](../quiz.md#question-7-multiple) · [Q9](../quiz.md#question-9-single) · [Q10](../quiz.md#question-10-single) · [Q11](../quiz.md#question-11-multiple) · [Q12](../quiz.md#question-12-single) · [Q15](../quiz.md#question-15-multiple). The study reworks the concept and adds a variant; it does not reproduce only the response of the quiz.
 
-## Il caso concreto
+## Scenario
 
-La lista 10,20,omesso,40 fallisce alla terza lettura stretta. Usare un default può evitare l’errore, ma cambia il significato del calcolo.
+The list 10,20, omitted,40 fails to the third close reading. Using a default can avoid error, but changes the meaning of calculation.
 
 ```objectscript
 set x=$LISTBUILD(10,20,,40)
 set item=$LISTGET(x,3,0)
 ```
 
-## Ragionamento passo per passo
+## Step-by-Step Reasoning
 
-$LISTGET qui restituisce zero, ma decidere che un dato mancante valga zero è una regola del problema. Puoi invece rifiutare il record o escluderlo dalla media con un conteggio separato. Analogamente, un errore di accesso ai global richiede distinguere permessi, destinazione e modalità del database: non si risolve cambiando il default della lettura.
+$LISTGET here returns zero, but decides that a missing data is a rule of the problem. You can refuse the record or exclude it from the media with a separate count. Similarly, a global access error requires distinguishing permissions, destination and database modes: it is not resolved by changing the default of reading.
 
-## Perché il distrattore è plausibile
+## Why the Distractor Is Plausible
 
-Nascondere ogni problema con $GET/$LISTGET oppure concedere privilegi estesi senza identificare risorsa e percorso.
+Hide any problem with $GET/$LISTGET or grant extended privileges without identifying resource and route.
 
-## Lo spunto da portare oltre l’esercizio
+## What to Take Away
 
-Un fallback è corretto quando il dominio lo autorizza; altrimenti rende silenzioso un errore di qualità del dato.
+A fallback is correct when the domain authorizes it; otherwise it makes a data quality error silent.
 
-![Schema dei tre approfondimenti di T5.3; questo file corrisponde al pannello 3](schema-esercizi.png)
+![Scheme of the three depths of T5.3; this file corresponds to panel 3](schema-esercizi.png)
 
-*Leggi il pannello 3; gli altri due collegano il caso agli altri approfondimenti del capitolo.*
+*Read panel 3; the other two link the case to the other chapter details.*
 
-## Variante: prova prima di leggere la soluzione
+## Variation: Try It Before Reading the Solution
 
-Per la media di 10,20,omesso,40, ignorare il mancante e sostituirlo con zero danno la stessa risposta?
+For the average of 10,20, omitted,40, ignore the missing and replace it with zero give the same answer?
 
 <details>
-<summary>Soluzione ragionata</summary>
+<summary>Solution and Reasoning</summary>
 
-No: 70/3 contro 70/4. Devi scegliere e documentare la politica.
+No: 70/3 versus 70/4. You have to choose and document politics.
 
 </details>
 
-## Riferimenti e precisazioni
+## References and Clarifications
 
-- [Diagnosi degli errori](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzerror)
+- [Diagnosis of errors](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vzerror)
 - [$GET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fget)
 - [$LISTGET](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flistget)
 - [FOR](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cfor)
 - [Namespace e database, incluso read-only](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
-- [Definizione e chiamata dei metodi](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
-- [Limiti di sistema](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits)
+- [Definition and call of methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_methods)
+- [System Limits](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits)
 
-[Note specifiche del capitolo](README.md#precisazioni-rispetto-al-quiz) · [Metodo e limiti della revisione](../../../approfondimenti-esercizi.md#metodo-e-limiti)
+[Chapter-Specific Notes](README.md#clarifications-on-the-quiz) · [Review Methodology and Limitations](../../../approfondimenti-esercizi.md#methodology-and-limitations)

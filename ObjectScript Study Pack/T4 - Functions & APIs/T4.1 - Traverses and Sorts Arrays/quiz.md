@@ -2,7 +2,7 @@
 
 # T4.1: Traverses and Sorts Arrays — Practice quiz
 
-[Approfondimenti dagli esercizi](<Approfondimenti esercizi/README.md>)
+[Further Insights from the Exercises](<Approfondimenti esercizi/README.md>)
 
 [Review the chapter diagrams](visuals.md)
 
@@ -11,7 +11,7 @@ Try each question before reading its answer. Answers and explanations are reprod
 
 ## Question 1 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q01.md>)
 
 ```text
 Consider the following array:
@@ -40,7 +40,7 @@ In canonical ordering, numeric subscripts come before string subscripts, and the
 
 ## Question 2 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q02.md>)
 
 ```text
 Consider the following array:
@@ -118,7 +118,7 @@ To traverse all second-level subscripts, you need nested $ORDER loops. The outer
 
 ## Question 3 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q03.md>)
 
 ```text
 A developer is loading patient records into a local array and notices the traversal order is unexpected. Consider:
@@ -148,7 +148,7 @@ Canonical ordering places numeric subscripts first (sorted numerically: 1, 3, 10
 
 ## Question 4 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q04.md>)
 
 ```text
 You are debugging a routine that checks whether a global node has children. Consider:
@@ -178,7 +178,7 @@ $DATA returns 11 when a node has both a value AND descendant nodes. ^inventory("
 
 ## Question 5 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q05.md>)
 
 ```text
 A colleague asks you to review their array traversal code. Consider:
@@ -213,7 +213,7 @@ $ORDER traverses numeric subscripts in numeric order: 1, 2, 3, 10\. So the outpu
 
 ## Question 6 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q06.md>)
 
 ```text
 You need to find the last item in a price list stored in a global. Consider:
@@ -242,7 +242,7 @@ $ORDER with direction -1 starting from "" returns the last subscript in the arra
 
 ## Question 7 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q07.md>)
 
 ```text
 You are writing a utility that retrieves both the key and value in a single $ORDER call. Consider:
@@ -274,7 +274,7 @@ The third argument of $ORDER receives the data value at the next node. Starting 
 
 ## Question 8 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q08.md>)
 
 ```text
 While investigating a bug, you examine an array that uses negative subscripts:
@@ -309,7 +309,7 @@ Numeric subscripts are sorted in numeric order, including negative numbers. The 
 
 ## Question 9 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q09.md>)
 
 Which of the following are valid return values of the $DATA function? (Select all that apply)
 
@@ -339,7 +339,7 @@ $DATA returns only four possible values: 0, 1, 10, 11\. The tens digit indicates
 
 ## Question 10 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q10.md>)
 
 ```text
 A developer sets up a configuration array and is confused by the sorting. Consider:
@@ -373,7 +373,7 @@ String subscripts are sorted in ASCII order. In ASCII, uppercase letters come be
 
 ## Question 11 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q11.md>)
 
 ```text
 You are building an order processing routine. Consider the following code:
@@ -410,7 +410,7 @@ The loop uses the variable ordKey in the Write statement, but ordKey was never a
 
 ## Question 12 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q12.md>)
 
 ```text
 A reporting module stores data in a deep hierarchy. Consider:
@@ -437,7 +437,7 @@ What is the output?
 
 ## Question 13 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q13.md>)
 
 ```text
 You need to process decimal product IDs. Consider:
@@ -472,7 +472,7 @@ Numeric subscripts are sorted by numeric value. 1.10 is canonically equivalent t
 
 ## Question 14 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q14.md>)
 
 ```text
 You are verifying that a configuration node was properly cleaned up. Consider:
@@ -502,7 +502,7 @@ After KILL ^config("db"), the node and all descendants are removed. Then two chi
 
 ## Question 15 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q15.md>)
 
 ```text
 What is the output of the following code?
@@ -533,7 +533,7 @@ Starting from "", the first $ORDER returns 1, the second returns 2, and the thir
 
 ## Question 16 (multiple)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q16.md>)
 
 A junior developer asks about $ORDER behavior. Which of the following statements are true? (Select all that apply)
 
@@ -559,7 +559,7 @@ $ORDER traverses subscripts at a single level only \- it does NOT automatically 
 
 ## Question 17 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q17.md>)
 
 ```text
 You want to safely check whether a global node exists before reading it. Which approach avoids an <UNDEFINED> error?
@@ -583,7 +583,7 @@ Only $GET safely avoids \<UNDEFINED\> in all cases. While $DATA(^settings("timeo
 
 ## Question 18 (single)
 
-[Analisi guidata di questa domanda](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
+[Guided Analysis of This Question](<Approfondimenti esercizi/Domanda per domanda/Q18.md>)
 
 ```text
 You are building an index of error codes. Consider:
