@@ -487,11 +487,14 @@ function renderCourse() {
           ['questions', 'Questions only', `${chapters.reduce((sum, item) => sum + item.quiz.length, 0)} questions with answer choices, no solutions`],
           ['glossary', 'Glossary only', 'Key terms, cheat sheets and visual recaps'],
           ['study', 'Study only', 'Theory, worked examples and study diagrams'],
-        ].map(([scope, label, description]) => `
-          <button type="button" data-pdf="course" data-part="${scope}">
+        ].map(([scope, label, description]) => {
+          const card = `
             <span><strong>${label}</strong><small>${description}</small></span>
-            <span class="course-pdf-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF</span>
-          </button>`).join('')}
+            <span class="course-pdf-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF</span>`;
+          return scope === 'full'
+            ? `<a class="button-link" href="./objectscript-complete-study-pack.pdf" download>${card}</a>`
+            : `<button type="button" data-pdf="course" data-part="${scope}">${card}</button>`;
+        }).join('')}
       </div>
     </section>`;
 }

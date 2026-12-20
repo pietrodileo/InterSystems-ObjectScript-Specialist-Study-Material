@@ -45,6 +45,14 @@ jobs:
           fs.writeFileSync(page, html.replace(placeholder, timestamp));
           JS
       - uses: actions/configure-pages@v5
+        id: pages
+      - name: Build the full course PDF
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node .github/scripts/build-course-pdf.mjs _site "$PAGES_URL"
       - uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-${{ github.run_attempt }}

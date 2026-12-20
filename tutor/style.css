@@ -1014,13 +1014,14 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 45%)), 1fr));
   gap: .75rem;
 }
-.course-download-options button[data-pdf] {
+.course-download-options > :is(button[data-pdf], a[download]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
   padding: .9rem;
   text-align: start;
+  text-decoration: none;
 }
 .course-download-options small { display: block; color: var(--muted); font-weight: 400; margin-top: .2rem; }
 .course-pdf-label { flex: none; white-space: nowrap; display: flex; align-items: center; gap: .25rem; color: var(--accent); font-weight: 700; font-size: .85rem; }
