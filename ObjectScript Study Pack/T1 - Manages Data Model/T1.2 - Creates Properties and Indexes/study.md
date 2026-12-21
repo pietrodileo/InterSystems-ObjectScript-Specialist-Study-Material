@@ -516,7 +516,32 @@ Put those four answers side by side to get `1011`. Read it as **ID 1: yes, ID 2:
 
 ![Step 3. The finished bitslice has rows for weights 4, 2 and 1. Reading down ID 4 gives 110, or 6. The equality bitmap underneath has rows for amounts 3, 5 and 6.](worked-bitslice-compare-indexes.png)
 
-The diagrams show the logical index for these four positive integers. See [Bitslice indexes in the InterSystems IRIS documentation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes#GSOD_indexes_bitslice).
+#### Inspect the bitmap and bitslice in the index global
+
+The four-record diagram shows IDs 1–4. To see the physical index, compile a persistent class named `GuideVerify.SliceDemo` with an integer `Amount` and these two index declarations:
+
+```objectscript
+Index AmountBM On Amount [ Type = bitmap ];
+Index AmountBS On Amount [ Type = bitslice ];
+```
+
+With the same four amounts inserted in order, IRIS 2026.1 put both indexes in `^GuideVerify.SliceDemoI` using the class's default storage. Each entry shown below is one node in chunk 1. In the **bitmap**, the middle subscript is the indexed amount. In the **bitslice**, it is the plane number: plane 1 has weight 1, plane 2 has weight 2, and plane 3 has weight 4.
+
+![IRIS index global nodes for both indexes. The first stored position belongs to ID 0. For ID 4, position 5 in planes 3, 2 and 1 gives 1, 1 and 0, recovering 6.](worked-bitmap-bitslice-global-nodes.png)
+
+The leading zero is the slot for ID 0, which has no record in this example. In the bitmap, amount 5 therefore has the prefix `01010` in positions 1–5, with set bits at positions 2 and 4 (IDs 1 and 3). The weight-4 slice has prefix `01011`. Keep position **5** fixed and read down planes 3, 2 and 1 to recover ID 4: `110` gives 6.
+
+The global stores encoded bitstrings. Use `$BIT` to print the first five positions of each example node:
+
+```objectscript
+SET bitmap=^GuideVerify.SliceDemoI("AmountBM",5,1)
+SET slice=^GuideVerify.SliceDemoI("AmountBS",3,1)
+FOR pos=1:1:5 { WRITE $BIT(bitmap,pos) }  // 01010
+WRITE !
+FOR pos=1:1:5 { WRITE $BIT(slice,pos) }   // 01011
+```
+
+The same global also has a bitmap extent node, `^GuideVerify.SliceDemoI("$SliceDemo",1)`, which marks the four existing IDs. Check the compiled storage definition for the global name in another class. [InterSystems IRIS index documentation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes).
 
 In the color example, walking across the red bitmap gives IDs 1, 3 and 6. The first grid starts at ID 1 for teaching. IRIS bitmap chunk numbering places ID 0 at the first position of chunk 1, so ID 1 is position 2. A table configured with `%BID` can have a bitmap identifier distinct from the SQL row ID.
 

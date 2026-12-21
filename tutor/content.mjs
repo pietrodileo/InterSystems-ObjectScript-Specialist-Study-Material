@@ -114,6 +114,7 @@ const studyDiagramSizes = {
   'T1.2/worked-three-indexes.png': [840, 505],
   'T1.2/worked-bitslice-build-weight-four.png': [840, 696],
   'T1.2/worked-bitslice-compare-indexes.png': [840, 750],
+  'T1.2/worked-bitmap-bitslice-global-nodes.png': [960, 800],
   'T2.1/visual-guide-lock-cooperation-release.png': [1100, 519],
   'T2.1/worked-deadlock-order.png': [1100, 384],
   'T2.1/worked-isolation-timeline.png': [1100, 471],
