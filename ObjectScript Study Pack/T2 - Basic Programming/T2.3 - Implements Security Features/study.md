@@ -132,6 +132,14 @@ $ROLES contains all roles assigned to the current user, including assigned roles
  }
 ```
 
+#### Follow an effective permission across two grants
+
+Suppose both `ReportViewer` and `ReportEditor` grant `SELECT` on a report table, and only the editor role grants `UPDATE`. Removing the viewer's grant still leaves `SELECT` available through the editor role for a user with both roles active. Test the specific privilege and target at the decision point. Use a role membership check when membership itself is the requirement.
+
+![Identity, active roles and effective privileges, with SELECT surviving the removal of one overlapping grant.](worked-effective-privileges.png)
+
+[SQL users, roles and privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
+
 #### Using $SYSTEM.Security.Check()
 
 $SYSTEM.Security.Check() verifies whether the current user has a specific permission on a named resource. This is the recommended approach for programmatic authorization checks:
@@ -367,6 +375,14 @@ Use %CHECKPRIV in embedded SQL to verify a user's privileges before attempting a
      QUIT
  }
 ```
+
+#### Check the SQL object and the IRIS resource
+
+Consider a request to read `Demo.Report`. Under ordinary privilege checking, Dynamic SQL enforces the object privilege. In Embedded SQL, check the privilege before running the operation, proceed on `SQLCODE=0`, handle `100` as missing privilege, and handle errors separately. IRIS resource privileges for database access are a separate part of the authorization path.
+
+![The SQL object privilege and IRIS resource permission along the reporting path, with Dynamic and Embedded SQL responsibilities.](worked-authorization-layers.png)
+
+Bind input values to parameters in dynamic SQL while keeping identifiers and statement structure fixed or selected from known options. See T3.1 §1 for the scope of local variables, PPGs and shared globals. [SQL privilege checking](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv) · [SQL users, roles and privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
 
 #### Handling Privilege Failures (SQLCODE -99)
 

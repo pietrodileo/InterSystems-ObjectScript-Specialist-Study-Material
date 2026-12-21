@@ -40,6 +40,14 @@ $DATA (abbreviated $D) is the standard way to check whether a variable or global
  WRITE $DATA(myarray(3)), !     // 11 - has data AND children
 ```
 
+#### Read the two digits as two questions
+
+Use the left position to record whether descendants are present and the right position to record whether the node itself holds data. A branch without a value returns 10, so it admits traversal but a direct read can raise `<UNDEFINED>`. A node explicitly assigned the empty string has data. Test for data using `$DATA(node)#2`.
+
+![Four $DATA results arranged by whether the node contains data and has descendants.](../worked-data-node-grid.png)
+
+[$DATA](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fdata)
+
 #### Using $DATA in Conditional Logic
 
 ```objectscript

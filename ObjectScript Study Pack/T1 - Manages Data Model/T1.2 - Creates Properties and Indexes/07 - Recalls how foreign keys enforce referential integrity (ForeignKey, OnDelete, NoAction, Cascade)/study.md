@@ -65,6 +65,20 @@ ForeignKey CustomerFK(CustomerID)
 | **setnull** | Foreign key property in referencing objects is set to NULL |
 | **setdefault** | Foreign key property is set to its default value |
 
+#### Delete the same department under three policies
+
+Department 1 has employees 101 and 102. Department 2 has employee 103. Apply each policy independently to the same starting data, with a nullable key in the `SetNull` case. `NoAction` rejects the department delete, `Cascade` deletes its referencing employee rows and `SetNull` clears the employees' keys. Department 2 and its employee remain in every case.
+
+![NoAction rejects the delete and preserves Department 1 with both referencing employees.](../worked-foreign-key-noaction.png)
+
+![Cascade deletes Department 1 and its two referencing employee rows.](../worked-foreign-key-cascade.png)
+
+![SetNull deletes Department 1 and keeps the employees with NULL department keys.](../worked-foreign-key-setnull.png)
+
+A property holding an object reference allows navigation such as `emp.Department.Name`. A foreign key can require `Employee.DepartmentCode` to match a unique `Department.Code`, even when `Code` and the persistent internal ID differ. An inverse `Relationship` allows both sides to navigate the association. Its referential action depends on the declared cardinality and `OnDelete`. With defaults, the `Parent` side reference cascades when its parent is deleted, and the `One` side reference uses `NoAction`.
+
+To check the schema, use the referenced unique index explicitly in the class definition and attempt to save an employee with a missing non-null department code. Handle the resulting error status. Use SQL or read from a fresh process when verifying `SetNull`, since an object already opened in memory can retain its previous field value. Treat an update to a referenced key as its own test. [Foreign-key OnDelete](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_foreignkey_ondelete) · [Relationship OnDelete](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_property_ondelete)
+
 #### NoAction Example
 
 ```objectscript

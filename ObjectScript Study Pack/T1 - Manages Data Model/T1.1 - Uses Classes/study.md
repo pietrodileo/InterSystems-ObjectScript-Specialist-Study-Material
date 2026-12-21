@@ -616,6 +616,18 @@ The [InterSystems example](https://docs.intersystems.com/irislatest/csp/docbook/
 
 `ExtentLocation` is `^Ebnm.EKUy` in the hashed layout. IRIS uses it as the base for the numbered globals. For example, the record with ID `42` is at `^Ebnm.EKUy.1(42)` in that layout. For an existing class, changing the parameter alone does not move stored data or replace locations already defined in its storage. Read the active storage definition to see which globals the class uses.
 
+#### Trace record 42 through its storage definition
+
+Use the active `Storage Default` block as a map. Find `DataLocation`, then read the node for ID 42. Check `IdLocation` and `IdFunction` to see how IDs are allocated. For each index, inspect its explicit `Location` before using the default `IndexLocation`. When `USEEXTENTSET=1`, IRIS can generate locations for eligible indexes using `ExtentLocation` as a base. The generated names in the diagram are examples. Changing the parameter alone does not migrate an existing extent.
+
+![Conventional and generated layouts showing the same record, the ID allocator and two index location rules.](worked-storage-layouts.png)
+
+An ID counter can share the global root with the row nodes below it. In this example, deleting IDs 2 and 3 removes their nodes while leaving the allocator at 3. Allocating ID 4 leaves two live rows. This explains why the root value, the highest live ID and the row count answer different questions. Rollback can also leave gaps when an ID was allocated as part of the attempted insert.
+
+![The root counter remains at 3 after two deletions and advances to 4 when a new row is saved. The remaining IDs are 1 and 4.](worked-id-counter.png)
+
+For a read-only check, open a demo class in the editor, copy the active locations and view its globals in the Management Portal. Read the root and a known row separately. Compare the allocator with an SQL `COUNT(*)` and find an index node by its actual storage location. [Persistent objects and storage globals](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals) · [Transaction processing and sequential values](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
+
 #### Why Storage Definitions Matter
 
 - **Troubleshooting**: Direct global inspection to verify data integrity
@@ -801,6 +813,14 @@ With `%Storage.Persistent`, `USEEXTENTSET = 0` and generated storage in this exa
 With `USEEXTENTSET = 1` on a fresh hierarchy, the same record layout uses the parent's generated hashed data global. A subclass-only index can instead get a separate global from the subclass's `ExtentLocation`. For an example with both sets of names, see Practice question 13.
 
 The ID is allocated in the parent extent. The employee appears in both `Tutor.MIPerson` and `Tutor.MIEmployee` in SQL under that same ID. The employee projection exposes `BadgeCode` and `Department` alongside `FullName`. Index inheritance follows the primary superclass. An index declared on the employee class covers the employee subextent.
+
+#### Follow an inherited record and an embedded value
+
+In a conventional shared extent, `Demo.Person` and `Demo.Employee` use the same persistent extent and ID allocation. A query on the base class can include employee rows, and a query on the subclass selects its subextent. The generated storage definition shows where the class marker, inherited values and subclass fields live. A subclass-specific index can have a separate location even when both classes share the parent data location.
+
+![A shared persistent extent with separate Person and Employee records, a subclass storage callout, and the difference between embedded and referenced addresses.](worked-inheritance-storage.png)
+
+For a class with a persistent superclass, use suitable registered or abstract mixins for additional behavior. Use a persistent reference for an independent entity with its own ID, such as a shared office address. Where an address is an owned value, a `%SerialObject` can store it within the owner's record. Reuse Person and Employee when comparing the members visible in the source and compiled class views in T4.6 §3. [Persistent objects and storage globals](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals)
 
 ### Documentation References
 

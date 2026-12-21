@@ -119,6 +119,18 @@ $QUERY traverses all nodes at all levels in a single loop, returning the full re
  //   ^students("Science","Charlie") = 88
 ```
 
+#### Follow the full reference through the tree
+
+In the student tree, `$QUERY` visits Alice then Bob under Math and Alice then Charlie under Science. Each return value is the full reference to a node with a value, so a repeated leaf name stays unambiguous. `$ORDER` returns the next subscript at a chosen level. Use `$QUERY(^students)` for the first descendant of the literal root, then `$QUERY(@ref)` when `ref` contains the name of the node visited. Use `@ref` to read that node.
+
+![Four numbered student leaves grouped by Math and Science in depth-first visit order.](../worked-query-tree.png)
+
+Name indirection resolves a string as a reference. `$QUERY(ref)` instead treats `ref` as the local variable being traversed. Use `@ref@(subscript)` where the base reference is dynamic and a subscript is supplied separately. When `a="b"`, `b="c"` and `c=42`, each additional `@` resolves one level in the chain. For a dynamic routine or method action, keep the target set small and controlled. See T4.6 §1 for method dispatch.
+
+![Variables a, b and c with each additional dereference shown until the value 42 is reached.](../worked-indirection-chain.png)
+
+[$QUERY](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fquery) · [ObjectScript indirection](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_op_indirection)
+
 ### Documentation References
 
 - [$ORDER Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_forder)

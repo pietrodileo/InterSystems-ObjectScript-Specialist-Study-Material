@@ -26,7 +26,7 @@ Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscrip
 
 ![LOCK revision: acquisition timeout, no timeout versus :0, and ancestor/descendant/sibling conflicts](../visual-guide-lock-timeout-hierarchy.png)
 
-![LOCK revision: cooperative reads and writes, incremental counts, deferred release, and rollback cleanup](../visual-guide-lock-cooperation-release.png)
+![Cooperative global access and the deferred release timeline](../visual-guide-lock-cooperation-release.png)
 
 These worked fragments assume the stated transaction and ownership conditions. In the cooperation diagram, the conflicting `:0` request returns failure immediately in the normal case; “wait” marks contention, not a five-second wait. [Copyable examples and four-sheet revision route](../revision-examples.md).
 
@@ -151,6 +151,20 @@ Any lock without the `#"S"` flag is an **exclusive lock** (also called a write l
 | When does an unlock take effect? | `#"I"` / `#"D"` | I releases immediately when the count reaches zero; D restores the previous unlock state and depends on lock history. Both apply only to unlocks. |
 | Can many sibling locks merge? | `#"E"` | Enables escalation; use E on the matching unlock too. `#"SE"` combines shared and escalating. |
 
+#### Read the owner, the lock count and the release timeline
+
+In two sessions, have A acquire the same named lock twice and have B request it with a short timeout. Confirm B's result using `$TEST`. Have A release one count and repeat. The final decrement is different from earlier ones: a standard final unlock during a transaction can enter `Delock`, where incompatible requests from B remain blocked until the transaction ends. An immediate final unlock using `#"I"` can release it sooner. Earlier decrements reduce the count immediately.
+
+![Shared and exclusive compatibility together with one owner's acquisition and release counts from zero to two and back.](../worked-lock-compatibility-counts.png)
+
+![Standard and Immediate final unlocks compared on the same TSTART-to-completion timeline.](../worked-lock-release-timelines.png)
+
+The `#"D"` form depends on the lock's earlier release history in that transaction. Read the Lock Table to distinguish an active count, a pending request and a pending release. Keep a distinct cleanup path for each explicit acquisition.
+
+A two-session test on IRIS 2026.1 illustrates the difference. With a standard final unlock already in `Delock`, B's incompatible timed request succeeded after A rolled back. With an explicit lock still counted, B's request continued to fail after a full rollback, including when A acquired it in a nested level and then issued a partial rollback before the full rollback. In these tests B could acquire the lock after A issued the matching unlock. The versioned `TROLLBACK` reference describes restoration of lock state at the outer boundary for nested transactions. Inspect the active count and release owned explicit locks in the target runtime.
+
+[LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock) · [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback) · [Lock Table via ^$LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_slock)
+
 #### Default unlock, immediate unlock, and D are different
 
 For a lock with count 1, an ordinary `LOCK -` inside a transaction normally leaves a pending release (**Delock**) until the transaction ends. `#"I"` makes that release immediate. `#"D"` restores prior unlock behavior: on the first lock/unlock cycle it can release immediately; after a previous ordinary unlock it can restore Delock. It is therefore inaccurate to describe D as simply the default unlock. Decrementing a count greater than 1 leaves the resource locked. Outside a transaction, release is immediate when the count reaches zero.
@@ -207,7 +221,8 @@ Compare independent sequences starting with `$TLEVEL=0` and no existing lock on 
 | --- | --- |
 | `TSTART`, acquire, `LOCK -name`, `TCOMMIT` | After commit: unlock was deferred |
 | `TSTART`, acquire, `TCOMMIT`, with no unlock | Still held; issue matching `LOCK -name` |
-| `TSTART`, acquire, `TROLLBACK`, with no unlock | Still held; rollback does not undo acquisition |
+| Acquire before `TSTART`, then roll back transaction work | Release the preexisting acquisition when its owner is finished |
+| Acquire in a nested level, then issue `TROLLBACK 1` | The partial rollback itself does not restore prior lock state. See the tested sequences above |
 | `TSTART`, acquire, `LOCK -name#"I"`, `TCOMMIT` | At the immediate final unlock |
 
 `#"D"` is an advanced modifier depending on prior unlock history; it can even release immediately. Use ordinary `LOCK -name` to demonstrate default deferral. See [LOCK unlock timing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock) and [transaction lock behavior](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp).

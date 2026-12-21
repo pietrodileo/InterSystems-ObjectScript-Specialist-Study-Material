@@ -434,7 +434,7 @@ If $$$ISERR(sc) {
 - **Bitmap index**: Best for low-cardinality data (few distinct values); excellent for complex AND/OR queries
 - **Bitslice index**: Specialized for aggregate operations (SUM, COUNT, AVG) on numeric data
 - Index type selection depends on data distribution, query patterns, and update frequency
-- Bitmap indexes require a positive integer ID (system-assigned, not custom)
+- Bitmap indexes use positive integer bitmap identifiers. Some table layouts require a `%BID` property
 
 ### Detailed Notes
 
@@ -473,12 +473,11 @@ Index StateIdx On State [ Type = bitmap ];
 
 Requirements and limitations:
 
-- The class must use system-assigned positive integer IDs (default behavior)
-- Not suitable for high-cardinality data (would create huge bit strings)
+- Use a compatible positive integer row ID or add `%BID` where required by the ID layout
+- Often less suitable for high-cardinality data because each distinct entry can add a bitmap
 - INSERT/UPDATE/DELETE operations are somewhat slower due to bit manipulation
-- Cannot be used on properties that exceed ~3.6M distinct values
 
-A query like `SELECT COUNT(*) FROM Patients WHERE Gender = 'F' AND State = 'CA'` performs a fast bitwise AND on two bitmap indexes.
+A query like `SELECT COUNT(*) FROM Patients WHERE Gender = 'F' AND State = 'CA'` can use a bitwise AND on two bitmap indexes when the optimizer chooses that plan.
 
 #### Bitslice Indexes
 
@@ -492,7 +491,66 @@ Bitslice indexes decompose numeric values into their binary representation, stor
 Index AmountBSIdx On Amount [ Type = bitslice ];
 ```
 
-A query like `SELECT SUM(Amount) FROM Orders WHERE Status = 'Shipped'` can combine a bitmap index on Status with a bitslice index on Amount for extremely fast execution.
+A query like `SELECT SUM(Amount) FROM Orders WHERE Status = 'Shipped'` can combine a bitmap index on Status with a bitslice index on Amount when the optimizer chooses that plan.
+
+#### Build a bitslice index from four records
+
+**1. Write each value in binary.** IDs 1–4 have amounts 5, 3, 5 and 6. Three bits cover all four values. From left to right, the bit positions have weights 4, 2 and 1. For example, 5 is `101`: use 4, skip 2, and use 1. The value 3 is `011`: keep the leading zero so that each weight stays in the same column.
+
+![Step 1. Row IDs 1 through 4 have amounts 5, 3, 5 and 6, written as 101, 011, 101 and 110 under weights 4, 2 and 1.](worked-three-indexes.png)
+
+**2. Build one slice per bit position.** Read the weight-4 column from top to bottom in ID order. Copy the four bits into one horizontal bitmap: `1011`. Its set bits tell you that IDs 1, 3 and 4 use weight 4. Repeat for weight 2 to get `0101`, then weight 1 to get `1110`.
+
+![Step 2. Copy the highlighted weight-4 column, containing 1, 0, 1 and 1, into one horizontal slice in ID order.](worked-bitslice-build-one-plane.png)
+
+**3. Read the finished index.** Each purple row is a slice for a bit weight. To recover the amount for ID 4, read down its column: `110` gives 4 + 2 = 6. In the green equality bitmap, each row answers a different question: does this ID have this exact amount? For amount 5, the green row is `1010`, selecting IDs 1 and 3. In a standard index, ordered key 3 points to ID 2, key 5 to IDs 1 and 3, and key 6 to ID 4.
+
+![Step 3. The finished bitslice has rows for weights 4, 2 and 1. Reading down ID 4 gives 110, or 6. The equality bitmap underneath has rows for amounts 3, 5 and 6.](worked-bitslice-compare-indexes.png)
+
+The diagrams show the logical index for these four positive integers. See [Bitslice indexes in the InterSystems IRIS documentation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes#GSOD_indexes_bitslice).
+
+In the color example, walking across the red bitmap gives IDs 1, 3 and 6. The first grid starts at ID 1 for teaching. IRIS bitmap chunk numbering places ID 0 at the first position of chunk 1, so ID 1 is position 2. A table configured with `%BID` can have a bitmap identifier distinct from the SQL row ID.
+
+![The red bitmap identifies IDs 1, 3 and 6 and shows the extra initial position in the physical first chunk.](worked-bitmap-row-ids.png)
+
+For the logical bitmap identifier `id`, the chunk is `(id \ 64000) + 1` and the bit position is `(id # 64000) + 1`. The ID ranges in the image show the portion used in this example. The comparison below them assumes 100,000 logical positions per value and a hypothetical 16 bytes per standard index entry. Real index sizes depend on ID distribution, encoding, compression and metadata.
+
+![Two chunks for IDs through 100,000 and logical bitmap size at three distinct-value counts, compared with a hypothetical standard index model.](worked-bitmap-chunks-space.png)
+
+A logical complement needs an eligible population. In the example, `NOT Red` is calculated over eight existing non-null rows. In a real query, account for gaps in IDs, the existing-record mask and SQL NULL semantics. Counting the set bits of the AND result gives 2.
+
+![Two eight-ID input bitmaps followed by their AND, OR, XOR and bounded complement results.](worked-bitmap-operations.png)
+
+#### Compare ten columns and reconstruct a filtered sum
+
+The ten-column diagram keeps the row IDs fixed. In the bitmap, follow an equality row across to find IDs. In the bitslice, follow an ID column down to recover a value. With 100,000 rows and all 256 integer values from 0 to 255 present, the simplified equality model uses 256 logical bitmaps (3.2 MB) and the unsigned numeric model uses eight planes (100 KB). These are decimal units and logical counts. Real storage includes additional representation details such as nulls, signs, scale and compression.
+
+![Ten ID columns with four green equality rows and two purple weighted planes. ID 2 has both weight bits set.](worked-ten-record-indexes.png)
+
+For orders with amounts 5, 3, 7, 2 and 6, the shipped mask keeps IDs 1, 3 and 4. Apply this mask to every amount plane. Count the resulting set bits and multiply by the weight, giving 8 + 4 + 2 = 14. This is a conceptual aggregation path. Inspect the actual query plan to learn whether IRIS selected it.
+
+![Shipped-order bitmap, amount bit planes and masked planes, with two matching bits at each weight and a total of 14.](worked-filtered-sum.png)
+
+#### Build and change the five-record example
+
+Begin with amounts 5, 3, 7, 2 and 5. Draw the four green equality rows and the three purple binary-weight rows. The schematic nodes below show the value or plane key followed by a chunk number. The displayed bit sequences omit the ID-0 position and are readable strings for the exercise. Actual global layout and encoding come from the compiled storage definition.
+
+```text
+^I("BM",5,1) = 10001     equality for value 5
+^I("BS",1,1) = 11101     weight 1
+^I("BS",2,1) = 01110     weight 2
+^I("BS",3,1) = 10101     weight 4
+```
+
+![The five original amounts represented by four equality masks and three weighted planes.](worked-five-record-indexes.png)
+
+The full sum is `4 × 1 + 3 × 2 + 3 × 4 = 22`. Retaining only ID 5 gives 5. Compare this with an all-equal input and an all-distinct input. Using the same three-plane model, those cases require 5 and 25 equality bits respectively, with 15 plane bits in each. Now change ID 5 from 5 to 7. The ID moves between two equality rows and changes one bit in the weight-2 plane.
+
+![All-equal and all-distinct values shown with the same three-plane model and the corresponding equality rows.](worked-index-distributions.png)
+
+![The new state after ID 5 changes from 5 to 7. Its weight-2 bit is set and its equality membership moves from 5 to 7.](worked-index-update.png)
+
+Use a read-only lab after building indexes on representative data. Inspect the actual index subtrees and compare a lookup, a Boolean filter and a numeric aggregate with their SQL plans. [Defining and building indexes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes)
 
 #### Index Selection Decision Matrix
 
@@ -505,6 +563,14 @@ A query like `SELECT SUM(Amount) FROM Orders WHERE Status = 'Shipped'` can combi
 | Complex AND/OR filtering | Bitmap (on multiple properties) |
 | Rarely updated reference data | Bitmap (ideal) |
 | Frequently updated data | Standard (lower write overhead) |
+
+#### Cardinality and the actual fraction matched
+
+Cardinality describes how many distinct values a column contains. Predicate selectivity here means the fraction of rows that match one condition. For the 100,000-vehicle example, a licence plate matches one row (0.001%) and red matches 40,000 rows (40%). Two columns with the same distinct-value count can also have different distributions. A two-valued column can split evenly or give one value most of the rows. Inspect the fraction for the particular predicate and compare plan cost using representative data.
+
+![Two bars on the same scale show one matching licence plate and 40,000 red vehicles out of 100,000 rows.](worked-selectivity.png)
+
+Continue with T3.5 §1 to collect table statistics and §2 to compare the access paths. [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable)
 
 #### Building and Rebuilding Indexes
 
@@ -681,6 +747,20 @@ ForeignKey CustomerFK(CustomerID)
 | **setnull** | Foreign key property in referencing objects is set to NULL |
 | **setdefault** | Foreign key property is set to its default value |
 
+#### Delete the same department under three policies
+
+Department 1 has employees 101 and 102. Department 2 has employee 103. Apply each policy independently to the same starting data, with a nullable key in the `SetNull` case. `NoAction` rejects the department delete, `Cascade` deletes its referencing employee rows and `SetNull` clears the employees' keys. Department 2 and its employee remain in every case.
+
+![NoAction rejects the delete and preserves Department 1 with both referencing employees.](worked-foreign-key-noaction.png)
+
+![Cascade deletes Department 1 and its two referencing employee rows.](worked-foreign-key-cascade.png)
+
+![SetNull deletes Department 1 and keeps the employees with NULL department keys.](worked-foreign-key-setnull.png)
+
+A property holding an object reference allows navigation such as `emp.Department.Name`. A foreign key can require `Employee.DepartmentCode` to match a unique `Department.Code`, even when `Code` and the persistent internal ID differ. An inverse `Relationship` allows both sides to navigate the association. Its referential action depends on the declared cardinality and `OnDelete`. With defaults, the `Parent` side reference cascades when its parent is deleted, and the `One` side reference uses `NoAction`.
+
+To check the schema, use the referenced unique index explicitly in the class definition and attempt to save an employee with a missing non-null department code. Handle the resulting error status. Use SQL or read from a fresh process when verifying `SetNull`, since an object already opened in memory can retain its previous field value. Treat an update to a referenced key as its own test. [Foreign-key OnDelete](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_foreignkey_ondelete) · [Relationship OnDelete](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_property_ondelete)
+
 #### NoAction Example
 
 ```objectscript
@@ -747,7 +827,7 @@ ForeignKey LocationFK(Country, City)
 7. Required keyword causes %Save() to fail if property is empty
 8. InitialExpression values in braces are evaluated at runtime
 9. Standard indexes for high cardinality, bitmap for low cardinality, bitslice for aggregates
-10. Bitmap indexes require positive integer IDs
+10. Bitmap indexes use positive integer bitmap identifiers, with `%BID` required for some table layouts
 11. Unique indexes generate Exists methods; %ExistsId() checks by ID
 12. Foreign key OnDelete: noaction (default blocks delete), cascade (deletes children), setnull
 

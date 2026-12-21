@@ -76,6 +76,14 @@ InterSystems IRIS persistent objects support several concurrency modes:
  SET obj = ##class(MyApp.Customer).%OpenId(custId, 4, .sc)  // concurrency = 4
 ```
 
+#### From opening an object to releasing it
+
+For an existing object that remains open, mode 1 takes a shared lock only if needed for an atomic read. Mode 2 always takes a shared lock at open and releases it after the read. Mode 3 retains a shared lock, and mode 4 retains an exclusive lock. Mode 0 requests no object-level locking. The opening timeline concerns the initial read. Save and delete have their own locking behavior, and configuration can determine the default mode used when a method does not specify one.
+
+![The five object concurrency modes across open, use and close, with retained shared and exclusive duration marked.](../worked-object-concurrency-modes.png)
+
+An atomic read alone leaves a period between the read and a later save where another process can update the row. Protect a read-modify-write with a suitable lock held throughout, or detect changes using a version check that is atomic with the write. [Object concurrency options](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency)
+
 #### Deadlock prevention and two-phase locking
 
 These terms appear as alternatives in the T2.1 quiz; the study pack previously had no dedicated explanation in another chapter. They address different concerns from optimistic version checking:
@@ -112,6 +120,18 @@ The fragment omits the transfer body. A complete operation releases both acquire
 **2PL** has a growing phase (acquire locks, release none) and a shrinking phase (release locks, acquire none). `acquire A → acquire B → work → release A → release B` follows it; `acquire A → release A → acquire B` does not. Strict 2PL additionally holds exclusive locks until commit/rollback. It can still deadlock while participants are acquiring locks; a shared order addresses that separate problem.
 
 2PL is a concurrency protocol. Two-phase commit (2PC) coordinates distributed commitment. `TSTART` plus arbitrary `LOCK` calls does not automatically enforce 2PL; application code must follow the protocol. See [CMU Database Systems: two-phase locking](https://15445.courses.cs.cmu.edu/spring2026/notes/18-twophaselocking.pdf).
+
+#### Draw the deadlock and trace the release phase
+
+A holds account 1 and requests account 2. B holds account 2 and requests account 1. This closes a wait cycle. Have both processes acquire account 1 before account 2, and arrange cleanup on a timeout or failure before any retry.
+
+![Two competing processes with reversed lock requests, followed by the common acquisition order.](../worked-deadlock-order.png)
+
+In basic two-phase locking, the growing phase acquires locks and the shrinking phase releases locks. Acquisition after any release would break the two-phase rule. A consistent acquisition order addresses the two-account cycle above.
+
+![A step chart with the number of held locks rising during acquisition and falling during release.](../worked-two-phase-locking.png)
+
+[LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock) · [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
 #### SQL isolation: default READ UNCOMMITTED
 

@@ -151,7 +151,7 @@ Reference: [Modulo operator](https://docs.intersystems.com/irislatest/csp/docboo
 - **Also left-to-right**: Logical operators follow the same left-to-right rule
 - **Short-circuit with &&/||**: Double-character forms short-circuit; single-character forms do not
 - **Comparison operators**: = (equal), '= (not equal), &lt; (less), &gt; (greater), &lt;= (not greater), &gt;= (not less)
-- **String comparison**: Uses default collation; numeric strings compared numerically
+- **String comparison**: Use `]` for character order or `]]` for standard subscript order
 
 ### Detailed Notes
 
@@ -206,6 +206,14 @@ In the first line, `count>0` is false. AND must therefore return false, so IRIS 
  }
 ```
 
+#### Follow the short-circuit branch
+
+In `0 && $$Right()`, the right operand is skipped. In `1 || $$Right()`, it is also skipped. Use this to guard an operation, such as dividing only when the denominator is nonzero. Put required logging or updates on a path that runs independently of the guard. Use parentheses around comparisons in compound expressions and when changing grouping. For example, `(1 || 0) && 0` yields 0 while `1 || (0 && 0)` yields 1.
+
+![Two short-circuit paths and examples of right operands that are evaluated.](worked-short-circuit.png)
+
+[ObjectScript operators](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators)
+
 #### Comparison Operators
 
 ```objectscript
@@ -257,19 +265,27 @@ Use `]` to ask about text order, and `]]` to reason about standard subscript ord
 
 References: [Follows](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_op_strrel_follows), [Sorts After](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_op_strrel_binaft).
 
+#### Compare the original values in two orders
+
+`]` compares character sequences using the documented string order. In the example, `"10"]"2"` is false because the leading character 1 precedes 2. `]]` follows subscript collation. Under standard collation canonical numeric subscripts sort in numeric order before text, and `"10"]]"2"` is true. Keep these examples separate from numeric `>` and test noncanonical strings such as `"02"` as identifiers when the spelling matters. See T4.1 §1 for the corresponding traversal order.
+
+![The same values in Follows order and standard subscript order, plus a small global with numeric and text subscripts.](worked-collation-orders.png)
+
+[ObjectScript operators](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators)
+
 #### Left-to-Right with Logical Operators
 
 ```objectscript
  // Logical operators are also left-to-right!
- SET a = 1, b = 0, c = 1
+ SET a = 1, b = 0, c = 0
 
  // This evaluates as: ((a || b) && c)
- WRITE a || b && c, !         // 1
+ WRITE a || b && c, !         // 0
 
  // NOT as: (a || (b && c))
  // Use parentheses to get intended behavior
  WRITE a || (b && c), !       // 1
- WRITE (a || b) && c, !       // 1
+ WRITE (a || b) && c, !       // 0
 ```
 
 ### Documentation References

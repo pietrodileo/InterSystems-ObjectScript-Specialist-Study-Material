@@ -38,6 +38,26 @@ The %Dictionary package provides classes that represent class definitions as per
  }
 ```
 
+#### Follow a declared member into the compiled dictionary
+
+Assume `Demo.Person` declares Name and Age, and `Demo.Employee` extends it with Salary and Department. Open the source definition to see members declared in Employee. After compiling, open the compiled class to inspect effective members, including the inherited application properties. The compiler and standard superclasses can contribute other members beyond those illustrated.
+
+![Person and Employee connected by inheritance, with Employee's declared and effective members compared below.](../worked-dictionary-views.png)
+
+For an SQL comparison, filter both views to the same class. The small property list isolates the example from additional inherited or generated properties.
+
+```sql
+SELECT Name FROM %Dictionary.PropertyDefinition
+WHERE Parent = 'Demo.Employee' AND Name IN ('Name', 'Age', 'Salary', 'Department')
+ORDER BY Name;
+
+SELECT Name, Origin FROM %Dictionary.CompiledProperty
+WHERE Parent = 'Demo.Employee' AND Name IN ('Name', 'Age', 'Salary', 'Department')
+ORDER BY Name;
+```
+
+The first query describes the declarations. The second shows that the inherited Age and Name originate in Person. Compare `%Dictionary.MethodDefinition` and `%Dictionary.CompiledMethod` with the same pattern for a method. After a source edit, compile the class again before expecting the compiled view to reflect it. Query the application class for employee data values. [%Dictionary.CompiledProperty](https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&CLASSNAME=%25Dictionary.CompiledProperty)
+
 #### Listing Properties
 
 ```objectscript

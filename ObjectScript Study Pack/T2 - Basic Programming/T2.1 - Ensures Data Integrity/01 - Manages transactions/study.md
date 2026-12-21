@@ -39,6 +39,18 @@ Transactions in ObjectScript guarantee atomicity: either all changes within the 
  }
 ```
 
+#### See the journal and the transaction boundary separately
+
+The journal records changes for recovery. A transaction identifies which changes belong together. In an ordinary local database with journaling disabled, transactional global SET and KILL operations are still journaled. IRISTEMP operations are excluded even inside a transaction. The database determined by the global mapping controls which case applies.
+
+![Journaling for ordinary local databases with the setting enabled or disabled, and for temporary storage, inside and outside a transaction.](../worked-journal-matrix.png)
+
+Use a transfer from A to B as an atomic unit. With A at 500 and B at 200, transferring 100 should leave 400 and 300 after commit. If the debit succeeds and the credit fails, roll back the debit as well. If the write is an object save, check its returned `%Status` and route failures into the rollback path. Record an error that must survive after the rollback, or use a sink with its own explicit lifecycle.
+
+![The debit and credit inside one boundary, with final balances shown for successful commit and rollback after a failed credit.](../worked-transfer-atomicity.png)
+
+[Journaling overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal) · [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
+
 #### Nested Transactions
 
 InterSystems IRIS supports nested transactions up to 255 levels. Each TSTART increments $TLEVEL, and each TCOMMIT decrements it. The key concept is that inner TCOMMIT calls do not actually commit data -- commitment is deferred until $TLEVEL reaches 0.
@@ -56,6 +68,18 @@ InterSystems IRIS supports nested transactions up to 255 levels. Each TSTART inc
 ```
 
 This design allows modular code where called methods can issue their own TSTART/TCOMMIT without knowing whether the caller already started a transaction.
+
+#### Follow an inner commit through a later rollback
+
+Suppose levels 1, 2 and 3 write A, B and C respectively. A `TCOMMIT` at level 3 closes that level and leaves B and C pending at level 2. A `TROLLBACK 1` at level 2 then undoes B and C together. The final `TCOMMIT` at level 1 commits A. The code that entered with a caller-owned transaction should close only the scope it owns.
+
+![Three transaction levels writing A, B and C, followed by inner commit, one-level rollback and outer commit.](../worked-nested-writes.png)
+
+A successful `%Save()` inside an open transaction can already have made persistent writes. Returning from a method or a REST handler can leave the IRIS process alive. Use `$TLEVEL` to verify the transaction boundary and close it explicitly in the owning code. Process exit is a separate lifecycle event and rolls back unfinished transaction work. SQL transaction commands have their own rules, as discussed in §6.
+
+![A save, a method return and the eventual outcome of the owning transaction, with process exit listed separately.](../worked-save-and-process.png)
+
+[TCOMMIT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit) · [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback) · [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
 #### Transaction errors: use the complete error name
 

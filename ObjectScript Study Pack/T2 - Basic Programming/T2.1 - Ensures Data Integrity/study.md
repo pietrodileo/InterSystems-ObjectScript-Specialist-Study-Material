@@ -54,6 +54,18 @@ Transactions in ObjectScript guarantee atomicity: either all changes within the 
  }
 ```
 
+#### See the journal and the transaction boundary separately
+
+The journal records changes for recovery. A transaction identifies which changes belong together. In an ordinary local database with journaling disabled, transactional global SET and KILL operations are still journaled. IRISTEMP operations are excluded even inside a transaction. The database determined by the global mapping controls which case applies.
+
+![Journaling for ordinary local databases with the setting enabled or disabled, and for temporary storage, inside and outside a transaction.](worked-journal-matrix.png)
+
+Use a transfer from A to B as an atomic unit. With A at 500 and B at 200, transferring 100 should leave 400 and 300 after commit. If the debit succeeds and the credit fails, roll back the debit as well. If the write is an object save, check its returned `%Status` and route failures into the rollback path. Record an error that must survive after the rollback, or use a sink with its own explicit lifecycle.
+
+![The debit and credit inside one boundary, with final balances shown for successful commit and rollback after a failed credit.](worked-transfer-atomicity.png)
+
+[Journaling overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal) · [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
+
 #### Nested Transactions
 
 InterSystems IRIS supports nested transactions up to 255 levels. Each TSTART increments $TLEVEL, and each TCOMMIT decrements it. The key concept is that inner TCOMMIT calls do not actually commit data -- commitment is deferred until $TLEVEL reaches 0.
@@ -71,6 +83,18 @@ InterSystems IRIS supports nested transactions up to 255 levels. Each TSTART inc
 ```
 
 This design allows modular code where called methods can issue their own TSTART/TCOMMIT without knowing whether the caller already started a transaction.
+
+#### Follow an inner commit through a later rollback
+
+Suppose levels 1, 2 and 3 write A, B and C respectively. A `TCOMMIT` at level 3 closes that level and leaves B and C pending at level 2. A `TROLLBACK 1` at level 2 then undoes B and C together. The final `TCOMMIT` at level 1 commits A. The code that entered with a caller-owned transaction should close only the scope it owns.
+
+![Three transaction levels writing A, B and C, followed by inner commit, one-level rollback and outer commit.](worked-nested-writes.png)
+
+A successful `%Save()` inside an open transaction can already have made persistent writes. Returning from a method or a REST handler can leave the IRIS process alive. Use `$TLEVEL` to verify the transaction boundary and close it explicitly in the owning code. Process exit is a separate lifecycle event and rolls back unfinished transaction work. SQL transaction commands have their own rules, as discussed in §6.
+
+![A save, a method return and the eventual outcome of the owning transaction, with process exit listed separately.](worked-save-and-process.png)
+
+[TCOMMIT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit) · [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback) · [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
 #### Transaction errors: use the complete error name
 
@@ -112,14 +136,14 @@ A `CATCH` does not by itself roll back changes or release explicit locks. Define
 - **TROLLBACK** (no argument): Rolls back ALL transaction levels and resets $TLEVEL to 0
 - **TROLLBACK 1**: Rolls back only the current nesting level and decrements $TLEVEL by 1
 - **Partial rollback**: TROLLBACK 1 undoes only the changes made at the current $TLEVEL
-- **Non-rollbackable operations**: Local variables, $INCREMENT, $SEQUENCE, LOCK operations, and process-private globals are NOT rolled back
+- **Non-rollbackable operations**: Local variables, allocated `$INCREMENT` or `$SEQUENCE` values, and IRISTEMP changes survive rollback within their normal lifetime
 - **Error handling**: Always pair TROLLBACK with TRY-CATCH blocks for robust transaction management
 
 ### Detailed Notes
 
 #### Full Rollback vs Partial Rollback
 
-TROLLBACK without an argument performs a complete rollback of all transaction levels, resetting $TLEVEL to 0 and undoing all global changes made since the first TSTART. TROLLBACK 1 performs a partial rollback, undoing only the changes made at the current $TLEVEL and decrementing $TLEVEL by 1.
+TROLLBACK without an argument performs a complete rollback of all transaction levels, resetting $TLEVEL to 0 and undoing rollback-capable global changes made since the first TSTART. TROLLBACK 1 performs a partial rollback, undoing only the changes made at the current $TLEVEL and decrementing $TLEVEL by 1.
 
 ```objectscript
  TSTART
@@ -148,7 +172,7 @@ Several operations are not affected by TROLLBACK:
 
 - **Local variables**: Changes to local variables persist after rollback
 - **$INCREMENT / $SEQUENCE**: These atomic operations are not transactional
-- **LOCK operations**: Rollback does not reverse lock acquisitions. Explicit ObjectScript locks need matching unlocks; an unlock deferred in the transaction completes at its end. SQL-managed transaction locks follow their automatic release rules (sections 3–4).
+- **LOCK operations**: A partial rollback does not immediately restore lock state. At the outer boundary, pending unlocks and transaction-time lock changes follow the rules in the LOCK and TROLLBACK references. Balance application-owned locks according to their acquisition scope (§§3–4).
 - **Process-private globals** (^||PPG): Not journaled, therefore not rolled back
 
 ```objectscript
@@ -160,6 +184,14 @@ Several operations are not affected by TROLLBACK:
  WRITE localVar, !          // "during" -- local variable NOT rolled back
  WRITE $GET(^Data("test"))  // "" -- global change WAS rolled back
 ```
+
+#### Check durable data and live process state separately
+
+After rolling back a successful save, read the persistent row through SQL or from a fresh process to inspect the restored state. The object already in memory and local variables can still hold the attempted values. Transactional data writes made by a trigger or callback follow the transaction of those writes. Separate effects, such as a file write or a remote request that already completed, need their own recovery or compensation.
+
+![Rollback outcome across persistent writes, live process fields, allocated IDs, temporary storage and external side effects.](worked-rollback-state.png)
+
+For an allocated ID, a rolled-back insert can leave a gap even though its data row is gone. Check the lock rules in §3 before using a partial rollback as a cleanup boundary. [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback) · [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
 ### Documentation References
 
@@ -184,7 +216,7 @@ Several operations are not affected by TROLLBACK:
 
 ![LOCK revision: acquisition timeout, no timeout versus :0, and ancestor/descendant/sibling conflicts](visual-guide-lock-timeout-hierarchy.png)
 
-![LOCK revision: cooperative reads and writes, incremental counts, deferred release, and rollback cleanup](visual-guide-lock-cooperation-release.png)
+![Cooperative global access and the deferred release timeline](visual-guide-lock-cooperation-release.png)
 
 These worked fragments assume the stated transaction and ownership conditions. In the cooperation diagram, the conflicting `:0` request returns failure immediately in the normal case; “wait” marks contention, not a five-second wait. [Copyable examples and four-sheet revision route](revision-examples.md).
 
@@ -309,6 +341,20 @@ Any lock without the `#"S"` flag is an **exclusive lock** (also called a write l
 | When does an unlock take effect? | `#"I"` / `#"D"` | I releases immediately when the count reaches zero; D restores the previous unlock state and depends on lock history. Both apply only to unlocks. |
 | Can many sibling locks merge? | `#"E"` | Enables escalation; use E on the matching unlock too. `#"SE"` combines shared and escalating. |
 
+#### Read the owner, the lock count and the release timeline
+
+In two sessions, have A acquire the same named lock twice and have B request it with a short timeout. Confirm B's result using `$TEST`. Have A release one count and repeat. The final decrement is different from earlier ones: a standard final unlock during a transaction can enter `Delock`, where incompatible requests from B remain blocked until the transaction ends. An immediate final unlock using `#"I"` can release it sooner. Earlier decrements reduce the count immediately.
+
+![Shared and exclusive compatibility together with one owner's acquisition and release counts from zero to two and back.](worked-lock-compatibility-counts.png)
+
+![Standard and Immediate final unlocks compared on the same TSTART-to-completion timeline.](worked-lock-release-timelines.png)
+
+The `#"D"` form depends on the lock's earlier release history in that transaction. Read the Lock Table to distinguish an active count, a pending request and a pending release. Keep a distinct cleanup path for each explicit acquisition.
+
+A two-session test on IRIS 2026.1 illustrates the difference. With a standard final unlock already in `Delock`, B's incompatible timed request succeeded after A rolled back. With an explicit lock still counted, B's request continued to fail after a full rollback, including when A acquired it in a nested level and then issued a partial rollback before the full rollback. In these tests B could acquire the lock after A issued the matching unlock. The versioned `TROLLBACK` reference describes restoration of lock state at the outer boundary for nested transactions. Inspect the active count and release owned explicit locks in the target runtime.
+
+[LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock) · [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback) · [Lock Table via ^$LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_slock)
+
 #### Default unlock, immediate unlock, and D are different
 
 For a lock with count 1, an ordinary `LOCK -` inside a transaction normally leaves a pending release (**Delock**) until the transaction ends. `#"I"` makes that release immediate. `#"D"` restores prior unlock behavior: on the first lock/unlock cycle it can release immediately; after a previous ordinary unlock it can restore Delock. It is therefore inaccurate to describe D as simply the default unlock. Decrementing a count greater than 1 leaves the resource locked. Outside a transaction, release is immediate when the count reaches zero.
@@ -365,7 +411,8 @@ Compare independent sequences starting with `$TLEVEL=0` and no existing lock on 
 | --- | --- |
 | `TSTART`, acquire, `LOCK -name`, `TCOMMIT` | After commit: unlock was deferred |
 | `TSTART`, acquire, `TCOMMIT`, with no unlock | Still held; issue matching `LOCK -name` |
-| `TSTART`, acquire, `TROLLBACK`, with no unlock | Still held; rollback does not undo acquisition |
+| Acquire before `TSTART`, then roll back transaction work | Release the preexisting acquisition when its owner is finished |
+| Acquire in a nested level, then issue `TROLLBACK 1` | The partial rollback itself does not restore prior lock state. See the tested sequences above |
 | `TSTART`, acquire, `LOCK -name#"I"`, `TCOMMIT` | At the immediate final unlock |
 
 `#"D"` is an advanced modifier depending on prior unlock history; it can even release immediately. Use ordinary `LOCK -name` to demonstrate default deferral. See [LOCK unlock timing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock) and [transaction lock behavior](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp).
@@ -427,6 +474,14 @@ SQL normally locks rows changed by INSERT, UPDATE and DELETE until the transacti
 | Lock table | Records current locks and their owners in memory | Inspect contention and waiting; monitor capacity. |
 | Row lock | Protects a particular record | Independent rows can be updated concurrently; many locks consume registry space. |
 | Table lock | Protects a whole SQL table in shared or exclusive mode | Deliberate bulk work or escalation; broader conflicts, fewer entries. |
+
+#### Compare ObjectScript and SQL escalation
+
+An ObjectScript escalating lock can consolidate child locks under their common parent. Other processes using the same hierarchy can then be affected more broadly. SQL automatic escalation can replace multiple SQL row locks with a table lock under its configured policy. Read the Lock Table and the locking API together to identify the origin, the protected scope and the release operation.
+
+![A parent global with child lock names compared with the SQL row-lock-to-table-lock path.](worked-lock-escalation-models.png)
+
+Before using ObjectScript escalation in application code, trace a conflicting parent request and confirm which child locks remain held. In SQL, distinguish an automatically escalated transaction lock from an explicit `LOCK TABLE` request. [LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock) · [SQL transaction and locking behavior](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_modify)
 
 #### Worked example: another row becomes affected
 
@@ -563,6 +618,14 @@ InterSystems IRIS persistent objects support several concurrency modes:
  SET obj = ##class(MyApp.Customer).%OpenId(custId, 4, .sc)  // concurrency = 4
 ```
 
+#### From opening an object to releasing it
+
+For an existing object that remains open, mode 1 takes a shared lock only if needed for an atomic read. Mode 2 always takes a shared lock at open and releases it after the read. Mode 3 retains a shared lock, and mode 4 retains an exclusive lock. Mode 0 requests no object-level locking. The opening timeline concerns the initial read. Save and delete have their own locking behavior, and configuration can determine the default mode used when a method does not specify one.
+
+![The five object concurrency modes across open, use and close, with retained shared and exclusive duration marked.](worked-object-concurrency-modes.png)
+
+An atomic read alone leaves a period between the read and a later save where another process can update the row. Protect a read-modify-write with a suitable lock held throughout, or detect changes using a version check that is atomic with the write. [Object concurrency options](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency)
+
 #### Deadlock prevention and two-phase locking
 
 These terms appear as alternatives in the T2.1 quiz; the study pack previously had no dedicated explanation in another chapter. They address different concerns from optimistic version checking:
@@ -599,6 +662,18 @@ The fragment omits the transfer body. A complete operation releases both acquire
 **2PL** has a growing phase (acquire locks, release none) and a shrinking phase (release locks, acquire none). `acquire A → acquire B → work → release A → release B` follows it; `acquire A → release A → acquire B` does not. Strict 2PL additionally holds exclusive locks until commit/rollback. It can still deadlock while participants are acquiring locks; a shared order addresses that separate problem.
 
 2PL is a concurrency protocol. Two-phase commit (2PC) coordinates distributed commitment. `TSTART` plus arbitrary `LOCK` calls does not automatically enforce 2PL; application code must follow the protocol. See [CMU Database Systems: two-phase locking](https://15445.courses.cs.cmu.edu/spring2026/notes/18-twophaselocking.pdf).
+
+#### Draw the deadlock and trace the release phase
+
+A holds account 1 and requests account 2. B holds account 2 and requests account 1. This closes a wait cycle. Have both processes acquire account 1 before account 2, and arrange cleanup on a timeout or failure before any retry.
+
+![Two competing processes with reversed lock requests, followed by the common acquisition order.](worked-deadlock-order.png)
+
+In basic two-phase locking, the growing phase acquires locks and the shrinking phase releases locks. Acquisition after any release would break the two-phase rule. A consistent acquisition order addresses the two-account cycle above.
+
+![A step chart with the number of held locks rising during acquisition and falling during release.](worked-two-phase-locking.png)
+
+[LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock) · [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
 #### SQL isolation: default READ UNCOMMITTED
 
@@ -694,6 +769,14 @@ To choose READ COMMITTED for this process and check the result:
 ```
 
 Check both sessions independently when experimenting. This setting controls SQL reads; it does not make direct global reads honor SQL isolation or force uncooperative writers to acquire locks. READ VERIFIED can still read uncommitted values. See [SQL isolation configuration](https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?CLASSNAME=%25SYSTEM.SQL.Util&LIBRARY=%25SYS).
+
+#### Follow the same SQL row across a rollback
+
+Use two sessions on an ordinary detail-row query. A starts a transaction, updates a balance from 100 to 200 and leaves the transaction open. B's `READ UNCOMMITTED` read can see 200. With `READ COMMITTED`, B can wait for A to finish and see 100 after the rollback, subject to the lock timeout. With `READ VERIFIED`, uncommitted changes remain visible and IRIS can recheck applicable conditions on output fields.
+
+![A balance updated from 100 to 200 and rolled back to 100 with outcomes under the three SQL reader modes.](worked-isolation-timeline.png)
+
+For `IsolationMode`, the documented values are 0, 1 and 3 respectively. Record B's setting before each run. IRIS documents exceptions for deletes, aggregates, `DISTINCT`, `GROUP BY` and `%NOLOCK`. To observe the illustrated wait, use a plain detail read of the updated row. Keep this SQL visibility exercise separate from the object open modes above. [SET TRANSACTION](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_settransaction)
 
 #### Using %NOLOCK: accept dirty reads explicitly
 

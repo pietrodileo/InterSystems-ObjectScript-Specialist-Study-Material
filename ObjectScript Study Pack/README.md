@@ -28,6 +28,7 @@ The 35 study diagrams cover all 22 chapters and their 93 numbered sections. They
 
 The prompt set and asset metadata are saved in [image-generation-prompts.json](image-generation-prompts.json). It records the generated overviews and reconstructed reusable prompts for the two supplied T1.2 gallery images.
 
+The numbered Study sections also include 45 English worked figures adapted from the supplementary guides. They appear alongside the examples they explain, including index masks and bit planes, transaction and lock timelines, encoded lists, and successive regular-expression matches.
 
 ## Exercise diagrams
 

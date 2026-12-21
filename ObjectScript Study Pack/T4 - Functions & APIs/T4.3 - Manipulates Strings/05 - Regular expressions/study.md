@@ -24,6 +24,14 @@ Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscrip
 
 ObjectScript offers two pattern matching systems: ICU regular expressions ($MATCH, $LOCATE) and the native ObjectScript pattern match operator (?). Regular expressions are more powerful and flexible; the native operator is simpler for basic validation.
 
+#### Choose a tool and read the quantifier
+
+Use `$MATCH` to test an entire string against a regular expression. Use `$LOCATE` to find a matching substring and obtain its position. The native `?` operator tests a whole value using its own pattern grammar. In the ASCII examples below, `[A-Z]{2}[0-9]{3}` and `2U3N` accept `AB123`. Regex quantifiers follow the entity they repeat. In native patterns the count comes first. The examples describe ASCII inputs so that broader character classes and locale settings do not imply equivalence for all strings.
+
+![Regular expression quantifiers alongside equivalent native patterns for the stated ASCII examples.](../worked-regex-pattern-key.png)
+
+[$MATCH](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fmatch) · [$LOCATE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flocate)
+
 #### $MATCH: Full String Match
 
 ```objectscript
@@ -56,26 +64,31 @@ ObjectScript offers two pattern matching systems: ICU regular expressions ($MATC
 
  // With start position, end position, and matched value
  SET start = 1
- SET pos = $LOCATE(text, "\d+\.?\d*", start, .end, .matched)
+ SET pos = $LOCATE(text, "\d+\.?\d*", start, end, matched)
  WRITE "Match: ", matched, !                      // 42.50
  WRITE "Search start: ", start, !                 // 1
  WRITE "Match start: ", pos, !                    // 15
  WRITE "Match end: ", end, !                      // 20 (exclusive)
 
- // Find all matches in a loop
- SET text = "abc 123 def 456 ghi 789"
- SET start = 1
+```
+
+#### Advance from one match to the next
+
+For `abc 123 def 456 ghi 789` and `\d+`, the matches start at 5, 13 and 21. Their end positions are 8, 16 and 24, each immediately after the matched substring. Pass bare local output variables for `end` and `matched`. After each successful match, use `end` as the next start. Stop when the returned position is zero.
+
+![The three digit spans in the original sample, with each start, match position and end boundary shown.](../worked-locate-trace.png)
+
+```objectscript
+ SET text = "abc 123 def 456 ghi 789", start = 1
  FOR {
-     SET pos = $LOCATE(text, "\d+", start, .end, .matched)
+     SET pos = $LOCATE(text,"\d+",start,end,matched)
      QUIT:pos=0
-     WRITE "Found: ", matched, " at ", pos, !
+     WRITE pos, " ", end, " ", matched, !
      SET start = end
  }
- // Output:
- //   Found: 123 at 5
- //   Found: 456 at 13
- //   Found: 789 at 21
 ```
+
+This loop assumes a consuming pattern. For a pattern that can match an empty string, advance past an empty match using its position and stop before the next start exceeds the supported range. The result variables are used only after a match. [$LOCATE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_flocate)
 
 #### Native Pattern Match Operator (?)
 

@@ -15,14 +15,14 @@ Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscrip
 - **TROLLBACK** (no argument): Rolls back ALL transaction levels and resets $TLEVEL to 0
 - **TROLLBACK 1**: Rolls back only the current nesting level and decrements $TLEVEL by 1
 - **Partial rollback**: TROLLBACK 1 undoes only the changes made at the current $TLEVEL
-- **Non-rollbackable operations**: Local variables, $INCREMENT, $SEQUENCE, LOCK operations, and process-private globals are NOT rolled back
+- **Non-rollbackable operations**: Local variables, allocated `$INCREMENT` or `$SEQUENCE` values, and IRISTEMP changes survive rollback within their normal lifetime
 - **Error handling**: Always pair TROLLBACK with TRY-CATCH blocks for robust transaction management
 
 ### Detailed Notes
 
 #### Full Rollback vs Partial Rollback
 
-TROLLBACK without an argument performs a complete rollback of all transaction levels, resetting $TLEVEL to 0 and undoing all global changes made since the first TSTART. TROLLBACK 1 performs a partial rollback, undoing only the changes made at the current $TLEVEL and decrementing $TLEVEL by 1.
+TROLLBACK without an argument performs a complete rollback of all transaction levels, resetting $TLEVEL to 0 and undoing rollback-capable global changes made since the first TSTART. TROLLBACK 1 performs a partial rollback, undoing only the changes made at the current $TLEVEL and decrementing $TLEVEL by 1.
 
 ```objectscript
  TSTART
@@ -51,7 +51,7 @@ Several operations are not affected by TROLLBACK:
 
 - **Local variables**: Changes to local variables persist after rollback
 - **$INCREMENT / $SEQUENCE**: These atomic operations are not transactional
-- **LOCK operations**: Rollback does not reverse lock acquisitions. Explicit ObjectScript locks need matching unlocks; an unlock deferred in the transaction completes at its end. SQL-managed transaction locks follow their automatic release rules (sections 3–4).
+- **LOCK operations**: A partial rollback does not immediately restore lock state. At the outer boundary, pending unlocks and transaction-time lock changes follow the rules in the LOCK and TROLLBACK references. Balance application-owned locks according to their acquisition scope (§§3–4).
 - **Process-private globals** (^||PPG): Not journaled, therefore not rolled back
 
 ```objectscript
@@ -63,6 +63,14 @@ Several operations are not affected by TROLLBACK:
  WRITE localVar, !          // "during" -- local variable NOT rolled back
  WRITE $GET(^Data("test"))  // "" -- global change WAS rolled back
 ```
+
+#### Check durable data and live process state separately
+
+After rolling back a successful save, reload the persistent row to inspect the restored state. The object already in memory and local variables can still hold the attempted values. Transactional data writes made by a trigger or callback follow the transaction of those writes. Separate effects, such as a file write or a remote request that already completed, need their own recovery or compensation.
+
+![Rollback outcome across persistent writes, live process fields, allocated IDs, temporary storage and external side effects.](../worked-rollback-state.png)
+
+For an allocated ID, a rolled-back insert can leave a gap even though its data row is gone. Check the lock rules in §3 before using a partial rollback as a cleanup boundary. [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback) · [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
 ### Documentation References
 

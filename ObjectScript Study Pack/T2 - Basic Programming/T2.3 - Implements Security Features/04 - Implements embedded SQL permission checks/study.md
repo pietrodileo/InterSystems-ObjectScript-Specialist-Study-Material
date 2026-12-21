@@ -57,6 +57,14 @@ Use %CHECKPRIV in embedded SQL to verify a user's privileges before attempting a
  }
 ```
 
+#### Check the SQL object and the IRIS resource
+
+Consider a request to read `Demo.Report`. Under ordinary privilege checking, Dynamic SQL enforces the object privilege. In Embedded SQL, check the privilege before running the operation, proceed on `SQLCODE=0`, handle `100` as missing privilege, and handle errors separately. IRIS resource privileges for database access are a separate part of the authorization path.
+
+![The SQL object privilege and IRIS resource permission along the reporting path, with Dynamic and Embedded SQL responsibilities.](../worked-authorization-layers.png)
+
+Bind input values to parameters in dynamic SQL while keeping identifiers and statement structure fixed or selected from known options. See T3.1 §1 for the scope of local variables, PPGs and shared globals. [SQL privilege checking](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv) · [SQL users, roles and privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
+
 #### Handling Privilege Failures (SQLCODE -99)
 
 Embedded SQL requires an explicit privilege check. `%CHECKPRIV` returns `SQLCODE=0` when the current user holds the privilege and `SQLCODE=100` when the privilege is missing. Proceed only on zero.

@@ -1,13 +1,13 @@
 import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
-import { chapterStep, correctSelection, loadCourse, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, topics } from './content.mjs?v=chapter-revision-3';
+import { chapterStep, correctSelection, loadCourse, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, topics } from './content.mjs?v=worked-diagrams-1';
 import { createSimulationView } from './simulation-view.mjs?v=simulation-1';
 import { caseFocus, examAreaDescriptions, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import './sidebar-controls.mjs?v=chapter-layout-2';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=pdf-navigation-1';
-import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=pdf-navigation-1';
-import { galleryItems, searchCourse } from './content.mjs?v=chapter-revision-3';
+import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=worked-diagrams-1';
+import { galleryItems, searchCourse } from './content.mjs?v=worked-diagrams-1';
 
 const lesson = document.querySelector('#lesson');
 const nav = document.querySelector('#chapters');
@@ -751,7 +751,7 @@ function renderStudyNotes(markdown, diagrams) {
       i++;
       continue;
     }
-    const image = line.match(/^!\[[^\]]+\]\((visual-guide-[\w-]+\.png)\)$/);
+    const image = line.match(/^!\[[^\]]+\]\(([\w-]+\.png)\)$/);
     const diagram = image && diagrams.find(({ file }) => file.endsWith(`/${image[1]}`));
     if (diagram) {
       html.push(renderDiagrams([diagram]));

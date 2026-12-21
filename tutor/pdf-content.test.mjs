@@ -147,3 +147,13 @@ test('course questions include every prompt and choice, without solutions or fee
   assert.ok(blocks(model).some(block => block.type === 'table'));
   assert.ok(blocks(model).some(block => block.type === 'code'));
 });
+
+
+test('worked figures appear between their study paragraphs in the PDF model', () => {
+  const figure = { image: 'worked-list-clear-delete.png' };
+  const source = 'Compare the two lists.\n\n![List positions](worked-list-clear-delete.png)\n\nNow check each length.';
+  const nodes = markdownPdf(source, new URL('https://example.com/study.md'), undefined, undefined,
+    name => name === figure.image ? figure : undefined);
+  assert.deepEqual(nodes.map(node => node.image ?? node.text[0].text),
+    ['Compare the two lists.', 'worked-list-clear-delete.png', 'Now check each length.']);
+});

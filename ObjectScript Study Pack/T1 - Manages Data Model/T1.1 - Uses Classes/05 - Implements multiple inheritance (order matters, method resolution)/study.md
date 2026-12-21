@@ -77,6 +77,14 @@ Class MyApp.ExtendedPerson Extends (Sample.Person, Sample.Auditable)
 }
 ```
 
+#### Follow an inherited record and an embedded value
+
+In a conventional shared extent, `Demo.Person` and `Demo.Employee` use the same persistent extent and ID allocation. A query on the base class can include employee rows, and a query on the subclass selects its subextent. The generated storage definition shows where the class marker, inherited values and subclass fields live. A subclass-specific index can have a separate location even when both classes share the parent data location.
+
+![A shared persistent extent with separate Person and Employee records, a subclass storage callout, and the difference between embedded and referenced addresses.](../worked-inheritance-storage.png)
+
+For a class with a persistent superclass, use suitable registered or abstract mixins for additional behavior. Use a persistent reference for an independent entity with its own ID, such as a shared office address. Where an address is an owned value, a `%SerialObject` can store it within the owner's record. Reuse Person and Employee when comparing the members visible in the source and compiled class views in T4.6 §3. [Persistent objects and storage globals](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals)
+
 #### Common Patterns for Multiple Inheritance
 
 - **Mixin pattern**: Combine a primary persistent class with utility registered classes that add behavior (logging, auditing, validation)

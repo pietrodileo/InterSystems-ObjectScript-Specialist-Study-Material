@@ -16,7 +16,7 @@ These sheets expand the chapter's difficult distinctions with annotated code, ex
 
 ### 2. Cooperative access and release
 
-![Raw reads and writes, incremental counts, deferred unlock, immediate unlock, and explicit-lock cleanup after rollback](visual-guide-lock-cooperation-release.png)
+![Direct global access versus cooperative locking, followed by deferred release](visual-guide-lock-cooperation-release.png)
 
 ### 3. SQL isolation and table locks
 

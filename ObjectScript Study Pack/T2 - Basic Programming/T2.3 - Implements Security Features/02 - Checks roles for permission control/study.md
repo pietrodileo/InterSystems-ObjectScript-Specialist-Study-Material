@@ -40,6 +40,14 @@ $ROLES contains all roles assigned to the current user, including assigned roles
  }
 ```
 
+#### Follow an effective permission across two grants
+
+Suppose both `ReportViewer` and `ReportEditor` grant `SELECT` on a report table, and only the editor role grants `UPDATE`. Removing the viewer's grant still leaves `SELECT` available through the editor role for a user with both roles active. Test the specific privilege and target at the decision point. Use a role membership check when membership itself is the requirement.
+
+![Identity, active roles and effective privileges, with SELECT surviving the removal of one overlapping grant.](../worked-effective-privileges.png)
+
+[SQL users, roles and privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
+
 #### Using $SYSTEM.Security.Check()
 
 $SYSTEM.Security.Check() verifies whether the current user has a specific permission on a named resource. This is the recommended approach for programmatic authorization checks:

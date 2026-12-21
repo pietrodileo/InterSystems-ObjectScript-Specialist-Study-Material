@@ -81,6 +81,14 @@ To choose READ COMMITTED for this process and check the result:
 
 Check both sessions independently when experimenting. This setting controls SQL reads; it does not make direct global reads honor SQL isolation or force uncooperative writers to acquire locks. READ VERIFIED can still read uncommitted values. See [SQL isolation configuration](https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?CLASSNAME=%25SYSTEM.SQL.Util&LIBRARY=%25SYS).
 
+#### Follow the same SQL row across a rollback
+
+Use two sessions on an ordinary detail-row query. A starts a transaction, updates a balance from 100 to 200 and leaves the transaction open. B's `READ UNCOMMITTED` read can see 200. With `READ COMMITTED`, B can wait for A to finish and see 100 after the rollback, subject to the lock timeout. With `READ VERIFIED`, uncommitted changes remain visible and IRIS can recheck applicable conditions on output fields.
+
+![A balance updated from 100 to 200 and rolled back to 100 with outcomes under the three SQL reader modes.](../worked-isolation-timeline.png)
+
+For `IsolationMode`, the documented values are 0, 1 and 3 respectively. Record B's setting before each run. IRIS documents exceptions for deletes, aggregates, `DISTINCT`, `GROUP BY` and `%NOLOCK`. To observe the illustrated wait, use a plain detail read of the updated row. Keep this SQL visibility exercise separate from the object open modes above. [SET TRANSACTION](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_settransaction)
+
 #### Using %NOLOCK: accept dirty reads explicitly
 
 SELECT %NOLOCK reads in READ UNCOMMITTED mode regardless of the current transaction isolation mode. Place the option after SELECT:

@@ -32,6 +32,14 @@ SQL normally locks rows changed by INSERT, UPDATE and DELETE until the transacti
 | Row lock | Protects a particular record | Independent rows can be updated concurrently; many locks consume registry space. |
 | Table lock | Protects a whole SQL table in shared or exclusive mode | Deliberate bulk work or escalation; broader conflicts, fewer entries. |
 
+#### Compare ObjectScript and SQL escalation
+
+An ObjectScript escalating lock can consolidate child locks under their common parent. Other processes using the same hierarchy can then be affected more broadly. SQL automatic escalation can replace multiple SQL row locks with a table lock under its configured policy. Read the Lock Table and the locking API together to identify the origin, the protected scope and the release operation.
+
+![A parent global with child lock names compared with the SQL row-lock-to-table-lock path.](../worked-lock-escalation-models.png)
+
+Before using ObjectScript escalation in application code, trace a conflicting parent request and confirm which child locks remain held. In SQL, distinguish an automatically escalated transaction lock from an explicit `LOCK TABLE` request. [LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock) · [SQL transaction and locking behavior](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_modify)
+
 #### Worked example: another row becomes affected
 
 A transaction in process A updates Orders rows 1–1000. An exclusive request by B for another row, 1500, can succeed while A only protects its own rows. A then requests eligible row lock 1001. If escalation succeeds, A now holds broad table protection, and B's new incompatible request for row 1500 waits or times out. If B already holds an incompatible row lock, it can prevent A from obtaining the broader lock; overlapping transactions can deadlock. Do not assume escalation always succeeds immediately.

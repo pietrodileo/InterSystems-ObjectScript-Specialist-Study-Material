@@ -101,6 +101,14 @@ SET ^Patient(12345, "DOB") = "1985-03-15"
 | Storage | Memory (symbol table) | Memory/IRISTEMP | IRISTEMP database | Named database |
 | Performance | Fastest | Fast | Fast | Standard |
 
+#### Choose scratch storage by visibility, lifetime and memory
+
+A local list lives in process-private memory. A process-private global such as `^||Scratch` can hold a larger private working set in IRISTEMP across routine calls. A shared temporary global mapped into IRISTEMP can be seen by other authorized processes. Both IRISTEMP options have different rollback behavior from journaled persistent data. Clean up scratch state in a long-lived process when the work finishes.
+
+![Four storage choices compared by visibility, lifetime and journaling.](worked-storage-choices.png)
+
+In a test namespace, have A store the same payload in a local list, a PPG and a known shared temporary global. Test access from another process, then end A and check what remains. A comparison of private memory usage requires the same payload and operations for both local and PPG cases. Encoded lists can group fields inside scratch nodes, and chunking can bound individual value sizes. [Temporary globals and IRISTEMP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_tempgbl) · [Journaling overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal)
+
 ### Documentation References
 
 - [Global Structure](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure)

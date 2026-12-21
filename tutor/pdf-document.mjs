@@ -43,7 +43,7 @@ function table(header, rows) {
   };
 }
 
-function markdownNodes(tokens, base, studyTocIndent, studyLinks) {
+function markdownNodes(tokens, base, studyTocIndent, studyLinks, workedFigure) {
   return tokens.flatMap(token => {
     switch (token.type) {
       case 'space': case 'hr': case 'def': return [];
@@ -69,6 +69,11 @@ function markdownNodes(tokens, base, studyTocIndent, studyLinks) {
         return value ? { text: plain(value), style: 'paragraph' } : [];
       }
       default: {
+        const [child] = token.tokens ?? [];
+        if (token.tokens?.length === 1 && child.type === 'image' && workedFigure) {
+          const figure = workedFigure(child.href);
+          if (figure) return figure;
+        }
         const value = token.tokens ? inline(token.tokens, base) : [plain(token.text ?? token.raw)];
         return value.length ? { text: value, style: 'paragraph' } : [];
       }
@@ -76,8 +81,8 @@ function markdownNodes(tokens, base, studyTocIndent, studyLinks) {
   });
 }
 
-export function markdownPdf(text, base, studyTocIndent, studyLinks) {
-  return markdownNodes(marked.lexer(text), base, studyTocIndent, studyLinks);
+export function markdownPdf(text, base, studyTocIndent, studyLinks, workedFigure) {
+  return markdownNodes(marked.lexer(text), base, studyTocIndent, studyLinks, workedFigure);
 }
 
 function indexRow({ id, title }, { inset = 0, bold = false, size = 10 } = {}) {
@@ -133,6 +138,15 @@ async function resource(url, type) {
   return response[type]();
 }
 
+function imageDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
 async function jpeg(url, { maxEdge, quality }) {
   const bitmap = await createImageBitmap(await resource(url, 'blob'));
   try {
@@ -144,12 +158,7 @@ async function jpeg(url, { maxEdge, quality }) {
     context.imageSmoothingQuality = 'high';
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality });
-    return await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(blob);
-    });
+    return await imageDataUrl(blob);
   } finally {
     bitmap.close();
   }
@@ -166,6 +175,23 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
     return reads.get(url.href);
   };
   const gallery = model.gallery;
+  const isWorkedFigure = path => /(?:^|\/)worked-[\w-]+\.png$/.test(path);
+  const loadImage = async block => {
+    const number = Object.keys(images).length + 1;
+    progress(`Processing image ${number} of ${imageCount}`, number - 1, imageCount);
+    const url = urlFor(block.file);
+    images[block.file] = isWorkedFigure(block.file)
+      ? await imageDataUrl(await resource(url, 'blob'))
+      : await jpeg(url, imageSettings);
+    return {
+      ...(gallery && number > 1 ? { pageBreak: 'before' } : {}), unbreakable: true,
+      stack: [
+        { image: block.file, fit: gallery ? [750, 420] : [511, 540], alignment: 'center' },
+        { text: block.caption, style: 'caption', alignment: 'center' },
+      ],
+      margin: gallery ? [0, 0, 0, 0] : [0, 7, 0, 12],
+    };
+  };
   if (model.chapter) {
     content.push(chapterOpening(model.chapter));
   } else if (model.outline) {
@@ -211,24 +237,23 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
           source = source.replace(/^# [^\n]*\n/m, '')
             .replace(/^### Contents[ \t]*\n[\s\S]*?(?=^#{1,6} |(?![\s\S]))/m, '');
         }
-        content.push(...markdownPdf(source, url, studyTocIndent, studyLinks));
+        const workedFigures = new Map();
+        if (isStudy) {
+          const folder = block.file.slice(0, block.file.lastIndexOf('/') + 1);
+          for (const diagram of section.blocks) {
+            if (diagram.type !== 'image' || !isWorkedFigure(diagram.file) || !diagram.file.startsWith(folder)) continue;
+            const name = diagram.file.slice(folder.length);
+            if (source.includes(`](${name})`)) workedFigures.set(name, await loadImage(diagram));
+          }
+        }
+        content.push(...markdownPdf(source, url, studyTocIndent, studyLinks, name => workedFigures.get(name)));
         if (block.part === 'study' && /\]\(revision-examples\.md(?:[#)])/u.test(source)) {
           const revision = new URL('revision-examples.md', url);
           content.push(...markdownPdf(await read(revision), revision));
         }
       } else if (block.type === 'image') {
         if (Object.hasOwn(images, block.file)) continue;
-        const number = Object.keys(images).length + 1;
-        progress(`Processing image ${number} of ${imageCount}`, number - 1, imageCount);
-        images[block.file] = await jpeg(urlFor(block.file), imageSettings);
-        content.push({
-          ...(gallery && number > 1 ? { pageBreak: 'before' } : {}), unbreakable: true,
-          stack: [
-            { image: block.file, fit: gallery ? [750, 420] : [511, 540], alignment: 'center' },
-            { text: block.caption, style: 'caption', alignment: 'center' },
-          ],
-          margin: gallery ? [0, 0, 0, 0] : [0, 7, 0, 12],
-        });
+        content.push(await loadImage(block));
       } else if (block.type === 'markdown') content.push(...markdownPdf(block.text, base));
       else if (block.type === 'code') content.push(codeNode(block.text));
       else if (block.type === 'heading') content.push({

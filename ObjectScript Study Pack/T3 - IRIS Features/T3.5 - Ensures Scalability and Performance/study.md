@@ -84,6 +84,14 @@ TUNE TABLE MyApp.Patient %SAVE_VALUES
 // For "USA", a table scan is better; for "France", an index is better
 ```
 
+#### Carry the same selectivity example into the plan
+
+Use the licence-plate and red-vehicle predicates from T1.2 §5. On a populated lab table, collect representative statistics using `TUNE TABLE`. Inspect extent size, map size and selectivity estimates before interpreting the plan. Then run each predicate and compare the estimated cost and rows with what you measure. A frequent value can make fetching many rows through an index less attractive than scanning. The plan is the evidence for the optimizer's choice.
+
+![Representative data flowing into TUNE TABLE and the plan comparison for a one-row licence plate and a common color.](worked-tune-table-plans.png)
+
+Review the output using the controls in §2. Building indexes, collecting statistics and examining the chosen access path are separate operations. [TUNE TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable)
+
 #### Interpreting Statistics in the Class Definition
 
 After TUNE TABLE with `%SAVE_VALUES`, statistics are stored in the class definition:

@@ -61,14 +61,15 @@ Compare these independent sequences:
 ```
 
 ```objectscript
+ LOCK +^Data(1):5           // Acquire before the transaction
+ IF '$TEST { QUIT }
  TSTART
- LOCK +^Data(1)
  SET ^Data(1)=10
- TROLLBACK                  // Data restored; explicit lock still held
- LOCK -^Data(1)             // Balance the explicit acquisition
+ TROLLBACK                  // Restore the transactional write
+ LOCK -^Data(1)             // Release the preexisting acquisition
 ```
 
-`LOCK -^Data(1)#"I"` can complete the final release immediately inside a transaction; use it only if early access is correct. Full rollback does not reverse lock acquisitions. Argumentless `LOCK` targets the process's entire lock set, so use specific unlocks when a caller may own other locks. See [LOCK release semantics](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock).
+`LOCK -^Data(1)#"I"` can complete the final release immediately inside a transaction; use it only if early access is correct. A partial rollback does not immediately restore its lock state. See the [TROLLBACK reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback) for transaction-time acquisitions and preexisting locks. Argumentless `LOCK` targets the process's entire lock set, so use specific unlocks when a caller may own other locks. See [LOCK release semantics](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock).
 
 ## 3. SQL isolation, NOLOCK, and table locks
 
