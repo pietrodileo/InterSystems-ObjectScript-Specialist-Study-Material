@@ -525,7 +525,11 @@ Index AmountBM On Amount [ Type = bitmap ];
 Index AmountBS On Amount [ Type = bitslice ];
 ```
 
-With the same four amounts inserted in order, IRIS 2026.1 put both indexes in `^GuideVerify.SliceDemoI` using the class's default storage. Each entry shown below is one node in chunk 1. In the **bitmap**, the middle subscript is the indexed amount. In the **bitslice**, it is the plane number: plane 1 has weight 1, plane 2 has weight 2, and plane 3 has weight 4.
+With the four amounts inserted in order, IRIS 2026.1 put both indexes in `^GuideVerify.SliceDemoI` using the class's default storage. Read the three subscripts as follows:
+
+- **Bitslice.** In `("AmountBS",3,1)`, `AmountBS` names the index and `3` identifies the third plane. IRIS numbers the planes from 1, starting at the least significant bit. The weight of plane `n` is `2^(n - 1)`, so plane 3 has weight 4. Each bit in the node answers whether the corresponding record has its weight-4 bit set.
+- **Bitmap.** In `("AmountBM",5,1)`, `AmountBM` names the index and `5` is the indexed amount. Each bit in the node answers whether the corresponding record has amount 5.
+- **Chunk.** The final `1` in both nodes selects chunk 1, which covers bitmap IDs 0 through 63,999. All four IDs in the example are in this chunk.
 
 ![IRIS index global nodes for both indexes. The first stored position belongs to ID 0. For ID 4, position 5 in planes 3, 2 and 1 gives 1, 1 and 0, recovering 6.](worked-bitmap-bitslice-global-nodes.png)
 
