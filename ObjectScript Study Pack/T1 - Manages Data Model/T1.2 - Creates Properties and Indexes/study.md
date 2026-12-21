@@ -499,9 +499,18 @@ A query like `SELECT SUM(Amount) FROM Orders WHERE Status = 'Shipped'` can combi
 
 ![Step 1. Row IDs 1 through 4 have amounts 5, 3, 5 and 6, written as 101, 011, 101 and 110 under weights 4, 2 and 1.](worked-three-indexes.png)
 
-**2. Build one slice per bit position.** Read the weight-4 column from top to bottom in ID order. Copy the four bits into one horizontal bitmap: `1011`. Its set bits tell you that IDs 1, 3 and 4 use weight 4. Repeat for weight 2 to get `0101`, then weight 1 to get `1110`.
+**2. Build the bitmap for weight 4.** In step 1, `101` is the binary amount for **one** record with value 5. Now take just its first digit, the bit of weight 4. Do the same for each of the four records, keeping their ID order:
 
-![Step 2. Copy the highlighted weight-4 column, containing 1, 0, 1 and 1, into one horizontal slice in ID order.](worked-bitslice-build-one-plane.png)
+| Row ID | Amount in binary | Bit of weight 4 |
+|---:|:---:|:---:|
+| 1 | **1**01 (5) | 1 |
+| 2 | **0**11 (3) | 0 |
+| 3 | **1**01 (5) | 1 |
+| 4 | **1**10 (6) | 1 |
+
+Put those four answers side by side to get `1011`. Read it as **ID 1: yes, ID 2: no, ID 3: yes, ID 4: yes** to the question “Is the bit of weight 4 set?” That four-bit bitmap is the **slice for weight 4**. Repeat the same operation with the middle digit for weight 2 (`0101`) and the rightmost digit for weight 1 (`1110`).
+
+![Step 2. In ID order 1, 2, 3 and 4, the amounts are 5, 3, 5 and 6. Their weight-4 bits are 1, 0, 1 and 1, which give the slice 1011.](worked-bitslice-build-weight-four.png)
 
 **3. Read the finished index.** Each purple row is a slice for a bit weight. To recover the amount for ID 4, read down its column: `110` gives 4 + 2 = 6. In the green equality bitmap, each row answers a different question: does this ID have this exact amount? For amount 5, the green row is `1010`, selecting IDs 1 and 3. In a standard index, ordered key 3 points to ID 2, key 5 to IDs 1 and 3, and key 6 to ID 4.
 

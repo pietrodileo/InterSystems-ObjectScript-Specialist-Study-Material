@@ -112,7 +112,7 @@ const studyDiagramSizes = {
   'T1.2/worked-selectivity.png': [1100, 349],
   'T1.2/worked-ten-record-indexes.png': [1100, 636],
   'T1.2/worked-three-indexes.png': [840, 505],
-  'T1.2/worked-bitslice-build-one-plane.png': [840, 600],
+  'T1.2/worked-bitslice-build-weight-four.png': [840, 696],
   'T1.2/worked-bitslice-compare-indexes.png': [840, 750],
   'T2.1/visual-guide-lock-cooperation-release.png': [1100, 519],
   'T2.1/worked-deadlock-order.png': [1100, 384],
