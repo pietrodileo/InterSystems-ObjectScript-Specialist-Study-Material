@@ -19,8 +19,10 @@ const {
 } = courseContent;
 const courseOrderLabTopic = courseId === 'objectscript' ? orderLabTopic : null;
 const certificationSelect = document.querySelector('#certification-select');
+const certificationCurrent = document.querySelector('#certification-current');
 if (certificationSelect) {
   certificationSelect.value = courseId;
+  if (certificationCurrent) certificationCurrent.textContent = certificationSelect.selectedOptions[0]?.textContent ?? '';
   certificationSelect.addEventListener('change', () => {
     const url = new URL(window.location.href);
     if (certificationSelect.value === 'iris-dev') url.searchParams.set('course', 'iris-dev');
@@ -34,8 +36,9 @@ if (brandName) brandName.textContent = courseId === 'iris-dev' ? 'IRIS' : 'Objec
 const brandDetail = document.querySelector('.brand-detail');
 if (brandDetail) brandDetail.textContent = courseId === 'iris-dev' ? 'Development Professional' : 'Certification tutor';
 document.title = `${courseId === 'iris-dev' ? 'InterSystems IRIS Development Professional' : 'ObjectScript Specialist'} Certification Tutor`;
-const officialLink = document.querySelector('#official-exam-link');
-if (officialLink) officialLink.href = courseInfo?.certificationUrl ?? officialLink.href;
+document.querySelectorAll('.official-exam-link').forEach(link => {
+  link.href = courseInfo?.certificationUrl ?? link.href;
+});
 const aboutOfficialLink = document.querySelector('#about-official-exam-link');
 if (aboutOfficialLink) aboutOfficialLink.href = courseInfo?.certificationUrl ?? aboutOfficialLink.href;
 const aboutCourseDescription = document.querySelector('#about-course-description');
@@ -48,8 +51,10 @@ const courseMenu = document.querySelector('#course-menu');
 const sidebar = document.querySelector('#course');
 const sidebarToggle = document.querySelector('#sidebar-toggle');
 const sidebarBrand = sidebarToggle.parentElement;
-const sidebarHeader = sidebarBrand.parentElement;
-const mobileMenu = window.matchMedia('(max-width: 720px)');
+const mobileNavigation = document.querySelector('#mobile-navigation');
+const mobileNavigationPanel = document.querySelector('#mobile-navigation-panel');
+const focusMobileNavigation = () => mobileNavigation.querySelector('summary').focus({ preventScroll: true });
+const mobileMenu = window.matchMedia('(max-width: 899px)');
 const exportProgress = document.querySelector('#export-progress');
 const importProgress = document.querySelector('#import-progress');
 const progressFile = document.querySelector('#progress-file');
@@ -141,10 +146,21 @@ function setSidebarOpen(open) {
 function syncSidebarLayout() {
   const open = !mobileMenu.matches && (state.sidebarOpen ?? true);
   const focused = document.activeElement;
-  if (mobileMenu.matches) sidebarHeader.append(sidebarToggle);
-  else sidebarBrand.prepend(sidebarToggle);
+  const focusInDesktopResources = document.querySelector('.desktop-resources-menu')?.contains(focused);
+  if (mobileMenu.matches) mobileNavigationPanel.prepend(sidebarToggle);
+  else {
+    mobileNavigation.open = false;
+    sidebarBrand.prepend(sidebarToggle);
+  }
   setSidebarOpen(open);
-  if (focused === sidebarToggle || (!open && sidebar.contains(focused))) {
+  if (mobileMenu.matches && (focused === sidebarToggle || sidebar.contains(focused) || focusInDesktopResources)) {
+    focusMobileNavigation();
+  } else if (!mobileMenu.matches && mobileNavigation.contains(focused)) {
+    if (focused.matches('[data-theme-toggle]')) document.querySelector('#theme-toggle').focus({ preventScroll: true });
+    else if (focused.matches('[data-info-open]')) document.querySelector('#info-button').focus({ preventScroll: true });
+    else if (focused.closest('.mobile-resources-menu')) document.querySelector('.desktop-resources-menu > summary').focus({ preventScroll: true });
+    else sidebarToggle.focus({ preventScroll: true });
+  } else if (focused === sidebarToggle || (!open && sidebar.contains(focused))) {
     sidebarToggle.focus({ preventScroll: true });
   }
 }
@@ -154,10 +170,27 @@ mobileMenu.addEventListener('change', syncSidebarLayout);
 sidebarToggle.addEventListener('click', () => {
   const open = sidebar.hidden;
   setSidebarOpen(open);
-  if (!mobileMenu.matches) {
+  if (mobileMenu.matches) {
+    mobileNavigation.open = false;
+    focusMobileNavigation();
+  } else {
     state.sidebarOpen = open;
     save();
   }
+});
+mobileNavigation?.addEventListener('toggle', () => {
+  const summary = mobileNavigation.querySelector('summary');
+  summary.setAttribute('aria-expanded', String(mobileNavigation.open));
+  summary.setAttribute('aria-label', mobileNavigation.open ? 'Close navigation menu' : 'Open navigation menu');
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mobileNavigation?.open) {
+    mobileNavigation.open = false;
+    focusMobileNavigation();
+  }
+});
+document.addEventListener('click', event => {
+  if (mobileNavigation?.open && !mobileNavigation.contains(event.target)) mobileNavigation.open = false;
 });
 
 function renderNavigation() {
@@ -242,7 +275,10 @@ function restoreRoute() {
       }
       openCourse(route.page);
     }
-    if (mobileMenu.matches) setSidebarOpen(false);
+    if (mobileMenu.matches) {
+      setSidebarOpen(false);
+      mobileNavigation.open = false;
+    }
     if (route.section !== undefined) {
       const target = lesson.querySelectorAll('.sections > details')[route.section];
       if (target) {

@@ -1,4 +1,4 @@
-const themeToggle = document.querySelector('#theme-toggle');
+const themeToggles = [...document.querySelectorAll('[data-theme-toggle]')];
 const sidebar = document.querySelector('#course');
 if (sidebar) {
   const fitSidebar = () => sidebar.style.setProperty('--sidebar-top', `${Math.max(16, sidebar.getBoundingClientRect().top)}px`);
@@ -9,7 +9,7 @@ if (sidebar) {
   observer.observe(document.querySelector('.topbar'));
   fitSidebar();
 }
-const themeLabel = document.querySelector('#theme-mode-label');
+const mobileNavigation = document.querySelector('#mobile-navigation');
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const root = document.documentElement;
 const themeStorageKey = 'objectscript-tutor-theme';
@@ -18,9 +18,12 @@ function applyTheme(theme) {
   root.dataset.theme = theme;
   const dark = theme === 'dark';
   const action = dark ? 'Switch to light mode' : 'Switch to dark mode';
-  themeToggle?.setAttribute('aria-label', action);
-  themeToggle?.setAttribute('title', action);
-  if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Dark';
+  themeToggles.forEach(toggle => {
+    toggle.setAttribute('aria-label', action);
+    toggle.setAttribute('title', action);
+    const label = toggle.querySelector('[data-theme-label]');
+    if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+  });
   themeColor?.setAttribute('content', dark ? '#080f20' : '#21328c');
 }
 
@@ -30,17 +33,24 @@ try {
 } catch {}
 applyTheme(theme);
 
-themeToggle?.addEventListener('click', () => {
+themeToggles.forEach(toggle => toggle.addEventListener('click', () => {
   theme = theme === 'dark' ? 'light' : 'dark';
   applyTheme(theme);
   try {
     localStorage.setItem(themeStorageKey, theme);
   } catch {}
-});
+  if (toggle.closest('#mobile-navigation')) {
+    mobileNavigation.open = false;
+    mobileNavigation.querySelector('summary').focus({ preventScroll: true });
+  }
+}));
 
 const infoDialog = document.querySelector('#info-dialog');
 if (infoDialog) {
-  document.querySelector('#info-button')?.addEventListener('click', () => infoDialog.showModal());
+  document.querySelectorAll('#info-button, [data-info-open]').forEach(button => button.addEventListener('click', () => {
+    mobileNavigation.open = false;
+    infoDialog.showModal();
+  }));
   document.querySelector('#close-info')?.addEventListener('click', () => infoDialog.close());
   infoDialog.addEventListener('click', event => {
     if (event.target === infoDialog) infoDialog.close();

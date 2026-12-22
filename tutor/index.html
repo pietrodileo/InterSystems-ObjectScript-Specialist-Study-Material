@@ -8,41 +8,79 @@
   <title>ObjectScript Certification Tutor</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=mobile-layout-2">
-  <script type="module" src="./sidebar-controls.mjs?v=chapter-layout-2"></script>
+  <link rel="stylesheet" href="./style.css?v=mobile-first-header-1">
+  <script type="module" src="./sidebar-controls.mjs?v=mobile-navigation-1"></script>
   <script type="module" src="./image-viewer.mjs?v=study-usability-2"></script>
-  <script type="module" src="./app.mjs?v=iris-course-2"></script>
+  <script type="module" src="./app.mjs?v=mobile-navigation-1"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to content</a>
   <header class="topbar">
-    <div class="brand">
-      <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-controls="course" aria-expanded="true" aria-label="Collapse course index" title="Collapse course index">
-        <svg class="sidebar-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <circle cx="5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle>
-          <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
-          <circle cx="5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle>
-          <path d="M10 6h10M10 12h10M10 18h10"></path>
-        </svg>
-        <span class="mobile-menu-label">Course menu</span>
-        <svg class="mobile-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="m6 9 6 6 6-6"></path>
-        </svg>
-      </button>
-      <span translate="no">ObjectScript</span> <span class="brand-detail">Certification tutor</span>
+    <div class="topbar-main">
+      <div class="brand">
+        <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-controls="course" aria-expanded="true" aria-label="Collapse course index" title="Collapse course index">
+          <svg class="sidebar-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle>
+            <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+            <circle cx="5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle>
+            <path d="M10 6h10M10 12h10M10 18h10"></path>
+          </svg>
+          <span class="mobile-menu-label">Course menu</span>
+          <svg class="mobile-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <span translate="no">ObjectScript</span> <span class="brand-detail">Certification tutor</span>
+      </div>
+      <details class="mobile-navigation" id="mobile-navigation">
+        <summary class="mobile-navigation-trigger" aria-label="Open navigation menu" aria-controls="mobile-navigation-panel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </summary>
+        <div class="mobile-navigation-panel" id="mobile-navigation-panel">
+          <details class="resources-menu mobile-resources-menu">
+            <summary>Resources</summary>
+            <nav class="header-links" aria-label="Reference links">
+              <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
+              <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
+            </nav>
+          </details>
+          <div class="mobile-utility-actions">
+            <a class="nav-link mobile-nav-action" href="#page=profile" aria-label="Open profile settings" title="Open profile settings">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+              <span>Profile</span>
+            </a>
+            <button type="button" class="mobile-nav-action" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+              <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>
+              <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+              <span data-theme-label>Dark mode</span>
+            </button>
+            <button type="button" class="mobile-nav-action" data-info-open aria-haspopup="dialog" aria-controls="info-dialog" aria-label="About this website" title="About this website">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><circle cx="12" cy="8" r=".85" fill="currentColor" stroke="none"></circle></svg>
+              <span>About</span>
+            </button>
+          </div>
+        </div>
+      </details>
     </div>
     <div class="header-tools">
-      <label class="course-switch-label" for="certification-select">Certification
-        <select id="certification-select" aria-label="Choose certification tutor">
-          <option value="objectscript">ObjectScript Specialist</option>
-          <option value="iris-dev">IRIS Development Professional</option>
-        </select>
+      <label class="course-switch-label" for="certification-select">
+        <span>Certification</span>
+        <span class="course-switch-control">
+          <strong class="course-switch-value" id="certification-current">InterSystems ObjectScript Specialist</strong>
+          <svg class="course-switch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+          <select id="certification-select" aria-label="Choose certification tutor">
+            <option value="objectscript">InterSystems ObjectScript Specialist</option>
+            <option value="iris-dev">InterSystems IRIS Development Professional</option>
+          </select>
+        </span>
       </label>
-      <details class="resources-menu">
+      <details class="resources-menu desktop-resources-menu">
         <summary>Resources</summary>
         <nav class="header-links" aria-label="Reference links">
-        <a id="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
-        <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
+          <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
+          <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
         </nav>
       </details>
     </div>
@@ -112,7 +150,7 @@
   <div class="layout">
     <aside class="sidebar" id="course" aria-label="Course navigation">
       <div class="sidebar-actions">
-        <button type="button" id="theme-toggle" class="sidebar-action" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <button type="button" id="theme-toggle" class="sidebar-action" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
           <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path>
           </svg>
@@ -120,7 +158,7 @@
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
           </svg>
-          <span id="theme-mode-label">Dark</span>
+          <span id="theme-mode-label" data-theme-label>Dark mode</span>
         </button>
         <button type="button" id="info-button" class="sidebar-action" aria-haspopup="dialog" aria-controls="info-dialog" aria-label="About this website" title="About this website">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
