@@ -1,0 +1,47 @@
+{
+  "quiz": {
+    "title": "T2.2: Integrates with CI/CD Pipelines",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A team deploys the same IRIS container image to development and test but needs different namespace and service settings. Which approach fits?",
+        "options": ["Apply environment-specific, reviewed configuration merge files", "Edit each running container manually and discard the change history", "Store all secrets in the image so every environment is identical", "Change application source code to include each environment's password"],
+        "correct": [0],
+        "feedback": {"explanation": "Configuration merge supports declarative CPF changes for deployments that share an image. Keep configuration reviewed and environment-specific, while managing secrets through a protected secret mechanism.", "alternatives": {"B": "Manual untracked edits are difficult to reproduce and review.", "C": "An immutable image should not contain environment secrets.", "D": "Secrets should not be embedded in application source."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "Which structure is the standard starting point for an IRIS `%UnitTest` test class?",
+        "options": ["Extend `%UnitTest.TestCase` and add test methods", "Create a Docker Compose service for every test method", "Define one global called `^Tests` and assume it is executed automatically", "Write a production REST endpoint that returns expected values"],
+        "correct": [0],
+        "feedback": {"explanation": "A `%UnitTest` test class extends `%UnitTest.TestCase`. `%UnitTest.Manager` executes test methods and reports results.", "alternatives": {"B": "Compose can start a test environment, but it is not the `%UnitTest` class structure.", "C": "A global does not define or execute `%UnitTest` test methods.", "D": "A production endpoint is not a unit-test framework."}}
+      },
+      {
+        "id": 3,
+        "type": "multiple",
+        "question": "A release changes a persistent class, a REST response and a CPF setting. Which checks belong before promotion? Select all that apply.",
+        "options": ["Compile and test against representative existing data", "Check old and new client compatibility during the rollout", "Validate the target configuration and required permissions", "Assume a binary rollback reverses every schema and external-system effect"],
+        "correct": [0, 1, 2],
+        "feedback": {"explanation": "Class/schema, API and configuration changes have distinct compatibility and operational effects. Test them together and define a recovery plan for data or external effects that code rollback cannot reverse.", "alternatives": {"D": "Restoring an earlier executable does not automatically undo data migration or external side effects."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A unit test passes, but the application fails when a remote service returns a timeout and malformed payload. What evidence is missing?",
+        "options": ["Integration tests covering dependency failure and response validation", "Another test of the same isolated method only", "A larger database file", "A frozen SQL plan for the remote service"],
+        "correct": [0],
+        "feedback": {"explanation": "A unit test can isolate local behavior but does not prove that the application handles real dependency boundaries. Add integration or contract coverage for timeout and malformed response paths.", "alternatives": {"B": "Repeating the same isolated test does not exercise the remote boundary.", "C": "Database file capacity does not test dependency failure handling.", "D": "A query plan cannot govern a remote HTTP service response."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "Configuration merge in deployment", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"},
+    {"label": "About the %UnitTest framework", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about"},
+    {"label": "Executing tests with %UnitTest.Manager", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"},
+    {"label": "Class compilation", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_compile"}
+  ]
+}

@@ -1,4 +1,7 @@
-export const packPath = parts => `../ObjectScript%20Study%20Pack/${parts.split('/').map(encodeURIComponent).join('/')}`;
+export const packPath = (parts, course = 'objectscript') => {
+  const folder = course === 'iris-dev' ? 'IRIS Development Professional Study Pack' : 'ObjectScript Study Pack';
+  return `../${folder.split('/').map(encodeURIComponent).join('/')}/${parts.split('/').map(encodeURIComponent).join('/')}`;
+};
 
 export const topics = {
   T1: 'Data modeling',
@@ -27,7 +30,7 @@ export function galleryItems(chapters) {
         .map(section => `Study · ${section.title}`)],
     })),
     ...chapter.exerciseDiagrams.map(diagram => ({ ...diagram, phase: 'cases',
-      locations: ['Apply · Exercise diagrams', ...chapter.quiz.filter(question => question.feedback.diagram?.file === diagram.file)
+      locations: ['Review · Exercise diagrams', ...chapter.quiz.filter(question => question.feedback.diagram?.file === diagram.file)
         .map(question => `Practice · Question ${question.id}`)],
     })),
   ].map(diagram => ({ ...diagram, topic: chapter.topic, chapter: index + 1,
@@ -40,7 +43,7 @@ export function studySections(markdown) {
   const blocks = markdown.split(/^## (\d+\. .+)$/m);
   return blocks.filter((_, i) => i % 2 === 1).map((title, i) => {
     const body = blocks[i * 2 + 2].split(/^## /m)[0];
-    const points = body.match(/^### Key Points\r?\n\r?\n(- .+(?:\r?\n- .+)*)/m)?.[1];
+    const points = body.match(/^### Key Points\r?\n(?:\r?\n)?(- .+(?:\r?\n- .+)*)/m)?.[1];
     const notes = body.split(/^### Detailed Notes$/m)[1]?.split(/^### Documentation References$/m)[0];
     const prose = notes?.replace(/^```[^\n]*\n[\s\S]*?^```[^\n]*$/gm, '').trim().split(/\n\s*\n/)
       .find(block => /^[A-Za-z`*%$]/.test(block) && /[.!?:]$/.test(block));
@@ -197,11 +200,23 @@ export function practiceQueue(questions, results, mode = 'learn') {
   return questions.filter(q => !Object.hasOwn(results, q.id));
 }
 
-export function chapterStep(chapter, progress) {
+export const orderLabTopic = 'T4.1';
+export const orderLabKey = 'order-lab';
+
+export function orderLabComplete(chapter, progress, specialTopic = orderLabTopic) {
+  const worked = progress.worked?.[chapter.topic];
+  if (specialTopic && chapter.topic === specialTopic) return worked?.[orderLabKey] ?? chapter.cases.every(item => worked?.[item.file]);
+  return chapter.cases.every(item => worked?.[item.file]);
+}
+
+export function chapterStep(chapter, progress, specialTopic = orderLabTopic) {
   const topic = chapter.topic;
   if (!progress.studied?.[topic]) return 'theory';
   if (practiceQueue(chapter.quiz, progress.results?.[topic] ?? {}).length) return 'quiz';
-  if (chapter.cases.some(item => !progress.worked?.[topic]?.[item.file])) return 'cases';
+  const applied = topic === specialTopic
+    ? orderLabComplete(chapter, progress, specialTopic)
+    : chapter.cases.every(item => progress.worked?.[topic]?.[item.file]);
+  if (!applied) return 'cases';
   return null;
 }
 
@@ -226,7 +241,7 @@ export async function loadCourse(read) {
   return Promise.all(manifest.map(async chapter => {
     const exercise = exercises.find(item => item.id === chapter.topic);
     const [rawQuiz, study, illustrated] = await Promise.all([
-      read(`originals/quizzes/${chapter.topic}-quiz.json`).then(JSON.parse),
+      read(chapter.quizFile ?? `originals/quizzes/${chapter.topic}-quiz.json`).then(JSON.parse),
       read(`${chapter.folder}/study.md`),
       read(`${exercise.folder}/tavole-esercizi.md`),
     ]);
@@ -267,8 +282,9 @@ export async function loadCourse(read) {
       });
     const panels = exercisePanels(illustrated);
     if (questions.length !== chapter.questions || sections.length !== chapter.sections ||
-        sections.some(section => !section.points.length || !section.prose || !section.detail || !section.noteExampleCount || !section.references.length) ||
-        !exercise.cases.length || exerciseDiagrams.length !== 2 || panels.length < exercise.cases.length) {
+        sections.some(section => !section.points.length || !section.prose || !section.detail ||
+          (chapter.optionalExamples !== true && !section.noteExampleCount) || !section.references.length) ||
+        !exercise.cases.length || exerciseDiagrams.length !== (chapter.exerciseDiagrams ?? 2) || panels.length < exercise.cases.length) {
       throw new Error(`Incomplete study material for ${chapter.topic}`);
     }
     const cases = exercise.cases.map(({ code, file }, i) => ({
@@ -277,16 +293,16 @@ export async function loadCourse(read) {
     }));
     const chapterFeedback = feedback.chapters[chapter.topic];
     const quiz = questions.map(question => {
-      const entry = chapterFeedback?.[question.id];
-      const references = entry?.sources.map(key => feedback.sources[key]);
+      const entry = question.feedback ?? chapterFeedback?.[question.id];
+      const references = entry?.references ?? (entry?.sources ? entry.sources.map(key => feedback.sources[key]) : rawQuiz.references);
       const diagram = exerciseDiagrams[entry?.diagram];
       if (!entry?.explanation.trim() || !references?.length ||
           references.some(source => !source?.label || !source.url.startsWith('https://docs.intersystems.com/')) ||
           (entry.diagram !== undefined && !diagram)) {
         throw new Error(`Incomplete feedback for ${chapter.topic} question ${question.id}`);
       }
-      const alternatives = distractors[chapter.topic]?.[question.id - 1];
-      if ( !alternatives || question.options.some((_, index) => !question.correct.includes(index) && !alternatives[String.fromCharCode(65 + index)]?.trim())) {
+      const alternatives = entry?.alternatives ?? distractors[chapter.topic]?.[question.id - 1];
+      if (!alternatives || question.options.some((_, index) => !question.correct.includes(index) && !alternatives[String.fromCharCode(65 + index)]?.trim())) {
         throw new Error(`Missing alternative explanations for ${chapter.topic} question ${question.id}`);
       }
       return { ...question, feedback: { explanation: entry.explanation, alternatives, example: entry.example, references, diagram } };

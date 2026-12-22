@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 import { routeHref } from './navigation.mjs';
-import { loadCourse, packPath, searchCourse, topics } from './content.mjs';
+import { loadCourse, orderLabComplete, orderLabTopic, packPath, searchCourse, topics } from './content.mjs';
 
 test('course search retains collapsible area containers and original chapter cards', async () => {
   const chapters = await loadCourse(path => readFile(new URL(packPath(path), import.meta.url), 'utf8'));
@@ -13,7 +13,7 @@ test('course search retains collapsible area containers and original chapter car
     '#course-count': {}, '#course-results': {},
   };
   const context = vm.createContext({
-    chapters, topics, searchCourse, routeHref, state: { openTopics: ['T1'], studied: {} },
+    chapters, topics, searchCourse, routeHref, orderLabComplete, orderLabTopic, state: { openTopics: ['T1'], studied: {} },
     lesson: { querySelector: selector => nodes[selector] },
     escape: value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'),
     markdownText: value => value, step: () => 'theory', attempted: () => 0,

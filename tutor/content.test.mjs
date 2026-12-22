@@ -5,7 +5,8 @@ import { assessmentAnswered, assessmentComplete, chapterStep, correctSelection, 
 
 import { caseFocus, guides, variations } from './lesson-guides.mjs';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
-import { galleryItems, searchCourse } from './content.mjs';
+import { reviewScenarios } from './review-scenarios.mjs';
+import { galleryItems, orderLabKey, orderLabTopic, searchCourse } from './content.mjs';
 
 test('course search finds chapters and concept text and preserves concept positions', async () => {
   const chapters = await loadCourse(path => readFile(new URL(packPath(path), import.meta.url), 'utf8'));
@@ -58,6 +59,7 @@ test('the real study pack supplies every lesson, question, and worked case', asy
   assert.equal(chapters.flatMap(chapter => chapter.cases).length, 66);
   assert.equal(chapters.flatMap(chapter => chapter.diagrams).filter(diagram => !diagram.glossary).length, 91);
   assert.equal(chapters.flatMap(chapter => chapter.exerciseDiagrams).length, 44);
+  assert.deepEqual(Object.keys(reviewScenarios).sort(), chapters.map(chapter => chapter.topic).filter(topic => topic !== orderLabTopic).sort());
   const studyKeys = chapters.flatMap(chapter => chapter.sections.map((_, i) => `${chapter.topic}/${i + 1}`));
   const diagramKeys = chapters.flatMap(chapter => chapter.panels.slice(chapter.cases.length)
     .map(panel => `${chapter.topic}/${panel.title}`));
@@ -87,6 +89,12 @@ test('the real study pack supplies every lesson, question, and worked case', asy
     }
     assert.ok(guides[chapter.topic].every(Boolean));
     assert.equal(caseFocus[chapter.topic].length, chapter.cases.length);
+    if (chapter.topic !== orderLabTopic) {
+      const scenarios = reviewScenarios[chapter.topic];
+      assert.equal(scenarios.length, chapter.cases.length, chapter.topic);
+      assert.ok(scenarios.every(({ title, setup, observations }) =>
+        title.trim() && setup.trim() && observations.length >= 2 && observations.every(observation => observation.trim())), chapter.topic);
+    }
     assert.ok(caseFocus[chapter.topic].every(context => context.trim()));
     assert.equal(variations[chapter.topic].length, chapter.cases.length);
     assert.ok(variations[chapter.topic].every(pair => pair.length === 2 && pair.every(Boolean)));
@@ -208,6 +216,20 @@ test('progress finds the first unfinished stage, even when later stages were vis
   assert.equal(chapterStep(chapter, progress), null);
 });
 
+
+test('T4.1 accepts Lab completion or previously finished worked cases', () => {
+  const chapter = { topic: orderLabTopic, quiz: [{ id: 1 }], cases: [{ file: 'case.md' }] };
+  const worked = {};
+  const progress = { studied: { [orderLabTopic]: true }, results: { [orderLabTopic]: { 1: true } }, worked: { [orderLabTopic]: worked } };
+  assert.equal(chapterStep(chapter, progress), 'cases');
+  worked[orderLabKey] = true;
+  assert.equal(chapterStep(chapter, progress), null);
+  worked[orderLabKey] = false;
+  worked['case.md'] = true;
+  assert.equal(chapterStep(chapter, progress), 'cases');
+  delete worked[orderLabKey];
+  assert.equal(chapterStep(chapter, progress), null);
+});
 
 test('answer history keeps every selection and retains legacy results', () => {
   const topic = 'T1.1';

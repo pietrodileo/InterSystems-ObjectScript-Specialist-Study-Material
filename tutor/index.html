@@ -8,10 +8,10 @@
   <title>ObjectScript Certification Tutor</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=course-pdf-static-1">
+  <link rel="stylesheet" href="./style.css?v=iris-course-1">
   <script type="module" src="./sidebar-controls.mjs?v=chapter-layout-2"></script>
   <script type="module" src="./image-viewer.mjs?v=study-usability-2"></script>
-  <script type="module" src="./app.mjs?v=worked-diagrams-3"></script>
+  <script type="module" src="./app.mjs?v=iris-course-2"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to content</a>
@@ -32,10 +32,16 @@
       <span translate="no">ObjectScript</span> <span class="brand-detail">Certification tutor</span>
     </div>
     <div class="header-tools">
+      <label class="course-switch-label" for="certification-select">Certification
+        <select id="certification-select" aria-label="Choose certification tutor">
+          <option value="objectscript">ObjectScript Specialist</option>
+          <option value="iris-dev">IRIS Development Professional</option>
+        </select>
+      </label>
       <details class="resources-menu">
         <summary>Resources</summary>
         <nav class="header-links" aria-label="Reference links">
-        <a href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
+        <a id="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
         <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
         </nav>
       </details>
@@ -48,17 +54,17 @@
     </div>
     <div class="info-dialog-content">
       <p class="muted">Last update (build): <span id="build-timestamp">Available after deployment</span> <span>(Europe/Rome)</span></p>
-      <p>This is an independent study companion for the InterSystems ObjectScript Specialist exam. It turns the Study Pack into a guided set of chapters you can work through at your own pace.</p>
+      <p id="about-course-description">This is an independent study companion for an InterSystems certification exam. It turns the Study Pack into a guided set of chapters you can work through at your own pace.</p>
       <ul>
         <li>Study the explanations and examples, then check your understanding with practice questions.</li>
-        <li>Apply the ideas in worked cases and track your progress as you go.</li>
-        <li>Use Simulation for 22–60 balanced questions, with a stopwatch or time limit and a downloadable result report.</li>
+        <li>Investigate scenarios in Review and revisit the explanations from Practice.</li>
+        <li id="about-simulation-description">Use Simulation for a balanced set of questions, with a stopwatch or time limit and a downloadable result report.</li>
       </ul>
       <p>Your profile and course progress are saved in this browser. The course index includes options to export them to a backup file or import them in another browser.</p>
       <p>Simulation attempts, notes and results are only kept in the open session. Download the result PDF before leaving or reloading the page.</p>
       <p>This is an independent learning resource and is not an official InterSystems website or certification resource. Check the official exam outline for current exam information.</p>
       <nav class="info-dialog-links" aria-label="Related websites">
-        <a href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/" target="_blank" rel="noopener">Official exam outline ↗</a>
+        <a id="about-official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/" target="_blank" rel="noopener">Official exam outline ↗</a>
         <a href="https://exam-prep.es" target="_blank" rel="noopener">Other exam preparation materials ↗</a>
         <a class="github-link" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material" target="_blank" rel="noopener"><svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.542 0-.267-.01-.975-.015-1.914-3.13.68-3.791-1.508-3.791-1.508-.512-1.3-1.25-1.646-1.25-1.646-1.023-.7.077-.686.077-.686 1.13.08 1.725 1.16 1.725 1.16 1.005 1.723 2.637 1.225 3.279.937.102-.728.393-1.225.715-1.507-2.499-.284-5.126-1.25-5.126-5.563 0-1.228.439-2.233 1.16-3.02-.117-.285-.503-1.429.11-2.978 0 0 .945-.302 3.094 1.154A10.79 10.79 0 0 1 12 6.18c.956.004 1.919.129 2.818.379 2.148-1.456 3.091-1.154 3.091-1.154.615 1.549.229 2.693.112 2.977.722.788 1.158 1.793 1.158 3.021 0 4.324-2.632 5.276-5.138 5.554.404.35.764 1.042.764 2.1 0 1.517-.014 2.74-.014 3.112 0 .3.202.65.774.54A11.251 11.251 0 0 0 12 .75Z"/></svg>Tutor source code on GitHub ↗</a>
       </nav>

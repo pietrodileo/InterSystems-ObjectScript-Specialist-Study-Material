@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
-import { loadCourse, packPath, practiceQueue, topics } from './content.mjs';
+import { loadCourse, orderLabKey, orderLabTopic, packPath, practiceQueue, topics } from './content.mjs';
 
 const source = await readFile(new URL('./app.mjs', import.meta.url), 'utf8');
 const chapters = await loadCourse(path => readFile(new URL(packPath(path), import.meta.url), 'utf8'));
@@ -30,7 +30,7 @@ test('a saved draft survives reopening a chapter and resume remembers its study 
 });
 
 test('new backups preserve drafts and resume; legacy backups remain importable', () => {
-  const context = vm.createContext({ chapters, topics, phases, profile: {}, state: {
+  const context = vm.createContext({ chapters, topics, phases, orderLabKey, orderLabTopic, profile: {}, state: {
     results: {}, studied: { 'T1.1': true }, worked: {}, history: {}, assessments: [], openTopics: ['T1'],
     drafts: { 'T1.1': { [chapters[0].quiz[0].id]: [0] } }, resume: { topic: 'T1.1', phase: 'quiz' },
   } });
@@ -54,6 +54,10 @@ test('new backups preserve drafts and resume; legacy backups remain importable',
   assert.ok(check());
   delete context.state.resume;
   assert.ok(check());
+  context.state.worked[orderLabTopic] = { [orderLabKey]: true };
+  assert.equal(check().worked[orderLabTopic][orderLabKey], true);
+  context.state.worked['T1.1'] = { [orderLabKey]: true };
+  assert.equal(check(), null);
 });
 
 test('opening a practice explanation honors the reduced motion preference', async () => {

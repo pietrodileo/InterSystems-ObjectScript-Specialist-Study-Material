@@ -1,0 +1,47 @@
+{
+  "quiz": {
+    "title": "T3.3: Uses SQL with InterSystems IRIS",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A method uses SQL with a statement shape known at development time, embedded in ObjectScript source. Which model is being used?",
+        "options": ["Embedded SQL", "Dynamic SQL", "MDX", "ODBC connection pooling"],
+        "correct": [0],
+        "feedback": {"explanation": "Embedded SQL is placed in ObjectScript source and compiled. By default, it is compiled on first execution, although it can also be compiled with the containing routine. Its execution result still needs to be checked using the documented SQL status convention.", "alternatives": {"B": "Dynamic SQL is prepared and executed through an API at runtime.", "C": "MDX is intended for multidimensional analytic queries.", "D": "Connection pooling is a client connection management technique, not SQL embedded in source."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "A query's table name is selected from a request parameter. Which approach best addresses both injection risk and query flexibility?",
+        "options": ["Map an approved external choice to a fixed allow-listed table identifier, and bind ordinary values", "Bind the table name as a scalar parameter and trust all request text", "Concatenate the request into SQL after replacing single quotes", "Grant the caller administrator privileges so the query succeeds"],
+        "correct": [0],
+        "feedback": {"explanation": "Values should be bound, while SQL identifiers such as table names are statement structure and should be chosen from a fixed allow-list. Authorization remains a separate concern.", "alternatives": {"B": "A table identifier is not an ordinary value parameter in SQL statement structure.", "C": "Manual escaping is context-sensitive and fragile; concatenation can still change statement meaning.", "D": "Administrative privilege does not prevent injection and increases the impact of a defect."}}
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "Two parameter values produce different query times. Which evidence should be compared before forcing a frozen plan?",
+        "options": ["Plans and runtime statistics for representative values and data distributions", "Only whether the SQL text contains an index name", "The number of application users in the source-control repository", "The database file name"],
+        "correct": [0],
+        "feedback": {"explanation": "Parameter selectivity can lead to different suitable plans. Compare representative runtime evidence and plans before constraining the optimizer with a frozen plan.", "alternatives": {"B": "Mentioning an index in SQL text does not show the actual plan or runtime result.", "C": "Repository user count does not explain query execution behavior.", "D": "A database file name does not measure selectivity or plan quality."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A user can connect to an application that executes Embedded SQL. Which statement about SQL privilege enforcement is accurate?",
+        "options": ["Embedded SQL does not itself enforce SQL privileges, so the application must authorize the operation", "The SQL compiler automatically grants access to every caller", "TLS checks the user's table privileges", "A prepared SQL statement enforces business authorization by itself"],
+        "correct": [0],
+        "feedback": {"explanation": "Embedded SQL does not automatically apply SQL privilege checking in the same way as Dynamic SQL and external SQL clients. The application must enforce appropriate privilege and business checks, for example with supported privilege checks where suitable.", "alternatives": {"B": "Compilation does not grant application callers SQL privileges.", "C": "TLS protects the connection and does not decide table access rights.", "D": "Parameterization protects statement values from injection but does not determine business authorization."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "Dynamic SQL", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql"},
+    {"label": "%CHECKPRIV", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv"},
+    {"label": "Statement Index and SQL statistics", "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GSQLOPT_sqlstmts"},
+    {"label": "SQL performance best practices", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOB"}
+  ]
+}

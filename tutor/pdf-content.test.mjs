@@ -16,14 +16,14 @@ test('Gallery PDF preserves exactly the supplied filter results and order', () =
   assert.deepEqual(images(galleryPdf(visible)), visible.map(item => item.file));
 });
 
-test('chapter scopes isolate Study and Glossary, and Full chapter adds Practice and Apply', () => {
+test('chapter scopes isolate Study and Glossary, and Full chapter adds Practice and Review', () => {
   const chapter = chapters.find(item => item.topic === 'T2.1');
   const study = chapterPdf(chapter, 'study');
   const glossary = chapterPdf(chapter, 'glossary');
   const full = chapterPdf(chapter, 'full');
   assert.deepEqual(images(study), chapter.diagrams.filter(item => !item.glossary).map(item => item.file));
   assert.deepEqual(images(glossary), chapter.diagrams.filter(item => item.glossary).map(item => item.file));
-  assert.deepEqual(full.sections.map(section => section.title), ['Study', 'Practice', 'Apply', 'Glossary & Cheat Sheet']);
+  assert.deepEqual(full.sections.map(section => section.title), ['Study', 'Practice', 'Review', 'Glossary & Cheat Sheet']);
   assert.equal(blocks(full).filter(block => /^Correct answers?: /.test(block.text ?? '')).length, chapter.quiz.length);
   assert.equal(blocks(full).filter(block => block.part === 'analysis').length, chapter.quiz.length);
 });
@@ -46,6 +46,15 @@ test('markup keeps clickable source text and code indentation in the PDF model',
   assert.equal(paragraph.text[0].text, 'LOCK guide');
   assert.equal(paragraph.text[0].bold, true);
   assert.equal(code.text, '  LOCK +^Data:5');
+});
+
+test('worked figures appear between their study paragraphs in the PDF model', () => {
+  const figure = { image: 'worked-list-clear-delete.png' };
+  const source = 'Compare the two lists.\n\n![List positions](worked-list-clear-delete.png)\n\nNow check each length.';
+  const nodes = markdownPdf(source, new URL('https://example.com/study.md'), undefined, undefined,
+    name => name === figure.image ? figure : undefined);
+  assert.deepEqual(nodes.map(node => node.image ?? node.text[0].text),
+    ['Compare the two lists.', 'worked-list-clear-delete.png', 'Now check each length.']);
 });
 
 test('PDF question analyses keep the English guidance and omit the duplicated original exercise', async context => {
@@ -93,7 +102,7 @@ test('the full course groups chapter and phase bookmarks under the five exam are
   assert.deepEqual(chapterBookmarks.map(entry => entry.id), chapterPages.map(section => section.chapter.id));
   for (const [index, section] of chapterPages.entries()) {
     const phases = chapterBookmarks[index].children;
-    assert.deepEqual(phases.map(entry => entry.title), ['Study', 'Practice', 'Apply', 'Glossary & Cheat Sheet']);
+    assert.deepEqual(phases.map(entry => entry.title), ['Study', 'Practice', 'Review', 'Glossary & Cheat Sheet']);
     assert.deepEqual(phases.map(entry => entry.id), section.blocks.filter(block => block.id).map(block => block.id));
   }
 });

@@ -23,15 +23,17 @@ function quizText(value, prefix = '') {
   return blocks;
 }
 
-function studyBlocks(chapter) {
+function studyBlocks(chapter, courseContent = {}) {
+  const courseGuides = courseContent.guides ?? guides;
+  const courseExamples = courseContent.studyExamples ?? studyExamples;
   const { topic, folder, diagrams, sections } = chapter;
   return [
-    markdown(guides[topic][0]),
+    markdown(courseGuides[topic][0]),
     source(`${folder}/study.md`, 'study'),
-    ...(sections.some((_, i) => studyExamples[`${topic}/${i + 1}`]?.length) ? [
+    ...(sections.some((_, i) => courseExamples[`${topic}/${i + 1}`]?.length) ? [
       heading('Tutor worked examples'),
-      ...sections.flatMap((section, i) => studyExamples[`${topic}/${i + 1}`]?.length
-        ? [heading(section.title), ...examples(studyExamples[`${topic}/${i + 1}`])] : []),
+      ...sections.flatMap((section, i) => courseExamples[`${topic}/${i + 1}`]?.length
+        ? [heading(section.title), ...examples(courseExamples[`${topic}/${i + 1}`])] : []),
     ] : []),
     heading('Chapter diagrams'), ...diagrams.filter(diagram => !diagram.glossary).map(image),
     source(`${folder}/visuals.md`, 'study-visuals'),
@@ -59,7 +61,7 @@ function practiceBlocks({ quiz }) {
       markdown(feedback.explanation),
       ...(feedback.example ? examples([[feedback.example.title, feedback.example.code, feedback.example.note]]) : []),
       { type: 'links', links: feedback.references },
-      ...(feedback.diagram ? [text(`Related diagram in Apply · ${feedback.diagram.caption ?? feedback.diagram.alt}`)] : []),
+      ...(feedback.diagram ? [text(`Related diagram in Review · ${feedback.diagram.caption ?? feedback.diagram.alt}`)] : []),
       ...(explanation && explanation.trim() !== feedback.explanation.trim() ? [
         { ...text('Original quiz explanation'), bold: true }, ...quizText(explanation),
       ] : []),
@@ -67,8 +69,24 @@ function practiceBlocks({ quiz }) {
   });
 }
 
-function applyBlocks(chapter) {
+function reviewBlocks(chapter, courseContent = {}) {
+  const courseId = courseContent.courseInfo?.id ?? 'objectscript';
+  const courseGuides = courseContent.guides ?? guides;
+  const courseCaseFocus = courseContent.caseFocus ?? caseFocus;
+  const courseVariations = courseContent.variations ?? variations;
+  const courseDiagramExamples = courseContent.diagramExamples ?? diagramExamples;
   const { topic, cases, panels, exerciseDiagrams, folder, quiz } = chapter;
+  if (courseId === 'iris-dev') return [
+    ...cases.flatMap((item, i) => {
+      const [challenge, solution] = courseVariations[topic][i];
+      return [heading(`Case ${i + 1}. ${item.title}`), markdown(courseCaseFocus[topic][i]),
+        ...(item.code ? [code(item.code)] : []), text(item.example), text(item.reason),
+        { ...text('Try a variation'), bold: true }, markdown(challenge),
+        { ...text('Variation solution'), bold: true }, markdown(solution),
+        text(`Related practice questions: ${item.qs.join(', ')}`)];
+    }),
+    heading('Chapter note'), markdown(courseGuides[topic][1]),
+  ];
   const exercise = `${folder}/Approfondimenti esercizi`;
   return [
     ...cases.flatMap((item, i) => {
@@ -81,8 +99,8 @@ function applyBlocks(chapter) {
     }),
     heading('Exercise diagrams and panel explanations'), ...exerciseDiagrams.map(image),
     source(`${exercise}/tavole-esercizi.md`),
-    ...panels.slice(cases.length).flatMap(panel => examples(diagramExamples[`${topic}/${panel.title}`])),
-    heading('Chapter note'), markdown(guides[topic][1]),
+    ...panels.slice(cases.length).flatMap(panel => examples(courseDiagramExamples[`${topic}/${panel.title}`])),
+    heading('Chapter note'), markdown(courseGuides[topic][1]),
     heading('Further Insights from the Exercises'), source(`${exercise}/README.md`), source(`${exercise}/mappa-domande.md`),
     ...cases.map(item => source(`${exercise}/${item.file}`)),
     heading('Question-by-Question Analysis'), ...quiz.map(item => source(
@@ -90,16 +108,16 @@ function applyBlocks(chapter) {
   ];
 }
 
-const chapterSections = chapter => [
-  { title: 'Study', blocks: studyBlocks(chapter) },
+const chapterSections = (chapter, courseContent) => [
+  { title: 'Study', blocks: studyBlocks(chapter, courseContent) },
   { title: 'Practice', blocks: practiceBlocks(chapter) },
-  { title: 'Apply', blocks: applyBlocks(chapter) },
+  { title: 'Review', blocks: reviewBlocks(chapter, courseContent) },
   { title: 'Glossary & Cheat Sheet', blocks: glossaryBlocks(chapter) },
 ];
 
-function fullChapter(chapter) {
+function fullChapter(chapter, courseContent) {
   const id = 'chapter-' + chapter.topic;
-  const sections = chapterSections(chapter).map((section, index) => ({ ...section, id: `${id}-phase-${index + 1}` }));
+  const sections = chapterSections(chapter, courseContent).map((section, index) => ({ ...section, id: `${id}-phase-${index + 1}` }));
   const navigation = {
     id, title: chapter.title,
     phases: sections.map(({ id, title }) => ({ id, title })),
@@ -108,14 +126,17 @@ function fullChapter(chapter) {
   return { sections, navigation };
 }
 
-export function chapterPdf(chapter, scope) {
+export function chapterPdf(chapter, scope, courseContent = {}) {
   const labels = { study: 'Study', glossary: 'Glossary & Cheat Sheet', full: 'Full chapter' };
-  const full = scope === 'full' ? fullChapter(chapter) : null;
+  const full = scope === 'full' ? fullChapter(chapter, courseContent) : null;
+  const courseId = courseContent.courseInfo?.id ?? 'objectscript';
+  const courseName = courseContent.courseInfo?.shortName ?? 'InterSystems ObjectScript Specialist';
   return {
-    title: `${chapter.title} · ${labels[scope]}`,
-    fileName: `objectscript-${chapter.topic.toLowerCase()}-${scope}.pdf`,
+    title: `${courseName} · ${chapter.title} · ${labels[scope]}`,
+    course: courseId,
+    fileName: `${courseId}-${chapter.topic.toLowerCase()}-${scope}.pdf`,
     sections: full?.sections ?? [{
-      title: labels[scope], blocks: scope === 'study' ? studyBlocks(chapter) : glossaryBlocks(chapter),
+      title: labels[scope], blocks: scope === 'study' ? studyBlocks(chapter, courseContent) : glossaryBlocks(chapter),
     }],
     contents: scope !== 'glossary',
     ...(full ? { chapter: full.navigation, outline: [{
@@ -124,23 +145,27 @@ export function chapterPdf(chapter, scope) {
   };
 }
 
-export function galleryPdf(items) {
+export function galleryPdf(items, courseId = 'objectscript') {
   return {
-    title: 'ObjectScript · Gallery', fileName: 'objectscript-gallery.pdf', gallery: true,
+    title: `${courseId === 'iris-dev' ? 'IRIS Development Professional' : 'ObjectScript'} · Gallery`,
+    course: courseId, fileName: `${courseId}-gallery.pdf`, gallery: true,
     sections: [{ blocks: items.map(item => image({ ...item, caption: `${item.topic} · ${item.caption}` })) }],
   };
 }
 
-export function simulationPdf(chapters, attempt, errorsOnly = false) {
+export function simulationPdf(chapters, attempt, errorsOnly = false, courseInfo = {}, areaNames = topics) {
   if (attempt.finishedAt === null) throw new Error('Finish the simulation before exporting the report.');
-  const stats = simulationStats(chapters, attempt);
+  const stats = simulationStats(chapters, attempt, areaNames);
+  const courseId = courseInfo.id ?? 'objectscript';
+  const courseName = courseInfo.shortName ?? 'InterSystems ObjectScript Specialist';
   const date = new Date(attempt.finishedAt).toISOString();
   const labels = { correct: 'Correct', incorrect: 'Incorrect', unanswered: 'Unanswered' };
   const items = simulationItems(chapters, attempt).filter(item => !errorsOnly || item.status !== 'correct');
   const letters = selected => selected.length ? selected.map(index => String.fromCharCode(65 + index)).join(', ') : 'Not answered';
   return {
-    title: `ObjectScript · Simulation report${errorsOnly ? ' · Errors & unanswered' : ''}`,
-    fileName: `objectscript-simulation-${date.replace(/[:.]/g, '-')}${errorsOnly ? '-errors' : ''}.pdf`,
+    title: `${courseName} · Simulation report${errorsOnly ? ' · Errors & unanswered' : ''}`,
+    course: courseId,
+    fileName: `${courseId}-simulation-${date.replace(/[:.]/g, '-')}${errorsOnly ? '-errors' : ''}.pdf`,
     contents: true,
     sections: [
       { title: 'Attempt summary', blocks: [
@@ -151,7 +176,7 @@ export function simulationPdf(chapters, attempt, errorsOnly = false) {
         { ...text(`Score: ${stats.percent}% · ${stats.correct}/${stats.total} correct`), bold: true },
         text(`${stats.correct} correct · ${stats.incorrect} incorrect · ${stats.unanswered} unanswered`),
         text('The score uses all questions. No penalty for incorrect answers. Unanswered questions receive no credit.'),
-        text('Questions are drawn from the chapter practice bank, balanced across all 22 chapters, without repeats in this attempt.'),
+        text(`Questions are drawn from the chapter practice bank, balanced across all ${chapters.length} chapters, without repeats in this attempt.`),
         ...(errorsOnly ? [text('This report includes only incorrect and unanswered questions. Summary totals describe the full attempt.')] : []),
         heading('Results by exam area'),
         { type: 'table', header: ['Exam area', 'Correct', 'Incorrect', 'Unanswered', 'Total'],
@@ -193,18 +218,23 @@ const courseParts = {
   glossary: { label: 'Glossary & Cheat Sheet', blocks: glossaryBlocks },
 };
 
-export function coursePdf(chapters, scope = 'full') {
+export function coursePdf(chapters, scope = 'full', courseContent = {}) {
+  const courseId = courseContent.courseInfo?.id ?? 'objectscript';
+  const courseName = courseContent.courseInfo?.shortName ?? 'InterSystems ObjectScript Specialist';
   if (scope !== 'full') {
     const { label, blocks } = courseParts[scope];
     return {
-      title: `InterSystems ObjectScript Specialist · ${label}`,
-      fileName: `objectscript-course-${scope}.pdf`,
+      title: `${courseName} · ${label}`,
+      course: courseId,
+      fileName: `${courseId}-course-${scope}.pdf`,
       contents: true,
-      sections: chapters.map(chapter => ({ title: chapter.title, blocks: blocks(chapter) })),
+      sections: chapters.map(chapter => ({ title: chapter.title, blocks: scope === 'study' ? studyBlocks(chapter, courseContent) : blocks(chapter) })),
     };
   }
   const about = { id: 'about', title: 'About the Study Pack', blocks: [source('README.md')] };
-  const appendix = {
+  const appendix = courseId === 'iris-dev' ? {
+    id: 'source-audit', title: 'Sources and Coverage Notes', blocks: [source('source-audit.md')],
+  } : {
     id: 'illustrated-guide-notes', title: 'Illustrated guide notes and supplementary plate',
     blocks: [
       source('visual-technical-notes.md'),
@@ -216,10 +246,10 @@ export function coursePdf(chapters, scope = 'full') {
   const areas = new Map();
   const chapterPages = chapters.map(chapter => {
     const areaCode = chapter.topic.split('.')[0];
-    const { sections, navigation } = fullChapter(chapter);
+    const { sections, navigation } = fullChapter(chapter, courseContent);
     const firstInArea = !areas.has(areaCode);
     if (firstInArea) {
-      areas.set(areaCode, { id: 'area-' + areaCode, title: `${areaCode} · ${topics[areaCode]}`, children: [] });
+      areas.set(areaCode, { id: 'area-' + areaCode, title: `${areaCode} · ${(courseContent.topics ?? topics)[areaCode]}`, children: [] });
     }
     const { id, title, children } = areas.get(areaCode);
     children.push({ id: navigation.id, title: navigation.title, children: navigation.phases });
@@ -229,8 +259,9 @@ export function coursePdf(chapters, scope = 'full') {
     };
   });
   return {
-    title: 'InterSystems ObjectScript Specialist · Complete Study Pack',
-    fileName: 'objectscript-complete-study-pack.pdf', contents: true,
+    title: `${courseName} · Complete Study Pack`,
+    course: courseId,
+    fileName: `${courseId}-complete-study-pack.pdf`, contents: true,
     sections: [about, ...chapterPages, appendix],
     outline: [about, ...areas.values(), appendix].map(({ id, title, children }) => ({ id, title, children })),
   };

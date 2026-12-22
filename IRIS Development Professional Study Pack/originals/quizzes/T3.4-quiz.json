@@ -1,0 +1,46 @@
+{
+  "quiz": {
+    "title": "T3.4: Creates REST Services",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A team has a stable OpenAPI contract and wants IRIS classes generated from it. Which implementation approach should it evaluate?",
+        "options": ["Specification-first REST service generation", "A database mirror", "An ODBC view", "A process memory limit"],
+        "correct": [0],
+        "feedback": {"explanation": "IRIS supports specification-first workflows that generate supporting classes from an API description. The generated service still needs review, validation and application security rules.", "alternatives": {"B": "Mirroring supports database availability and recovery, not REST class generation.", "C": "An ODBC view is a relational interface, not an OpenAPI service workflow.", "D": "A process memory limit does not define a REST contract."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "What is the role of InterSystems API Manager in an IRIS API architecture?",
+        "options": ["A separate gateway component that can monitor, control and govern HTTP API traffic", "The class compiler that applies business authorization to every method", "The only required place to validate request fields", "A database mirroring member"],
+        "correct": [0],
+        "feedback": {"explanation": "IAM is a separate API gateway component for monitoring, controlling and governing API traffic. The service still needs its own request validation and business authorization.", "alternatives": {"B": "IAM does not replace class compilation or service-level business authorization.", "C": "Request validation remains part of the endpoint's application contract and handling.", "D": "IAM is not a database mirror member."}}
+      },
+      {
+        "id": 3,
+        "type": "multiple",
+        "question": "Which controls belong in a secure REST endpoint design? Select all that apply.",
+        "options": ["TLS for transport and supported caller authentication", "Authorization for operations and data scope", "Input validation and parameterized database values", "Returning stack traces and internal filesystem paths to every caller"],
+        "correct": [0, 1, 2],
+        "feedback": {"explanation": "A secure endpoint separates transport protection, caller identity, authorization and input validation. Error responses should not disclose internal implementation details.", "alternatives": {"D": "Stack traces and internal paths can expose sensitive implementation information."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "An API changes the response schema but the implementation team updates only the class code. What should also be updated?",
+        "options": ["The versioned API contract and consumer-facing examples/documentation", "The database lock threshold only", "The client's TLS trust store even if certificates are unchanged", "The global mapping for every REST resource"],
+        "correct": [0],
+        "feedback": {"explanation": "The API contract, documentation and examples should stay aligned with response behavior so consumers can assess compatibility. A schema change may need versioning or migration guidance.", "alternatives": {"B": "Lock threshold configuration does not document an API response schema.", "C": "Unchanged certificates do not require a trust-store change for a schema update.", "D": "REST resources do not require a distinct global mapping for each path."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "Creating REST services", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"},
+    {"label": "Securing REST services", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_security"},
+    {"label": "InterSystems API Manager", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_apimgr_help"}
+  ]
+}

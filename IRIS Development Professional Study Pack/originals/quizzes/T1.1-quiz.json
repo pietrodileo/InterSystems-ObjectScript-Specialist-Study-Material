@@ -1,0 +1,58 @@
+{
+  "quiz": {
+    "title": "T1.1: Determines Database Storage Strategy",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A team adds a namespace mapping so that a subset of ^Orders resolves to a new database. What must it plan separately for the records already stored in the old database?",
+        "options": ["A data move or copy; changing the mapping does not migrate existing global nodes", "Nothing; the mapping moves every matching node at startup", "A class recompilation; all global data is regenerated from class definitions", "A mirror failover; mappings are applied only after a failover"],
+        "correct": [0],
+        "feedback": {
+          "explanation": "A global mapping changes how the namespace resolves reads and writes. It is configuration, not a data migration. Plan and verify any copy or move, then check mapping precedence and application behavior.",
+          "alternatives": {"B": "A namespace mapping does not copy existing data between databases.", "C": "Compilation does not migrate arbitrary global contents.", "D": "Mappings are namespace configuration and do not require a mirror failover."}
+        }
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "An application stores attachments in external files and its business records in an IRIS database. Which recovery design statement is accurate?",
+        "options": ["Database mirroring protects both the database and every filesystem attachment", "Mirror the IRIS database and plan a separate replication and recovery path for external files", "A mirror replaces database backups because it keeps a second copy", "The application can reconstruct all attachment bytes from the database journal"],
+        "correct": [1],
+        "feedback": {
+          "explanation": "IRIS mirroring replicates selected IRIS databases. Data held outside those databases needs its own replication and recovery design. Mirroring and backups address different failure and recovery needs.",
+          "alternatives": {"A": "External filesystem content is outside database mirroring's replication scope.", "C": "A mirror does not replace a tested backup and restore plan.", "D": "A journal records database changes; it is not a copy of external file content."}
+        }
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "A workload is CPU-bound on one IRIS instance, while its database file still has ample free space. Which first step is most defensible?",
+        "options": ["Add a database volume because file capacity is the measured bottleneck", "Choose a scaling design after measuring the workload and identify whether more compute, ECP, sharding, or another approach fits", "Turn on mirroring because a second member always increases query throughput", "Move every global to a separate database regardless of access pattern"],
+        "correct": [1],
+        "feedback": {
+          "explanation": "Storage capacity and CPU saturation are different constraints. Measure the workload and choose among vertical resources, ECP, sharding or other architecture changes based on the actual bottleneck and data distribution.",
+          "alternatives": {"A": "Adding file capacity does not directly address a CPU-bound workload.", "C": "Mirroring is an availability and recovery design, not a general read-scaling guarantee.", "D": "Splitting globals without a workload or operations reason can add complexity without relieving CPU pressure."}
+        }
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A REST endpoint can read patient data from a persistent class. Which design applies least privilege at the service boundary?",
+        "options": ["Give the service identity broad administrative access so each endpoint can decide later", "Use TLS and skip authorization because the connection is encrypted", "Grant the service identity only required resources and enforce caller and record-level business authorization", "Put a random route name in the URL and treat it as the authorization check"],
+        "correct": [2],
+        "feedback": {
+          "explanation": "TLS protects transport but does not decide which operations or records a caller may access. Use a least-privilege service identity and enforce authentication and business authorization at the API boundary.",
+          "alternatives": {"A": "Administrative access increases the impact of an endpoint defect and is not least privilege.", "B": "Encryption in transit does not grant or restrict data permissions.", "D": "An obscure URL is not a reliable identity or authorization control."}
+        }
+      }
+    ]
+  },
+  "references": [
+    {"label": "Adding mappings to a namespace", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"},
+    {"label": "Configuring mirroring", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"},
+    {"label": "Creating REST services", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"}
+  ]
+}

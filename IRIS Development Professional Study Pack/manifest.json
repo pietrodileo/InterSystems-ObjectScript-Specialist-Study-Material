@@ -1,0 +1,142 @@
+[
+  {
+    "topic": "T1.1",
+    "title": "T1.1: Determines Database Storage Strategy",
+    "folder": "T1 - Architecture/T1.1 - Determines Database Storage Strategy",
+    "sections": 10,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T1.2",
+    "title": "T1.2: Determines Data Structures",
+    "folder": "T1 - Architecture/T1.2 - Determines Data Structures",
+    "sections": 5,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T1.3",
+    "title": "T1.3: Plans Data Lifecycle",
+    "folder": "T1 - Architecture/T1.3 - Plans Data Lifecycle",
+    "sections": 3,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T2.1",
+    "title": "T2.1: Uses Recommended Development Tools and Workflows",
+    "folder": "T2 - Development Lifecycle/T2.1 - Uses Recommended Development Tools and Workflows",
+    "sections": 6,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T2.2",
+    "title": "T2.2: Integrates with CI-CD Pipelines",
+    "folder": "T2 - Development Lifecycle/T2.2 - Integrates with CI-CD Pipelines",
+    "sections": 6,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T2.3",
+    "title": "T2.3: Uses Source Control",
+    "folder": "T2 - Development Lifecycle/T2.3 - Uses Source Control",
+    "sections": 2,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T3.1",
+    "title": "T3.1: Uses Python with InterSystems IRIS",
+    "folder": "T3 - Data Retrieval/T3.1 - Uses Python with InterSystems IRIS",
+    "sections": 2,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T3.2",
+    "title": "T3.2: Connects to InterSystems IRIS",
+    "folder": "T3 - Data Retrieval/T3.2 - Connects to InterSystems IRIS",
+    "sections": 1,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T3.3",
+    "title": "T3.3: Uses SQL with InterSystems IRIS",
+    "folder": "T3 - Data Retrieval/T3.3 - Uses SQL with InterSystems IRIS",
+    "sections": 6,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T3.4",
+    "title": "T3.4: Creates REST Services",
+    "folder": "T3 - Data Retrieval/T3.4 - Creates REST Services",
+    "sections": 4,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T4.1",
+    "title": "T4.1: Writes Defensive Code",
+    "folder": "T4 - Code/T4.1 - Writes Defensive Code",
+    "sections": 5,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T4.2",
+    "title": "T4.2: Writes Secure Code",
+    "folder": "T4 - Code/T4.2 - Writes Secure Code",
+    "sections": 5,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T4.3",
+    "title": "T4.3: Ensures Data Integrity",
+    "folder": "T4 - Code/T4.3 - Ensures Data Integrity",
+    "sections": 4,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  },
+  {
+    "topic": "T4.4",
+    "title": "T4.4: Implements Concurrency Controls",
+    "folder": "T4 - Code/T4.4 - Implements Concurrency Controls",
+    "sections": 3,
+    "questions": 4,
+    "source": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "optionalExamples": true,
+    "exerciseDiagrams": 0
+  }
+]

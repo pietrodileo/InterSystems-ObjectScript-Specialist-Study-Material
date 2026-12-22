@@ -2,6 +2,14 @@ import { correctSelection, topics } from './content.mjs?v=chapter-revision-3';
 
 export const simulationLimits = { min: 22, max: 60 };
 
+export function simulationLimitsFor(chapters) {
+  if (!chapters.length) return { min: 0, max: 0 };
+  const min = chapters.length;
+  const total = chapters.reduce((sum, chapter) => sum + chapter.quiz.length, 0);
+  const perChapterMaximum = Math.min(...chapters.map(chapter => chapter.quiz.length * chapters.length));
+  return { min, max: Math.min(simulationLimits.max, total, perChapterMaximum) };
+}
+
 function shuffle(items, random) {
   for (let i = items.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
@@ -12,9 +20,10 @@ function shuffle(items, random) {
 
 // Deal a shuffled round to every chapter before starting the next round.
 export function simulationRefs(chapters, count, random = Math.random) {
-  if (!Number.isInteger(count) || count < simulationLimits.min || count > simulationLimits.max ||
-      !chapters.length || count < chapters.length || chapters.some(chapter => chapter.quiz.length < Math.ceil(count / chapters.length))) {
-    throw new RangeError('Choose between 22 and 60 questions.');
+  const limits = simulationLimitsFor(chapters);
+  if (!Number.isInteger(count) || count < limits.min || count > limits.max ||
+      !chapters.length || chapters.some(chapter => chapter.quiz.length < Math.ceil(count / chapters.length))) {
+    throw new RangeError(`Choose between ${limits.min} and ${limits.max} questions.`);
   }
   const pools = chapters.map(chapter => ({ topic: chapter.topic, questions: shuffle([...chapter.quiz], random) }));
   const refs = [];
@@ -81,12 +90,12 @@ export function simulationItems(chapters, attempt) {
   });
 }
 
-export function simulationStats(chapters, attempt) {
+export function simulationStats(chapters, attempt, areaNames = topics) {
   const items = simulationItems(chapters, attempt);
   const tally = list => ({ total: list.length, correct: list.filter(item => item.status === 'correct').length,
     incorrect: list.filter(item => item.status === 'incorrect').length, unanswered: list.filter(item => item.status === 'unanswered').length });
   const total = tally(items);
   return { ...total, percent: Math.round(total.correct / total.total * 100),
-    areas: Object.entries(topics).map(([code, name]) => ({ code, name,
+    areas: Object.entries(areaNames).filter(([code]) => chapters.some(chapter => chapter.topic.startsWith(`${code}.`))).map(([code, name]) => ({ code, name,
       ...tally(items.filter(item => item.chapter.topic.startsWith(`${code}.`))) })) };
 }

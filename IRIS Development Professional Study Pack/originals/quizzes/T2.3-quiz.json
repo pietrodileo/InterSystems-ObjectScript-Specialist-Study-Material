@@ -1,0 +1,46 @@
+{
+  "quiz": {
+    "title": "T2.3: Uses Source Control",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A team needs reviewable diffs, reproducible builds and a clear source of truth for IRIS classes. Which practice supports those goals?",
+        "options": ["Version source files and make the import/compile workflow explicit", "Treat the current compiled namespace as the only source of truth", "Commit live credentials with each source revision", "Skip review because the class compiler validates business intent"],
+        "correct": [0],
+        "feedback": {"explanation": "Versioned source supports review and reproducible builds. The team should define where edits happen and when source is imported and compiled, while keeping secrets out of the repository.", "alternatives": {"B": "Compiled runtime state alone is not a reviewable source-control workflow.", "C": "Credentials must be protected separately from versioned source.", "D": "Compilation checks syntax and definitions, not business intent or operational safety."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "A change adds an index and renames a persistent property. What should happen before that source is imported into production?",
+        "options": ["Review schema and data effects, test against representative data and plan migration/recovery", "Assume import is harmless because only source text changes", "Delete the target class first so the import cannot conflict", "Compile it without checking whether application code uses the old property"],
+        "correct": [0],
+        "feedback": {"explanation": "Persistent class changes can affect generated SQL schema, stored data, indexes and dependent code. Review and test those effects in a representative non-production environment, then plan migration and recovery.", "alternatives": {"B": "Importing and compiling class source can change runtime schema and storage behavior.", "C": "Deleting a class can cause data loss and is not a conflict-resolution strategy.", "D": "Dependent code and old data compatibility are part of the change review."}}
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "Two developers changed the same class in different branches. Which action best reduces the risk of losing one change?",
+        "options": ["Compare and resolve the source diff, then compile and test the merged result", "Import one branch directly over the other without a review", "Rename the class to avoid looking at the conflict", "Use the newest timestamp as proof that a definition is correct"],
+        "correct": [0],
+        "feedback": {"explanation": "Resolve conflicts by reviewing both changes and validating the merged source. A source-control diff and subsequent compile/test show whether the intended behavior remains intact.", "alternatives": {"B": "Blind overwrite can silently discard valid changes.", "C": "Renaming changes the public schema and does not resolve the underlying conflict.", "D": "File timestamps do not establish correctness or compatibility."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A source import completes without a transfer error. What additional result is needed before calling the change ready?",
+        "options": ["Successful compilation and appropriate tests in the intended namespace", "A green network icon in the editor", "A new database mapping for every imported class", "A mirror member with the same class source"],
+        "correct": [0],
+        "feedback": {"explanation": "A successful transfer proves only that source arrived. Compile it and run relevant tests in the intended namespace to validate dependencies and behavior.", "alternatives": {"B": "Connection state does not prove source compiled or works.", "C": "Class imports do not inherently require a mapping for each class.", "D": "Mirroring databases is not a source compilation or application test."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "Source control in InterSystems IRIS", "url": "https://docs.intersystems.com/irislatest/csp/doc/Doc.View.cls?KEY=ASC"},
+    {"label": "Compiling classes", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_compile"},
+    {"label": "Persistent class storage", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage"}
+  ]
+}

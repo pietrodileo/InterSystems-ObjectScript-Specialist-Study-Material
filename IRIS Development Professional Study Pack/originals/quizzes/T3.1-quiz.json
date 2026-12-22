@@ -1,0 +1,46 @@
+{
+  "quiz": {
+    "title": "T3.1: Uses Python with InterSystems IRIS",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A server-side IRIS class needs to call Python code without making a network request to a separate Python service. Which capability is the direct fit?",
+        "options": ["Embedded Python", "ODBC only", "A remote REST client", "A CPF merge"],
+        "correct": [0],
+        "feedback": {"explanation": "Embedded Python runs in the IRIS process and supports interaction with Python from server-side IRIS code. It requires the runtime and security configuration supported by the deployment.", "alternatives": {"B": "ODBC is a relational client connection and normally crosses a client/server interface.", "C": "A remote REST client calls a separate HTTP service, which is not the stated in-process requirement.", "D": "CPF merge configures the instance and is not a Python execution model."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "A data science team already operates an external Python service and wants to query IRIS relational data through a standard Python database interface. Which option is a candidate?",
+        "options": ["The Python DB-API driver", "A persistent class serial property", "The `%SYS.MONLBL` utility", "An IRIS file stream"],
+        "correct": [0],
+        "feedback": {"explanation": "The InterSystems Python DB-API driver is a client-side interface for external Python applications that need relational access to IRIS data.", "alternatives": {"B": "A serial property models embedded object data; it is not a Python connection driver.", "C": "%SYS.MONLBL is a monitoring tool rather than a database access interface.", "D": "A file stream represents file content and is not a relational client API."}}
+      },
+      {
+        "id": 3,
+        "type": "multiple",
+        "question": "Which properties should be compared when choosing Embedded Python versus an external Python client? Select all that apply.",
+        "options": ["Whether Python runs in the IRIS process or across a client boundary", "Runtime and package deployment ownership", "Required IRIS feature access and security model", "The assumption that similarly named `iris` modules are interchangeable"],
+        "correct": [0, 1, 2],
+        "feedback": {"explanation": "The process boundary, deployment responsibilities, feature needs and security model differ among Python integration approaches. The Embedded Python module and external SDK module are distinct APIs.", "alternatives": {"D": "The modules have different APIs and are not interchangeable just because their names are similar."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A developer's package works in a local virtual environment but import fails in Embedded Python on the IRIS server. What should be checked first?",
+        "options": ["The configured server Python runtime and package installation path", "Whether a database index was rebuilt", "Whether the SQL Statement Index contains the package name", "Whether the REST route uses a dynamic object"],
+        "correct": [0],
+        "feedback": {"explanation": "Embedded Python uses the Python runtime configured for IRIS; a developer's virtual environment is not automatically the server runtime. Check supported version and package installation/configuration for the target system.", "alternatives": {"B": "A database index does not control Python package availability.", "C": "The Statement Index describes SQL statements, not Python module installation.", "D": "The REST route's JSON representation does not configure the embedded runtime."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "Introduction to Embedded Python", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython"},
+    {"label": "Embedded Python configuration", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"},
+    {"label": "Python integration choices", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"}
+  ]
+}

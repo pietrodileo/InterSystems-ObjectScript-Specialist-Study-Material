@@ -1,0 +1,47 @@
+{
+  "quiz": {
+    "title": "T2.1: Uses Recommended Development Tools and Workflows",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A developer edits source files locally in VS Code and compiles them to a connected IRIS namespace. Which workflow is being used?",
+        "options": ["A client-side workspace connected to a server", "A server-side workspace with no remote connection", "A database mirror", "A CPF merge"],
+        "correct": [0],
+        "feedback": {"explanation": "A client-side workspace stores source in the local workspace and connects to an IRIS server for development actions such as transfer and compilation. Verify the target namespace before changing code.", "alternatives": {"B": "The source is described as local and connected to a server, which is not an unconnected server-side workspace.", "C": "Mirroring is a database availability/recovery configuration, not an editor workflow.", "D": "CPF merge changes instance configuration, not source workspace behavior."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "A developer needs to determine which routines consume the most execution time in a reproducible workload. Which approach is the best first fit?",
+        "options": ["Use profiling evidence such as ^PROFILE, then confirm with the workload and other measurements", "Use a query plan even when no SQL is involved", "Use a database mirror and compare member count", "Use a source-control diff as a runtime measurement"],
+        "correct": [0],
+        "feedback": {"explanation": "Profiling helps identify time-consuming code paths. Use it with a controlled workload and distinguish it from SQL plan analysis or source review.", "alternatives": {"B": "A SQL plan applies to SQL execution and does not profile arbitrary routine time.", "C": "Mirroring does not identify which routines consume CPU time.", "D": "A code diff describes source changes, not runtime cost."}}
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "A development team wants one repeatable local environment with IRIS and a dependent service. Which artifact most directly defines both containers and their shared setup?",
+        "options": ["A Docker Compose file", "A SQL query plan", "A `%UnitTest.TestCase` class", "A database journal"],
+        "correct": [0],
+        "feedback": {"explanation": "Compose describes services and their runtime configuration together, making it a suitable way to define a multi-container development environment. Persistent data, credentials and recovery still require planning.", "alternatives": {"B": "A query plan describes SQL execution, not service orchestration.", "C": "A unit test class checks application behavior; it does not define containers.", "D": "A journal records database changes and is not an environment definition."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A request handler must return quickly while an uncertain-duration report runs. The operator needs to see failures and retry safely. What is the key design choice?",
+        "options": ["Use an explicitly monitored background-work pattern with durable status and idempotent retry behavior", "Run the report in the foreground and hold the client connection open indefinitely", "Start a detached process with no status because the JOB command guarantees exactly-once completion", "Increase the HTTP timeout and omit process monitoring"],
+        "correct": [0],
+        "feedback": {"explanation": "Background work fits long-running tasks, but it needs status, monitoring and safe retry semantics. A detached process alone is not a durable queue or exactly-once guarantee.", "alternatives": {"B": "An unbounded foreground operation ties up the request and caller.", "C": "A process start does not guarantee durable or exactly-once completion.", "D": "A longer request timeout does not provide monitoring or retry safety."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "VS Code development environment", "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"},
+    {"label": "Run and debug in VS Code", "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_debug"},
+    {"label": "Running IRIS in containers", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"},
+    {"label": "JOB command", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"}
+  ]
+}

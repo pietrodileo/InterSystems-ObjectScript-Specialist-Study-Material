@@ -1,11 +1,11 @@
-import { createAttempt, elapsedMs, finishAttempt, formatDuration, remainingMs, simulationItems, simulationStats, togglePause } from './simulation.mjs';
-import { simulationPdf } from './pdf-content.mjs?v=simulation-1';
+import { createAttempt, elapsedMs, finishAttempt, formatDuration, remainingMs, simulationItems, simulationLimitsFor, simulationStats, togglePause } from './simulation.mjs';
+import { simulationPdf } from './pdf-content.mjs?v=iris-course-2';
 
 const labels = { correct: 'Correct', incorrect: 'Incorrect', unanswered: 'Unanswered' };
 const symbols = { correct: '✓', incorrect: '✕', unanswered: '○' };
 const letter = index => String.fromCharCode(65 + index);
 
-export function createSimulationView({ getChapters, escape, quizText, questionExplanation, questionPrompt, theoryHref, download, syncDownloads }) {
+export function createSimulationView({ getChapters, courseInfo, topics, escape, quizText, questionExplanation, questionPrompt, theoryHref, download, syncDownloads }) {
   let attempt = null;
   let root;
   let ticker;
@@ -52,7 +52,7 @@ export function createSimulationView({ getChapters, escape, quizText, questionEx
     if (!attempt || attempt.finishedAt !== null) return;
     finishAttempt(attempt, reason);
     clearInterval(ticker);
-    const stats = simulationStats(getChapters(), attempt);
+    const stats = simulationStats(getChapters(), attempt, topics);
     filter = stats.incorrect + stats.unanswered ? 'attention' : 'all';
     render();
     focusHeading();
@@ -69,6 +69,8 @@ export function createSimulationView({ getChapters, escape, quizText, questionEx
 
   function setup() {
     const chapters = getChapters();
+    const limits = simulationLimitsFor(chapters);
+    settings.count = Math.max(limits.min, Math.min(settings.count, limits.max));
     root.innerHTML = `
       <div class="sim-setup">
         <section class="sim-intro" aria-labelledby="sim-setup-title">
@@ -84,8 +86,8 @@ export function createSimulationView({ getChapters, escape, quizText, questionEx
         <form class="sim-config" data-sim-setup>
           <h3>Your simulation</h3>
           <label for="sim-count">Number of questions</label>
-          <div class="sim-count-control"><input id="sim-count" name="count" type="number" min="22" max="60" step="1" value="${settings.count}" required aria-describedby="sim-count-hint"><span>22–60</span></div>
-          <p id="sim-count-hint" class="muted">All 22 chapters are always included.</p>
+          <div class="sim-count-control"><input id="sim-count" name="count" type="number" min="${limits.min}" max="${limits.max}" step="1" value="${settings.count}" required aria-describedby="sim-count-hint"><span>${limits.min}–${limits.max}</span></div>
+          <p id="sim-count-hint" class="muted">All ${chapters.length} chapters are always included.</p>
           <fieldset class="sim-mode"><legend>Time mode</legend>
             <label><input type="radio" name="mode" value="free" ${settings.mode === 'free' ? 'checked' : ''}><span><strong>Free pace</strong><small>Count up, pause when needed.</small></span></label>
             <label><input type="radio" name="mode" value="timed" ${settings.mode === 'timed' ? 'checked' : ''}><span><strong>Time limit</strong><small>Count down, submit automatically.</small></span></label>
@@ -180,16 +182,17 @@ export function createSimulationView({ getChapters, escape, quizText, questionEx
   }
 
   function results() {
-    const stats = simulationStats(getChapters(), attempt);
+    const chapters = getChapters();
+    const stats = simulationStats(chapters, attempt, topics);
     root.innerHTML = `
       <section class="sim-result-summary" aria-labelledby="sim-result-title">
         <div class="sim-score"><strong>${stats.percent}<span>%</span></strong><span>${stats.correct} of ${stats.total} correct</span></div>
-        <div class="sim-result-copy"><h2 id="sim-result-title" tabindex="-1">Your simulation results</h2><p>${attempt.finishReason === 'timeout' ? 'Time limit reached. Your answers were submitted automatically.' : 'Simulation completed. Review your choices and decide what to revisit.'}</p>
+        <div class="sim-result-copy"><h2 id="sim-result-title" tabindex="-1">${escape(courseInfo?.shortName ?? 'Certification')} simulation results</h2><p>${attempt.finishReason === 'timeout' ? 'Time limit reached. Your answers were submitted automatically.' : 'Simulation completed. Review your choices and decide what to revisit.'}</p>
           <p>${attempt.mode === 'timed' ? `Timed · ${formatDuration(attempt.limitMs)} limit` : 'Free pace'} · Duration <strong>${formatDuration(elapsedMs(attempt))}</strong></p><p class="muted">${escape(new Date(attempt.finishedAt).toLocaleString('en-GB'))} · No penalty for incorrect answers. Unanswered questions count toward the total.</p></div>
       </section>
       <div class="sim-outcomes">${['correct', 'incorrect', 'unanswered'].map(status => `<div class="sim-outcome sim-${status}"><span aria-hidden="true">${symbols[status]}</span><strong>${stats[status]}</strong><span>${labels[status]}</span></div>`).join('')}</div>
       <section class="sim-export"><div><h3>Keep a copy of this attempt</h3><p>Results are not saved. The PDF includes your answers, solutions, explanations and personal notes.</p></div><div class="actions"><button class="primary" type="button" data-sim-action="pdf" data-pdf="simulation">Download full report PDF</button><button type="button" data-sim-action="pdf-errors" data-pdf="simulation" ${stats.incorrect + stats.unanswered ? '' : 'disabled data-empty'}>Errors & unanswered PDF</button></div></section>
-      <section class="sim-area-section"><h3>Results by exam area</h3><p class="muted">These five areas group the 22 chapters.</p><div class="sim-area-list">${stats.areas.map(area => `<div class="sim-area"><div><strong>${area.code} · ${escape(area.name)}</strong><span>${area.correct}/${area.total} correct</span></div><progress max="${area.total}" value="${area.correct}" aria-label="${escape(area.name)}: ${area.correct} of ${area.total} correct"></progress><small>${area.incorrect} incorrect · ${area.unanswered} unanswered</small></div>`).join('')}</div></section>
+      <section class="sim-area-section"><h3>Results by exam area</h3><p class="muted">${stats.areas.length} exam areas across ${chapters.length} chapters.</p><div class="sim-area-list">${stats.areas.map(area => `<div class="sim-area"><div><strong>${area.code} · ${escape(area.name)}</strong><span>${area.correct}/${area.total} correct</span></div><progress max="${area.total}" value="${area.correct}" aria-label="${escape(area.name)}: ${area.correct} of ${area.total} correct"></progress><small>${area.incorrect} incorrect · ${area.unanswered} unanswered</small></div>`).join('')}</div></section>
       <section class="sim-review-section" aria-labelledby="sim-review-title"><h3 id="sim-review-title">Review your answers</h3>
         <div class="sim-filters" role="group" aria-label="Filter simulation results">${[['attention', 'Errors & unanswered', stats.incorrect + stats.unanswered], ['all', 'All', stats.total], ['incorrect', 'Incorrect', stats.incorrect], ['unanswered', 'Unanswered', stats.unanswered], ['correct', 'Correct', stats.correct]].map(([key, text, count]) => `<button type="button" data-sim-filter="${key}" aria-pressed="${filter === key}">${text} <span>${count}</span></button>`).join('')}</div>
         <p class="muted" data-sim-review-count role="status"></p><div data-sim-reviews></div>
@@ -249,7 +252,7 @@ export function createSimulationView({ getChapters, escape, quizText, questionEx
       const action = button.dataset.simAction;
       if (button.dataset.simFilter) { filter = button.dataset.simFilter; reviewList(); return; }
       if (action === 'pdf' || action === 'pdf-errors') {
-        download(simulationPdf(getChapters(), attempt, action === 'pdf-errors'));
+        download(simulationPdf(getChapters(), attempt, action === 'pdf-errors', courseInfo, topics));
         return;
       }
       if (action === 'restart') {

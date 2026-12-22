@@ -558,6 +558,9 @@ legend { font-weight: 650; margin-bottom: .45rem; }
   border-radius: .5rem;
   cursor: pointer;
 }
+.review-steps { padding-inline-start: 1.5rem; }
+.review-steps:empty { margin: 0; }
+.review-steps li + li { margin-top: .45rem; }
 .option input { margin-top: .32rem; accent-color: var(--accent); }
 .option:hover:not(:has(input:disabled)) { border-color: var(--accent); }
 .option:focus-within { border-color: var(--accent); }
@@ -824,6 +827,9 @@ code { font-size: .9em; }
 
 
 .header-tools { display: flex; align-items: center; gap: 1rem; }
+.course-switch-label { display: grid; gap: .12rem; color: var(--topbar-muted); font-size: .68rem; font-weight: 650; letter-spacing: .03em; }
+.course-switch-label select { min-height: 2.4rem; max-width: min(20rem, 55vw); padding: .35rem 2rem .35rem .65rem; border: 1px solid #8595cf; border-radius: .4rem; background: var(--topbar); color: var(--on-topbar); font: inherit; font-size: .85rem; }
+.course-switch-label select:focus-visible { outline: 3px solid #a9ece6; outline-offset: 2px; }
 .icon-button {
   display: inline-grid;
   place-items: center;

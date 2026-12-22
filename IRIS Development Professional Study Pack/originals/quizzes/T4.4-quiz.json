@@ -1,0 +1,46 @@
+{
+  "quiz": {
+    "title": "T4.4: Implements Concurrency Controls",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "Process A acquires an application lock before changing a shared global. Process B changes the same global without requesting that lock. What does the lock guarantee?",
+        "options": ["It coordinates only code that follows the same locking convention", "It prevents every process from reading or writing any global", "It automatically adds a SQL row constraint", "It encrypts the global while the lock is held"],
+        "correct": [0],
+        "feedback": {"explanation": "An application lock coordinates cooperating processes that use the same lock name. It cannot stop code that bypasses the convention from accessing the global.", "alternatives": {"B": "The lock does not block all IRIS access to all globals.", "C": "Application locks do not create SQL constraints.", "D": "Locks provide coordination, not encryption at rest."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "Two code paths can acquire locks A and B in different orders, creating a deadlock risk. Which practice helps reduce the risk?",
+        "options": ["Define a consistent global acquisition order and keep lock duration short", "Hold each lock while waiting indefinitely for network responses", "Ignore timed acquisition results", "Retry every operation immediately without checking whether it already took effect"],
+        "correct": [0],
+        "feedback": {"explanation": "A consistent lock order reduces cycles in which processes wait for one another. Keep critical sections short and check timeout results before proceeding.", "alternatives": {"B": "Long waits while holding locks increase contention and deadlock exposure.", "C": "Ignoring timeout status can run unprotected code or misreport completion.", "D": "Blind retries can duplicate effects and do not resolve lock-order problems."}}
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "A SQL update changes many rows in one transaction. What may happen when the configured lock escalation threshold is reached?",
+        "options": ["IRIS may attempt a broader table-level lock instead of continuing with individual row locks", "The transaction automatically becomes read-only", "Every row is copied to an external filesystem", "All application locks are deleted"],
+        "correct": [0],
+        "feedback": {"explanation": "IRIS can escalate SQL row locking to a table-level scope according to the configured threshold and applicable table behavior. The wider scope can reduce lock-table entries but increase contention.", "alternatives": {"B": "Lock escalation changes lock scope, not the transaction's read/write intent.", "C": "SQL lock management does not copy rows to the filesystem.", "D": "SQL table-lock escalation does not delete unrelated application locks."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A transaction updates a small subset of rows while unrelated rows are frequently updated by other sessions. Which choice is generally the more targeted starting point?",
+        "options": ["Row-level locking, then verify actual contention and transaction behavior", "A table lock for every statement", "`%NOLOCK` for all writes regardless of consistency needs", "An application lock on the entire database"],
+        "correct": [0],
+        "feedback": {"explanation": "Row-level locking scopes protection to affected records and can permit unrelated row work. Validate the actual workload and lock behavior; a broad table lock may reduce concurrency.", "alternatives": {"B": "A table lock can block work on rows outside the update's target subset.", "C": "%NOLOCK is not a general consistency strategy and changes locking protection.", "D": "A database-wide application lock is broader than the stated record-level operation and only coordinates participants that use it."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "Locking and concurrency control", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics"},
+    {"label": "SQL row locking and escalation", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_update"},
+    {"label": "Lock escalation threshold", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_LockThreshold"}
+  ]
+}

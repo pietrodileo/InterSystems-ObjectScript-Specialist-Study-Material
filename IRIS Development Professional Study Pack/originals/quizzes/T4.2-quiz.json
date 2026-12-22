@@ -1,0 +1,47 @@
+{
+  "quiz": {
+    "title": "T4.2: Writes Secure Code",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A database file contains sensitive records and must be protected if the storage media is lost. Which control directly addresses data at rest?",
+        "options": ["Block-level database encryption with managed key planning", "A REST authentication header only", "A row lock", "A SQL query plan"],
+        "correct": [0],
+        "feedback": {"explanation": "Database encryption protects database blocks at rest. The key must be managed and available for authorized startup and recovery; authorization and transport controls remain necessary too.", "alternatives": {"B": "Authentication headers govern a request, not the database file at rest.", "C": "A row lock coordinates access and does not encrypt stored bytes.", "D": "A query plan is execution metadata and does not protect stored data."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "An SQL query needs a caller-provided customer ID. Which construction is safest?",
+        "options": ["Use a bound parameter for the customer ID", "Concatenate the ID into SQL after removing apostrophes", "Evaluate the request as an ObjectScript expression", "Pass the full SQL statement in the URL"],
+        "correct": [0],
+        "feedback": {"explanation": "Bound parameters keep data values separate from SQL statement structure. Validate the ID and authorize the caller's access separately.", "alternatives": {"B": "Manual quote removal is fragile and can miss injection contexts.", "C": "Evaluating request input as code creates an execution risk rather than preventing it.", "D": "Moving statement text into a URL does not make it safe and can expose it in logs."}}
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "A service receives `action=RunMethod` and a user-supplied class and method name, then dynamically invokes them. What is the primary risk?",
+        "options": ["Untrusted input may select executable behavior, creating a remote-code-execution path", "A bitmap index may become non-unique", "JDBC will ignore all method calls", "A TLS certificate will become a stream"],
+        "correct": [0],
+        "feedback": {"explanation": "Unrestricted dynamic dispatch lets the caller influence which code executes. Map external actions to a fixed allow-list of reviewed operations and validate their arguments.", "alternatives": {"B": "Index uniqueness is unrelated to dynamic method selection.", "C": "JDBC is unrelated to server-side dynamic dispatch in this scenario.", "D": "TLS certificates and stream types do not determine which method is invoked."}}
+      },
+      {
+        "id": 4,
+        "type": "multiple",
+        "question": "Which statements describe distinct IRIS security controls? Select all that apply.",
+        "options": ["TLS protects data in transit", "Roles grant users permissions to resources", "Database or data-element encryption protects stored data", "A successful login automatically authorizes every business action"],
+        "correct": [0, 1, 2],
+        "feedback": {"explanation": "Transport security, role/resource authorization and encryption protect different boundaries. Authentication does not automatically grant every application operation.", "alternatives": {"D": "A verified identity still needs permissions and any required business-rule checks."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "Encryption in InterSystems IRIS", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt"},
+    {"label": "Dynamic SQL", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql"},
+    {"label": "REST service security", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_security"},
+    {"label": "Users, roles and resources", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_roles"}
+  ]
+}

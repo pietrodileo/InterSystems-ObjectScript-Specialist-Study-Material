@@ -1,0 +1,47 @@
+{
+  "quiz": {
+    "title": "T4.1: Writes Defensive Code",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A method returns a `%Status` and the call succeeds only when the status is good. What should the caller do?",
+        "options": ["Check the documented status result and handle failure before continuing", "Assume every non-empty status means success", "Ignore the status if no exception was thrown", "Return success to the client before checking it"],
+        "correct": [0],
+        "feedback": {"explanation": "A returned `%Status` is an explicit result channel. Check it using the documented status macros or methods and handle failure before relying on the operation's outcome.", "alternatives": {"B": "A status should be interpreted by its documented success/error convention, not merely by whether it is non-empty.", "C": "A status failure may be returned without an exception.", "D": "Reporting success before checking the operation can hide a failed write."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "A service process receives a STORE error during a large request. Which investigation is most appropriate?",
+        "options": ["Inspect process memory use and limits, allocation behavior and request size under representative load", "Increase the HTTP timeout only", "Add an SQL index to every table", "Disable all exception and status handling"],
+        "correct": [0],
+        "feedback": {"explanation": "A STORE error concerns process memory allocation. Inspect `$STORAGE`, `$ZSTORAGE`, allocation patterns and concurrent memory demand before deciding whether to change limits or processing strategy.", "alternatives": {"B": "A longer HTTP timeout does not increase memory available to the process.", "C": "An index may increase storage and does not directly explain process allocation failure.", "D": "Suppressing error handling hides the failure and does not resolve it."}}
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "A team is diagnosing whether a slowdown comes from one SQL statement or a general routine path. Which pairing of evidence is useful?",
+        "options": ["Statement Index/runtime SQL statistics for the query and profiling or tracing for the routine path", "Source-control timestamps and mirror status", "The database file name and REST URL", "A class dictionary description only"],
+        "correct": [0],
+        "feedback": {"explanation": "SQL runtime evidence helps isolate statement behavior; profiling or tracing can investigate broader code paths. Use the tool suited to each question and confirm under a reproducible workload.", "alternatives": {"B": "Source timestamps and mirror state do not identify SQL or routine execution cost.", "C": "File and route names are not runtime performance measurements.", "D": "A class description documents an API but does not measure execution."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A background report is restarted after a process failure. Which property is most important for making retries safe?",
+        "options": ["Idempotent operations or durable progress that prevents duplicate effects", "A longer label on the JOB process", "A larger SQL index", "Using a foreground request instead"],
+        "correct": [0],
+        "feedback": {"explanation": "A retry can repeat work that completed before the process failed. Design idempotent effects or persist progress so a retry can safely determine what remains.", "alternatives": {"B": "A process label helps identification but does not prevent duplicate work.", "C": "An index does not define restart semantics.", "D": "Foreground execution does not provide safe retry behavior."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "Status codes and errors", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_status"},
+    {"label": "Process memory", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AVMEM"},
+    {"label": "%SYS.MONLBL", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl"},
+    {"label": "JOB command", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"}
+  ]
+}

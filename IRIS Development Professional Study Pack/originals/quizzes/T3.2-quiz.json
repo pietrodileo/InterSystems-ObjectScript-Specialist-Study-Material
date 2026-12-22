@@ -1,0 +1,46 @@
+{
+  "quiz": {
+    "title": "T3.2: Connects to InterSystems IRIS",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "multiple",
+        "question": "A service connects to IRIS through JDBC across a network. Which controls address the distinct transport and access concerns? Select all that apply.",
+        "options": ["TLS with certificate validation", "Authentication with a dedicated least-privilege IRIS identity", "Logging the password to diagnose a handshake problem", "A SQL privilege and business-authorization review"],
+        "correct": [0, 1, 3],
+        "feedback": {"explanation": "TLS protects transport and validates the peer when configured correctly. Authentication identifies the caller, while SQL privileges and application authorization control access. Secrets should not be written to logs.", "alternatives": {"C": "Logging a password exposes a secret and does not resolve a handshake safely."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "An ODBC client trusts any certificate presented by the server, including an unexpected one. Which connection property is missing?",
+        "options": ["Certificate and server-identity validation", "A larger SQL table", "A database journal", "A persistent class with a serial property"],
+        "correct": [0],
+        "feedback": {"explanation": "TLS should validate the server certificate and identity through the configured trust relationship. Encryption without peer validation can leave the client vulnerable to connecting to an impostor.", "alternatives": {"B": "Table size is unrelated to certificate trust.", "C": "Journaling records database changes and does not validate the remote endpoint.", "D": "Object data modeling is unrelated to TLS identity verification."}}
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "A JDBC account needs to run one report query but not modify tables or administer IRIS. How should the identity be configured?",
+        "options": ["Grant only the required query permissions", "Use the built-in administrator account for simpler connection setup", "Use TLS as the permission grant", "Give the account every SQL privilege, then hide write methods in the client"],
+        "correct": [0],
+        "feedback": {"explanation": "Use a dedicated identity with least privilege for the report. Authentication and TLS do not replace authorization, and client-side UI restrictions do not constrain direct database access.", "alternatives": {"B": "An administrator identity has broader authority than the report requires.", "C": "TLS protects transport but does not grant or limit SQL permissions.", "D": "Broad privileges can be used through other paths and exceed the stated need."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A driver cannot establish a TLS connection after the server certificate was rotated. Which items should be checked together?",
+        "options": ["Client trust material, certificate chain/identity, server TLS configuration and driver settings", "Only the SQL index definitions", "The row-lock threshold and process memory", "The application's JSON serializer"],
+        "correct": [0],
+        "feedback": {"explanation": "A certificate rotation affects both server presentation and client trust/identity checks; driver configuration is part of the end-to-end TLS path.", "alternatives": {"B": "SQL indexes do not participate in TLS negotiation.", "C": "Lock and memory settings do not repair a certificate trust problem.", "D": "JSON serialization occurs after a connection is established."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "JDBC and ODBC drivers", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro"},
+    {"label": "TLS configuration", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GTLS"},
+    {"label": "IRIS SQL security", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_sql"}
+  ]
+}

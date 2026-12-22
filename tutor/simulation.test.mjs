@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
-import { loadCourse, topics } from './content.mjs';
+import { loadCourse, orderLabKey, orderLabTopic, topics } from './content.mjs';
 import { createAttempt, elapsedMs, finishAttempt, formatDuration, remainingMs, simulationItems, simulationRefs, simulationStats, togglePause } from './simulation.mjs';
 import { simulationPdf } from './pdf-content.mjs';
 import { makePdfDocument } from './pdf-document.mjs';
@@ -105,7 +105,7 @@ test('PDF exports the actual attempt, explanations, notes and omissions; filtere
 
 test('progress backups exclude simulation answers and history, including when importing legacy backups', async () => {
   const source = await readFile(new URL('./app.mjs', import.meta.url), 'utf8');
-  const context = vm.createContext({ chapters, topics, phases: { theory: 'Study', quiz: 'Practice', cases: 'Apply', glossary: 'Glossary' }, profile: {}, state: {
+  const context = vm.createContext({ chapters, topics, orderLabKey, orderLabTopic, phases: { theory: 'Study', quiz: 'Practice', cases: 'Apply', glossary: 'Glossary' }, profile: {}, state: {
     results: {}, studied: {}, worked: {}, history: {}, openTopics: ['T1'],
     final: { secret: 'simulation answers' }, assessments: [{ secret: 'past attempt' }], assessmentIndex: 0,
   } });

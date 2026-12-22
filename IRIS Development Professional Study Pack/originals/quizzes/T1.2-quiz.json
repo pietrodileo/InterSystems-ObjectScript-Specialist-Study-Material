@@ -1,0 +1,59 @@
+{
+  "quiz": {
+    "title": "T1.2: Determines Data Structures",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A value object is stored as part of a persistent order, and the application does not need to open it as an independent persistent row. Which class role is the closest fit?",
+        "options": ["A serial class embedded in the persistent object", "A persistent class for every nested value", "A registered class, which automatically creates a SQL table", "A global mapping"],
+        "correct": [0],
+        "feedback": {
+          "explanation": "A serial class is intended to represent values embedded in another object. A persistent class is appropriate when independent persistent identity and row access are required; registration alone does not provide persistence.",
+          "alternatives": {"B": "An independent persistent row is unnecessary when the value is embedded and has no separate lifecycle.", "C": "Registered object behavior does not imply a persistent SQL table.", "D": "A global mapping routes namespace storage; it is not a class category."}
+        }
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "A frequently filtered column contains one of four possible categories across a large table. Which index type is a candidate to evaluate for combinations of category filters?",
+        "options": ["Bitmap index", "Unique index, even though category values repeat", "No index can support category filtering", "A file stream"],
+        "correct": [0],
+        "feedback": {
+          "explanation": "Bitmap indexes are suited to low-cardinality values and combinations of filters. Confirm the plan and write/storage tradeoff with representative data before keeping the index.",
+          "alternatives": {"B": "A unique index requires values to be unique, which the scenario contradicts.", "C": "IRIS supports indexes for query access patterns; the choice should be measured.", "D": "A stream stores large content and is unrelated to indexing a relational predicate."}
+        }
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "An application stores PDF attachments that must remain in database backup and restore operations. Which stream choice most directly matches that requirement?",
+        "options": ["A global binary stream", "A file character stream", "A local scalar string", "A namespace mapping"],
+        "correct": [0],
+        "feedback": {
+          "explanation": "A global binary stream stores byte-oriented content in an IRIS database, bringing it within that database's backup design. A file stream stores content externally and requires a separate filesystem recovery plan.",
+          "alternatives": {"B": "A file stream is external to the database, and a character stream is intended for text rather than raw PDF bytes.", "C": "A scalar string is not a suitable general representation for large binary attachments.", "D": "A mapping routes global access and does not provide stream storage semantics."}
+        }
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "A REST request contains a JSON object with a field named `quantity`. What is the correct security conclusion when parsing it into a dynamic object?",
+        "options": ["Parsing proves the field is numeric and within business limits", "Dynamic objects must be stored as persistent objects", "The application still needs to validate field type, range and authorization", "The request is safe because JSON cannot contain executable input"],
+        "correct": [2],
+        "feedback": {
+          "explanation": "Dynamic JSON parsing produces a structured value; it does not establish that the data satisfies the application's schema, business rules or access policy. Validate each field before use.",
+          "alternatives": {"A": "Parsing JSON does not validate the business type or allowed range of a field.", "B": "Dynamic objects can be used without making them persistent.", "D": "JSON can carry malicious or unexpected values that become unsafe when used by application logic."}
+        }
+      }
+    ]
+  },
+  "references": [
+    {"label": "Persistent objects", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"},
+    {"label": "SQL index types", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices"},
+    {"label": "Stream classes", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams"},
+    {"label": "Dynamic objects and arrays", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic"}
+  ]
+}

@@ -169,7 +169,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
   const images = {};
   const reads = new Map();
   const imageCount = new Set(model.sections.flatMap(section => section.blocks.filter(block => block.type === 'image').map(block => block.file))).size;
-  const urlFor = path => new URL(packPath(path), base);
+  const urlFor = path => new URL(packPath(path, model.course), base);
   const read = url => {
     if (!reads.has(url.href)) reads.set(url.href, resource(url, 'text'));
     return reads.get(url.href);
@@ -266,7 +266,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
   }
 
   return {
-    info: { title: model.title, subject: 'InterSystems ObjectScript Specialist study material' },
+    info: { title: model.title, subject: model.course === 'iris-dev' ? 'InterSystems IRIS Development Professional study material' : 'InterSystems ObjectScript Specialist study material' },
     pageSize: 'A4', pageOrientation: gallery ? 'landscape' : 'portrait',
     pageMargins: [42, 42, 42, 44], content, images, compress: true,
     defaultStyle: { fontSize: 10, lineHeight: 1.15, color: color.text },

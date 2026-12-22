@@ -1,14 +1,14 @@
-# InterSystems ObjectScript Specialist Study Material
+# InterSystems Certification Study Tutor
 
-Study for the InterSystems ObjectScript Specialist certification with a browser-based tutor and a Markdown study pack. Both follow the same 22 chapters, covering data modeling, basic programming, IRIS features, functions and APIs, and error handling.
+Study for the InterSystems ObjectScript Specialist and InterSystems IRIS Development Professional certifications with one browser-based tutor and separate Markdown study packs. Use the certification selector in the tutor header to switch courses; each course keeps its progress, profile, drafts, and resume position separate in the same browser.
 
-**[Open the tutor online](https://pietrodileo.github.io/InterSystems-ObjectScript-Specialist-Study-Material/tutor/#page=roadmap)** · [Browse the study pack](ObjectScript%20Study%20Pack/README.md) · [Official exam outline](https://www.intersystems.com/certifications/intersystems-objectscript-specialist/)
+**[Open the tutor online](https://pietrodileo.github.io/InterSystems-ObjectScript-Specialist-Study-Material/tutor/#page=roadmap)** · [ObjectScript Specialist pack](ObjectScript%20Study%20Pack/README.md) · [IRIS Development Professional pack](IRIS%20Development%20Professional%20Study%20Pack/README.md)
 
 ## Certification tutor
 
-Open **Study plan** and select **Start study plan** to work through the chapters in order. Each chapter has an illustrated lesson in English, a quiz, and three worked cases. The concept explanations link to relevant InterSystems documentation. When you come back, **Resume study plan** takes you to the first unfinished step.
+Open **Study plan** and select **Start study plan** to work through the chapters in order. Each chapter has an illustrated lesson in English, a quiz, and a Review lab with scenarios. The concept explanations link to relevant InterSystems documentation. When you come back, **Resume study plan** takes you to the first unfinished step.
 
-Quiz feedback explains why the other options do not apply. In **Apply**, write your prediction and variation solution before revealing the worked answers; these working notes are saved in the current browser separately from exported progress backups. Use **Mark all cases complete** after finishing the cases. **Glossary** and **Visual cards** expand independently. The **Download chapter PDF** menu below the chapter overview offers Study, Glossary and Full chapter PDFs, plus the study notes in Markdown.
+In **Review**, reveal the observations step by step, form a diagnosis, and compare it with the walkthrough. The T4.1 lab traces two loops iteration by iteration. You can mark scenarios complete and write optional working notes, which are saved in the current browser separately from exported progress backups. Review also collects Practice answers, explanations of the alternatives, examples, diagrams, and documentation links. **Glossary** and **Visual cards** expand independently. The **Download chapter PDF** menu below the chapter overview offers Study, Glossary and Full chapter PDFs, plus the study notes in Markdown.
 
 | Mode | What you can do |
 | --- | --- |
@@ -16,7 +16,7 @@ Quiz feedback explains why the other options do not apply. In **Apply**, write y
 | **Index Course** | Search chapters and concepts by keyword, open a matching lesson, and review the exam areas and chapter workflow. |
 | **Gallery** | Browse all course diagrams, search captions, filter by chapter or step, and jump to the chapter. Open an image to zoom, move between diagrams, or download the original. Download selected images as a ZIP, or leave none selected to download all images, including those hidden by filters. Confirm the image count before downloading. Choose **Download visible images as PDF** to export the current filter results in gallery order. |
 | **Answer review** | Compare your choices with the expected answers, track retries, and see which chapters have the most current errors. |
-| **Simulation** | Choose 22–60 questions, balanced across all 22 chapters and shuffled without duplicates. Questions come from the same chapter practice bank. Use a pausable stopwatch or set a 1–1440 minute countdown that submits automatically at expiry. Navigate with the question map, flag questions, and add personal notes. After finishing, filter correct, incorrect and unanswered questions, compare your choices with the solutions, and download a complete PDF report or only errors and unanswered questions. Attempts, notes and results are not saved: leaving or reloading discards them. |
+| **Simulation** | Choose a balanced number of questions for the selected course, covering every chapter and shuffled without duplicates. Questions come from that course’s chapter practice bank. Use a pausable stopwatch or set a 1–1440 minute countdown that submits automatically at expiry. Navigate with the question map, flag questions, and add personal notes. After finishing, filter correct, incorrect and unanswered questions, compare your choices with the solutions, and download a complete PDF report or only errors and unanswered questions. Attempts, notes and results are not saved: leaving or reloading discards them. |
 
 <details>
 <summary>Navigation and saved progress</summary>
@@ -45,6 +45,15 @@ Use the Markdown files for offline reading or to look up a specific topic. The p
 - [Visual study index](ObjectScript%20Study%20Pack/visual-index.md) for the illustrated lesson guides.
 - [Exercise notes and worked cases](ObjectScript%20Study%20Pack/approfondimenti-esercizi.md) for the Italian commentary, worked variants, and exercise diagrams.
 - [Study Pack README](ObjectScript%20Study%20Pack/README.md) for source attribution, folder structure, and notes on content accuracy.
+
+## IRIS Development Professional Study Pack
+
+The second course contains 14 chapters mapped to the official KSA, with 56 original practice questions, stepwise Review scenarios, glossary cards, and 22 illustrated study guides. The tutor uses the same Study, Practice, Review, Glossary, Gallery, Simulation, and PDF sections as the ObjectScript course.
+
+- [Topic index](IRIS%20Development%20Professional%20Study%20Pack/index.md) for the full chapter list.
+- [Visual study index](IRIS%20Development%20Professional%20Study%20Pack/visual-index.md) for the illustrated guides.
+- [Study Pack README](IRIS%20Development%20Professional%20Study%20Pack/README.md) for scope and navigation.
+- [Source review](IRIS%20Development%20Professional%20Study%20Pack/source-audit.md) for exam-scope differences and technical checks.
 
 ## Run the tutor locally
 

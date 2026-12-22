@@ -1,0 +1,47 @@
+{
+  "quiz": {
+    "title": "T4.3: Ensures Data Integrity",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "A transaction updates two database records, then fails before commit. Which state change does `TROLLBACK` reverse?",
+        "options": ["Database changes in the active transaction scope", "Local variables and every external HTTP call", "A file written by another process", "The source-control commit that introduced the method"],
+        "correct": [0],
+        "feedback": {"explanation": "`TROLLBACK` reverses transactional database changes. It does not undo local variable assignments or unrelated external side effects such as HTTP calls and filesystem writes.", "alternatives": {"B": "Local variables and external HTTP effects are outside database transaction rollback.", "C": "A database rollback cannot reverse a separate filesystem write by another process.", "D": "Database transaction commands do not change a source-control repository."}}
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "A nightly job produces excessive journal volume because it updates the same record repeatedly in one batch. What is the safest optimization direction?",
+        "options": ["Review whether redundant writes can be removed while preserving recovery and application requirements", "Disable journaling for the database without checking recovery needs", "Delete old journal files while IRIS is writing them", "Increase lock timeout and keep all writes unchanged"],
+        "correct": [0],
+        "feedback": {"explanation": "Reducing unnecessary writes can lower journal work when the application contract allows it. Preserve required recovery behavior and use supported journal management procedures.", "alternatives": {"B": "Disabling required journaling can undermine recovery and is not a safe default optimization.", "C": "Deleting active journal files can compromise recovery and operational integrity.", "D": "Lock timeout does not reduce journal volume from redundant writes."}}
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "A nested transaction must undo only its own work while the caller's outer transaction remains active. Which ObjectScript command form is designed for that scope?",
+        "options": ["`TROLLBACK 1`", "`TCOMMIT` repeated until `$TLEVEL` is zero", "`KILL` of every local variable", "A process restart"],
+        "correct": [0],
+        "feedback": {"explanation": "`TROLLBACK 1` rolls back the current nested transaction level. A plain `TROLLBACK` rolls back the whole active transaction scope.", "alternatives": {"B": "Committing does not roll back nested changes.", "C": "Killing locals does not reverse database changes and may remove needed caller state.", "D": "Restarting a process is not a controlled nested-transaction operation."}}
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "After an exception, the caller finds `$TLEVEL` is zero and one earlier global update is absent. What should be concluded?",
+        "options": ["The transaction ended with rollback or another failure path; inspect the operation and error handling before reporting success", "The update must have been committed because the method started a transaction", "The local variable holding the update value proves the global write survived", "The journal has converted the global update into an external file"],
+        "correct": [0],
+        "feedback": {"explanation": "A zero transaction level and absent database update indicate that the transaction is no longer active and the expected write did not persist. Inspect the error path and status before concluding the operation succeeded.", "alternatives": {"B": "Starting a transaction does not guarantee commit; a rollback or failure can remove its database changes.", "C": "A local variable can retain a value after the corresponding global change is rolled back.", "D": "Journaling records database changes and does not convert them to external files."}}
+      }
+    ]
+  },
+  "references": [
+    {"label": "TSTART", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctstart"},
+    {"label": "TCOMMIT", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"},
+    {"label": "TROLLBACK", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"},
+    {"label": "Journaling", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJOURNAL"}
+  ]
+}

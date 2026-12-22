@@ -1,0 +1,58 @@
+{
+  "quiz": {
+    "title": "T1.3: Plans Data Lifecycle",
+    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "version": "1.0",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "An analyst needs multidimensional measures and dimensions for interactive cube-style exploration. Which access model should the design evaluate first?",
+        "options": ["MDX over an appropriate analytical model", "Direct global subscripts for every report", "Object lifecycle methods as a replacement for all analytics", "A REST route without a data model"],
+        "correct": [0],
+        "feedback": {
+          "explanation": "MDX is intended for multidimensional analytic models. SQL, object access and MDX can coexist, but the query model should match the question and result shape.",
+          "alternatives": {"B": "Direct globals do not provide the multidimensional model described by the use case.", "C": "Object lifecycle methods are not a general replacement for analytical queries.", "D": "REST is a service boundary, not a multidimensional retrieval model."}
+        }
+      },
+      {
+        "id": 2,
+        "type": "single",
+        "question": "A transfer updates an account and writes a ledger entry. A ledger failure must leave the account unchanged. Where should the related database updates occur?",
+        "options": ["In a transaction that checks each operation and rolls back if any required step fails", "In separate transactions so that both changes are independently durable", "Outside transactions because application code can reconstruct the old balance", "In a filesystem stream so the database does not need a transaction"],
+        "correct": [0],
+        "feedback": {
+          "explanation": "When database changes form one business operation, place them in a transaction and commit only after required operations succeed. Roll back on failure. External effects need additional coordination because a database rollback cannot undo them.",
+          "alternatives": {"B": "Independent commits allow the account and ledger to diverge if the second operation fails.", "C": "Reconstructing old values is not an atomicity strategy and can race with concurrent changes.", "D": "A stream does not replace transaction semantics for related database records."}
+        }
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "A query slows only when a common parameter value is supplied. Which diagnostic sequence is most useful?",
+        "options": ["Compare the plan and runtime statistics for representative common and rare values", "Add an index to every referenced column before inspecting evidence", "Increase the database file size", "Change the query timeout so the optimizer uses a different plan"],
+        "correct": [0],
+        "feedback": {
+          "explanation": "Parameter selectivity can affect access-plan choice and runtime. Compare plans and actual execution evidence for both representative values before changing indexes or configuration.",
+          "alternatives": {"B": "Adding indexes without diagnosis can increase storage and write cost and may not address selectivity.", "C": "File capacity does not explain a parameter-dependent query slowdown.", "D": "A timeout changes caller behavior, not the query optimizer's access plan."}
+        }
+      },
+      {
+        "id": 4,
+        "type": "multiple",
+        "question": "Which workload details should be included in an initial capacity estimate? Select all that apply.",
+        "options": ["Data volume and growth", "Concurrent users and transaction size", "Query patterns and data distribution", "Only the current database file size"],
+        "correct": [0, 1, 2],
+        "feedback": {
+          "explanation": "Capacity depends on current and future data, access patterns, concurrency and transaction behavior. Current file size alone does not describe workload pressure or growth.",
+          "alternatives": {"D": "Current file size omits growth, concurrency, query work and recovery requirements."}
+        }
+      }
+    ]
+  },
+  "references": [
+    {"label": "InterSystems SQL features", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro"},
+    {"label": "Transaction processing", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"},
+    {"label": "SQL performance analysis", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOB"}
+  ]
+}
