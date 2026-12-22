@@ -8,10 +8,9 @@
   <title>ObjectScript Certification Tutor</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=mobile-first-header-1">
-  <script type="module" src="./sidebar-controls.mjs?v=mobile-navigation-1"></script>
+  <link rel="stylesheet" href="./style.css?v=mobile-native-nav-7">
   <script type="module" src="./image-viewer.mjs?v=study-usability-2"></script>
-  <script type="module" src="./app.mjs?v=mobile-navigation-1"></script>
+  <script type="module" src="./app.mjs?v=mobile-native-nav-5"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to content</a>
@@ -32,37 +31,11 @@
         </button>
         <span translate="no">ObjectScript</span> <span class="brand-detail">Certification tutor</span>
       </div>
-      <details class="mobile-navigation" id="mobile-navigation">
-        <summary class="mobile-navigation-trigger" aria-label="Open navigation menu" aria-controls="mobile-navigation-panel" aria-expanded="false">
+      <button type="button" class="mobile-navigation-trigger" id="mobile-navigation-toggle" aria-label="Open study menu" aria-controls="mobile-navigation-drawer" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
             <path d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
-        </summary>
-        <div class="mobile-navigation-panel" id="mobile-navigation-panel">
-          <details class="resources-menu mobile-resources-menu">
-            <summary>Resources</summary>
-            <nav class="header-links" aria-label="Reference links">
-              <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
-              <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
-            </nav>
-          </details>
-          <div class="mobile-utility-actions">
-            <a class="nav-link mobile-nav-action" href="#page=profile" aria-label="Open profile settings" title="Open profile settings">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
-              <span>Profile</span>
-            </a>
-            <button type="button" class="mobile-nav-action" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
-              <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>
-              <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-              <span data-theme-label>Dark mode</span>
-            </button>
-            <button type="button" class="mobile-nav-action" data-info-open aria-haspopup="dialog" aria-controls="info-dialog" aria-label="About this website" title="About this website">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><circle cx="12" cy="8" r=".85" fill="currentColor" stroke="none"></circle></svg>
-              <span>About</span>
-            </button>
-          </div>
-        </div>
-      </details>
+      </button>
     </div>
     <div class="header-tools">
       <label class="course-switch-label" for="certification-select">
@@ -85,6 +58,35 @@
       </details>
     </div>
   </header>
+  <dialog id="mobile-navigation-drawer" class="mobile-navigation-drawer" aria-labelledby="mobile-navigation-title">
+    <div class="mobile-drawer-header">
+      <h2 id="mobile-navigation-title">Study menu</h2>
+      <button type="button" class="mobile-drawer-close" id="mobile-navigation-close" aria-label="Close study menu">×</button>
+    </div>
+    <div id="drawer-certification"></div>
+    <details class="resources-menu mobile-resources-menu" name="drawer-navigation">
+      <summary>Resources</summary>
+      <nav class="header-links" aria-label="Reference links">
+        <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
+        <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
+      </nav>
+    </details>
+    <div class="mobile-utility-actions">
+      <a class="nav-link mobile-nav-action" href="#page=profile" aria-label="Open profile settings" title="Open profile settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+        <span>Profile</span>
+      </a>
+      <button type="button" class="mobile-nav-action" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <span data-theme-label>Dark mode</span>
+      </button>
+      <button type="button" class="mobile-nav-action" data-info-open aria-haspopup="dialog" aria-controls="info-dialog" aria-label="About this website" title="About this website">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><circle cx="12" cy="8" r=".85" fill="currentColor" stroke="none"></circle></svg>
+        <span>About</span>
+      </button>
+    </div>
+  </dialog>
   <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
     <div class="info-dialog-header">
       <h2 id="info-title">About this tutor</h2>
@@ -147,6 +149,7 @@
       <button type="button" id="image-next" aria-label="Next image">→</button>
     </div>
   </dialog>
+  <button type="button" id="course-menu-backdrop" class="course-menu-backdrop" hidden aria-label="Close course menu"></button>
   <div class="layout">
     <aside class="sidebar" id="course" aria-label="Course navigation">
       <div class="sidebar-actions">
@@ -170,8 +173,14 @@
         </button>
       </div>
       <div class="sidebar-scroll-content">
-      <nav id="course-menu" class="course-menu" aria-label="Course pages"></nav>
-      <nav id="chapters" class="area-navigation" aria-label="Exam areas"></nav>
+      <details class="sidebar-section" open>
+        <summary>Course menu</summary>
+        <nav id="course-menu" class="course-menu" aria-label="Course pages"></nav>
+      </details>
+      <details class="sidebar-section" open>
+        <summary>Exam topics</summary>
+        <nav id="chapters" class="area-navigation" aria-label="Exam areas"></nav>
+      </details>
       <div class="course-progress">
         <label for="progress">Course completion</label>
         <progress id="progress" max="22" value="0" aria-describedby="progress-label"></progress>

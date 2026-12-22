@@ -30,7 +30,7 @@ test('a saved draft survives reopening a chapter and resume remembers its study 
 });
 
 test('new backups preserve drafts and resume; legacy backups remain importable', () => {
-  const context = vm.createContext({ chapters, topics, phases, orderLabKey, orderLabTopic, profile: {}, state: {
+  const context = vm.createContext({ chapters, topics, courseId: 'objectscript', courseOrderLabTopic: orderLabTopic, phases, orderLabKey, orderLabTopic, profile: {}, state: {
     results: {}, studied: { 'T1.1': true }, worked: {}, history: {}, assessments: [], openTopics: ['T1'],
     drafts: { 'T1.1': { [chapters[0].quiz[0].id]: [0] } }, resume: { topic: 'T1.1', phase: 'quiz' },
   } });

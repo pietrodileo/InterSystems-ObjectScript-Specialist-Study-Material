@@ -105,7 +105,7 @@ test('PDF exports the actual attempt, explanations, notes and omissions; filtere
 
 test('progress backups exclude simulation answers and history, including when importing legacy backups', async () => {
   const source = await readFile(new URL('./app.mjs', import.meta.url), 'utf8');
-  const context = vm.createContext({ chapters, topics, orderLabKey, orderLabTopic, phases: { theory: 'Study', quiz: 'Practice', cases: 'Apply', glossary: 'Glossary' }, profile: {}, state: {
+  const context = vm.createContext({ chapters, topics, courseId: 'objectscript', courseOrderLabTopic: orderLabTopic, orderLabKey, orderLabTopic, phases: { theory: 'Study', quiz: 'Practice', cases: 'Apply', glossary: 'Glossary' }, profile: {}, state: {
     results: {}, studied: {}, worked: {}, history: {}, openTopics: ['T1'],
     final: { secret: 'simulation answers' }, assessments: [{ secret: 'past attempt' }], assessmentIndex: 0,
   } });

@@ -59,7 +59,7 @@ test('invalid direct links cannot select unknown material or unsafe indexes', ()
 
 test('all diagrams expose source-backed text alternatives and subject names', async () => {
   const source = await readFile(new URL('./app.mjs', import.meta.url), 'utf8');
-  const context = vm.createContext({ markdownText: value => value, packPath, escape: value => String(value)
+  const context = vm.createContext({ markdownText: value => value, packPath, courseId: 'objectscript', escape: value => String(value)
     .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;') });
   vm.runInContext(source.slice(source.indexOf('function diagramInline('), source.indexOf('function renderGallery(')), context);
   for (const chapter of chapters) {

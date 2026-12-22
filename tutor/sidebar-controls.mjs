@@ -1,15 +1,6 @@
 const themeToggles = [...document.querySelectorAll('[data-theme-toggle]')];
-const sidebar = document.querySelector('#course');
-if (sidebar) {
-  const fitSidebar = () => sidebar.style.setProperty('--sidebar-top', `${Math.max(16, sidebar.getBoundingClientRect().top)}px`);
-  window.addEventListener('scroll', fitSidebar, { passive: true });
-  window.addEventListener('resize', fitSidebar);
-  const observer = new ResizeObserver(fitSidebar);
-  observer.observe(sidebar);
-  observer.observe(document.querySelector('.topbar'));
-  fitSidebar();
-}
-const mobileNavigation = document.querySelector('#mobile-navigation');
+const mobileNavigation = document.querySelector('#mobile-navigation-drawer');
+const mobileNavigationToggle = document.querySelector('#mobile-navigation-toggle');
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const root = document.documentElement;
 const themeStorageKey = 'objectscript-tutor-theme';
@@ -24,7 +15,7 @@ function applyTheme(theme) {
     const label = toggle.querySelector('[data-theme-label]');
     if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
   });
-  themeColor?.setAttribute('content', dark ? '#080f20' : '#21328c');
+  themeColor?.setAttribute('content', getComputedStyle(root).getPropertyValue('--topbar').trim());
 }
 
 let theme = 'light';
@@ -39,19 +30,22 @@ themeToggles.forEach(toggle => toggle.addEventListener('click', () => {
   try {
     localStorage.setItem(themeStorageKey, theme);
   } catch {}
-  if (toggle.closest('#mobile-navigation')) {
-    mobileNavigation.open = false;
-    mobileNavigation.querySelector('summary').focus({ preventScroll: true });
+  if (toggle.closest('#mobile-navigation-drawer')) {
+    mobileNavigation.close();
+    mobileNavigationToggle.focus({ preventScroll: true });
   }
 }));
 
 const infoDialog = document.querySelector('#info-dialog');
 if (infoDialog) {
   document.querySelectorAll('#info-button, [data-info-open]').forEach(button => button.addEventListener('click', () => {
-    mobileNavigation.open = false;
+    if (mobileNavigation.open) mobileNavigation.close();
     infoDialog.showModal();
   }));
   document.querySelector('#close-info')?.addEventListener('click', () => infoDialog.close());
+  infoDialog.addEventListener('close', () => {
+    if (window.matchMedia('(max-width: 899px)').matches) mobileNavigationToggle.focus({ preventScroll: true });
+  });
   infoDialog.addEventListener('click', event => {
     if (event.target === infoDialog) infoDialog.close();
   });

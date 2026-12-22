@@ -6,12 +6,14 @@ import * as objectScriptCourse from './lesson-guides.mjs?v=practice-feedback-1';
 import * as irisCourse from './iris-course-content.mjs?v=iris-course-2';
 import { reviewScenarios } from './review-scenarios.mjs?v=1';
 import * as objectScriptExamples from './code-examples.mjs';
-import './sidebar-controls.mjs?v=chapter-layout-2';
+import './sidebar-controls.mjs?v=mobile-native-nav-4';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-course-2';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=pdf-navigation-1';
 
 const courseId = new URLSearchParams(window.location.search).get('course') === 'iris-dev' ? 'iris-dev' : 'objectscript';
+document.documentElement.dataset.course = courseId;
+document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--topbar').trim());
 const courseContent = courseId === 'iris-dev' ? irisCourse : { ...objectScriptCourse, ...objectScriptExamples, reviewScenarios, topics: objectScriptTopics };
 const {
   caseFocus, courseInfo, diagramExamples, examAreaDescriptions, guides, reviewScenarios: courseReviewScenarios,
@@ -20,6 +22,9 @@ const {
 const courseOrderLabTopic = courseId === 'objectscript' ? orderLabTopic : null;
 const certificationSelect = document.querySelector('#certification-select');
 const certificationCurrent = document.querySelector('#certification-current');
+const certificationLabel = document.querySelector('.course-switch-label');
+const headerTools = document.querySelector('.header-tools');
+const drawerCertification = document.querySelector('#drawer-certification');
 if (certificationSelect) {
   certificationSelect.value = courseId;
   if (certificationCurrent) certificationCurrent.textContent = certificationSelect.selectedOptions[0]?.textContent ?? '';
@@ -51,9 +56,11 @@ const courseMenu = document.querySelector('#course-menu');
 const sidebar = document.querySelector('#course');
 const sidebarToggle = document.querySelector('#sidebar-toggle');
 const sidebarBrand = sidebarToggle.parentElement;
-const mobileNavigation = document.querySelector('#mobile-navigation');
-const mobileNavigationPanel = document.querySelector('#mobile-navigation-panel');
-const focusMobileNavigation = () => mobileNavigation.querySelector('summary').focus({ preventScroll: true });
+const mobileNavigation = document.querySelector('#mobile-navigation-drawer');
+const mobileNavigationToggle = document.querySelector('#mobile-navigation-toggle');
+const mobileNavigationClose = document.querySelector('#mobile-navigation-close');
+const courseMenuBackdrop = document.querySelector('#course-menu-backdrop');
+const sidebarSections = [...document.querySelectorAll('.sidebar-section')];
 const mobileMenu = window.matchMedia('(max-width: 899px)');
 const exportProgress = document.querySelector('#export-progress');
 const importProgress = document.querySelector('#import-progress');
@@ -132,65 +139,102 @@ function save() {
 
 function setSidebarOpen(open) {
   sidebar.hidden = !open;
+  courseMenuBackdrop.hidden = !open || !mobileMenu.matches;
   const label = open ? 'Collapse course index' : 'Expand course index';
   sidebarToggle.setAttribute('aria-expanded', String(open));
   if (mobileMenu.matches) {
-    sidebarToggle.removeAttribute('aria-label');
-    sidebarToggle.removeAttribute('title');
+    sidebarToggle.setAttribute('aria-label', open ? 'Close course menu' : 'Open course menu');
+    sidebarToggle.title = open ? 'Close course menu' : 'Open course menu';
   } else {
     sidebarToggle.setAttribute('aria-label', label);
     sidebarToggle.title = label;
   }
 }
 
+function closeMobileNavigation({ restoreFocus = false } = {}) {
+  if (mobileNavigation.open) mobileNavigation.close();
+  mobileNavigationToggle.setAttribute('aria-expanded', 'false');
+  mobileNavigationToggle.setAttribute('aria-label', 'Open study menu');
+  if (restoreFocus) mobileNavigationToggle.focus({ preventScroll: true });
+}
+
+function updateTopbarHeight() {
+  document.documentElement.style.setProperty('--topbar-height', `${document.querySelector('.topbar').getBoundingClientRect().height}px`);
+}
+
 function syncSidebarLayout() {
   const open = !mobileMenu.matches && (state.sidebarOpen ?? true);
   const focused = document.activeElement;
   const focusInDesktopResources = document.querySelector('.desktop-resources-menu')?.contains(focused);
-  if (mobileMenu.matches) mobileNavigationPanel.prepend(sidebarToggle);
-  else {
-    mobileNavigation.open = false;
+  if (mobileMenu.matches) {
+    drawerCertification.append(certificationLabel);
+    closeMobileNavigation();
+    sidebarSections.forEach(section => { section.open = false; });
+    lesson.querySelectorAll('details[data-home-chapter]').forEach(section => { section.open = false; });
+  } else {
+    headerTools.prepend(certificationLabel);
+    closeMobileNavigation();
     sidebarBrand.prepend(sidebarToggle);
+    sidebarSections.forEach(section => { section.open = true; });
+    lesson.querySelectorAll('details[data-home-chapter]').forEach(section => { section.open = true; });
   }
   setSidebarOpen(open);
-  if (mobileMenu.matches && (focused === sidebarToggle || sidebar.contains(focused) || focusInDesktopResources)) {
-    focusMobileNavigation();
-  } else if (!mobileMenu.matches && mobileNavigation.contains(focused)) {
+  updateTopbarHeight();
+  if (!mobileMenu.matches && mobileNavigation.contains(focused)) {
     if (focused.matches('[data-theme-toggle]')) document.querySelector('#theme-toggle').focus({ preventScroll: true });
     else if (focused.matches('[data-info-open]')) document.querySelector('#info-button').focus({ preventScroll: true });
     else if (focused.closest('.mobile-resources-menu')) document.querySelector('.desktop-resources-menu > summary').focus({ preventScroll: true });
     else sidebarToggle.focus({ preventScroll: true });
-  } else if (focused === sidebarToggle || (!open && sidebar.contains(focused))) {
+  } else if (focused === sidebarToggle || (!open && sidebar.contains(focused)) || focusInDesktopResources) {
     sidebarToggle.focus({ preventScroll: true });
   }
 }
 
 syncSidebarLayout();
 mobileMenu.addEventListener('change', syncSidebarLayout);
+new ResizeObserver(updateTopbarHeight).observe(document.querySelector('.topbar'));
 sidebarToggle.addEventListener('click', () => {
   const open = sidebar.hidden;
+  closeMobileNavigation();
   setSidebarOpen(open);
   if (mobileMenu.matches) {
-    mobileNavigation.open = false;
-    focusMobileNavigation();
+    if (!open) sidebarToggle.focus({ preventScroll: true });
   } else {
     state.sidebarOpen = open;
     save();
   }
 });
-mobileNavigation?.addEventListener('toggle', () => {
-  const summary = mobileNavigation.querySelector('summary');
-  summary.setAttribute('aria-expanded', String(mobileNavigation.open));
-  summary.setAttribute('aria-label', mobileNavigation.open ? 'Close navigation menu' : 'Open navigation menu');
+mobileNavigationToggle.addEventListener('click', () => {
+  setSidebarOpen(false);
+  mobileNavigation.showModal();
+  mobileNavigationToggle.setAttribute('aria-expanded', 'true');
+  mobileNavigationToggle.setAttribute('aria-label', 'Close study menu');
 });
+mobileNavigationClose.addEventListener('click', () => closeMobileNavigation({ restoreFocus: true }));
+mobileNavigation.addEventListener('close', () => {
+  mobileNavigationToggle.setAttribute('aria-expanded', 'false');
+  mobileNavigationToggle.setAttribute('aria-label', 'Open study menu');
+});
+mobileNavigation.addEventListener('click', event => {
+  if (event.target === mobileNavigation) closeMobileNavigation({ restoreFocus: true });
+});
+mobileNavigation.addEventListener('cancel', () => {
+  mobileNavigationToggle.setAttribute('aria-expanded', 'false');
+  mobileNavigationToggle.setAttribute('aria-label', 'Open study menu');
+});
+courseMenuBackdrop.addEventListener('click', () => {
+  setSidebarOpen(false);
+  sidebarToggle.focus({ preventScroll: true });
+});
+sidebarSections.forEach(section => section.addEventListener('toggle', () => {
+  if (!mobileMenu.matches || !section.open) return;
+  sidebarSections.filter(other => other !== section).forEach(other => { other.open = false; });
+}));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mobileNavigation?.open) {
-    mobileNavigation.open = false;
-    focusMobileNavigation();
+  if (event.key === 'Escape' && mobileMenu.matches && !mobileNavigation.open && !sidebar.hidden) {
+    setSidebarOpen(false);
+    sidebarToggle.focus({ preventScroll: true });
   }
-});
-document.addEventListener('click', event => {
-  if (mobileNavigation?.open && !mobileNavigation.contains(event.target)) mobileNavigation.open = false;
 });
 
 function renderNavigation() {
@@ -277,7 +321,7 @@ function restoreRoute() {
     }
     if (mobileMenu.matches) {
       setSidebarOpen(false);
-      mobileNavigation.open = false;
+      closeMobileNavigation();
     }
     if (route.section !== undefined) {
       const target = lesson.querySelectorAll('.sections > details')[route.section];
@@ -388,12 +432,13 @@ function render() {
 }
 
 function renderHomeChapters(matches, searching = false) {
+  const mobileOpenTopic = mobileMenu.matches ? state.openTopics.at(-1) : null;
   const sections = Object.entries(topics).map(([code, name]) => {
     const group = chapters.filter(item => item.topic.startsWith(`${code}.`));
     const unfinished = group.filter(item => matches ? matches.some(match => match.item === item) : step(item));
     if (!unfinished.length) return '';
     const completedCount = group.filter(item => !step(item)).length;
-    const isOpen = searching || state.openTopics.includes(code);
+    const isOpen = searching || (mobileMenu.matches ? mobileOpenTopic === code : state.openTopics.includes(code));
     return `<details class="home-area" ${searching ? '' : `data-home-area="${escape(code)}"`} ${isOpen ? 'open' : ''}>
       <summary class="home-area-summary">
         <span class="home-area-title">${escape(code)} · ${escape(name)}</span>
@@ -408,7 +453,13 @@ function renderHomeChapters(matches, searching = false) {
             : `${completedCases(item)}/${item.cases.length} scenarios complete`;
           const title = item.title.split(': ').slice(1).join(': ');
           const concepts = matches?.find(match => match.item === item).sections;
-          return `<div class="home-chapter"><a class="nav-link home-chapter-card" data-topic="${escape(item.topic)}" href="${escape(routeHref({ topic: item.topic, phase: matches ? 'theory' : step(item) ?? 'theory' }))}">
+          return `<details class="home-chapter home-chapter-disclosure" data-home-chapter ${searching || !mobileMenu.matches ? 'open' : ''}>
+            <summary class="home-chapter-summary">
+              <span class="home-chapter-code">${escape(item.topic)}</span>
+              <strong class="home-chapter-title">${escape(title)}</strong>
+              <small>${chapterStatus(item, currentStep)} · ${answered}/${item.quiz.length} questions answered</small>
+            </summary>
+            <div class="home-chapter-content"><a class="nav-link home-chapter-card" data-topic="${escape(item.topic)}" href="${escape(routeHref({ topic: item.topic, phase: matches ? 'theory' : step(item) ?? 'theory' }))}">
             <span class="home-chapter-code">${escape(item.topic)}</span>
             <strong class="home-chapter-title">${escape(title)}</strong>
             <span class="home-chapter-open" aria-hidden="true">Open chapter</span>
@@ -419,7 +470,8 @@ function renderHomeChapters(matches, searching = false) {
               <ul class="course-concepts">${concepts.map(({ section, index }) => `
                 <li><a class="nav-link" data-topic="${escape(item.topic)}" data-phase="theory" data-section="${index}" href="${escape(routeHref({ topic: item.topic, phase: 'theory', section: index }))}">${markdownText(section.title)}</a></li>
               `).join('')}</ul>
-            </details>` : ''}</div>`;
+            </details>` : ''}</div>
+          </details>`;
         }).join('')}
       </div>
     </details>`;
@@ -1438,9 +1490,23 @@ lesson.addEventListener('input', event => {
 
 lesson.addEventListener('toggle', event => {
   const details = event.target;
+  if (details.matches?.('details[data-home-chapter]')) {
+    if (mobileMenu.matches && details.open) {
+      lesson.querySelectorAll('details[data-home-chapter]').forEach(other => {
+        if (other !== details) other.open = false;
+      });
+    }
+    return;
+  }
   if (!details.matches?.('details[data-home-area]')) return;
   const code = details.dataset.homeArea;
   if (details.open) {
+    if (mobileMenu.matches) {
+      lesson.querySelectorAll('details[data-home-area]').forEach(other => {
+        if (other !== details) other.open = false;
+      });
+      state.openTopics = state.openTopics.filter(area => area === code);
+    }
     if (!state.openTopics.includes(code)) state.openTopics.push(code);
   } else state.openTopics = state.openTopics.filter(area => area !== code);
   save();

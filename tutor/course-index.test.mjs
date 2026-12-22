@@ -14,6 +14,7 @@ test('course search retains collapsible area containers and original chapter car
   };
   const context = vm.createContext({
     chapters, topics, searchCourse, routeHref, orderLabComplete, orderLabTopic, state: { openTopics: ['T1'], studied: {} },
+    courseOrderLabTopic: orderLabTopic, mobileMenu: { matches: true },
     lesson: { querySelector: selector => nodes[selector] },
     escape: value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'),
     markdownText: value => value, step: () => 'theory', attempted: () => 0,
@@ -24,24 +25,24 @@ test('course search retains collapsible area containers and original chapter car
   vm.runInContext('renderCourseResults()', context);
   assert.equal((nodes['#course-results'].innerHTML.match(/<details class="home-area"/g) ?? []).length, 5);
   assert.equal((nodes['#course-results'].innerHTML.match(/class="nav-link home-chapter-card"/g) ?? []).length, 22);
-  assert.equal((nodes['#course-results'].innerHTML.match(/class="home-chapter"/g) ?? []).length, 22);
+  assert.equal((nodes['#course-results'].innerHTML.match(/class="home-chapter home-chapter-disclosure"/g) ?? []).length, 22);
   assert.equal((nodes['#course-results'].innerHTML.match(/class="chapter-concepts"/g) ?? []).length, 22);
-  assert.match(nodes['#course-results'].innerHTML, /class="home-chapter">[\s\S]*?<\/a>\s*<details class="chapter-concepts"/);
+  assert.match(nodes['#course-results'].innerHTML, /class="home-chapter home-chapter-disclosure"[\s\S]*?<summary class="home-chapter-summary">[\s\S]*?<div class="home-chapter-content"><a class="nav-link home-chapter-card"[\s\S]*?class="chapter-concepts"/);
   assert.match(nodes['#course-results'].innerHTML, /data-home-area="T1" open/);
   assert.match(nodes['#course-results'].innerHTML, /data-home-area="T2" >?/);
   assert.doesNotMatch(nodes['#course-results'].innerHTML, /data-home-area="T2" open/);
   assert.doesNotMatch(nodes['#course-results'].innerHTML, /Ongoing/);
   context.state.studied[chapters[0].topic] = true;
   vm.runInContext('renderCourseResults()', context);
-  assert.equal((nodes['#course-results'].innerHTML.match(/Ongoing/g) ?? []).length, 1);
+  assert.equal((nodes['#course-results'].innerHTML.match(/Ongoing/g) ?? []).length, 2);
   context.state.studied = {};
   context.attempted = item => item === chapters[0] ? 1 : 0;
   vm.runInContext('renderCourseResults()', context);
-  assert.equal((nodes['#course-results'].innerHTML.match(/Ongoing/g) ?? []).length, 1);
+  assert.equal((nodes['#course-results'].innerHTML.match(/Ongoing/g) ?? []).length, 2);
   context.attempted = () => 0;
   context.completedCases = item => item === chapters[0] ? 1 : 0;
   vm.runInContext('renderCourseResults()', context);
-  assert.equal((nodes['#course-results'].innerHTML.match(/Ongoing/g) ?? []).length, 1);
+  assert.equal((nodes['#course-results'].innerHTML.match(/Ongoing/g) ?? []).length, 2);
   nodes['#course-search'].value = 'storage definitions';
   vm.runInContext('renderCourseResults()', context);
   assert.match(nodes['#course-results'].innerHTML, /<details class="home-area"/);
