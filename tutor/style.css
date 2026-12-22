@@ -1178,3 +1178,53 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   #image-viewer-caption { max-height: 20dvh; font-size: .82rem; }
   #image-viewer-caption:has(#image-explanation:not([hidden])) { max-height: 20dvh; }
 }
+
+@media (max-width: 560px) {
+  .profile-fields { grid-template-columns: minmax(0, 1fr); }
+  .profile-role { grid-column: auto; }
+
+  .study-start { align-items: stretch; }
+  .study-start > div:first-child { min-width: 0; }
+  .study-start .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
+    width: 100%;
+  }
+  .study-start .actions > .nav-link { justify-content: center; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+
+  .sim-session-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .55rem;
+    padding: .75rem;
+  }
+  .sim-session-bar > div:first-child { grid-column: 1; min-width: 0; margin: 0; }
+  .sim-timer { grid-column: 2; grid-row: 1; margin: 0; padding: 0 0 0 .65rem; }
+  .sim-timer > strong { font-size: 1.2rem; }
+  .sim-session-bar > button { min-width: 0; width: 100%; }
+  .sim-session-bar:has(button[data-sim-action="pause"]) button[data-sim-action="pause"] { grid-column: 1; grid-row: 2; }
+  .sim-session-bar:has(button[data-sim-action="pause"]) button[data-sim-action="overview"] { grid-column: 2; grid-row: 2; }
+  .sim-session-bar:not(:has(button[data-sim-action="pause"])) button[data-sim-action="overview"] { grid-column: 1 / -1; grid-row: 2; }
+  .sim-session-bar > button[data-sim-action="finish"] { grid-column: 1 / -1; grid-row: 3; }
+
+  .sim-question-footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-question-footer > button { min-width: 0; width: 100%; }
+
+  .sim-result-summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .sim-score { padding: 0 0 .75rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .sim-score > strong { font-size: clamp(2.8rem, 14vw, 4rem); }
+  .sim-score > span { max-width: none; }
+  .sim-result-copy h2 { font-size: 1.2rem; overflow-wrap: anywhere; }
+
+  .sim-export { align-items: stretch; padding: .9rem; }
+  .sim-export .actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: .5rem; }
+  .sim-export .actions > button { width: 100%; min-width: 0; }
+  .sim-area > div { gap: .6rem; align-items: flex-start; }
+  .sim-area > div > strong { min-width: 0; overflow-wrap: anywhere; }
+
+  .sim-review-item > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: .55rem; }
+  .sim-review-item > summary::after { grid-column: 3; grid-row: 1; margin: .35rem 0 0; }
+  .sim-review-heading { grid-column: 2; grid-row: 1; flex-basis: auto; order: 0; }
+}
