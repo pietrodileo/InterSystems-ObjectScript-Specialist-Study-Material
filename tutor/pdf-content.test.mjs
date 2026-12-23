@@ -23,7 +23,8 @@ test('chapter scopes isolate Study and Glossary, and Full chapter adds Practice 
   const full = chapterPdf(chapter, 'full');
   assert.deepEqual(images(study), chapter.diagrams.filter(item => !item.glossary).map(item => item.file));
   assert.deepEqual(images(glossary), chapter.diagrams.filter(item => item.glossary).map(item => item.file));
-  assert.deepEqual(full.sections.map(section => section.title), ['Study', 'Practice', 'Review', 'Glossary & Cheat Sheet']);
+  assert.deepEqual(full.sections.map(section => section.title), ['Study', 'Practice', 'Review', 'Glossary & Cheat Sheet', 'Educational information']);
+  assert.match(JSON.stringify(blocks(full)), /Free educational material for non-commercial use/);
   assert.equal(blocks(full).filter(block => /^Correct answers?: /.test(block.text ?? '')).length, chapter.quiz.length);
   assert.equal(blocks(full).filter(block => block.part === 'analysis').length, chapter.quiz.length);
 });
@@ -38,6 +39,8 @@ test('the full course includes each source image once and every question and com
   const expected = chapters.reduce((count, item) => count + item.quiz.length, 0);
   assert.equal(blocks(course).filter(block => /^Question \d/.test(block.text ?? '') && block.type === 'heading').length, expected);
   assert.equal(sourceFiles.filter(block => block.part === 'analysis').length, expected);
+  assert.match(JSON.stringify(blocks(course)), /supplementary learning aid/);
+  assert.match(JSON.stringify(blocks(course)), /Proposed educational materials licence/);
 });
 
 test('markup keeps clickable source text and code indentation in the PDF model', () => {
@@ -131,16 +134,19 @@ test('course Study and Glossary exports match the corresponding chapter content 
     const model = coursePdf(chapters, scope);
     assert.equal(model.fileName, `objectscript-course-${scope}.pdf`);
     assert.equal(model.contents, true);
-    assert.deepEqual(model.sections, chapters.map(chapter => ({
-      title: chapter.title, blocks: blocks(chapterPdf(chapter, scope)),
+    assert.deepEqual(model.sections.slice(0, -1), chapters.map(chapter => ({
+      title: chapter.title,
+      blocks: chapterPdf(chapter, scope).sections.slice(0, -1).flatMap(section => section.blocks),
     })));
+    assert.equal(model.sections.at(-1).title, 'Educational information');
   }
   assert.deepEqual(coursePdf(chapters, 'full'), coursePdf(chapters));
 });
 
 test('course questions include every prompt and choice, without solutions or feedback', () => {
   const model = coursePdf(chapters, 'questions');
-  assert.deepEqual(model.sections.map(section => section.title), chapters.map(chapter => chapter.title));
+  assert.deepEqual(model.sections.slice(0, -1).map(section => section.title), chapters.map(chapter => chapter.title));
+  assert.equal(model.sections.at(-1).title, 'Educational information');
   for (const [index, chapter] of chapters.entries()) {
     const practice = chapterPdf(chapter, 'full').sections.find(section => section.title === 'Practice');
     const expected = [];

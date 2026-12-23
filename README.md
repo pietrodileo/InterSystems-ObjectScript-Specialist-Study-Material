@@ -4,6 +4,47 @@ Study for the InterSystems ObjectScript Specialist and InterSystems IRIS Develop
 
 **[Open the tutor online](https://pietrodileo.github.io/InterSystems-ObjectScript-Specialist-Study-Material/tutor/#page=roadmap)** · [ObjectScript Specialist pack](ObjectScript%20Study%20Pack/README.md) · [IRIS Development Professional pack](IRIS%20Development%20Professional%20Study%20Pack/README.md)
 
+## Project status
+
+This is an independently developed, free and non-commercial educational project.
+
+It is not affiliated with, endorsed by, sponsored by or officially associated with InterSystems Corporation.
+
+The tutor is provided as a supplementary learning aid and does not guarantee successful certification.
+
+## Privacy
+
+The tutor does not require registration or an online account.
+
+Profile information, study progress and preferences are stored locally in the user's browser. Users can export a backup or remove tutor-owned local data at any time.
+
+See [PRIVACY.md](PRIVACY.md) for information about local storage, hosting and privacy practices.
+
+## Licensing
+
+This project uses separate licensing terms for its software and educational content.
+
+| Component | Licence |
+| --- | --- |
+| Original application source code | Zero-Clause BSD (0BSD) |
+| Original educational materials | Proposed Non-Commercial Educational Materials License; draft pending maintainer approval |
+
+The software may be freely used, modified and redistributed, including commercially, without a contractual requirement to attribute the original author.
+
+The proposed educational materials licence would permit free non-commercial use, modification and redistribution without contractual attribution. It is not adopted until the maintainer approves it. Third-party materials and content whose rights have not been verified remain subject to their respective rights and licences. The IRIS pack includes 326 questions adapted from exam-prep.es with permission recorded by the maintainer; confirm the permission's scope before applying the proposed licence to those questions.
+
+Vendored libraries and fonts keep their original notices in [`tutor/vendor`](tutor/vendor/).
+
+See [LICENSE](LICENSE) and [LICENSE-CONTENT.md](LICENSE-CONTENT.md) for the software terms and the proposed content terms.
+
+## Educational disclaimer
+
+Practice questions and simulations are independently developed educational exercises, not official examination questions or exam dumps.
+
+The tutor does not replace official documentation, training, independent study or practical experience. No certification outcome is guaranteed.
+
+See [DISCLAIMER.md](DISCLAIMER.md) for further information.
+
 ## Certification tutor
 
 Open **Study plan** and select **Start study plan** to work through the chapters in order. Each chapter has an illustrated lesson in English, a quiz, and a Review lab with scenarios. The concept explanations link to relevant InterSystems documentation. When you come back, **Resume study plan** takes you to the first unfinished step.

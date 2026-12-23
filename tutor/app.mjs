@@ -7,18 +7,24 @@ import * as objectScriptCourse from './lesson-guides.mjs?v=practice-feedback-1';
 import * as irisCourse from './iris-course-content.mjs?v=iris-course-2';
 import { reviewScenarios } from './review-scenarios.mjs?v=1';
 import * as objectScriptExamples from './code-examples.mjs';
-import './sidebar-controls.mjs?v=mobile-native-nav-4';
+import './sidebar-controls.mjs?v=about-privacy-legal-1';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
-import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-reviewed-quizzes-1';
+import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=about-privacy-legal-1';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=iris-reviewed-quizzes-1';
 import { courseConfigs, courseContentFor } from './course-config.mjs';
+import { clearTutorLocalData, clearSignalKey, signalTutorDataCleared, tutorStorage } from './tutor-storage.mjs';
+import { legalLinks } from './legal-content.mjs';
 
 const courseUrl = new URL(window.location.href);
 let savedCourse = '';
-try { savedCourse = localStorage.getItem('intersystems-tutor-course') ?? ''; } catch {}
+try { savedCourse = tutorStorage.getItem('intersystems-tutor-course') ?? ''; } catch {}
 const requestedCourse = courseUrl.searchParams.get('course') ?? savedCourse;
 let courseId = requestedCourse === 'iris-dev' ? 'iris-dev' : 'objectscript';
-try { localStorage.setItem('intersystems-tutor-course', courseId); } catch {}
+const openedAfterClear = courseUrl.searchParams.has('data-cleared');
+let skipStartupSaveAfterClear = openedAfterClear;
+if (!openedAfterClear) {
+  try { tutorStorage.setItem('intersystems-tutor-course', courseId); } catch {}
+}
 const courseModules = { objectScriptCourse, objectScriptExamples, irisCourse, reviewScenarios, objectScriptTopics };
 let courseContent = courseContentFor(courseId, courseModules);
 let {
@@ -75,13 +81,21 @@ function syncBrandLabel() {
 }
 
 updateCourseChrome(courseId);
+document.querySelectorAll('[data-legal-link]').forEach(anchor => {
+  const url = legalLinks[anchor.dataset.legalLink];
+  if (url) anchor.href = url;
+});
+document.querySelectorAll('[data-backup-link]').forEach(anchor => anchor.addEventListener('click', event => {
+  event.preventDefault();
+  document.querySelector('#backup-and-restore')?.scrollIntoView({ block: 'nearest' });
+}));
 
 function loadCourseState(id) {
   const config = courseConfigs[id];
   let nextState = {};
   let nextStorageWorks = true;
   try {
-    const stored = localStorage.getItem(config.storageKey);
+    const stored = tutorStorage.getItem(config.storageKey);
     nextState = stored ? JSON.parse(stored) : {};
     if (!nextState || typeof nextState !== 'object' || Array.isArray(nextState)) nextState = {};
   } catch { nextStorageWorks = false; }
@@ -99,11 +113,11 @@ function loadCourseState(id) {
   let nextProfile = { firstName: '', lastName: '', role: '' };
   let nextProfileDraft;
   try {
-    const draft = JSON.parse(localStorage.getItem(config.profileStorageKey + '-draft'));
+    const draft = JSON.parse(tutorStorage.getItem(config.profileStorageKey + '-draft'));
     if (draft && ['firstName', 'lastName', 'role'].every(key => typeof draft[key] === 'string')) nextProfileDraft = draft;
   } catch {}
   try {
-    const savedProfile = JSON.parse(localStorage.getItem(config.profileStorageKey));
+    const savedProfile = JSON.parse(tutorStorage.getItem(config.profileStorageKey));
     if (savedProfile && typeof savedProfile === 'object' && !Array.isArray(savedProfile)) {
       nextProfile = Object.fromEntries(['firstName', 'lastName', 'role']
         .map(key => [key, typeof savedProfile[key] === 'string' ? savedProfile[key] : '']));
@@ -169,8 +183,9 @@ const nextChapter = () => chapters.find(step);
 const completedCases = item => item.cases.filter(exercise => state.worked[item.topic]?.[exercise.file]).length;
 
 function save() {
+  if (skipStartupSaveAfterClear) return;
   try {
-    localStorage.setItem(storageKey, JSON.stringify(state));
+    tutorStorage.setItem(storageKey, JSON.stringify(state));
     storageWorks = true;
   } catch {
     storageWorks = false;
@@ -735,7 +750,7 @@ function renderCourse() {
   lesson.innerHTML = `
     <header class="lesson-header home-header">
       <h1 tabindex="-1">${profile.firstName ? `Hi, ${escape(profile.firstName)}` : 'Welcome to your study space'}</h1>
-      <a class="nav-link home-profile-link" href="${escape(routeHref({ page: "profile" }))}" aria-label="Open profile settings" title="Open profile settings">
+      <a class="nav-link home-profile-link" href="${escape(routeHref({ page: 'profile' }))}" aria-label="Open profile settings" title="Open profile settings">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
         <span>Profile</span>
       </a>
@@ -1665,7 +1680,7 @@ function renderCaseProgress() {
 }
 
 function readCaseDraft(field) {
-  try { return localStorage.getItem(`${caseDraftStorageKey}/${chapter.topic}/${field}`) ?? ''; }
+  try { return tutorStorage.getItem(`${caseDraftStorageKey}/${chapter.topic}/${field}`) ?? ''; }
   catch { return ''; }
 }
 
@@ -1674,7 +1689,7 @@ lesson.addEventListener('input', event => {
   if (!field) return;
   const status = lesson.querySelector('#case-draft-status');
   try {
-    localStorage.setItem(`${caseDraftStorageKey}/${chapter.topic}/${field.dataset.caseDraft}`, field.value);
+    tutorStorage.setItem(`${caseDraftStorageKey}/${chapter.topic}/${field.dataset.caseDraft}`, field.value);
     status.textContent = 'Your working notes are saved in this browser. Progress backups do not include these notes.';
   } catch {
     status.textContent = 'The browser could not save these working notes. Copy them before leaving this page.';
@@ -1702,7 +1717,7 @@ lesson.addEventListener('input', event => {
   if (!form) return;
   profileDraft = Object.fromEntries(new FormData(form));
   try {
-    localStorage.setItem(profileStorageKey + '-draft', JSON.stringify(profileDraft));
+    tutorStorage.setItem(profileStorageKey + '-draft', JSON.stringify(profileDraft));
     form.querySelector('.profile-status').textContent = 'Edits kept in this browser. Save profile when ready.';
   } catch {
     form.querySelector('.profile-status').textContent = 'Edits kept until you close this page. Save profile before leaving.';
@@ -1719,9 +1734,9 @@ lesson.addEventListener('submit', event => {
     role: String(form.get('role') ?? '').trim(),
   };
   try {
-    localStorage.setItem(profileStorageKey, JSON.stringify(profile));
+    tutorStorage.setItem(profileStorageKey, JSON.stringify(profile));
     profileDraft = undefined;
-    localStorage.removeItem(profileStorageKey + '-draft');
+    tutorStorage.removeItem(profileStorageKey + '-draft');
     profileStatus = 'Profile saved in this browser.';
   } catch {
     profileStatus = 'The browser could not save your profile.';
@@ -1984,7 +1999,7 @@ async function changeCourse(nextCourseId) {
     else url.searchParams.delete('course');
     url.hash = routeHref({ page: 'roadmap' });
     window.history.replaceState(null, '', url);
-    try { localStorage.setItem('intersystems-tutor-course', courseId); } catch {}
+    try { tutorStorage.setItem('intersystems-tutor-course', courseId); } catch {}
     transferStatus.textContent = '';
     exportProgress.disabled = false;
     importProgress.disabled = false;
@@ -2137,9 +2152,9 @@ progressFile.addEventListener('change', async () => {
       return;
     }
     const { profile: importedProfile, ...restoredProgress } = restored;
-    localStorage.setItem(storageKey, JSON.stringify(restoredProgress));
-    if (importedProfile) localStorage.setItem(profileStorageKey, JSON.stringify(importedProfile));
-    localStorage.removeItem(profileStorageKey + '-draft');
+    tutorStorage.setItem(storageKey, JSON.stringify(restoredProgress));
+    if (importedProfile) tutorStorage.setItem(profileStorageKey, JSON.stringify(importedProfile));
+    tutorStorage.removeItem(profileStorageKey + '-draft');
     window.location.reload();
   } catch {
     transferStatus.textContent = 'This file is not a valid progress backup, or the browser could not save it.';
@@ -2151,4 +2166,86 @@ progressFile.addEventListener('change', async () => {
 if (chapters) {
   exportProgress.disabled = false;
   importProgress.disabled = false;
+}
+
+const clearDataDialog = document.querySelector('#clear-data-dialog');
+const clearDataError = document.querySelector('#clear-data-error');
+const clearDataConfirm = document.querySelector('#confirm-clear-data');
+const tutorNotice = document.querySelector('#tutor-notice');
+let clearDialogOpener = null;
+let clearSignalHandled = false;
+
+function showTutorNotice(message) {
+  if (!tutorNotice) return;
+  tutorNotice.textContent = message;
+  tutorNotice.hidden = false;
+  window.setTimeout(() => { tutorNotice.hidden = true; }, 5000);
+}
+
+function navigateToClearedTutor() {
+  if (clearSignalHandled) return;
+  clearSignalHandled = true;
+  const url = new URL(window.location.href);
+  url.searchParams.delete('course');
+  url.searchParams.set('data-cleared', '1');
+  url.hash = routeHref({ page: 'roadmap' });
+  window.location.replace(url);
+}
+
+document.querySelectorAll('[data-clear-local-data]').forEach(button => button.addEventListener('click', () => {
+  clearDialogOpener = button;
+  clearDataError.hidden = true;
+  clearDataError.textContent = '';
+  if (mobileNavigation.open) closeMobileNavigation();
+  clearDataDialog.showModal();
+}));
+
+document.querySelectorAll('[data-clear-cancel]').forEach(button => button.addEventListener('click', () => clearDataDialog.close('cancel')));
+clearDataDialog.addEventListener('click', event => {
+  if (event.target === clearDataDialog) clearDataDialog.close('cancel');
+});
+clearDataDialog.addEventListener('close', () => {
+  if (clearDialogOpener?.closest('#mobile-navigation-drawer')) mobileNavigationToggle.focus({ preventScroll: true });
+  else if (clearDialogOpener?.isConnected) clearDialogOpener.focus({ preventScroll: true });
+  clearDialogOpener = null;
+});
+
+document.querySelector('[data-clear-export]').addEventListener('click', () => {
+  clearDataDialog.close('export');
+  exportProgress.click();
+});
+
+clearDataConfirm.addEventListener('click', () => {
+  clearDataConfirm.disabled = true;
+  clearDataError.hidden = true;
+  try {
+    clearTutorLocalData();
+    signalTutorDataCleared();
+    navigateToClearedTutor();
+  } catch (error) {
+    clearDataError.textContent = 'The browser could not remove all tutor data. Some information may remain in this browser. You can try again or clear this website’s data in your browser settings.';
+    clearDataError.hidden = false;
+    clearDataConfirm.disabled = false;
+    console.error(error);
+  }
+});
+
+window.addEventListener('storage', event => {
+  if (event.key === clearSignalKey && event.newValue) navigateToClearedTutor();
+});
+if (typeof BroadcastChannel === 'function') {
+  try {
+    const clearChannel = new BroadcastChannel('intersystems-certification-tutor');
+    clearChannel.addEventListener('message', event => {
+      if (event.data?.type === 'local-data-cleared') navigateToClearedTutor();
+    });
+  } catch {}
+}
+
+if (openedAfterClear) {
+  skipStartupSaveAfterClear = false;
+  const url = new URL(window.location.href);
+  url.searchParams.delete('data-cleared');
+  window.history.replaceState(null, '', url);
+  showTutorNotice('All tutor data has been cleared from this browser.');
 }

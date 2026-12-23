@@ -8,9 +8,9 @@
   <title>ObjectScript Certification Tutor</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=desktop-first-responsive-4">
+  <link rel="stylesheet" href="./style.css?v=about-privacy-redesign-1">
   <script type="module" src="./image-viewer.mjs?v=study-usability-2"></script>
-  <script type="module" src="./app.mjs?v=iris-reviewed-quizzes-1"></script>
+  <script type="module" src="./app.mjs?v=about-privacy-legal-1"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to content</a>
@@ -59,9 +59,10 @@
       </label>
       <details class="resources-menu desktop-resources-menu">
         <summary><span>Resources</span><svg class="resources-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
-        <nav class="header-links" aria-label="Reference links">
+        <nav class="header-links" aria-label="Resources and project information">
           <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
           <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
+          <a class="header-privacy-link" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/PRIVACY.md" data-legal-link="privacy" data-info-open="privacy" aria-haspopup="dialog" aria-controls="info-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg>Privacy &amp; legal ↗</a>
         </nav>
       </details>
     </div>
@@ -94,6 +95,10 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><circle cx="12" cy="8" r=".85" fill="currentColor" stroke="none"></circle></svg>
         <span>About</span>
       </button>
+      <button type="button" class="mobile-nav-action" data-info-open="privacy" aria-haspopup="dialog" aria-controls="info-dialog" aria-label="Privacy and legal information" title="Privacy and legal information">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span>Privacy &amp; legal</span>
+      </button>
       </div>
     </section>
     <section class="drawer-section" aria-labelledby="drawer-backup-title">
@@ -101,28 +106,112 @@
       <div id="drawer-backup"></div>
     </section>
   </dialog>
-  <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
+  <dialog id="info-dialog" class="info-dialog" aria-modal="true" aria-labelledby="info-title" aria-describedby="info-subtitle">
     <div class="info-dialog-header">
-      <h2 id="info-title">About this tutor</h2>
+      <div>
+        <h2 id="info-title">About this tutor</h2>
+        <p id="info-subtitle" class="info-dialog-subtitle">Independent certification study project</p>
+      </div>
       <button type="button" id="close-info" class="icon-button info-dialog-close" aria-label="Close information">×</button>
     </div>
-    <div class="info-dialog-content">
-      <p class="muted">Last update (build): <span id="build-timestamp">Available after deployment</span> <span>(Europe/Rome)</span></p>
-      <p id="about-course-description">This is an independent study companion for an InterSystems certification exam. It turns the Study Pack into a guided set of chapters you can work through at your own pace.</p>
-      <ul>
-        <li>Study the explanations and examples, then check your understanding with practice questions.</li>
-        <li>Investigate scenarios in Review and revisit the explanations from Practice.</li>
-        <li id="about-simulation-description">Use Simulation for a balanced set of questions, with a stopwatch or time limit and a downloadable result report.</li>
-      </ul>
-      <p>Your profile and course progress are saved in this browser. The course index includes options to export them to a backup file or import them in another browser.</p>
-      <p>Simulation attempts, notes and results are only kept in the open session. Download the result PDF before leaving or reloading the page.</p>
-      <p>This is an independent learning resource and is not an official InterSystems website or certification resource. Check the official exam outline for current exam information.</p>
-      <nav class="info-dialog-links" aria-label="Related websites">
-        <a id="about-official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/" target="_blank" rel="noopener">Official exam outline ↗</a>
-        <a href="https://exam-prep.es" target="_blank" rel="noopener">Other exam preparation materials ↗</a>
-        <a class="github-link" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material" target="_blank" rel="noopener"><svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.542 0-.267-.01-.975-.015-1.914-3.13.68-3.791-1.508-3.791-1.508-.512-1.3-1.25-1.646-1.25-1.646-1.023-.7.077-.686.077-.686 1.13.08 1.725 1.16 1.725 1.16 1.005 1.723 2.637 1.225 3.279.937.102-.728.393-1.225.715-1.507-2.499-.284-5.126-1.25-5.126-5.563 0-1.228.439-2.233 1.16-3.02-.117-.285-.503-1.429.11-2.978 0 0 .945-.302 3.094 1.154A10.79 10.79 0 0 1 12 6.18c.956.004 1.919.129 2.818.379 2.148-1.456 3.091-1.154 3.091-1.154.615 1.549.229 2.693.112 2.977.722.788 1.158 1.793 1.158 3.021 0 4.324-2.632 5.276-5.138 5.554.404.35.764 1.042.764 2.1 0 1.517-.014 2.74-.014 3.112 0 .3.202.65.774.54A11.251 11.251 0 0 0 12 .75Z"/></svg>Tutor source code on GitHub ↗</a>
-      </nav>
+    <ul class="info-signals" aria-label="Project facts">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg><span>Free &amp; non-commercial</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.542 0-.267-.01-.975-.015-1.914-3.13.68-3.791-1.508-3.791-1.508-.512-1.3-1.25-1.646-1.25-1.646-1.023-.7.077-.686.077-.686 1.13.08 1.725 1.16 1.725 1.16 1.005 1.723 2.637 1.225 3.279.937.102-.728.393-1.225.715-1.507-2.499-.284-5.126-1.25-5.126-5.563 0-1.228.439-2.233 1.16-3.02-.117-.285-.503-1.429.11-2.978 0 0 .945-.302 3.094 1.154A10.79 10.79 0 0 1 12 6.18c.956.004 1.919.129 2.818.379 2.148-1.456 3.091-1.154 3.091-1.154.615 1.549.112 2.693.112 2.977.722.788 1.158 1.793 1.158 3.021 0 4.324-2.632 5.276-5.138 5.554.404.35.764 1.042.764 2.1 0 1.517-.014 2.74-.014 3.112 0 .3.202.65.774.54A11.251 11.251 0 0 0 12 .75Z"></path></svg><span>Public source code</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>No tracking</span></li>
+    </ul>
+    <div class="info-tabs" role="tablist" aria-label="About, privacy and legal information">
+      <button type="button" role="tab" id="info-tab-about" data-info-tab="about" aria-controls="info-panel-about" aria-selected="true" tabindex="0">About</button>
+      <button type="button" role="tab" id="info-tab-privacy" data-info-tab="privacy" aria-controls="info-panel-privacy" aria-selected="false" tabindex="-1">Privacy &amp; data</button>
+      <button type="button" role="tab" id="info-tab-legal" data-info-tab="legal" aria-controls="info-panel-legal" aria-selected="false" tabindex="-1">Legal &amp; licensing</button>
     </div>
+    <section class="info-dialog-panel" role="tabpanel" id="info-panel-about" aria-labelledby="info-tab-about" tabindex="0">
+      <section><h3>An independent learning project</h3>
+        <p>This tutor is an independently developed personal software project created to support learners preparing for InterSystems certification exams.</p>
+        <p>It is a free, non-commercial educational initiative, developed and shared in the spirit of knowledge sharing, curiosity and self-directed learning. The project is maintained independently, without commercial ambitions or any claim to official recognition. It is not a commercial training service.</p>
+        <p>There are no fees, subscriptions, paid features, advertisements or registration requirements.</p>
+      </section>
+      <section><h3>How to use this tutor</h3>
+        <p>The tutor provides a structured learning experience through theoretical explanations, practical examples, practice questions, applied scenarios, glossaries and exam-style simulations.</p>
+        <p>Use these resources to reinforce your understanding, identify knowledge gaps and organise your study sessions at your own pace.</p>
+        <p>The tutor supports multiple certifications, each with its own study materials, chapter structure and practice question bank.</p>
+      </section>
+      <section><h3>Educational purpose and exam preparation</h3>
+        <p>This tutor is intended solely as a supplementary learning aid. It does not replace official InterSystems documentation, training courses, independent study or practical experience.</p>
+        <p>Practice questions and simulations are independently developed for educational purposes and are intended to reflect relevant certification topics and general exam-style formats. They may resemble the style or subject matter of an official examination, but they are not intended to reproduce actual examination questions.</p>
+        <p>They are not official examination questions, exam dumps or reproductions of confidential examination materials. No claim is made that any practice question will appear in an actual certification exam.</p>
+        <p>Completing the course, achieving a high simulation score or answering all practice questions correctly does not guarantee that you will pass an official certification examination. Always consult the official certification outline and documentation for authoritative and up-to-date information.</p>
+      </section>
+      <section><h3>Independence and non-affiliation</h3>
+        <p>This project is not affiliated with, endorsed by, sponsored by, authorised by or officially associated with InterSystems Corporation. It is an independent educational and software development initiative and does not represent InterSystems or its official certification programme.</p>
+      </section>
+      <section><h3>Open development</h3>
+        <p>The application source code is publicly available through GitHub under the Zero-Clause BSD licence. Educational materials are also published there; the proposed non-commercial licence for eligible original materials is pending maintainer approval. Third-party material remains subject to its own rights and licences. The project is shared freely to encourage learning, experimentation and knowledge sharing. Feedback, corrections and suggestions are welcome.</p>
+      </section>
+      <aside class="info-notice"><strong>Not an official certification resource</strong><p>Not affiliated with or endorsed by InterSystems Corporation. Practice questions are independently developed and no certification outcome is guaranteed.</p></aside>
+      <nav class="info-dialog-links" aria-label="Project links">
+        <a id="about-official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/" target="_blank" rel="noopener noreferrer">Official exam outline ↗</a>
+        <a href="https://exam-prep.es" target="_blank" rel="noopener noreferrer">Other exam preparation materials ↗</a>
+        <a class="github-link" data-legal-link="repository" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material" target="_blank" rel="noopener noreferrer"><svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.542 0-.267-.01-.975-.015-1.914-3.13.68-3.791-1.508-.512-1.3-1.25-1.646-1.023-.7.077-.686.077-.686 1.13.08 1.725 1.16 1.725 1.16 1.005 1.723 2.637 1.225 3.279.937.102-.728.393-1.225.715-1.507-2.499-.284-5.126-1.25-5.126-5.563 0-1.228.439-2.233 1.16-3.02-.117-.285-.503-1.429.11-2.978 0 0 .945-.302 3.094 1.154A10.79 10.79 0 0 1 12 6.18c.956.004 1.919.129 2.818.379 2.148-1.456 3.091-1.154 3.091-1.154.615 1.549.112 2.693.112 2.977.722.788 1.158 1.793 1.158 3.021 0 4.324-2.632 5.276-5.138 5.554.404.35.764 1.042.764 2.1 0 1.517-.014 2.74-.014 3.112 0 .3.202.65.774.54A11.251 11.251 0 0 0 12 .75Z"></path></svg>Source code on GitHub ↗</a>
+      </nav>
+    </section>
+    <section class="info-dialog-panel" role="tabpanel" id="info-panel-privacy" aria-labelledby="info-tab-privacy" tabindex="0" hidden>
+      <section><h3>Privacy by design</h3>
+        <p>The tutor is designed as a browser-based learning application that does not require user registration, authentication or an online account.</p>
+        <p>The application does not operate a dedicated backend for collecting or storing personal profiles, study progress, answers or learning activity. It does not use advertising, analytics, tracking cookies, fingerprinting or behavioural profiling. The project maintainer does not receive or have access to your locally stored learning data.</p>
+      </section>
+      <section><h3>Local browser storage</h3>
+        <p>To provide its learning and personalisation features, the tutor stores certain information locally in your browser. This may include:</p>
+        <ul><li>Optional local profile information.</li><li>Course progress and chapter completion.</li><li>Practice answers and review history.</li><li>Interface preferences, including theme and selected certification.</li><li>Other locally saved learning preferences and working notes.</li></ul>
+        <p>This information is used exclusively to provide the tutor's functionality. It is not transmitted to the project maintainer or stored in a remote application database. Your local profile is not an online user account.</p>
+        <p>Please avoid entering sensitive personal information into profile fields, notes or other free-text fields.</p>
+      </section>
+      <section><h3>Data retention and deletion</h3>
+        <p>Persistent learning data remains in your browser until you delete it, reset the application data or your browser removes it. The project maintainer cannot access, recover or restore your locally stored learning data.</p>
+        <p>You can export your profile and the selected certification's study progress to a local backup file and import it into another browser using the available backup and restore functionality. Each certification is exported separately. Exported files are managed by you and may contain information from your local profile and study activity.</p>
+        <p>You can remove locally stored information at any time using Clear local data in the application, or by clearing the website's data through your browser settings. Deleting application data does not delete backup files that you have previously downloaded.</p>
+        <p>Simulation attempts, temporary notes and results are retained only for the active session unless explicitly exported or downloaded by the user.</p>
+      </section>
+      <section><h3>Cookies and tracking</h3>
+        <p>The tutor does not use cookies for advertising, analytics, behavioural tracking or profiling. Browser storage is used solely to support the requested learning functionality and local preferences. The tutor does not use local browser storage to identify users across websites, build advertising profiles or monitor browsing behaviour.</p>
+      </section>
+      <section><h3>Hosting and external services</h3>
+        <p>This website is hosted through GitHub Pages. Although the tutor does not collect or transmit your learning data, GitHub logs and stores visitors' IP addresses for security purposes. This hosting activity is governed by GitHub's applicable privacy policies.</p>
+        <p>External websites accessed through links provided by the tutor are subject to their own privacy policies and terms of use.</p>
+      </section>
+      <section><h3>Privacy enquiries</h3>
+        <p>For questions concerning the tutor's privacy practices or local data handling, contact the project maintainer through the GitHub repository. For privacy enquiries relating to GitHub's hosting infrastructure, refer to GitHub's privacy statement and contact channels.</p>
+        <p>Please do not include sensitive personal information or confidential examination materials in public GitHub issues or discussions.</p>
+      </section>
+      <nav class="info-dialog-links" aria-label="Privacy links">
+        <a data-legal-link="privacy" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Full privacy notice ↗</a>
+        <a data-legal-link="githubPrivacy" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement ↗</a>
+        <a data-legal-link="githubPagesData" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">GitHub Pages data collection ↗</a>
+        <a data-legal-link="maintainerContact" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/issues" target="_blank" rel="noopener noreferrer">Project maintainer contact ↗</a>
+      </nav>
+    </section>
+    <section class="info-dialog-panel" role="tabpanel" id="info-panel-legal" aria-labelledby="info-tab-legal" tabindex="0" hidden>
+      <section><h3>Free and independent</h3><p>This project is provided free of charge as an independent, non-commercial educational initiative, developed and shared freely to support self-directed learning and knowledge sharing. Access to the tutor and its study materials does not require payment, registration, subscription or any commercial agreement. There are no advertisements, paid features or commercial training services.</p></section>
+      <section><h3>Software licence</h3><p>The original application source code is released under the Zero-Clause BSD (0BSD) licence. It may be freely used, modified and redistributed, including for commercial purposes, without requiring contractual attribution to the original author.</p><p><a data-legal-link="softwareLicence" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Read the software licence (0BSD) ↗</a></p></section>
+      <section><h3>Educational materials licence</h3><p>The proposed Non-Commercial Educational Materials License permits free non-commercial learning, study, modification and redistribution without contractual attribution. It prohibits sale, monetisation, paid training use and commercial certification preparation services. Its draft terms are pending maintainer approval; they are not presented as an adopted licence.</p><p><a data-legal-link="materialsLicence" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/LICENSE-CONTENT.md" target="_blank" rel="noopener noreferrer">Review the proposed materials licence ↗</a></p></section>
+      <section><h3>Third-party intellectual property</h3><p>InterSystems, InterSystems IRIS, ObjectScript and related product and certification names remain the property of their respective owners. These names are used solely for descriptive and educational purposes. Their use does not imply affiliation, endorsement, sponsorship or official approval. Third-party documentation, trademarks, referenced materials and other protected content remain subject to their respective rights and licences.</p></section>
+      <section><h3>Disclaimer and limitation of liability</h3><p>This tutor and its educational materials are provided on an "as is" and "as available" basis. The materials may contain errors, omissions or outdated information. Users are responsible for verifying information against authoritative sources and for their own certification preparation and examination decisions.</p><p>The tutor is intended solely as a supplementary learning aid. Its practice questions are independently developed educational exercises, not official examination questions or reproductions of confidential examination materials. No guarantee is made regarding examination results, certification eligibility or successful certification.</p><p>To the extent permitted by applicable law, the project maintainer is not liable for losses or damages arising from the use of, or reliance on, the tutor and its materials. Nothing in this notice excludes or limits rights or liabilities that cannot lawfully be excluded or limited under applicable law.</p></section>
+      <section><h3>Feedback and corrections</h3><p>Feedback, corrections and suggestions are welcome through the project's GitHub repository. Please do not submit confidential examination questions, proprietary materials, personal information or other content that you are not authorised to disclose.</p></section>
+      <nav class="info-dialog-links" aria-label="Legal documents">
+        <a data-legal-link="softwareLicence" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Software licence (0BSD) ↗</a>
+        <a data-legal-link="materialsLicence" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/LICENSE-CONTENT.md" target="_blank" rel="noopener noreferrer">Proposed educational materials licence ↗</a>
+        <a data-legal-link="disclaimer" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">Project disclaimer ↗</a>
+        <a data-legal-link="repository" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material" target="_blank" rel="noopener noreferrer">Source code on GitHub ↗</a>
+      </nav>
+    </section>
+    <footer class="info-dialog-footer"><span>Last update (build): <time id="build-timestamp">Available after deployment</time> (Europe/Rome)</span><span>Privacy &amp; legal updated: <time datetime="2026-12-23">2026-12-23</time></span></footer>
+  </dialog>
+  <dialog id="clear-data-dialog" class="clear-data-dialog" aria-modal="true" aria-labelledby="clear-data-title" aria-describedby="clear-data-description">
+    <div class="clear-data-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg><h2 id="clear-data-title">Clear local data?</h2><button type="button" class="icon-button" data-clear-cancel aria-label="Close confirmation">×</button></div>
+    <p id="clear-data-description">This will permanently remove your local profile, study progress, practice answers, review history and preferences for all certifications from this browser.</p>
+    <p><strong>This action cannot be undone.</strong> Export a backup first if you want to keep your progress. Previously downloaded backup files will not be deleted.</p>
+    <p class="clear-data-scope-note">Backup &amp; restore exports the selected certification only. Cancel and export each course you want to keep before clearing.</p>
+    <p id="clear-data-error" class="clear-data-error" role="alert" hidden></p>
+    <div class="clear-data-actions"><button type="button" class="secondary" data-clear-cancel>Cancel</button><button type="button" class="secondary" data-clear-export>Export backup</button><button type="button" class="danger" id="confirm-clear-data">Clear all local data</button></div>
   </dialog>
   <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-viewer-title">
     <div class="image-viewer-toolbar">
@@ -201,7 +290,7 @@
         <p id="progress-label" class="muted"></p>
         <p id="quiz-progress-label" class="muted"></p>
       </div>
-      <div class="progress-transfer">
+      <div class="progress-transfer" id="backup-and-restore">
         <h2>Backup &amp; restore</h2>
         <p class="muted">Move your profile and course progress between browsers with a backup file.</p>
         <div class="progress-transfer-actions">
@@ -210,6 +299,13 @@
           <input id="progress-file" type="file" accept=".json,application/json" hidden>
         </div>
         <p id="progress-transfer-status" class="muted" role="status" aria-live="polite"></p>
+        <section class="local-data-settings" aria-labelledby="local-data-title">
+          <h3 id="local-data-title">Local data &amp; privacy</h3>
+          <p>Your profile, preferences and study progress are stored locally in this browser. You can export a backup or permanently remove the tutor's local data at any time.</p>
+          <a class="privacy-legal-link" href="#backup-and-restore" data-backup-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"></path></svg><span>Backup &amp; restore</span><span aria-hidden="true">›</span></a>
+          <a class="privacy-legal-link" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/PRIVACY.md" data-legal-link="privacy" data-info-open="privacy" aria-haspopup="dialog" aria-controls="info-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Privacy &amp; legal</span><span aria-hidden="true">›</span></a>
+          <button type="button" class="clear-local-data-button" data-clear-local-data><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>Clear local data</button>
+        </section>
       </div>
       </div>
     </aside>
@@ -224,5 +320,6 @@
     <button type="button" data-download-cancel>Cancel</button>
     <button type="button" data-download-dismiss hidden>Dismiss</button>
   </div>
+  <div id="tutor-notice" class="tutor-notice" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

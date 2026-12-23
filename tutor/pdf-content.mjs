@@ -2,6 +2,7 @@ import { quizBlocks, topics } from './content.mjs?v=iris-reviewed-quizzes-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import { caseFocus, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { elapsedMs, formatDuration, simulationItems, simulationStats } from './simulation.mjs';
+import { pdfLegalContent } from './legal-content.mjs';
 
 const heading = text => ({ type: 'heading', text });
 const text = text => ({ type: 'text', text });
@@ -12,6 +13,20 @@ const image = ({ file, caption, alt }) => ({ type: 'image', file, caption: capti
 const examples = items => (items ?? []).flatMap(([title, snippet, note]) => [
   { ...text(title), bold: true }, code(snippet), ...(note ? [markdown(note)] : []),
 ]);
+
+const educationalNotice = ({ extended = false, simulation = false } = {}) => ({
+  title: 'Educational information',
+  blocks: [
+    ...(extended ? [{ type: 'legal', text: pdfLegalContent.extendedDisclaimer }] : []),
+    { type: 'legal', text: pdfLegalContent.contentLicenceNotice },
+    { type: 'legal', text: simulation ? pdfLegalContent.simulationDisclaimer : pdfLegalContent.educationalDisclaimer },
+    ...(simulation ? [{ type: 'legal', text: pdfLegalContent.simulationUserDataNotice }] : []),
+    { type: 'links', links: [
+      { label: 'Proposed educational materials licence (draft)', url: pdfLegalContent.contentLicenceUrl },
+      { label: 'Project disclaimer', url: `${pdfLegalContent.repositoryUrl}/blob/main/DISCLAIMER.md` },
+    ] },
+  ],
+});
 
 function quizText(value, prefix = '') {
   const blocks = quizBlocks(value).map(block => block.table
@@ -135,13 +150,14 @@ export function chapterPdf(chapter, scope, courseContent = {}) {
   const full = scope === 'full' ? fullChapter(chapter, courseContent) : null;
   const courseId = courseContent.courseInfo?.id ?? 'objectscript';
   const courseName = courseContent.courseInfo?.shortName ?? 'InterSystems ObjectScript Specialist';
+  const sections = full?.sections ?? [{
+    title: labels[scope], blocks: scope === 'study' ? studyBlocks(chapter, courseContent) : glossaryBlocks(chapter),
+  }];
   return {
     title: `${courseName} · ${chapter.title} · ${labels[scope]}`,
     course: courseId,
     fileName: `${courseId}-${chapter.topic.toLowerCase()}-${scope}.pdf`,
-    sections: full?.sections ?? [{
-      title: labels[scope], blocks: scope === 'study' ? studyBlocks(chapter, courseContent) : glossaryBlocks(chapter),
-    }],
+    sections: [...sections, educationalNotice({ extended: scope === 'full' })],
     contents: scope !== 'glossary',
     ...(full ? { chapter: full.navigation, outline: [{
       id: full.navigation.id, title: full.navigation.title, children: full.navigation.phases,
@@ -153,7 +169,10 @@ export function galleryPdf(items, courseId = 'objectscript') {
   return {
     title: `${courseId === 'iris-dev' ? 'IRIS Development Professional' : 'ObjectScript'} · Gallery`,
     course: courseId, fileName: `${courseId}-gallery.pdf`, gallery: true,
-    sections: [{ blocks: items.map(item => image({ ...item, caption: `${item.topic} · ${item.caption}` })) }],
+    sections: [
+      { blocks: items.map(item => image({ ...item, caption: `${item.topic} · ${item.caption}` })) },
+      educationalNotice(),
+    ],
   };
 }
 
@@ -213,6 +232,7 @@ export function simulationPdf(chapters, attempt, errorsOnly = false, courseInfo 
           ...(note ? [heading('Your notes'), text(note)] : []),
         ],
       })),
+      educationalNotice({ simulation: true }),
     ],
   };
 }
@@ -233,10 +253,24 @@ export function coursePdf(chapters, scope = 'full', courseContent = {}) {
       course: courseId,
       fileName: `${courseId}-course-${scope}.pdf`,
       contents: true,
-      sections: chapters.map(chapter => ({ title: chapter.title, blocks: scope === 'study' ? studyBlocks(chapter, courseContent) : blocks(chapter) })),
+      sections: [
+        ...chapters.map(chapter => ({ title: chapter.title, blocks: scope === 'study' ? studyBlocks(chapter, courseContent) : blocks(chapter) })),
+        educationalNotice(),
+      ],
     };
   }
-  const about = { id: 'about', title: 'About the Study Pack', blocks: [source('README.md')] };
+  const about = { id: 'about', title: 'About the Study Pack', blocks: [
+    heading('Educational note'),
+    { type: 'legal', text: pdfLegalContent.extendedDisclaimer },
+    { type: 'legal', text: pdfLegalContent.nonAffiliationNotice },
+    { type: 'legal', text: pdfLegalContent.contentLicenceNotice },
+    { type: 'legal', text: pdfLegalContent.educationalDisclaimer },
+    { type: 'links', links: [
+      { label: 'Proposed educational materials licence (draft)', url: pdfLegalContent.contentLicenceUrl },
+      { label: 'Project disclaimer', url: `${pdfLegalContent.repositoryUrl}/blob/main/DISCLAIMER.md` },
+    ] },
+    source('README.md'),
+  ] };
   const appendix = courseId === 'iris-dev' ? {
     id: 'source-audit', title: 'Sources and Coverage Notes', blocks: [source('source-audit.md')],
   } : {

@@ -262,6 +262,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
       else if (block.type === 'table') content.push(table(block.header, block.rows));
       else if (block.type === 'links') content.push({ ul: block.links.map(({ url, label }) => ({ text: label, ...pdfLink(url, base) })), margin: [4, 0, 0, 6] });
       else if (block.type === 'text') content.push({ text: block.text, bold: block.bold, style: 'paragraph' });
+      else if (block.type === 'legal') content.push({ text: block.text, style: 'legalNotice' });
     }
   }
 
@@ -276,6 +277,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
       subheading: { fontSize: 12, bold: true, color: color.blue, margin: [0, 8, 0, 5] },
       paragraph: { margin: [0, 0, 0, 5] },
       caption: { fontSize: 9, color: color.muted, margin: [0, 7, 0, 0] },
+      legalNotice: { fontSize: 9, color: color.muted, lineHeight: 1.15, margin: [0, 0, 0, 6] },
       code: { fontSize: 8.5, color: color.blue, preserveLeadingSpaces: true, margin: [8, 4, 0, 7] },
       chapterArea: { fontSize: 10, color: color.muted, bold: true, margin: [0, 0, 0, 6] },
       chapterIndexHeading: { fontSize: 10, color: color.blue, bold: true, margin: [0, 0, 0, 4] },

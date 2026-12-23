@@ -152,14 +152,17 @@ test('PDF exports the actual attempt, explanations, notes and omissions; filtere
   assert.throws(() => simulationPdf(chapters, attempt), /Finish/);
   finishAttempt(attempt, 'timeout', 100_000);
   const report = simulationPdf(chapters, attempt);
-  assert.equal(report.sections.length, 23);
+  assert.equal(report.sections.length, 24);
   assert.equal(report.sections[1].title, 'Question 1 · Correct');
   assert.equal(report.sections[2].title, 'Question 2 · Unanswered');
   assert.ok(report.sections[1].blocks.some(block => block.text === attempt.notes[0]));
   assert.ok(report.sections[1].blocks.some(block => block.text === items[0].question.feedback.explanation));
   assert.ok(report.sections[0].blocks.some(block => block.text === 'Duration: 00:01:00'));
+  assert.equal(report.sections.at(-1).title, 'Educational information');
+  assert.match(JSON.stringify(report.sections.at(-1).blocks), /practice simulation/);
+  assert.match(JSON.stringify(report.sections.at(-1).blocks), /your own and are not licensed by the project/);
   const filtered = simulationPdf(chapters, attempt, true);
-  assert.equal(filtered.sections.length, 22);
+  assert.equal(filtered.sections.length, 23);
   assert.equal(filtered.sections[1].title, 'Question 2 · Unanswered');
   assert.deepEqual(filtered.sections[0].blocks.find(block => block.type === 'table'), report.sections[0].blocks.find(block => block.type === 'table'));
   // Exercise the real PDF layout, avoiding network image decoding in Node.
