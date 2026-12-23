@@ -13,8 +13,6 @@
 
 #### 1. Configures secure JDBC connections
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.2.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Connection URL format**: jdbc:IRIS://host:port/namespace with optional security parameters
@@ -72,8 +70,6 @@ InterSystems IRIS provides robust JDBC connectivity through the InterSystems JDB
 - [Configuring TLS](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_ssl)
 
 #### 2. Configures secure ODBC connections
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.2.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -151,8 +147,6 @@ For TLS-enabled connections, three critical parameters must be configured:
 - [ODBC Connection Strings](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_dsn_windows_filedsn#BNETODBC_dsn_windows_filedsn_strings)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.2.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

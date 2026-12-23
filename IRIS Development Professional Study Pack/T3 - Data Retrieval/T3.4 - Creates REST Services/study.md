@@ -13,8 +13,6 @@
 
 #### 1. Creates REST services in InterSystems IRIS
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Specification class**: Extends %REST.Spec, contains OpenAPI 2.0 specification in XData block
@@ -55,8 +53,6 @@ InterSystems enforces a strict naming convention: given application name "myapp"
 - [Creating REST Services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_create)
 
 #### 2. Evaluates REST implementation options (spec-first vs. code-first)
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -114,8 +110,6 @@ For `GET /patients/{id}`, define the path parameter, success response, not-found
 ### Source Theory
 
 #### 3. Understands API Manager monitoring and control features
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html#section-3) · Reproduced with permission.
 
 #### Key Points
 
@@ -188,8 +182,6 @@ The endpoint still validates the request and applies business access rules. The 
 
 #### 4. Implements REST service security (JWT, OAuth)
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html#section-4) · Reproduced with permission.
-
 #### Key Points
 
 - **HTTP authentication headers**: Recommended approach, standard Basic/Bearer authentication
@@ -253,8 +245,6 @@ CORS controls which browser origins may make or read cross-origin requests; it i
 
 #### 5. Documents REST services effectively
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html#section-5) · Reproduced with permission.
-
 #### Key Points
 
 - **OpenAPI specification**: Self-documenting contract with descriptions, examples, and schemas
@@ -292,8 +282,6 @@ Additional documentation best practices include maintaining a changelog in the i
 - [Swagger UI Tools](https://swagger.io/tools/swagger-ui/)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

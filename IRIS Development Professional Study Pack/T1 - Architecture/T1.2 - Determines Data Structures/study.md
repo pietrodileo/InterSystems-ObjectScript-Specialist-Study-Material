@@ -13,8 +13,6 @@
 
 #### 1. Differentiates between registered objects, serial objects, and persistent classes
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Registered Objects (%RegisteredObject)**: Transient objects that exist only in memory without persistence
@@ -82,8 +80,6 @@ A safe creation walkthrough is: construct the `Person`, assign validated values,
 ### Source Theory
 
 #### 2. Selects appropriate indexes for performance optimization
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -165,8 +161,6 @@ These are candidates, not promises about the optimizer’s chosen plan. Unique m
 
 #### 3. Understands relationships between globals, objects, and SQL
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html#section-3) · Reproduced with permission.
-
 #### Key Points
 
 - **Single Storage Model**: All three views access the same underlying global data structures
@@ -246,8 +240,6 @@ Save through the class API, then select the same ID through SQL to confirm the p
 ### Source Theory
 
 #### 4. Determines when to use stream data types appropriately
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html#section-4) · Reproduced with permission.
 
 #### Key Points
 
@@ -329,8 +321,6 @@ When processing a large object, use a bounded buffer and a loop: read a chunk, w
 
 #### 5. Leverages JSON support in InterSystems IRIS
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html#section-5) · Reproduced with permission.
-
 #### Key Points
 
 - **Dynamic Entities**: %DynamicObject and %DynamicArray for runtime JSON structures without predefined schemas
@@ -396,8 +386,6 @@ This comprehensive JSON support makes InterSystems IRIS ideal for modern API-dri
 - [JSON Adaptor](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

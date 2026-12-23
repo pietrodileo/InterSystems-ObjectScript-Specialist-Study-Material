@@ -13,8 +13,6 @@
 
 #### 1. Differentiates between embedded and dynamic SQL
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Embedded SQL**: Compiled at class compile time with in-line code generation for optimal performance
@@ -99,8 +97,6 @@ For example, an embedded query can suit a fixed `SELECT ... WHERE ID = :id`; dyn
 ### Source Theory
 
 #### 2. Leverages IRIS-specific SQL features
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -187,8 +183,6 @@ Two common IRIS-specific forms illustrate the trade-offs. Arrow syntax can follo
 
 #### 3. Interprets query plans for optimization
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html#section-3) · Reproduced with permission.
-
 #### Key Points
 
 - **Show Plan**: Display query execution strategy without running the query
@@ -271,8 +265,6 @@ Compare two controlled cases: one customer with 10 rows and one with 20,000. The
 ### Source Theory
 
 #### 4. Uses SQL Statement Index statistics for performance tuning
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html#section-4) · Reproduced with permission.
 
 #### Key Points
 
@@ -367,8 +359,6 @@ Before removing an index, check all statements and access patterns that may use 
 
 #### 5. Implements table statistics gathering strategies
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html#section-5) · Reproduced with permission.
-
 #### Key Points
 
 - **TUNE TABLE command**: Gather statistics on map size, extent size, and field selectivity
@@ -417,8 +407,6 @@ Statistics are inputs to optimization, not guarantees of a particular index choi
 
 #### 6. Evaluates SQL security considerations
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html#section-6) · Reproduced with permission.
-
 #### Key Points
 
 - **SQL vs system privileges**: SQL privileges are more granular (table/column level)
@@ -443,8 +431,6 @@ SQL privileges operate at multiple levels of granularity. Table-level privileges
 - [Arrow Syntax Privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_implicit#GSQL_implicit_arrow_privs)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

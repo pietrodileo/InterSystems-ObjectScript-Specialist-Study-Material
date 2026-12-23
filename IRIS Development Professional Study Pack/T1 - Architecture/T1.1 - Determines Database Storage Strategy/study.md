@@ -13,8 +13,6 @@
 
 #### 1. Determines which databases to include in namespaces
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Namespace structure**: Contains default databases for globals, routines, and temporary data
@@ -78,8 +76,6 @@ A mapping changes name resolution; it does not copy the existing nodes. Validate
 ### Source Theory
 
 #### 2. Recommends architecture based on data growth expectations
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -158,8 +154,6 @@ Estimate peak concurrent transactions and retention, not just average rows per d
 ### Source Theory
 
 #### 3. Structures data appropriately for global mappings
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-3) · Reproduced with permission.
 
 #### Key Points
 
@@ -254,8 +248,6 @@ For date keys, `(1900):(2020)` places years before 2020 in the archive and `2020
 
 #### 4. Assesses mirroring implications for database design
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-4) · Reproduced with permission.
-
 #### Key Points
 
 - **Mirror membership**: Only databases added to the mirror configuration are replicated
@@ -328,8 +320,6 @@ State the required RPO and RTO, then test whether the topology meets them under 
 ### Source Theory
 
 #### 5. Evaluates configuration settings for scaling applications
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-5) · Reproduced with permission.
 
 #### Key Points
 
@@ -412,8 +402,6 @@ A useful experiment changes one factor, records a baseline, defines a success me
 
 #### 6. Considers upgrade impacts on database architecture
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-6) · Reproduced with permission.
-
 #### Key Points
 
 - **In-place upgrades**: Database files and configuration preserved during version upgrades
@@ -488,8 +476,6 @@ A practical sequence is: verify supported source-to-target paths; back up and te
 ### Source Theory
 
 #### 7. Addresses security requirements in storage design
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-7) · Reproduced with permission.
 
 #### Key Points
 
@@ -573,8 +559,6 @@ A protected database does not prove that exported files, backups, journals, or e
 ### Source Theory
 
 #### 8. Evaluates interoperability functionality costs and benefits
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-8) · Reproduced with permission.
 
 #### Key Points
 
@@ -660,8 +644,6 @@ Separate three kinds of state in the design: production definitions and code, en
 
 #### 9. Assesses BI (Business Intelligence) integration tradeoffs
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html#section-9) · Reproduced with permission.
-
 #### Key Points
 
 - **Cube data storage**: OLAP cubes store aggregated data in separate globals and databases
@@ -713,8 +695,6 @@ Sharded architectures complicate BI: analytical queries may need to aggregate da
 - [Async Members for Reporting](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_async)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

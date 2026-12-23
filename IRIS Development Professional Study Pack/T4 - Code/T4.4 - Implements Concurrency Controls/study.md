@@ -13,8 +13,6 @@
 
 #### 1. Understands locking mechanism functionality
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **LOCK command**: Controls concurrent access to shared data resources
@@ -61,8 +59,6 @@ A timed exclusive attempt can be written as `LOCK +^OrderLock(id):5`; check `$TE
 ### Source Theory
 
 #### 2. Applies best practices for lock usage
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -121,8 +117,6 @@ For optimistic updates, read a version, prepare the change, then atomically veri
 
 #### 3. Selects between row-level and table-level locks appropriately
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html#section-3) · Reproduced with permission.
-
 #### Key Points
 
 - **Row-level locks**: SQL default; lock individual records for high concurrency
@@ -146,8 +140,6 @@ Choosing the appropriate lock granularity depends on transaction patterns. Appli
 - [LockThreshold Configuration](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_LockThreshold)
 
 #### 4. Uses Work Queue Manager for parallel processing (supplementary source topic)
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html#section-4) · Reproduced with permission.
 
 #### Key Points
 
@@ -175,8 +167,6 @@ Categories control which pool of workers processes a given queue. The DEFAULT ca
 - [Managing Categories](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_categories)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

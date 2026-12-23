@@ -13,8 +13,6 @@
 
 #### 1. Understands source control system integration options (client-side vs. server-side)
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.3.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Client-Side Integration**: VS Code and IDEs manage source files locally with Git workflows
@@ -92,8 +90,6 @@ For a team, choose one authoritative direction and make it visible: edit in the 
 
 #### 2. Implements mitigation strategies for updated class/schema imports
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.3.html#section-2) · Reproduced with permission.
-
 #### Key Points
 
 - **Compilation Order**: Class compiler generates dependency lists and compiles dependencies first
@@ -164,8 +160,6 @@ Use $SYSTEM.OBJ methods like Compile(), Load(), and CompileList() with these fla
 - [Schema Evolution](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage_evolution)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.3.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 
