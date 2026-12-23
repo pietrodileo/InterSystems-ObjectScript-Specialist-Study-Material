@@ -63,6 +63,10 @@ function updateCourseChrome(id) {
 
 function syncBrandLabel() {
   if (!brandCertification) return;
+  if (window.innerWidth <= 380) {
+    brandCertification.classList.remove('is-compact');
+    return;
+  }
   const canShowFullName = window.innerWidth >= 1024;
   brandCertification.classList.remove('is-compact');
   if (!canShowFullName && brandCertification.scrollWidth > brandCertification.clientWidth + 1) {
@@ -230,14 +234,12 @@ function syncSidebarLayout() {
     drawerCertification.append(certificationLabel);
     closeMobileNavigation();
     sidebarSections.forEach(section => { section.open = section.matches('.sidebar-course-pages'); });
-    lesson.querySelectorAll('details[data-home-chapter]').forEach(section => { section.open = false; });
   } else {
     if (transferPanel && transferHome && transferPanel.parentElement !== transferHome) transferHome.append(transferPanel);
     headerTools.prepend(certificationLabel);
     closeMobileNavigation();
     sidebarBrand.prepend(sidebarToggle);
     sidebarSections.forEach(section => { section.open = true; });
-    lesson.querySelectorAll('details[data-home-chapter]').forEach(section => { section.open = true; });
   }
   setSidebarOpen(open);
   updateTopbarHeight();
@@ -367,14 +369,15 @@ function renderNavigation() {
   courseMenu.innerHTML = Object.entries({ roadmap: 'Home', index: 'Course Index', gallery: 'Gallery', review: 'Answer review', final: 'Simulation' }).map(([page, label]) =>
     `<a class="nav-link" data-course="${page}" ${phase === page ? 'aria-current="page"' : ''} href="${escape(routeHref({ page, ...browseRoutes[page] }))}">${label}</a>`).join('');
   const activeArea = phase === 'area' ? state.area : chapter?.topic.split('.')[0];
-  nav.innerHTML = Object.entries(topics).map(([code, name]) => {
+  const currentChapterLink = chapter ? `<a class="current-chapter-link" data-topic="${escape(chapter.topic)}" data-phase="${escape(phase)}" href="${escape(routeHref({ topic: chapter.topic, phase }))}"><span>Current chapter</span><strong>${escape(chapter.topic)} · ${escape(chapter.title.split(': ').slice(1).join(': '))}</strong></a>` : '';
+  nav.innerHTML = `${currentChapterLink}${Object.entries(topics).map(([code, name]) => {
     const group = chapters.filter(item => item.topic.startsWith(`${code}.`));
     const completed = group.filter(item => !step(item)).length;
     return `<a class="nav-link area-nav-button" data-area="${escape(code)}" ${activeArea === code ? 'aria-current="page"' : ''} href="${escape(routeHref({ area: code }))}">
       <span class="area-nav-code">${escape(code)}</span>
       <span class="area-nav-copy"><strong>${escape(name)}</strong><small>${completed}/${group.length} chapters complete</small></span>
     </a>`;
-  }).join('');
+  }).join('')}`;
 }
 
 function openChapter(item, nextPhase = step(item) ?? 'theory', mode = 'learn', questionId) {
@@ -597,25 +600,27 @@ function renderHomeChapters(matches, searching = false) {
             : `${completedCases(item)}/${item.cases.length} scenarios complete`;
           const title = item.title.split(': ').slice(1).join(': ');
           const concepts = matches?.find(match => match.item === item).sections;
-          return `<details class="home-chapter home-chapter-disclosure" data-home-chapter ${searching || !mobileMenu.matches ? 'open' : ''}>
-            <summary class="home-chapter-summary">
+          const href = routeHref({ topic: item.topic, phase: matches ? 'theory' : currentStep ?? 'theory' });
+          return `<div class="home-chapter home-chapter-row">
+            <a class="home-chapter-main" data-topic="${escape(item.topic)}" href="${escape(href)}">
               <span class="home-chapter-code">${escape(item.topic)}</span>
               <strong class="home-chapter-title">${escape(title)}</strong>
-              <small>${chapterStatus(item, currentStep)} · ${answered}/${item.quiz.length} questions answered</small>
-            </summary>
-            <div class="home-chapter-content"><a class="nav-link home-chapter-card" data-topic="${escape(item.topic)}" href="${escape(routeHref({ topic: item.topic, phase: matches ? 'theory' : step(item) ?? 'theory' }))}">
-            <span class="home-chapter-code">${escape(item.topic)}</span>
-            <strong class="home-chapter-title">${escape(title)}</strong>
-            <span class="home-chapter-open" aria-hidden="true">Open chapter</span>
-            <small class="home-chapter-status">${chapterStatus(item, currentStep)} · ${answered}/${item.quiz.length} questions answered · ${applicationStatus}</small>
-          </a>${concepts?.length ? `
-            <details class="chapter-concepts" ${searching ? 'open' : ''}>
-              <summary aria-label="${searching ? 'Matching concepts' : 'Concepts'} (${concepts.length}) for ${escape(item.topic)} ${escape(title)}"><span>${searching ? 'Matching concepts' : 'Concepts'} <small>(${concepts.length})</small></span></summary>
-              <ul class="course-concepts">${concepts.map(({ section, index }) => `
-                <li><a class="nav-link" data-topic="${escape(item.topic)}" data-phase="theory" data-section="${index}" href="${escape(routeHref({ topic: item.topic, phase: 'theory', section: index }))}">${markdownText(section.title)}</a></li>
-              `).join('')}</ul>
-            </details>` : ''}</div>
-          </details>`;
+              <small class="home-chapter-status">${chapterStatus(item, currentStep)} · ${answered}/${item.quiz.length} questions answered</small>
+            </a>
+            <details class="home-chapter-details">
+              <summary aria-label="Show details for ${escape(item.topic)} ${escape(title)}"><span>Details</span></summary>
+              <div class="home-chapter-detail-panel">
+                <p>${applicationStatus} · ${answered} of ${item.quiz.length} Practice questions answered.</p>
+                <a class="home-chapter-open" data-topic="${escape(item.topic)}" href="${escape(href)}">Open chapter</a>
+                ${concepts?.length ? `<details class="chapter-concepts" ${searching ? 'open' : ''}>
+                  <summary aria-label="${searching ? 'Matching concepts' : 'Concepts'} (${concepts.length}) for ${escape(item.topic)} ${escape(title)}"><span>${searching ? 'Matching concepts' : 'Concepts'} <small>(${concepts.length})</small></span></summary>
+                  <ul class="course-concepts">${concepts.map(({ section, index }) => `
+                    <li><a class="nav-link" data-topic="${escape(item.topic)}" data-phase="theory" data-section="${index}" href="${escape(routeHref({ topic: item.topic, phase: 'theory', section: index }))}">${markdownText(section.title)}</a></li>
+                  `).join('')}</ul>
+                </details>` : ''}
+              </div>
+            </details>
+          </div>`;
         }).join('')}
       </div>
     </details>`;
@@ -732,19 +737,21 @@ function renderCourse() {
       <h1 tabindex="-1">${profile.firstName ? `Hi, ${escape(profile.firstName)}` : 'Welcome to your study space'}</h1>
       <p class="home-certification">${escape(courseInfo?.title ?? 'InterSystems ObjectScript Specialist')}</p>
     </header>
-    <section class="course-progress-summary" aria-label="Course progress">
-      <div class="course-progress-heading"><h2>Course progress</h2><strong>${overallProgress}%</strong></div>
-      <p>${completedChapters} of ${chapters.length} chapters complete</p>
-      <progress max="${chapters.length}" value="${completedChapters}" aria-label="${completedChapters} of ${chapters.length} chapters complete"></progress>
-    </section>
-    <section class="study-start" aria-label="Continue studying">
-      <div class="resume-copy">
-        <p class="resume-label">Continue your course</p>
-        <p class="resume-chapter"><span>${resume ? escape(resume.topic) : '✓'}</span><strong>${escape(resumeTitle)}</strong></p>
-        <p class="resume-phase">${resume ? phases[resumePhase] : 'Ready for a simulation'}</p>
-      </div>
-      <a class="nav-link primary resume-button" href="${escape(resumeHref)}">${resume ? 'Resume' : 'Start simulation'}</a>
-    </section>
+    <div class="home-progress-group" role="group" aria-label="Course progress and continue studying">
+      <section class="course-progress-summary" aria-label="Course progress">
+        <div class="course-progress-heading"><h2>Course progress</h2><strong>${overallProgress}%</strong></div>
+        <p>${completedChapters} of ${chapters.length} chapters complete</p>
+        <progress max="${chapters.length}" value="${completedChapters}" aria-label="${completedChapters} of ${chapters.length} chapters complete"></progress>
+      </section>
+      <section class="study-start" aria-label="Continue studying">
+        <div class="resume-copy">
+          <p class="resume-label">Continue your course</p>
+          <p class="resume-chapter"><span>${resume ? escape(resume.topic) : '✓'}</span><strong>${escape(resumeTitle)}</strong></p>
+          <p class="resume-phase">${resume ? phases[resumePhase] : 'Ready for a simulation'}</p>
+        </div>
+        <a class="nav-link primary resume-button" href="${escape(resumeHref)}">${resume ? 'Resume' : 'Start simulation'}</a>
+      </section>
+    </div>
     ${missedCount ? `<a class="review-missed-link" href="${escape(routeHref({ page: 'review' }))}"><span class="review-missed-icon" aria-hidden="true">↻</span><strong>Review missed answers</strong><small>${missedCount} to review</small><span class="review-missed-chevron" aria-hidden="true">›</span></a>` : ''}
     <section class="study-outline">
       ${renderHomeChapters()}
@@ -788,7 +795,7 @@ function renderCourseIndex() {
       <h1 tabindex="-1">Course Index</h1>
       <p class="lead">Explore the exam areas, chapters, and concepts in your course.</p>
     </header>
-    <section class="panel gallery-filters" aria-label="Search course">
+    <section class="panel course-search-panel" aria-label="Search course">
       <label>Search course<input id="course-search" type="search" placeholder="Topic, chapter, concept or keyword" aria-controls="course-results"></label>
     </section>
     ${examFacts}
@@ -871,36 +878,52 @@ function renderGallery() {
       <h1 tabindex="-1">Gallery</h1>
       <p class="lead">Open an image to zoom or download the original.</p>
     </header>
-    <section class="panel gallery-filters" aria-label="Filter images">
-      <label>Search images<input id="gallery-search" type="search" placeholder="Caption, chapter or section"></label>
-      <label>Chapter<select id="gallery-chapter"><option value="">All chapters</option>${chapters.map(item => `<option value="${escape(item.topic)}">${escape(item.title)}</option>`).join('')}</select></label>
-      <label>Course step<select id="gallery-phase"><option value="">All steps</option><option value="theory">Study</option><option value="quiz">Practice</option><option value="cases">Review</option><option value="glossary">Glossary</option></select></label>
+    <section class="panel gallery-toolbar" aria-label="Filter images">
+      <label class="gallery-search">Search images<input id="gallery-search" type="search" placeholder="Caption, chapter or section"></label>
       <p id="gallery-count" class="muted" role="status"></p>
+      <details class="gallery-filter-disclosure">
+        <summary>Filters <span id="gallery-filter-summary">All images</span></summary>
+        <div class="gallery-filter-controls">
+          <label>Chapter<select id="gallery-chapter"><option value="">All chapters</option>${chapters.map(item => `<option value="${escape(item.topic)}">${escape(item.title)}</option>`).join('')}</select></label>
+          <label>Course step<select id="gallery-phase"><option value="">All steps</option><option value="theory">Study</option><option value="quiz">Practice</option><option value="cases">Review</option><option value="glossary">Glossary</option></select></label>
+          <button type="button" class="secondary" id="gallery-clear-filters">Clear filters</button>
+        </div>
+      </details>
     </section>
-    <section class="gallery-downloads" aria-labelledby="gallery-download-title">
-      <h2 id="gallery-download-title">Download materials</h2>
-      <p class="muted">Select images below or leave all unchecked to download the current results.</p>
-      <div class="gallery-actions">
-        <button type="button" id="gallery-select-all">Select visible</button>
-        <button type="button" id="gallery-clear-selection">Clear selection</button>
+    <details class="gallery-downloads">
+      <summary><span id="gallery-download-title">Download materials</span><small>PDF and ZIP options</small></summary>
+      <div class="gallery-download-body">
+        <p class="muted">Select images below or leave all unchecked to download the current results.</p>
+        <div class="gallery-actions">
+          <button type="button" id="gallery-select-all">Select visible</button>
+          <button type="button" id="gallery-clear-selection">Clear selection</button>
+        </div>
+        <p id="gallery-selection-count" role="status"></p>
+        <div class="gallery-actions">
+          <button type="button" class="secondary" data-pdf="gallery" aria-describedby="gallery-selection-count">Download PDF<small>One document</small></button>
+          <button type="button" class="secondary" id="gallery-download" aria-describedby="gallery-selection-count">Download ZIP<small>Original images</small></button>
+        </div>
       </div>
-      <p id="gallery-selection-count" role="status"></p>
-      <div class="gallery-actions">
-        <button type="button" class="primary" data-pdf="gallery" aria-describedby="gallery-selection-count">Download PDF<small>One document</small></button>
-        <button type="button" class="primary" id="gallery-download" aria-describedby="gallery-selection-count">Download ZIP<small>Original images</small></button>
-      </div>
-    </section>
+    </details>
     <div id="gallery-grid" class="gallery-grid"></div>`;
   lesson.querySelector('#gallery-search').value = browseRoutes.gallery?.q ?? '';
   lesson.querySelector('#gallery-chapter').value = browseRoutes.gallery?.chapter ?? '';
   lesson.querySelector('#gallery-phase').value = browseRoutes.gallery?.step ?? '';
-  for (const input of lesson.querySelectorAll('.gallery-filters input, .gallery-filters select')) {
-    input.addEventListener('input', () => {
+  for (const input of lesson.querySelectorAll('.gallery-toolbar input, .gallery-toolbar select')) {
+    const updateFilters = () => {
       rememberBrowseRoute({ q: lesson.querySelector('#gallery-search').value,
         chapter: lesson.querySelector('#gallery-chapter').value, step: lesson.querySelector('#gallery-phase').value });
       renderGalleryGrid();
-    });
+    };
+    input.addEventListener(input.matches('input') ? 'input' : 'change', updateFilters);
   }
+  lesson.querySelector('#gallery-clear-filters').addEventListener('click', () => {
+    lesson.querySelector('#gallery-search').value = '';
+    lesson.querySelector('#gallery-chapter').value = '';
+    lesson.querySelector('#gallery-phase').value = '';
+    rememberBrowseRoute({ q: '', chapter: '', step: '' });
+    renderGalleryGrid();
+  });
   lesson.querySelector('#gallery-download').addEventListener('click', downloadGallery);
   lesson.querySelector('#gallery-select-all').addEventListener('click', () => {
     for (const item of filteredGallery()) selectedGalleryImages.add(item.file);
@@ -957,6 +980,15 @@ function renderGalleryGrid() {
   const items = galleryItems(chapters);
   const visible = filteredGallery(items);
   lesson.querySelector('#gallery-count').textContent = `Showing ${visible.length} of ${items.length} images`;
+  const activeFilters = [];
+  const query = lesson.querySelector('#gallery-search').value.trim();
+  const topic = lesson.querySelector('#gallery-chapter').value;
+  const selectedPhase = lesson.querySelector('#gallery-phase').value;
+  if (query) activeFilters.push(`Search: ${query}`);
+  if (topic) activeFilters.push(lesson.querySelector('#gallery-chapter').selectedOptions[0].textContent);
+  const phaseLabel = { theory: 'Study', quiz: 'Practice', cases: 'Review', glossary: 'Glossary' }[selectedPhase];
+  if (phaseLabel) activeFilters.push(phaseLabel);
+  lesson.querySelector('#gallery-filter-summary').textContent = activeFilters.join(' · ') || 'All images';
   lesson.querySelector('#gallery-grid').innerHTML = visible.length ? visible.map(item => {
     const url = escape(packPath(item.file, courseId));
     return `<figure class="gallery-card">
@@ -1090,9 +1122,10 @@ function renderTheory(panel) {
     <div class="sections">${chapter.sections.map((section, i) => {
       const examples = studyExamples[`${chapter.topic}/${i + 1}`] ?? [];
       const noteExampleCount = section.noteExampleCount ?? 0;
+      const conceptTitle = section.title.replace(new RegExp(`^\\s*0?${i + 1}\\.\\s*`), '');
       return `
       <details class="reading" ${i === 0 ? 'open' : ''}>
-        <summary><span class="concept-number">${String(i + 1).padStart(2, '0')}</span><h2 class="concept-heading">${markdownText(section.title)}</h2></summary>
+        <summary><span class="concept-number">${String(i + 1).padStart(2, '0')}</span><h2 class="concept-heading">${markdownText(conceptTitle)}</h2></summary>
         <div class="disclosure-body">
           <p>${markdownText(section.prose)}</p>
           <ul>${section.points.map(point => `<li>${markdownText(point)}</li>`).join('')}</ul>
@@ -1225,17 +1258,18 @@ function renderReview() {
   const answered = groups.reduce((total, group) => total + group.answers.length, 0);
   const errors = groups.reduce((total, group) => total + group.errors, 0);
   const total = chapters.reduce((count, item) => count + item.quiz.length, 0);
+  const suggestedPractice = chapters.find(item => attempted(item) < item.quiz.length) ?? chapters[0];
   lesson.innerHTML = `
     <header class="lesson-header">
       <h1 tabindex="-1">Answer review</h1>
-      <p class="lead">Compare your choices with the answers and see which chapters need another look.</p>
+      <p class="lead">Answer review shows your submitted Practice results and explanations. For browser based investigations, open a chapter’s Review tab.</p>
     </header>
     <section class="panel">
       <h2 tabindex="-1">Chapter quiz results</h2>
       <p class="result-line"><strong class="correct-text">${answered - errors} correct</strong>
         <strong class="incorrect-text">${errors} incorrect</strong><span>${total - answered} unanswered</span></p>
       <p>The totals count your latest answer to each question. Chapters with the most mistakes appear first. Open any question to see every attempt.</p>
-      ${!answered ? '<p>No quiz answers yet. Start a chapter quiz to build your review list.</p>' : ''}
+      ${!answered ? `<div class="answer-review-empty"><h3>No answers to review yet</h3><p>Answer a few Practice questions to see your choices, correct answers, and explanations here. Start with ${escape(suggestedPractice?.topic ?? 'a chapter')} and your results will appear in this list.</p><div class="actions">${suggestedPractice ? `<a class="nav-link primary" data-topic="${escape(suggestedPractice.topic)}" data-phase="quiz" href="${escape(routeHref({ topic: suggestedPractice.topic, phase: 'quiz' }))}">Open Practice in ${escape(suggestedPractice.topic)}</a>` : ''}<a class="nav-link" data-course="roadmap" href="${escape(routeHref({ page: 'roadmap' }))}">Back to Home</a></div></div>` : ''}
       ${groups.filter(group => group.answers.length).map(({ item, answers, errors }) => `<details class="reading">
         <summary>${escape(item.title)} · ${answers.length - errors} correct · ${errors} incorrect · ${item.quiz.length - answers.length} unanswered</summary>
         <div class="disclosure-body">
@@ -1287,15 +1321,18 @@ function renderQuestionNav(panel) {
   const count = attempted(chapter);
   const errors = missed(chapter);
   panel.querySelector('.question-picker').innerHTML = `
-    <p class="session-status">${count} of ${questions.length} answered${errors ? ` · ${errors} to review` : ''}</p>
-    <div class="question-numbers">${questions.map((item, i) => {
+    <details class="question-map">
+      <summary><span>Question ${index + 1} of ${questions.length}</span><progress max="${questions.length}" value="${index + 1}" aria-label="Question ${index + 1} of ${questions.length}"></progress><small>${count} answered${errors ? ` · ${errors} to review` : ''}</small></summary>
+      <nav class="question-numbers" aria-label="Jump to question">${questions.map((item, i) => {
       const answered = Object.hasOwn(results(chapter), item.id);
       const needsReview = results(chapter)[item.id] === false;
       const number = item.id;
       const status = needsReview ? 'to review' : answered ? 'answered' : '';
+      const statusMark = needsReview ? '!' : answered ? '✓' : '○';
       return `<button type="button" data-question="${i}" ${i === index ? 'aria-current="step"' : ''}
-        class="${needsReview ? 'needs-review' : answered ? 'answered' : ''}" aria-label="Question ${number}${status ? `, ${status}` : ''}">${number}</button>`;
-    }).join('')}</div>`;
+        class="${needsReview ? 'needs-review' : answered ? 'answered' : ''}" aria-label="Question ${number}${status ? `, ${status}` : ', unanswered'}"><span>${number}</span><small aria-hidden="true">${statusMark}</small></button>`;
+      }).join('')}</nav>
+    </details>`;
 }
 
 function renderQuizSummary(panel) {
@@ -1333,7 +1370,7 @@ function renderQuiz(panel) {
   const inputType = type === 'multiple' ? 'checkbox' : 'radio';
 
   panel.innerHTML = `
-    <nav class="question-picker" aria-label="Jump to question"></nav>
+    <div class="question-picker"></div>
     <div class="question-meta">
       <h2 tabindex="-1">Question ${id}</h2>
       ${practiceMode !== 'review' && missed(chapter) ? `<a class="nav-link" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz', mode: 'review' }))}">Retry missed questions</a>` : ''}
@@ -1518,7 +1555,7 @@ function renderReviewScenarios(panel) {
   const scenarios = courseReviewScenarios[chapter.topic];
   panel.innerHTML = `
     <h2 tabindex="-1">Lab · Investigate the scenarios</h2>
-    <p>Inspect the evidence one observation at a time. Work out what is happening, then compare your reasoning with the walkthrough.</p>
+    <p>Review is for browser based investigations: inspect the evidence one observation at a time, then compare your reasoning with the walkthrough. Answer review keeps the results of submitted Practice questions.</p>
     ${chapter.cases.map((item, i) => {
       const { title, setup } = scenarios[i];
       const [challenge, solution] = variations[chapter.topic][i];
@@ -1641,14 +1678,6 @@ lesson.addEventListener('input', event => {
 
 lesson.addEventListener('toggle', event => {
   const details = event.target;
-  if (details.matches?.('details[data-home-chapter]')) {
-    if (mobileMenu.matches && details.open) {
-      lesson.querySelectorAll('details[data-home-chapter]').forEach(other => {
-        if (other !== details) other.open = false;
-      });
-    }
-    return;
-  }
   if (!details.matches?.('details[data-home-area]')) return;
   const code = details.dataset.homeArea;
   if (details.open) {
@@ -1871,6 +1900,10 @@ function showCourseLoadError(id, error, { initial = false } = {}) {
 async function changeCourse(nextCourseId) {
   if (!courseConfigs[nextCourseId]) return;
   if (nextCourseId === courseId) {
+    if (!activeCourseController && lesson.querySelector('.course-load-error')) {
+      window.location.reload();
+      return;
+    }
     if (activeCourseController) {
       courseRequestSequence++;
       clearCourseRequest();

@@ -129,12 +129,14 @@ export function createSimulationView({ getChapters, courseInfo, topics, escape, 
     const mapOpen = root.querySelector('.sim-map')?.open ?? window.matchMedia('(min-width: 1000px)').matches;
     root.innerHTML = `
       <div class="sim-session-bar">
-        <div><strong>${attempt.mode === 'timed' ? 'Timed simulation' : 'Free pace simulation'}</strong><span>Solutions appear after you finish</span></div>
+        <div class="sim-session-progress"><strong>${attempt.mode === 'timed' ? 'Timed simulation' : 'Free pace simulation'}</strong><span>Question ${attempt.cursor + 1} of ${attempt.refs.length}</span><progress max="${attempt.refs.length}" value="${attempt.cursor + 1}" aria-label="Question ${attempt.cursor + 1} of ${attempt.refs.length}"></progress></div>
         <div class="sim-timer" role="timer" aria-label="${attempt.mode === 'timed' ? 'Time remaining' : 'Elapsed time'}"><span>${attempt.mode === 'timed' ? 'Time remaining' : paused ? 'Paused' : 'Elapsed time'}</span><strong data-sim-clock>${formatDuration(attempt.mode === 'timed' ? remainingMs(attempt) : elapsedMs(attempt))}</strong></div>
-        ${attempt.mode === 'free' ? `<button type="button" data-sim-action="pause">${paused ? 'Resume' : 'Pause'}</button>` : ''}
-        ${paused ? '' : '<button type="button" class="sim-map-toggle" data-sim-action="overview">Question map</button>'}
-        <button type="button" class="primary" data-sim-action="finish">Finish simulation</button>
       </div>
+      <nav class="sim-session-actions" aria-label="Simulation controls">
+        ${attempt.mode === 'free' ? `<button type="button" class="secondary" data-sim-action="pause">${paused ? 'Resume' : 'Pause'}</button>` : ''}
+        ${paused ? '' : '<button type="button" class="secondary sim-map-toggle" data-sim-action="overview">Question map</button>'}
+        <button type="button" class="secondary" data-sim-action="finish">Finish simulation</button>
+      </nav>
       ${paused ? `<section class="sim-paused"><h2 tabindex="-1">Your timer is paused</h2><p>Your answers and notes remain in this open session. Resume when you are ready.</p><button class="primary" type="button" data-sim-action="pause">Resume simulation</button></section>` : `
       <div class="sim-workspace">
         <section class="sim-question" aria-labelledby="sim-question-title">
