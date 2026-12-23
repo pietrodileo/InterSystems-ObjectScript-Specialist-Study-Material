@@ -33,8 +33,8 @@ test('new backups preserve drafts and resume; legacy backups remain importable',
   const context = vm.createContext({ chapters, topics, courseId: 'objectscript', courseOrderLabTopic: orderLabTopic, phases, orderLabKey, orderLabTopic, profile: {}, state: {
     results: {}, studied: { 'T1.1': true }, worked: {}, history: {}, assessments: [], openTopics: ['T1'],
     drafts: { 'T1.1': { [chapters[0].quiz[0].id]: [0] } }, resume: { topic: 'T1.1', phase: 'quiz' },
-  } });
-  vm.runInContext(source.slice(source.indexOf('const backupFormat ='), source.indexOf("exportProgress.addEventListener('click'")), context);
+  }, backupFormat: 'objectscript-certification-tutor-progress', backupVersion: 1 });
+  vm.runInContext(source.slice(source.indexOf('function progressSnapshot()'), source.indexOf("exportProgress.addEventListener('click'")), context);
   const check = () => vm.runInContext('validateProgressBackup({ format: backupFormat, version: backupVersion, progress: progressSnapshot() })', context);
   const restored = check();
   assert.ok(restored);

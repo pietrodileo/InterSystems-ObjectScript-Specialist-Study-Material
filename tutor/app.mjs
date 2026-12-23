@@ -10,65 +10,127 @@ import './sidebar-controls.mjs?v=mobile-native-nav-4';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-course-2';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=pdf-navigation-1';
+import { courseConfigs, courseContentFor } from './course-config.mjs';
 
-const courseId = new URLSearchParams(window.location.search).get('course') === 'iris-dev' ? 'iris-dev' : 'objectscript';
-document.documentElement.dataset.course = courseId;
-document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--topbar').trim());
-const courseContent = courseId === 'iris-dev' ? irisCourse : { ...objectScriptCourse, ...objectScriptExamples, reviewScenarios, topics: objectScriptTopics };
-const {
+const courseUrl = new URL(window.location.href);
+let savedCourse = '';
+try { savedCourse = localStorage.getItem('intersystems-tutor-course') ?? ''; } catch {}
+const requestedCourse = courseUrl.searchParams.get('course') ?? savedCourse;
+let courseId = requestedCourse === 'iris-dev' ? 'iris-dev' : 'objectscript';
+try { localStorage.setItem('intersystems-tutor-course', courseId); } catch {}
+const courseModules = { objectScriptCourse, objectScriptExamples, irisCourse, reviewScenarios, objectScriptTopics };
+let courseContent = courseContentFor(courseId, courseModules);
+let {
   caseFocus, courseInfo, diagramExamples, examAreaDescriptions, guides, reviewScenarios: courseReviewScenarios,
   studyExamples, topics, variations,
 } = courseContent;
-const courseOrderLabTopic = courseId === 'objectscript' ? orderLabTopic : null;
+let courseOrderLabTopic = courseId === 'objectscript' ? orderLabTopic : null;
 const certificationSelect = document.querySelector('#certification-select');
 const certificationCurrent = document.querySelector('#certification-current');
 const certificationLabel = document.querySelector('.course-switch-label');
 const headerTools = document.querySelector('.header-tools');
 const drawerCertification = document.querySelector('#drawer-certification');
-if (certificationSelect) {
-  certificationSelect.value = courseId;
-  if (certificationCurrent) certificationCurrent.textContent = certificationSelect.selectedOptions[0]?.textContent ?? '';
-  certificationSelect.addEventListener('change', () => {
-    const url = new URL(window.location.href);
-    if (certificationSelect.value === 'iris-dev') url.searchParams.set('course', 'iris-dev');
-    else url.searchParams.delete('course');
-    url.hash = '';
-    window.location.assign(url);
-  });
-}
-const brandName = document.querySelector('.brand [translate="no"]');
-if (brandName) brandName.textContent = courseId === 'iris-dev' ? 'IRIS' : 'ObjectScript';
+const brandCertification = document.querySelector('.brand-certification');
+const brandName = document.querySelector('.brand-name');
 const brandDetail = document.querySelector('.brand-detail');
-if (brandDetail) brandDetail.textContent = courseId === 'iris-dev' ? 'Development Professional' : 'Certification tutor';
-document.title = `${courseId === 'iris-dev' ? 'InterSystems IRIS Development Professional' : 'ObjectScript Specialist'} Certification Tutor`;
-document.querySelectorAll('.official-exam-link').forEach(link => {
-  link.href = courseInfo?.certificationUrl ?? link.href;
-});
 const aboutOfficialLink = document.querySelector('#about-official-exam-link');
-if (aboutOfficialLink) aboutOfficialLink.href = courseInfo?.certificationUrl ?? aboutOfficialLink.href;
 const aboutCourseDescription = document.querySelector('#about-course-description');
-if (aboutCourseDescription) aboutCourseDescription.textContent = `This is an independent study companion for the ${courseInfo?.title ?? 'InterSystems ObjectScript Specialist'} exam. It turns the Study Pack into a guided set of chapters you can work through at your own pace.`;
 const aboutSimulationDescription = document.querySelector('#about-simulation-description');
+
+function updateCourseChrome(id) {
+  const config = courseConfigs[id];
+  document.documentElement.dataset.course = id;
+  if (brandCertification) brandCertification.setAttribute('aria-label', config.brandLabel);
+  if (brandName) brandName.textContent = config.brandName;
+  if (brandDetail) brandDetail.textContent = config.specialization;
+  if (certificationSelect) {
+    for (const option of certificationSelect.options) {
+      if (courseConfigs[option.value]) option.textContent = courseConfigs[option.value].selectorLabel;
+    }
+    certificationSelect.value = id;
+  }
+  if (certificationCurrent) certificationCurrent.textContent = config.selectorLabel;
+  document.title = config.documentTitle;
+  document.querySelectorAll('.official-exam-link').forEach(link => { link.href = config.certificationUrl; });
+  if (aboutOfficialLink) aboutOfficialLink.href = config.certificationUrl;
+  if (aboutCourseDescription) {
+    aboutCourseDescription.textContent = `This is an independent study companion for the ${courseInfo.title} exam. It turns the Study Pack into a guided set of chapters you can work through at your own pace.`;
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--topbar').trim());
+  requestAnimationFrame(syncBrandLabel);
+}
+
+function syncBrandLabel() {
+  if (!brandCertification) return;
+  const canShowFullName = window.innerWidth >= 1024;
+  brandCertification.classList.remove('is-compact');
+  if (!canShowFullName && brandCertification.scrollWidth > brandCertification.clientWidth + 1) {
+    brandCertification.classList.add('is-compact');
+  }
+}
+
+updateCourseChrome(courseId);
+
+function loadCourseState(id) {
+  const config = courseConfigs[id];
+  let nextState = {};
+  let nextStorageWorks = true;
+  try {
+    const stored = localStorage.getItem(config.storageKey);
+    nextState = stored ? JSON.parse(stored) : {};
+    if (!nextState || typeof nextState !== 'object' || Array.isArray(nextState)) nextState = {};
+  } catch { nextStorageWorks = false; }
+  nextState.results ||= {};
+  nextState.studied ||= {};
+  nextState.worked ||= {};
+  nextState.history ||= {};
+  delete nextState.final;
+  delete nextState.assessments;
+  delete nextState.assessmentIndex;
+  nextState.drafts ||= {};
+  const content = courseContentFor(id, courseModules);
+  nextState.openTopics ??= [nextState.topic?.split('.')[0] ?? Object.keys(content.topics)[0] ?? 'T1'];
+
+  let nextProfile = { firstName: '', lastName: '', role: '' };
+  let nextProfileDraft;
+  try {
+    const draft = JSON.parse(localStorage.getItem(config.profileStorageKey + '-draft'));
+    if (draft && ['firstName', 'lastName', 'role'].every(key => typeof draft[key] === 'string')) nextProfileDraft = draft;
+  } catch {}
+  try {
+    const savedProfile = JSON.parse(localStorage.getItem(config.profileStorageKey));
+    if (savedProfile && typeof savedProfile === 'object' && !Array.isArray(savedProfile)) {
+      nextProfile = Object.fromEntries(['firstName', 'lastName', 'role']
+        .map(key => [key, typeof savedProfile[key] === 'string' ? savedProfile[key] : '']));
+    }
+  } catch {}
+  return { state: nextState, profile: nextProfile, profileDraft: nextProfileDraft, storageWorks: nextStorageWorks };
+}
 
 const lesson = document.querySelector('#lesson');
 const nav = document.querySelector('#chapters');
 const courseMenu = document.querySelector('#course-menu');
+const appLayout = document.querySelector('.layout');
+const skipLink = document.querySelector('.skip');
 const sidebar = document.querySelector('#course');
 const sidebarToggle = document.querySelector('#sidebar-toggle');
 const sidebarBrand = sidebarToggle.parentElement;
 const mobileNavigation = document.querySelector('#mobile-navigation-drawer');
 const mobileNavigationToggle = document.querySelector('#mobile-navigation-toggle');
-const mobileNavigationClose = document.querySelector('#mobile-navigation-close');
 const courseMenuBackdrop = document.querySelector('#course-menu-backdrop');
+const drawerBackup = document.querySelector('#drawer-backup');
+const transferPanel = document.querySelector('.progress-transfer');
+const transferHome = transferPanel?.parentElement;
 const sidebarSections = [...document.querySelectorAll('.sidebar-section')];
 const mobileMenu = window.matchMedia('(max-width: 899px)');
 const exportProgress = document.querySelector('#export-progress');
 const importProgress = document.querySelector('#import-progress');
 const progressFile = document.querySelector('#progress-file');
 const transferStatus = document.querySelector('#progress-transfer-status');
-const storageKey = courseId === 'iris-dev' ? 'iris-development-professional-tutor-v1' : 'objectscript-tutor-v1';
-const profileStorageKey = courseId === 'iris-dev' ? 'iris-development-professional-profile-v1' : 'objectscript-tutor-profile-v1';
-const caseDraftStorageKey = `${courseId}-case-draft`;
+let storageKey = courseConfigs[courseId].storageKey;
+let profileStorageKey = courseConfigs[courseId].profileStorageKey;
+let caseDraftStorageKey = courseConfigs[courseId].caseDraftStorageKey;
+let backupFormat = courseConfigs[courseId].backupFormat;
 const phases = { theory: 'Study', quiz: 'Practice', cases: 'Review', glossary: 'Glossary' };
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -79,47 +141,20 @@ const leadParagraphs = value => value.trim().split(/\n\s*\n/).map(block => `<p c
 const link = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener">${markdownText(label)} ↗</a>`;
 const letter = index => String.fromCharCode(65 + index);
 
-let state = {};
-let storageWorks = true;
-try {
-  state = JSON.parse(localStorage.getItem(storageKey)) || {};
-} catch {
-  storageWorks = false;
-}
-let profile = { firstName: '', lastName: '', role: '' };
+let { state, profile, profileDraft, storageWorks } = loadCourseState(courseId);
 let profileStatus = '';
-let profileDraft;
-try {
-  const draft = JSON.parse(localStorage.getItem(profileStorageKey + '-draft'));
-  if (draft && ['firstName', 'lastName', 'role'].every(key => typeof draft[key] === 'string')) profileDraft = draft;
-} catch {}
-try {
-  const savedProfile = JSON.parse(localStorage.getItem(profileStorageKey));
-  if (savedProfile && typeof savedProfile === 'object' && !Array.isArray(savedProfile)) {
-    profile = Object.fromEntries(['firstName', 'lastName', 'role']
-      .map(key => [key, typeof savedProfile[key] === 'string' ? savedProfile[key] : '']));
-  }
-} catch {
-  // A missing or unavailable profile should not prevent the tutor from loading.
-}
-state.results ||= {};
-state.studied ||= {};
-state.worked ||= {};
-state.history ||= {};
-// Simulations are deliberately ephemeral, including legacy saved assessments.
-delete state.final;
-delete state.assessments;
-delete state.assessmentIndex;
-state.drafts ||= {};
-state.openTopics ??= [state.topic?.split('.')[0] ?? 'T1'];
 
 let chapters, chapter, phase, cursor, practiceMode, drafts, checked;
-const simulation = createSimulationView({
-  getChapters: () => chapters, courseInfo, topics, escape, quizText, questionExplanation, questionPrompt,
-  theoryHref: topic => routeHref({ topic, phase: 'theory' }),
-  download: startDownload, syncDownloads: syncDownloadButtons,
-});
-const browseRoutes = {};
+let simulation;
+function createCourseSimulation() {
+  return createSimulationView({
+    getChapters: () => chapters, courseInfo, topics, escape, quizText, questionExplanation, questionPrompt,
+    theoryHref: topic => routeHref({ topic, phase: 'theory' }),
+    download: startDownload, syncDownloads: syncDownloadButtons,
+  });
+}
+simulation = createCourseSimulation();
+let browseRoutes = {};
 const selectedGalleryImages = new Set();
 const results = item => state.results[item.topic] ?? {};
 const attempted = item => item.quiz.filter(q => Object.hasOwn(results(item), q.id)).length;
@@ -140,21 +175,44 @@ function save() {
 function setSidebarOpen(open) {
   sidebar.hidden = !open;
   courseMenuBackdrop.hidden = !open || !mobileMenu.matches;
-  const label = open ? 'Collapse course index' : 'Expand course index';
-  sidebarToggle.setAttribute('aria-expanded', String(open));
   if (mobileMenu.matches) {
-    sidebarToggle.setAttribute('aria-label', open ? 'Close course menu' : 'Open course menu');
-    sidebarToggle.title = open ? 'Close course menu' : 'Open course menu';
+    lesson.inert = open;
+    skipLink.inert = open;
+    sidebar.setAttribute('role', open ? 'dialog' : 'navigation');
+    if (open) sidebar.setAttribute('aria-modal', 'true');
+    else sidebar.removeAttribute('aria-modal');
+    if (open) document.body.dataset.drawerOpen = 'course';
+    else if (document.body.dataset.drawerOpen === 'course') delete document.body.dataset.drawerOpen;
   } else {
-    sidebarToggle.setAttribute('aria-label', label);
-    sidebarToggle.title = label;
+    lesson.inert = false;
+    skipLink.inert = false;
+    sidebar.setAttribute('role', 'navigation');
+    sidebar.removeAttribute('aria-modal');
   }
+  const label = mobileMenu.matches
+    ? (open ? 'Close course menu' : 'Open course menu')
+    : (open ? 'Collapse sidebar' : 'Expand sidebar');
+  sidebarToggle.setAttribute('aria-expanded', String(open));
+  sidebarToggle.setAttribute('aria-controls', 'course');
+  sidebarToggle.setAttribute('aria-label', label);
+  sidebarToggle.title = label;
+}
+
+function syncSettingsToggle() {
+  const open = mobileNavigation.open;
+  const label = open ? 'Close settings' : 'Open settings';
+  mobileNavigationToggle.setAttribute('aria-expanded', String(open));
+  mobileNavigationToggle.setAttribute('aria-label', label);
+  mobileNavigationToggle.title = label;
 }
 
 function closeMobileNavigation({ restoreFocus = false } = {}) {
   if (mobileNavigation.open) mobileNavigation.close();
-  mobileNavigationToggle.setAttribute('aria-expanded', 'false');
-  mobileNavigationToggle.setAttribute('aria-label', 'Open study menu');
+  mobileNavigation.removeAttribute('aria-modal');
+  appLayout.inert = false;
+  skipLink.inert = false;
+  syncSettingsToggle();
+  if (document.body.dataset.drawerOpen === 'settings') delete document.body.dataset.drawerOpen;
   if (restoreFocus) mobileNavigationToggle.focus({ preventScroll: true });
 }
 
@@ -167,11 +225,13 @@ function syncSidebarLayout() {
   const focused = document.activeElement;
   const focusInDesktopResources = document.querySelector('.desktop-resources-menu')?.contains(focused);
   if (mobileMenu.matches) {
+    if (transferPanel && drawerBackup && transferPanel.parentElement !== drawerBackup) drawerBackup.append(transferPanel);
     drawerCertification.append(certificationLabel);
     closeMobileNavigation();
-    sidebarSections.forEach(section => { section.open = false; });
+    sidebarSections.forEach(section => { section.open = section.matches('.sidebar-course-pages'); });
     lesson.querySelectorAll('details[data-home-chapter]').forEach(section => { section.open = false; });
   } else {
+    if (transferPanel && transferHome && transferPanel.parentElement !== transferHome) transferHome.append(transferPanel);
     headerTools.prepend(certificationLabel);
     closeMobileNavigation();
     sidebarBrand.prepend(sidebarToggle);
@@ -193,34 +253,43 @@ function syncSidebarLayout() {
 syncSidebarLayout();
 mobileMenu.addEventListener('change', syncSidebarLayout);
 new ResizeObserver(updateTopbarHeight).observe(document.querySelector('.topbar'));
+new ResizeObserver(syncBrandLabel).observe(document.querySelector('.topbar'));
 sidebarToggle.addEventListener('click', () => {
   const open = sidebar.hidden;
   closeMobileNavigation();
   setSidebarOpen(open);
   if (mobileMenu.matches) {
-    if (!open) sidebarToggle.focus({ preventScroll: true });
+    if (open) sidebar.querySelector('#course-menu a')?.focus({ preventScroll: true });
+    else sidebarToggle.focus({ preventScroll: true });
   } else {
     state.sidebarOpen = open;
     save();
   }
 });
 mobileNavigationToggle.addEventListener('click', () => {
+  if (mobileNavigation.open) {
+    closeMobileNavigation({ restoreFocus: true });
+    return;
+  }
   setSidebarOpen(false);
-  mobileNavigation.showModal();
-  mobileNavigationToggle.setAttribute('aria-expanded', 'true');
-  mobileNavigationToggle.setAttribute('aria-label', 'Close study menu');
+  document.body.dataset.drawerOpen = 'settings';
+  appLayout.inert = true;
+  skipLink.inert = true;
+  mobileNavigation.setAttribute('aria-modal', 'true');
+  mobileNavigation.show();
+  syncSettingsToggle();
+  mobileNavigation.querySelector('select, a, button')?.focus({ preventScroll: true });
 });
-mobileNavigationClose.addEventListener('click', () => closeMobileNavigation({ restoreFocus: true }));
 mobileNavigation.addEventListener('close', () => {
-  mobileNavigationToggle.setAttribute('aria-expanded', 'false');
-  mobileNavigationToggle.setAttribute('aria-label', 'Open study menu');
+  mobileNavigation.removeAttribute('aria-modal');
+  appLayout.inert = false;
+  skipLink.inert = false;
+  syncSettingsToggle();
+  if (document.body.dataset.drawerOpen === 'settings') delete document.body.dataset.drawerOpen;
 });
-mobileNavigation.addEventListener('click', event => {
-  if (event.target === mobileNavigation) closeMobileNavigation({ restoreFocus: true });
-});
-mobileNavigation.addEventListener('cancel', () => {
-  mobileNavigationToggle.setAttribute('aria-expanded', 'false');
-  mobileNavigationToggle.setAttribute('aria-label', 'Open study menu');
+document.addEventListener('click', event => {
+  if (!mobileNavigation.open || event.target.closest('#mobile-navigation-toggle, #sidebar-toggle, #mobile-navigation-drawer')) return;
+  closeMobileNavigation({ restoreFocus: true });
 });
 courseMenuBackdrop.addEventListener('click', () => {
   setSidebarOpen(false);
@@ -231,9 +300,57 @@ sidebarSections.forEach(section => section.addEventListener('toggle', () => {
   sidebarSections.filter(other => other !== section).forEach(other => { other.open = false; });
 }));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mobileMenu.matches && !mobileNavigation.open && !sidebar.hidden) {
-    setSidebarOpen(false);
-    sidebarToggle.focus({ preventScroll: true });
+  if (mobileNavigation.open && mobileMenu.matches) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMobileNavigation({ restoreFocus: true });
+      return;
+    }
+    if (event.key === 'Tab') {
+      const drawerControls = [...mobileNavigation.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(element => !element.hidden && element.getClientRects().length);
+      const focusOrder = [sidebarToggle, mobileNavigationToggle, ...drawerControls];
+      const currentIndex = focusOrder.indexOf(document.activeElement);
+      if (event.shiftKey && currentIndex <= 0) {
+        event.preventDefault();
+        focusOrder.at(-1)?.focus({ preventScroll: true });
+      } else if (!event.shiftKey && currentIndex === focusOrder.length - 1) {
+        event.preventDefault();
+        sidebarToggle.focus({ preventScroll: true });
+      } else if (document.activeElement === sidebarToggle && event.shiftKey) {
+        event.preventDefault();
+        focusOrder.at(-1)?.focus({ preventScroll: true });
+      } else if (document.activeElement === mobileNavigationToggle && !event.shiftKey) {
+        event.preventDefault();
+        drawerControls[0]?.focus({ preventScroll: true });
+      }
+    }
+  }
+  if (mobileMenu.matches && !mobileNavigation.open && !sidebar.hidden) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setSidebarOpen(false);
+      sidebarToggle.focus({ preventScroll: true });
+      return;
+    }
+    if (event.key === 'Tab') {
+      const drawerControls = [...sidebar.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(element => !element.hidden && element.getClientRects().length);
+      const currentIndex = [sidebarToggle, ...drawerControls].indexOf(document.activeElement);
+      if (document.activeElement === sidebarToggle && event.shiftKey) {
+        event.preventDefault();
+        drawerControls.at(-1)?.focus({ preventScroll: true });
+      } else if (document.activeElement === sidebarToggle && !event.shiftKey) {
+        event.preventDefault();
+        drawerControls[0]?.focus({ preventScroll: true });
+      } else if (event.shiftKey && currentIndex === 1) {
+        event.preventDefault();
+        sidebarToggle.focus({ preventScroll: true });
+      } else if (!event.shiftKey && currentIndex === drawerControls.length) {
+        event.preventDefault();
+        sidebarToggle.focus({ preventScroll: true });
+      }
+    }
   }
 });
 
@@ -322,6 +439,7 @@ function restoreRoute() {
     if (mobileMenu.matches) {
       setSidebarOpen(false);
       closeMobileNavigation();
+      lesson.querySelector('h1')?.focus({ preventScroll: true });
     }
     if (route.section !== undefined) {
       const target = lesson.querySelectorAll('.sections > details')[route.section];
@@ -401,26 +519,34 @@ function render() {
   }
   const number = chapters.indexOf(chapter) + 1;
   lesson.innerHTML = `
-    <header class="lesson-header">
+    <header class="lesson-header chapter-page-header">
+      <p class="chapter-location">${escape(topics[chapter.topic.split('.')[0]])} / ${chapter.topic} · Chapter ${number} of ${chapters.length}</p>
       <h1 tabindex="-1">${escape(chapter.title.split(': ')[1])}</h1>
-      <p class="chapter-location">${escape(topics[chapter.topic.split('.')[0]])} / ${chapter.topic} / Chapter ${number} of ${chapters.length}</p>
-      ${phase === 'theory' ? `<details class="chapter-overview"><summary>Chapter overview · ${chapter.sections.length} concepts</summary>${leadParagraphs(guides[chapter.topic][0])}</details>` : ''}
-      <details class="chapter-pdf">
-        <summary>Download chapter PDF</summary>
-        <div class="actions">
-          <button type="button" data-pdf="study">Study</button>
-          <button type="button" data-pdf="glossary">Glossary</button>
-          <button type="button" data-pdf="full">Full chapter</button>
-          <a class="button-link" href="${escape(packPath(`${chapter.folder}/study.md`, courseId))}" download="${escape(chapter.topic)}-study-notes.md">Markdown (.md)</a>
-        </div>
-      </details>
+      <div class="chapter-utility-row">
+        ${phase === 'theory' ? `<details class="chapter-overview"><summary>Chapter overview <span>${chapter.sections.length} concepts</span></summary>${leadParagraphs(guides[chapter.topic][0])}</details>` : ''}
+        <details class="chapter-pdf">
+          <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Chapter PDF</summary>
+          <div class="actions">
+            <button type="button" data-pdf="study">Study</button>
+            <button type="button" data-pdf="glossary">Glossary</button>
+            <button type="button" data-pdf="full">Full chapter</button>
+            <a class="button-link" href="${escape(packPath(`${chapter.folder}/study.md`, courseId))}" download="${escape(chapter.topic)}-study-notes.md">Markdown (.md)</a>
+          </div>
+        </details>
+      </div>
     </header>
-    <nav class="phases" aria-label="Chapter steps">
-      ${Object.keys(phases).map((id, i) => `
-        <a class="nav-link" data-phase="${id}" ${phase === id ? 'aria-current="step"' : ''} href="${escape(routeHref({ phase: id, topic: chapter.topic }))}"><span class="phase-number">${i + 1}</span> ${id === 'glossary' ? '<span class="phase-full-label">Glossary &amp; Cheat Sheet</span><span class="phase-short-label">Glossary</span>' : phases[id]}</a>
-      `).join('')}
+    <nav class="phases" role="tablist" aria-label="Chapter sections">
+      ${Object.keys(phases).map(id => {
+        const complete = id === 'theory' ? Boolean(state.studied[chapter.topic])
+          : id === 'quiz' ? attempted(chapter) === chapter.quiz.length && chapter.quiz.length > 0
+            : id === 'cases' ? completedCases(chapter) === chapter.cases.length && chapter.cases.length > 0 : false;
+        const label = id === 'glossary'
+          ? '<span class="phase-full-label">Glossary &amp; Cheat Sheet</span><span class="phase-short-label" aria-hidden="true">Glossary</span>'
+          : phases[id];
+        return `<a class="nav-link${complete ? ' is-complete' : ''}" role="tab" id="chapter-tab-${id}" aria-controls="panel" aria-selected="${phase === id}" tabindex="${phase === id ? '0' : '-1'}" data-phase="${id}" href="${escape(routeHref({ phase: id, topic: chapter.topic }))}">${label}</a>`;
+      }).join('')}
     </nav>
-    <section id="panel" class="panel"></section>`;
+    <section id="panel" class="panel" role="tabpanel" aria-labelledby="chapter-tab-${phase}" tabindex="0"></section>`;
   const panel = document.querySelector('#panel');
   if (phase === 'theory') renderTheory(panel);
   if (phase === 'quiz') renderQuiz(panel);
@@ -431,12 +557,32 @@ function render() {
   focusLesson();
 }
 
+lesson.addEventListener('keydown', event => {
+  const activeTab = event.target.closest('.phases[role="tablist"] [role="tab"]');
+  if (!activeTab) return;
+  const tablist = activeTab.closest('[role="tablist"]');
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const index = tabs.indexOf(activeTab);
+  const targetIndex = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (index + 1) % tabs.length
+    : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (index - 1 + tabs.length) % tabs.length
+      : event.key === 'Home' ? 0
+        : event.key === 'End' ? tabs.length - 1 : -1;
+  if (targetIndex < 0) return;
+  event.preventDefault();
+  const nextId = tabs[targetIndex].dataset.phase;
+  if (chapter && nextId !== phase) {
+    if (phase === 'theory') state.studied[chapter.topic] = true;
+    openChapter(chapter, nextId, practiceMode);
+  }
+  lesson.querySelector(`.phases [data-phase="${nextId}"]`)?.focus({ preventScroll: true });
+});
+
 function renderHomeChapters(matches, searching = false) {
   const mobileOpenTopic = mobileMenu.matches ? state.openTopics.at(-1) : null;
   const sections = Object.entries(topics).map(([code, name]) => {
     const group = chapters.filter(item => item.topic.startsWith(`${code}.`));
-    const unfinished = group.filter(item => matches ? matches.some(match => match.item === item) : step(item));
-    if (!unfinished.length) return '';
+    const visibleChapters = matches ? group.filter(item => matches.some(match => match.item === item)) : group;
+    if (!visibleChapters.length) return '';
     const completedCount = group.filter(item => !step(item)).length;
     const isOpen = searching || (mobileMenu.matches ? mobileOpenTopic === code : state.openTopics.includes(code));
     return `<details class="home-area" ${searching ? '' : `data-home-area="${escape(code)}"`} ${isOpen ? 'open' : ''}>
@@ -445,7 +591,7 @@ function renderHomeChapters(matches, searching = false) {
         <small>${completedCount}/${group.length} complete</small>
       </summary>
       <div class="home-chapter-list">
-        ${unfinished.map(item => {
+        ${visibleChapters.map(item => {
           const currentStep = step(item);
           const answered = attempted(item);
           const applicationStatus = item.topic === courseOrderLabTopic
@@ -479,7 +625,6 @@ function renderHomeChapters(matches, searching = false) {
   const allComplete = !matches && chapters.every(item => !step(item));
   return `<section class="home-chapters">
     <h2>${matches ? 'Course chapters' : 'Chapters to complete'}</h2>
-    <p class="muted">${matches ? 'Expand an exam area to browse its chapters and concepts.' : 'All unfinished chapters are listed here. Choose any one to work on its current step.'}</p>
     ${allComplete
       ? `<div class="home-all-complete"><p>All chapters are complete. You are ready for a simulation.</p><a class="nav-link primary" data-course="final" href="${escape(routeHref({ page: 'final' }))}">Start simulation</a></div>`
       : sections}
@@ -574,32 +719,36 @@ function renderCourse() {
   }
 
   const resume = chapters.find(item => item.topic === (state.resume?.topic ?? state.topic) && step(item)) ?? nextChapter();
-  const resumePhase = resume?.topic === state.resume?.topic ? state.resume.phase : resume ? step(resume) : null;
+  const resumeIsSaved = resume?.topic === state.resume?.topic;
+  const resumePhase = resumeIsSaved ? state.resume.phase : resume ? step(resume) : null;
+  const completedChapters = chapters.filter(item => !step(item)).length;
+  const overallProgress = chapters.length ? Math.round(completedChapters / chapters.length * 100) : 0;
+  const missedCount = chapters.reduce((total, item) => total + missed(item), 0);
+  const resumeHref = routeHref(resume ? { topic: resume.topic, phase: resumePhase,
+    mode: resumeIsSaved ? state.resume.mode : undefined,
+    question: resumeIsSaved && resumePhase === 'quiz' ? state.resume.question : undefined,
+  } : { page: 'final' });
+  const resumeTitle = resume ? resume.title.split(': ').slice(1).join(': ') : 'All chapters complete';
   lesson.innerHTML = `
     <header class="lesson-header home-header">
-      <div class="home-heading">
-        <h1 tabindex="-1">${profile.firstName ? `Hi, ${escape(profile.firstName)}` : 'Welcome to your study space'}</h1>
-        <a class="nav-link home-settings-button" data-course="profile" aria-label="Edit profile" title="Edit profile" href="${escape(routeHref({ page: 'profile' }))}">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.1a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.1a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.1a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.1a1.65 1.65 0 0 0-1.5 1z"></path>
-          </svg>
-        </a>
-      </div>
-      ${profile.role ? `<p class="home-role muted">${escape(profile.role)}</p>` : ''}
-      <p class="lead">Your ${courseInfo?.shortName ?? 'InterSystems ObjectScript Specialist'} course is ready whenever you are.</p>
+      <h1 tabindex="-1">${profile.firstName ? `Hi, ${escape(profile.firstName)}` : 'Welcome to your study space'}</h1>
+      <p class="home-certification">${escape(courseInfo?.title ?? 'InterSystems ObjectScript Specialist')}</p>
     </header>
-    <section class="study-start" aria-label="Continue studying">
-      <div>
-        <h2>${resume ? 'Continue your course' : 'Ready for a simulation'}</h2>
-        <p class="muted">${resume ? `${escape(resume.title)} · ${phases[resumePhase]}` : 'All chapters are complete. Check your understanding.'}</p>
-      </div>
-      <div class="actions">
-        <a class="nav-link primary" href="${escape(routeHref(resume ? { topic: resume.topic, phase: resumePhase, mode: state.resume?.topic === resume.topic ? state.resume.mode : undefined, question: resumePhase === 'quiz' && state.resume?.topic === resume.topic ? state.resume.question : undefined } : { page: 'final' }))}">${resume ? `Resume · ${escape(resume.topic)} · ${phases[resumePhase]}` : 'Start simulation'}</a>
-        ${chapters.some(missed) ? `<a class="nav-link" href="${escape(routeHref({ page: 'review' }))}">Review missed answers</a>` : ''}
-      </div>
+    <section class="course-progress-summary" aria-label="Course progress">
+      <div class="course-progress-heading"><h2>Course progress</h2><strong>${overallProgress}%</strong></div>
+      <p>${completedChapters} of ${chapters.length} chapters complete</p>
+      <progress max="${chapters.length}" value="${completedChapters}" aria-label="${completedChapters} of ${chapters.length} chapters complete"></progress>
     </section>
-    <section class="panel study-outline">
+    <section class="study-start" aria-label="Continue studying">
+      <div class="resume-copy">
+        <p class="resume-label">Continue your course</p>
+        <p class="resume-chapter"><span>${resume ? escape(resume.topic) : '✓'}</span><strong>${escape(resumeTitle)}</strong></p>
+        <p class="resume-phase">${resume ? phases[resumePhase] : 'Ready for a simulation'}</p>
+      </div>
+      <a class="nav-link primary resume-button" href="${escape(resumeHref)}">${resume ? 'Resume' : 'Start simulation'}</a>
+    </section>
+    ${missedCount ? `<a class="review-missed-link" href="${escape(routeHref({ page: 'review' }))}"><span class="review-missed-icon" aria-hidden="true">↻</span><strong>Review missed answers</strong><small>${missedCount} to review</small><span class="review-missed-chevron" aria-hidden="true">›</span></a>` : ''}
+    <section class="study-outline">
       ${renderHomeChapters()}
     </section>
     <section class="course-downloads" aria-labelledby="course-download-title">
@@ -943,14 +1092,9 @@ function renderTheory(panel) {
     <div class="sections">${chapter.sections.map((section, i) => {
       const examples = studyExamples[`${chapter.topic}/${i + 1}`] ?? [];
       const noteExampleCount = section.noteExampleCount ?? 0;
-      const exampleSummary = examples.length
-        ? `${examples.length === 1 ? 'Worked example' : `${examples.length} worked examples`} · ${examples[0][0]} · full notes and examples`
-        : noteExampleCount ? `${noteExampleCount} code ${noteExampleCount === 1 ? 'example' : 'examples'} in the full explanation` : 'Full explanation and references';
       return `
       <details class="reading" ${i === 0 ? 'open' : ''}>
-        <summary><h2 class="concept-heading">${markdownText(section.title)}
-          <small class="summary-note">${escape(exampleSummary)}</small>
-        </h2></summary>
+        <summary><span class="concept-number">${String(i + 1).padStart(2, '0')}</span><h2 class="concept-heading">${markdownText(section.title)}</h2></summary>
         <div class="disclosure-body">
           <p>${markdownText(section.prose)}</p>
           <ul>${section.points.map(point => `<li>${markdownText(point)}</li>`).join('')}</ul>
@@ -1566,6 +1710,8 @@ lesson.addEventListener('click', async event => {
       status.textContent = 'Select the code and copy it manually';
       button.title = status.textContent;
     }
+  } else if (button.hasAttribute('data-course-retry')) {
+    changeCourse(button.dataset.courseRetry);
   } else if (button.hasAttribute('data-retry')) {
     window.location.reload();
   } else if (button.dataset.pdf) {
@@ -1639,35 +1785,216 @@ lesson.addEventListener('change', event => {
   renderNavigation();
 });
 
-try {
-  chapters = await loadCourse(async path => {
-    const response = await fetch(packPath(path, courseId), { cache: 'no-cache' });
+let courseRequestSequence = 0;
+let activeCourseController = null;
+let skeletonThreshold = null;
+let retryCourseId = courseId;
+
+function fetchCourseChapters(id, signal) {
+  return loadCourse(async path => {
+    const response = await fetch(packPath(path, id), { cache: 'no-cache', signal });
     if (!response.ok) throw new Error(`${path} (${response.status})`);
     return response.text();
   });
-  const previous = chapters.find(item => item.topic === state.topic);
-  if (!restoreRoute()) {
-    if (window.location.hash && window.location.hash !== '#lesson') {
-      window.history.replaceState(null, '', routeHref({ page: 'roadmap' }));
-      openCourse('roadmap');
-    }
-    else if (previous && Object.hasOwn(phases, state.phase)) openChapter(previous, state.phase);
-    else if (state.phase === 'area' && Object.hasOwn(topics, state.area)) openArea(state.area);
-    else openCourse(['final', 'review', 'profile', 'gallery', 'index'].includes(state.phase) ? state.phase : 'roadmap');
-  }
-} catch (error) {
-  lesson.innerHTML = `<h1 tabindex="-1">Could not load the Study Pack</h1><p>${window.location.protocol === 'file:' ? 'Open the tutor through a local web server using the launch instructions in the README.' : 'Check your connection and try again. Your saved study progress is still in this browser.'}</p><button type="button" data-retry>Try again</button>`;
-  console.error(error);
 }
 
-if (aboutSimulationDescription && chapters?.length) {
+function showCourseSkeleton() {
+  if (lesson.querySelector('.course-transition-skeleton')) return;
+  const skeleton = document.createElement('div');
+  skeleton.className = 'course-transition-skeleton';
+  skeleton.setAttribute('aria-hidden', 'true');
+  skeleton.innerHTML = `
+    <span class="course-skeleton-title"></span>
+    <span class="course-skeleton-subtitle"></span>
+    <div class="course-skeleton-progress"><span></span></div>
+    <div class="course-skeleton-resume"><span></span><span></span></div>
+    <span class="course-skeleton-heading"></span>
+    <span class="course-skeleton-row"></span>
+    <span class="course-skeleton-row"></span>
+    <span class="course-skeleton-row"></span>`;
+  lesson.append(skeleton);
+  lesson.dataset.courseLoading = 'true';
+}
+
+function clearCourseRequest() {
+  if (skeletonThreshold !== null) window.clearTimeout(skeletonThreshold);
+  skeletonThreshold = null;
+  activeCourseController?.abort();
+  activeCourseController = null;
+}
+
+function setCourseBusy(busy) {
+  if (busy) {
+    lesson.setAttribute('aria-busy', 'true');
+    sidebar.setAttribute('aria-busy', 'true');
+  } else {
+    lesson.removeAttribute('aria-busy');
+    sidebar.removeAttribute('aria-busy');
+    lesson.removeAttribute('data-course-pending');
+    lesson.removeAttribute('data-course-loading');
+    lesson.querySelector('.course-transition-skeleton')?.remove();
+  }
+}
+
+function updateSimulationDescription() {
+  if (!aboutSimulationDescription || !chapters?.length) return;
   const limits = simulationLimitsFor(chapters);
   aboutSimulationDescription.textContent = `Use Simulation for ${limits.min}–${limits.max} balanced questions, with a stopwatch or time limit and a downloadable result report.`;
 }
 
-const backupFormat = courseId === 'iris-dev'
-  ? 'iris-development-professional-certification-tutor-progress'
-  : 'objectscript-certification-tutor-progress';
+function showCourseLoadError(id, error, { initial = false } = {}) {
+  retryCourseId = id;
+  setCourseBusy(false);
+  lesson.removeAttribute('data-course-transitioning');
+  if (initial) lesson.replaceChildren();
+  else lesson.querySelector('.course-load-error')?.remove();
+  const notice = document.createElement('section');
+  notice.className = 'course-load-error';
+  notice.setAttribute('role', 'alert');
+  const description = initial
+    ? (window.location.protocol === 'file:'
+      ? 'Open the tutor through a local web server using the launch instructions in the README.'
+      : 'Check your connection. Your saved study progress is still in this browser.')
+    : `The ${courseConfigs[id].selectorLabel} content could not be loaded. Your current course and saved progress are still available.`;
+  notice.innerHTML = `<strong>${initial ? 'Could not load the Study Pack' : 'Could not change certification'}</strong><p>${escape(description)}</p><button type="button" data-course-retry="${escape(id)}">Try again</button>`;
+  lesson.prepend(notice);
+  console.error(error);
+}
+
+async function changeCourse(nextCourseId) {
+  if (!courseConfigs[nextCourseId]) return;
+  if (nextCourseId === courseId) {
+    if (activeCourseController) {
+      courseRequestSequence++;
+      clearCourseRequest();
+      setCourseBusy(false);
+      lesson.removeAttribute('data-course-transitioning');
+    }
+    if (certificationSelect) certificationSelect.value = courseId;
+    return;
+  }
+  if (simulation && !simulation.leave()) {
+    if (certificationSelect) certificationSelect.value = courseId;
+    return;
+  }
+
+  const preserveSidebarOpen = state.sidebarOpen ?? !sidebar.hidden;
+  const requestId = ++courseRequestSequence;
+  clearCourseRequest();
+  const controller = new AbortController();
+  activeCourseController = controller;
+  retryCourseId = nextCourseId;
+  if (mobileNavigation.open) closeMobileNavigation({ restoreFocus: true });
+  if (certificationSelect) certificationSelect.value = courseId;
+  lesson.dataset.coursePending = 'true';
+  lesson.setAttribute('aria-busy', 'true');
+  sidebar.setAttribute('aria-busy', 'true');
+  skeletonThreshold = window.setTimeout(() => {
+    if (requestId === courseRequestSequence && activeCourseController === controller) showCourseSkeleton();
+  }, 180);
+
+  try {
+    const loadedChapters = await fetchCourseChapters(nextCourseId, controller.signal);
+    if (requestId !== courseRequestSequence || controller.signal.aborted) return;
+    if (skeletonThreshold !== null) window.clearTimeout(skeletonThreshold);
+    skeletonThreshold = null;
+
+    const nextContent = courseContentFor(nextCourseId, courseModules);
+    const nextProgress = loadCourseState(nextCourseId);
+    courseId = nextCourseId;
+    courseContent = nextContent;
+    ({
+      caseFocus, courseInfo, diagramExamples, examAreaDescriptions, guides,
+      reviewScenarios: courseReviewScenarios, studyExamples, topics, variations,
+    } = courseContent);
+    courseOrderLabTopic = courseId === 'objectscript' ? orderLabTopic : null;
+    storageKey = courseConfigs[courseId].storageKey;
+    profileStorageKey = courseConfigs[courseId].profileStorageKey;
+    caseDraftStorageKey = courseConfigs[courseId].caseDraftStorageKey;
+    backupFormat = courseConfigs[courseId].backupFormat;
+    ({ state, profile, profileDraft, storageWorks } = nextProgress);
+    state.sidebarOpen = preserveSidebarOpen;
+    state.phase = 'roadmap';
+    profileStatus = '';
+    chapters = loadedChapters;
+    chapter = null;
+    phase = 'roadmap';
+    cursor = 0;
+    practiceMode = 'learn';
+    drafts = new Map();
+    checked = new Map();
+    browseRoutes = {};
+    selectedGalleryImages.clear();
+    simulation = createCourseSimulation();
+    lesson.dataset.courseTransitioning = 'true';
+    setCourseBusy(false);
+    if (mobileMenu.matches) closeMobileNavigation();
+    setSidebarOpen(mobileMenu.matches ? false : preserveSidebarOpen);
+    updateCourseChrome(courseId);
+    updateSimulationDescription();
+
+    const url = new URL(window.location.href);
+    if (courseId === 'iris-dev') url.searchParams.set('course', 'iris-dev');
+    else url.searchParams.delete('course');
+    url.hash = routeHref({ page: 'roadmap' });
+    window.history.replaceState(null, '', url);
+    try { localStorage.setItem('intersystems-tutor-course', courseId); } catch {}
+    transferStatus.textContent = '';
+    exportProgress.disabled = false;
+    importProgress.disabled = false;
+    render();
+    save();
+    requestAnimationFrame(() => {
+      if (requestId === courseRequestSequence) lesson.removeAttribute('data-course-transitioning');
+    });
+    activeCourseController = null;
+  } catch (error) {
+    if (requestId !== courseRequestSequence || controller.signal.aborted) return;
+    controller.abort();
+    showCourseLoadError(nextCourseId, error);
+    activeCourseController = null;
+  }
+}
+
+if (certificationSelect) {
+  certificationSelect.addEventListener('change', () => {
+    const requested = certificationSelect.value;
+    if (requested === courseId) {
+      if (activeCourseController) changeCourse(requested);
+      return;
+    }
+    changeCourse(requested);
+  });
+}
+
+const initialCourseRequest = ++courseRequestSequence;
+const initialController = new AbortController();
+activeCourseController = initialController;
+try {
+  chapters = await fetchCourseChapters(courseId, initialController.signal);
+  if (initialCourseRequest === courseRequestSequence && !initialController.signal.aborted) {
+    const previous = chapters.find(item => item.topic === state.topic);
+    if (!restoreRoute()) {
+      if (window.location.hash && window.location.hash !== '#lesson') {
+        window.history.replaceState(null, '', routeHref({ page: 'roadmap' }));
+        openCourse('roadmap');
+      }
+      else if (previous && Object.hasOwn(phases, state.phase)) openChapter(previous, state.phase);
+      else if (state.phase === 'area' && Object.hasOwn(topics, state.area)) openArea(state.area);
+      else openCourse(['final', 'review', 'profile', 'gallery', 'index'].includes(state.phase) ? state.phase : 'roadmap');
+    }
+    exportProgress.disabled = false;
+    importProgress.disabled = false;
+    updateSimulationDescription();
+    activeCourseController = null;
+  }
+} catch (error) {
+  if (initialCourseRequest === courseRequestSequence && !initialController.signal.aborted) {
+    showCourseLoadError(courseId, error, { initial: true });
+    activeCourseController = null;
+  }
+}
+
 const backupVersion = 1;
 
 function progressSnapshot() {

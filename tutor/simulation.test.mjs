@@ -108,8 +108,8 @@ test('progress backups exclude simulation answers and history, including when im
   const context = vm.createContext({ chapters, topics, courseId: 'objectscript', courseOrderLabTopic: orderLabTopic, orderLabKey, orderLabTopic, phases: { theory: 'Study', quiz: 'Practice', cases: 'Apply', glossary: 'Glossary' }, profile: {}, state: {
     results: {}, studied: {}, worked: {}, history: {}, openTopics: ['T1'],
     final: { secret: 'simulation answers' }, assessments: [{ secret: 'past attempt' }], assessmentIndex: 0,
-  } });
-  vm.runInContext(source.slice(source.indexOf('const backupFormat ='), source.indexOf("exportProgress.addEventListener('click'")), context);
+  }, backupFormat: 'objectscript-certification-tutor-progress', backupVersion: 1 });
+  vm.runInContext(source.slice(source.indexOf('function progressSnapshot()'), source.indexOf("exportProgress.addEventListener('click'")), context);
   const snapshot = vm.runInContext('progressSnapshot()', context);
   for (const key of ['final', 'assessments', 'assessmentIndex']) assert.equal(Object.hasOwn(snapshot, key), false);
   context.legacy = { ...snapshot, final: context.state.final, assessments: context.state.assessments, assessmentIndex: 0 };

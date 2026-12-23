@@ -8,32 +8,40 @@
   <title>ObjectScript Certification Tutor</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=mobile-native-nav-7">
+  <link rel="stylesheet" href="./style.css?v=desktop-first-responsive-3">
   <script type="module" src="./image-viewer.mjs?v=study-usability-2"></script>
-  <script type="module" src="./app.mjs?v=mobile-native-nav-5"></script>
+  <script type="module" src="./app.mjs?v=desktop-first-responsive-3"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to content</a>
   <header class="topbar">
     <div class="topbar-main">
       <div class="brand">
-        <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-controls="course" aria-expanded="true" aria-label="Collapse course index" title="Collapse course index">
-          <svg class="sidebar-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle>
-            <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
-            <circle cx="5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle>
-            <path d="M10 6h10M10 12h10M10 18h10"></path>
+        <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-controls="course" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg class="sidebar-state-icon icon-sidebar-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18m9-13-3 4 3 4"></path>
+          </svg>
+          <svg class="sidebar-state-icon icon-sidebar-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18m5-13 3 4-3 4"></path>
+          </svg>
+          <svg class="sidebar-state-icon icon-course-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4" cy="6" r=".8" fill="currentColor"></circle><circle cx="4" cy="12" r=".8" fill="currentColor"></circle><circle cx="4" cy="18" r=".8" fill="currentColor"></circle>
+          </svg>
+          <svg class="sidebar-state-icon icon-course-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18"></path>
           </svg>
           <span class="mobile-menu-label">Course menu</span>
-          <svg class="mobile-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="m6 9 6 6 6-6"></path>
-          </svg>
         </button>
-        <span translate="no">ObjectScript</span> <span class="brand-detail">Certification tutor</span>
+        <span class="brand-certification" role="group" aria-label="ObjectScript | Specialist">
+          <span class="brand-name" translate="no">ObjectScript</span><span class="brand-detail">Specialist</span>
+        </span>
       </div>
-      <button type="button" class="mobile-navigation-trigger" id="mobile-navigation-toggle" aria-label="Open study menu" aria-controls="mobile-navigation-drawer" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <button type="button" class="mobile-navigation-trigger" id="mobile-navigation-toggle" aria-label="Open settings" aria-controls="mobile-navigation-drawer" aria-expanded="false" title="Open settings">
+          <svg class="settings-state-icon icon-settings-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
             <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg class="settings-state-icon icon-settings-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18"></path>
           </svg>
       </button>
     </div>
@@ -60,18 +68,19 @@
   </header>
   <dialog id="mobile-navigation-drawer" class="mobile-navigation-drawer" aria-labelledby="mobile-navigation-title">
     <div class="mobile-drawer-header">
-      <h2 id="mobile-navigation-title">Study menu</h2>
-      <button type="button" class="mobile-drawer-close" id="mobile-navigation-close" aria-label="Close study menu">×</button>
+      <h2 id="mobile-navigation-title">Settings</h2>
     </div>
     <div id="drawer-certification"></div>
-    <details class="resources-menu mobile-resources-menu" name="drawer-navigation">
-      <summary>Resources</summary>
-      <nav class="header-links" aria-label="Reference links">
+    <section class="drawer-section" aria-labelledby="drawer-resources-title">
+      <h3 class="drawer-section-title" id="drawer-resources-title">Resources</h3>
+      <nav class="drawer-link-list" aria-label="Reference links">
         <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
         <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
       </nav>
-    </details>
-    <div class="mobile-utility-actions">
+    </section>
+    <section class="drawer-section" aria-labelledby="drawer-preferences-title">
+      <h3 class="drawer-section-title" id="drawer-preferences-title">Preferences</h3>
+      <div class="mobile-utility-actions">
       <a class="nav-link mobile-nav-action" href="#page=profile" aria-label="Open profile settings" title="Open profile settings">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
         <span>Profile</span>
@@ -85,7 +94,12 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><circle cx="12" cy="8" r=".85" fill="currentColor" stroke="none"></circle></svg>
         <span>About</span>
       </button>
-    </div>
+      </div>
+    </section>
+    <section class="drawer-section" aria-labelledby="drawer-backup-title">
+      <h3 class="drawer-section-title" id="drawer-backup-title">Backup &amp; restore</h3>
+      <div id="drawer-backup"></div>
+    </section>
   </dialog>
   <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
     <div class="info-dialog-header">
@@ -173,11 +187,11 @@
         </button>
       </div>
       <div class="sidebar-scroll-content">
-      <details class="sidebar-section" open>
-        <summary>Course menu</summary>
+      <details class="sidebar-section sidebar-course-pages" open>
+        <summary>Course navigation</summary>
         <nav id="course-menu" class="course-menu" aria-label="Course pages"></nav>
       </details>
-      <details class="sidebar-section" open>
+      <details class="sidebar-section sidebar-exam-topics" open>
         <summary>Exam topics</summary>
         <nav id="chapters" class="area-navigation" aria-label="Exam areas"></nav>
       </details>
@@ -188,6 +202,7 @@
         <p id="quiz-progress-label" class="muted"></p>
       </div>
       <div class="progress-transfer">
+        <h2>Backup &amp; restore</h2>
         <p class="muted">Move your profile and course progress between browsers with a backup file.</p>
         <div class="progress-transfer-actions">
           <button type="button" id="export-progress" disabled>Export</button>
