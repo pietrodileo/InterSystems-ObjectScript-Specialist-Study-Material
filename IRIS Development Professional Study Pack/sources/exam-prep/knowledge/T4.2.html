@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T4.2: Writes Secure Code - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T4.2: Writes Secure Code, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html">
+    <meta property="og:title" content="T4.2: Writes Secure Code - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T4.2: Writes Secure Code - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html">
+    <meta name="twitter:title" content="T4.2: Writes Secure Code - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T4.2: Writes Secure Code - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T4.2.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T4.2: Writes Secure Code - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T4.2: Writes Secure Code - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T4.2: Writes Secure Code - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T4.2.html" class="lang-btn active">EN</a>
+                <a href="es/T4.2.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T4.2-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T4.2: Writes Secure Code</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Implements database and data element encryption</a></li>
+                <li><a href="#section-2">Establishes secure connections to external systems</a></li>
+                <li><a href="#section-3">Prevents SQL injection vulnerabilities</a></li>
+                <li><a href="#section-4">Prevents remote code execution vulnerabilities</a></li>
+                <li><a href="#section-5">Leverages InterSystems IRIS security models effectively</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Implements database and data element encryption <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Database encryption</strong>: Entire database encrypted at rest using AES in CBC mode with transparent application access</li>
+                        <li><strong>Data-element encryption</strong>: Encrypt specific sensitive properties (SSN, credit cards, PHI) using %SYSTEM.Encryption methods</li>
+                        <li><strong>Key management</strong>: Keys created externally or via Management Portal, then loaded and activated in IRIS</li>
+                        <li><strong>Key storage options</strong>: KMIP (remote key servers) or local key files with AES key wrap algorithm</li>
+                        <li><strong>Performance considerations</strong>: Hardware acceleration (AES-NI on Intel, AES VMX on POWER8) for minimal overhead</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides two levels of encryption: database-level (encrypting entire IRIS.DAT files) and data-element level (encrypting specific properties programmatically).</p>
+                        <h4>Database Encryption</h4>
+                        <p>Uses AES (Advanced Encryption Standard) in CBC (Cipher Block Chaining) mode. Keys are created through the Management Portal's "Create New Encryption Key File" page, specifying key length (128, 192, or 256-bit), file location, and administrator credentials. The key is stored in an encrypted key file. Keys must be activated before use via the "Database Encryption" page. When creating a new database, set "Encrypt database" to "Yes" and select the activated key. Encryption is transparent to applications.</p>
+                        <h4>Data-Element Encryption</h4>
+                        <p>For granular control, use the <strong>%SYSTEM.Encryption</strong> class methods:</p>
+                        <ul>
+                            <li><code>$SYSTEM.Encryption.AESCBCManagedKeyEncrypt(plaintext, keyID)</code> - encrypts data, embedding the key ID in ciphertext</li>
+                            <li><code>$SYSTEM.Encryption.AESCBCManagedKeyDecrypt(ciphertext)</code> - decrypts data (key ID extracted automatically from ciphertext)</li>
+                            <li><code>$SYSTEM.Encryption.AESCBCManagedKeyEncryptStream(stream, keyID)</code> - for large data streams</li>
+                            <li><code>$SYSTEM.Encryption.AESCBCManagedKeyDecryptStream(stream)</code> - for decrypting streams</li>
+                        </ul>
+                        <h4>Key Management</h4>
+                        <p>IRIS supports up to 256 simultaneously activated keys. Key lifecycle methods:</p>
+                        <ul>
+                            <li><code>$SYSTEM.Encryption.CreateEncryptionKey()</code> - generates new keys</li>
+                            <li><code>$SYSTEM.Encryption.ActivateEncryptionKey()</code> - makes keys available</li>
+                            <li><code>$SYSTEM.Encryption.DeactivateEncryptionKey()</code> - removes keys from memory</li>
+                            <li><code>$SYSTEM.Encryption.ListEncryptionKeys()</code> - displays activated keys</li>
+                        </ul>
+                        <p>Keys can be stored via <strong>KMIP</strong> (Key Management Interoperability Protocol) for enterprise key management, or in local key files protected with multiple layers of AES key wrap algorithm with PBKDF2-derived keys. The key ID is automatically stored with ciphertext, enabling real-time re-encryption without system downtime.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee" target="_blank">Data-Element Encryption</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_afl_databaseencryption" target="_blank">Database Encryption</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&CLASSNAME=%25SYSTEM.Encryption" target="_blank">%SYSTEM.Encryption Class</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Establishes secure connections to external systems <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>TLS/SSL configurations</strong>: Create named TLS configurations in Management Portal for encrypted connections</li>
+                        <li><strong>Certificate management</strong>: Import trusted CA certificates, configure client certificates for mutual authentication</li>
+                        <li><strong>Web service security</strong>: Use WS-Security standards for SOAP services with message-level encryption and signing</li>
+                        <li><strong>Database connections</strong>: Configure ODBC/JDBC with SSL/TLS for encrypted client-server communication</li>
+                        <li><strong>TCP/IP security</strong>: Enable TLS for custom TCP connections using %Net.SSLConfig and SSL device parameters</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Secure connections to external systems are essential for protecting data in transit and ensuring trusted communication. InterSystems IRIS provides comprehensive TLS/SSL support through named TLS configurations managed in the Management Portal under System Administration &gt; Security &gt; SSL/TLS Configurations. These configurations specify protocol versions (TLS 1.2, TLS 1.3), cipher suites, certificate files, and verification requirements.</p>
+                        <h4>HTTPS Connections</h4>
+                        <p>For outbound HTTPS connections, developers use the <strong>%Net.HttpRequest</strong> class with the SSLConfiguration property set to a named TLS configuration. The SSL server certificate is automatically verified against trusted CA certificates installed in the configuration. For mutual TLS (mTLS), where the client must also present a certificate, configure the client certificate and private key in the TLS configuration. Example: Set httpRequest.SSLConfiguration = "MyTLSConfig" before calling httpRequest.Get().</p>
+                        <h4>Web Services Security (WS-Security)</h4>
+                        <p>Web services security extends beyond transport-layer encryption. SOAP-based web services can implement WS-Security standards for message-level security, including XML encryption, digital signatures, username tokens, and SAML assertions. This is configured through SOAP credentials in the Management Portal and WS-Security policies attached to web service definitions. Message-level security ensures end-to-end protection even when messages traverse multiple intermediaries.</p>
+                        <h4>Database Connections (ODBC/JDBC)</h4>
+                        <p>Database connections via ODBC and JDBC support SSL/TLS encryption when properly configured. JDBC connection strings include sslConnection=true and sslServerName parameters. ODBC connections configure SSL through the InterSystems ODBC driver settings. SQL Gateway connections to external databases also support TLS when connecting to remote systems that require encrypted connections.</p>
+                        <h4>Custom TCP/IP Connections</h4>
+                        <p>For custom TCP/IP connections using ObjectScript device I/O, developers use the /TLS device parameter and configure the connection using %Net.SSLConfig. The $SYSTEM.Encryption.SSLServer() and $SYSTEM.Encryption.SSLClient() methods establish encrypted channels. Always verify certificates, use strong cipher suites (avoid deprecated ciphers like RC4 and 3DES), and prefer TLS 1.2 or higher. Never disable certificate verification in production environments.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_tls" target="_blank">SSL/TLS Configurations</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GNET_http" target="_blank">HTTP Client Security</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAPSEC_intro" target="_blank">WS-Security</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Prevents SQL injection vulnerabilities <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Parameterized queries</strong>: Always use host variables (:parameter) instead of string concatenation</li>
+                        <li><strong>Dynamic SQL with parameters</strong>: Use %SQL.Statement.Prepare() with ? placeholders and Execute() with parameter arrays</li>
+                        <li><strong>Input validation</strong>: Validate and sanitize all user input before use in queries</li>
+                        <li><strong>Avoid dynamic table/column names</strong>: If necessary, use whitelisting and strict validation</li>
+                        <li><strong>Embedded SQL safety</strong>: Host variables in embedded SQL are automatically parameterized</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>SQL injection is one of the most critical security vulnerabilities in database applications, occurring when untrusted user input is concatenated directly into SQL statements without proper sanitization. Attackers can inject malicious SQL code to access unauthorized data, modify database contents, or execute administrative operations. InterSystems IRIS provides robust protection mechanisms when developers follow secure coding practices.</p>
+                        <h4>Embedded SQL with Host Variables</h4>
+                        <p>The primary defense against SQL injection is parameterized queries using host variables. In embedded SQL, host variables are prefixed with colons and automatically handled as parameters: &amp;sql(SELECT Name FROM Person WHERE ID = :id). The IRIS SQL compiler treats :id as a parameter placeholder, ensuring the value is properly escaped and cannot alter the query structure. <strong>Never concatenate user input</strong>: WRONG: &amp;sql(SELECT * FROM Person WHERE Name = '"_userName_"') - this is vulnerable to injection.</p>
+                        <h4>Dynamic SQL with %SQL.Statement</h4>
+                        <p>For dynamic SQL, use the <strong>%SQL.Statement</strong> class with parameter placeholders. The Prepare() method accepts SQL with ? placeholders, and Execute() receives an array of parameter values: Set stmt = ##class(%SQL.Statement).%New() | Do stmt.%Prepare("SELECT * FROM Person WHERE Name = ?") | Set result = stmt.%Execute(userName). The driver handles proper escaping and type conversion automatically. This pattern prevents injection because parameter values are never interpreted as SQL code.</p>
+                        <h4>Input Validation and Defense-in-Depth</h4>
+                        <p>Input validation provides defense-in-depth. Validate data types (ensure numeric IDs are actually numbers), enforce length limits, use whitelists for enumerated values, and reject suspicious characters. For string inputs used in LIKE clauses, escape wildcard characters (% and _) if they should be treated literally. Use %SYSTEM.SQL.ValidateIdentifier() to validate table and column names when dynamic SQL must use variable identifiers.</p>
+                        <h4>Critical Best Practices</h4>
+                        <p>1) Never build SQL queries using string concatenation with user input. 2) Always use parameterized queries with host variables or ? placeholders. 3) Validate and sanitize all user input. 4) Use whitelisting for dynamic identifiers (table/column names). 5) Apply the principle of least privilege - database accounts should have minimal necessary permissions. 6) Log and monitor for SQL injection attempts. 7) Use stored procedures when possible to encapsulate database logic and reduce attack surface.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql" target="_blank">Dynamic SQL Security</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_hostvars" target="_blank">Embedded SQL Host Variables</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_security" target="_blank">SQL Security Best Practices</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Prevents remote code execution vulnerabilities <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Avoid XECUTE with user input</strong>: Never execute user-supplied strings as ObjectScript code</li>
+                        <li><strong>Input validation for indirection</strong>: Strictly validate any input used with indirection (@) operator</li>
+                        <li><strong>Disable dynamic SQL execution</strong>: Configure $SYSTEM.SQL.SetSQLSecurity() to restrict dynamic operations</li>
+                        <li><strong>Web application security</strong>: Validate CSP inputs, use CSRF tokens, sanitize outputs to prevent XSS</li>
+                        <li><strong>ClassMethod execution control</strong>: Restrict public method exposure, validate parameters, use resource-based security</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Remote code execution (RCE) vulnerabilities allow attackers to execute arbitrary code on the server, potentially leading to complete system compromise. In InterSystems IRIS, RCE risks primarily arise from improper use of dynamic code execution features like XECUTE, indirection (@), and dynamic SQL. Developers must understand these risks and implement appropriate safeguards.</p>
+                        <h4>XECUTE Command Risks</h4>
+                        <p>The <strong>XECUTE command</strong> evaluates and executes a string as ObjectScript code at runtime. While powerful for legitimate metaprogramming, XECUTE is extremely dangerous when used with user-supplied input. <strong>NEVER</strong> do this: XECUTE userInput. An attacker could inject malicious commands like "Do $SYSTEM.Security.Users.Modify()" or "Kill ^GlobalData". If dynamic code execution is absolutely necessary, use a strict whitelist approach where user input selects from predefined safe code blocks, never directly executes user strings.</p>
+                        <h4>Indirection Operator Risks</h4>
+                        <p>The <strong>indirection operator (@)</strong> evaluates a string as a variable name, global reference, or expression. Improper use with user input can lead to unauthorized data access or code execution. Example vulnerability: Set @userInput = value. An attacker could set userInput to "^%SYS" or malicious expressions. Mitigation: validate that input matches expected patterns using regex or whitelists, use $SYSTEM.SQL.ValidateIdentifier() for identifiers, and prefer direct variable access over indirection when possible.</p>
+                        <h4>Web Application Security</h4>
+                        <p>Web applications face additional RCE risks. CSP pages execute server-side ObjectScript, so unsanitized query parameters or form inputs can be exploited. Always validate input types, lengths, and formats. Use %CSP.Page security methods like <strong>%CheckCSRFToken()</strong> to prevent cross-site request forgery. Sanitize output to prevent cross-site scripting (XSS), which can lead to session hijacking and privilege escalation. Use <strong>$ZCVT(string, "O", "HTML")</strong> to encode HTML special characters in outputs.</p>
+                        <h4>ClassMethod Security</h4>
+                        <p>ClassMethod security is critical when methods are exposed through web services, REST APIs, or SQL procedures. Apply resource-based access control using the [%Method] keyword with Resources parameter: Method SensitiveOperation() [ SqlProc, Resources = "AdminResource" ]. Validate all method parameters - don't assume callers provide safe inputs. Use type checking, range validation, and business logic constraints. Log security-relevant operations for audit trails.</p>
+                        <h4>Configuration Best Practices</h4>
+                        <p>1) Enable application-level security in web applications. 2) Configure SQL security to restrict dynamic SQL generation. 3) Use resource-based access control for sensitive operations. 4) Implement comprehensive input validation on all external inputs. 5) Apply output encoding to prevent injection attacks in web interfaces. 6) Enable audit logging for security events. 7) Regular security testing including penetration testing and code review focusing on dynamic code execution patterns.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_security" target="_blank">ObjectScript Security</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCSP_security" target="_blank">CSP Security</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_webapps" target="_blank">Web Application Security</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-5" class="knowledge-item">
+                <h2>5. Leverages InterSystems IRIS security models effectively <button class="subsection-report-btn" onclick="openReportModal('section-5', 'Section 5')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Role-based access control (RBAC)</strong>: Assign users to roles, grant permissions to roles not users</li>
+                        <li><strong>Resource protection</strong>: Define resources to protect databases, applications, services, and operations</li>
+                        <li><strong>Application-level security</strong>: Configure web applications with authentication, roles, and privilege escalation</li>
+                        <li><strong>Service security</strong>: Enable/disable services (SQL, REST, SOAP, Telnet) and configure access controls</li>
+                        <li><strong>Audit trail</strong>: Enable auditing for security events, login attempts, privilege escalation, and data access</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS implements a comprehensive role-based access control (RBAC) security model that provides granular control over system access and operations. Understanding and properly implementing this security model is essential for secure application development. The model consists of users, roles, resources, and privileges, with applications serving as security boundaries.</p>
+                        <h4>Users and Roles</h4>
+                        <p>Users are individual accounts that authenticate to the system. Each user is assigned one or more roles that determine their permissions. <strong>Roles</strong> are named collections of privileges and can include other roles (hierarchical roles). Privileges grant specific capabilities: database access (read/write/execute), service access (SQL, REST, CSP), resource permissions, and administrative functions. The key principle is to grant privileges to roles, then assign roles to users, never grant privileges directly to users. This simplifies administration and ensures consistent permission sets.</p>
+                        <h4>Resources and Permissions</h4>
+                        <p><strong>Resources</strong> are protected entities defined in IRIS, including databases, applications, services, and custom-defined resources. Each resource has an associated permission level (Use, Read, Write). Database resources control access to specific databases - users must have appropriate database resources in their roles to query or modify data. Application resources protect web applications, REST services, and routines. Custom resources protect specific business operations, useful for implementing application-level authorization checks.</p>
+                        <h4>Application-Level Security</h4>
+                        <p>Application-level security integrates authentication and authorization into web applications. Web applications configure authentication methods (Password, Kerberos, LDAP, OAuth 2.0), required roles (Allowed Roles), and privilege escalation roles (Dispatch Class). Privilege escalation allows applications to perform operations on behalf of users that the users themselves couldn't perform directly. This is configured through the "Matching Roles" tab where you assign roles that the application can use. Always use this carefully as it bypasses normal user permissions.</p>
+                        <h4>Service Security</h4>
+                        <p>Service security controls which InterSystems IRIS services are enabled and who can access them. Services include SQL (JDBC, ODBC), REST APIs, SOAP web services, Telnet, and CSP. Each service can be enabled/disabled globally and restricted by role. For production systems, disable unused services to reduce attack surface. Enable services only for roles that require them. The <strong>%Service_Login</strong> service controls Management Portal access and should be restricted to administrators.</p>
+                        <h4>Auditing</h4>
+                        <p>Auditing provides comprehensive logging of security-relevant events. Enable audit logging in the Management Portal under System Administration &gt; Security &gt; Auditing. Configure events to audit: user login/logout, role/privilege changes, database access, SQL operations, and custom application events. Audit logs are tamper-resistant and stored in the IRISAUDIT database. Use <strong>%SYS.Auditing</strong> APIs to create custom audit events for application-specific security events. Regular audit log review detects unauthorized access attempts and policy violations.</p>
+                        <h4>Practical Implementation Guidelines</h4>
+                        <p>1) Design a role hierarchy matching organizational structure and job functions. 2) Create custom resources for sensitive business operations. 3) Implement application-level authorization checks using $SYSTEM.Security.Check() in code. 4) Use escalation roles sparingly and document their necessity. 5) Enable comprehensive auditing, especially for sensitive operations. 6) Regular access reviews - verify users have appropriate roles and remove unnecessary privileges. 7) Implement least privilege - grant minimum permissions necessary for job functions. 8) Separate administrative functions from application functions through different roles and applications.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_roles" target="_blank">Roles and Privileges</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_users" target="_blank">Users and Authentication</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_applications" target="_blank">Application Security</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_services" target="_blank">Services Security</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_audit" target="_blank">Auditing</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Encryption Strategies</strong></li>
+                    <li><strong>Secure Communications</strong></li>
+                    <li><strong>SQL Injection Prevention</strong></li>
+                    <li><strong>Code Execution Security</strong></li>
+                    <li><strong>Security Model Implementation</strong></li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Choosing appropriate encryption method for a security requirement</li>
+                    <li>Configuring TLS for outbound HTTP connections</li>
+                    <li>Identifying SQL injection vulnerabilities in code samples</li>
+                    <li>Refactoring vulnerable code to use parameterized queries</li>
+                    <li>Identifying RCE vulnerabilities using XECUTE or indirection</li>
+                    <li>Designing role hierarchies for an organization</li>
+                    <li>Configuring web application security settings</li>
+                    <li>Implementing custom resource protection for business operations</li>
+                    <li>Enabling audit logging for compliance requirements</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ol>
+                    <li><strong>Encryption Practice</strong></li>
+                    <li><strong>Secure Connections Practice</strong></li>
+                    <li><strong>SQL Security Practice</strong></li>
+                    <li><strong>RCE Prevention Practice</strong></li>
+                    <li><strong>Security Model Practice</strong></li>
+                </ol>
+                <h3>Key Security Principles to Remember:</h3>
+                <ul>
+                    <li><strong>Defense in depth</strong>: Multiple layers of security controls</li>
+                    <li><strong>Least privilege</strong>: Grant minimum necessary permissions</li>
+                    <li><strong>Fail secure</strong>: Default to deny access, explicitly grant permissions</li>
+                    <li><strong>Input validation</strong>: Validate all external inputs at application boundaries</li>
+                    <li><strong>Output encoding</strong>: Encode outputs to prevent injection in target contexts</li>
+                    <li><strong>Secure by default</strong>: Enable security features in initial configuration</li>
+                    <li><strong>Audit and monitor</strong>: Log security events and review regularly</li>
+                    <li><strong>Separation of duties</strong>: Divide administrative and operational privileges</li>
+                    <li><strong>Regular updates</strong>: Keep security configurations current with threats</li>
+                </ul>
+                <h3>Important Security Classes and Methods:</h3>
+                <ul>
+                    <li><strong>%SYSTEM.Encryption</strong>: Encrypt(), Decrypt(), ActivateEncryptionKey()</li>
+                    <li><strong>%SYSTEM.Security</strong>: Check(), Login(), Logout(), ValidateUser()</li>
+                    <li><strong>%SQL.Statement</strong>: %Prepare(), %Execute() with parameters</li>
+                    <li><strong>%Net.HttpRequest</strong>: SSLConfiguration property</li>
+                    <li><strong>%CSP.Page</strong>: %CheckCSRFToken(), server variables</li>
+                    <li><strong>%Library.ResultSet</strong>: Security for query results</li>
+                    <li><strong>%SYS.Auditing</strong>: Custom audit event logging</li>
+                </ul>
+                <h3>Critical Documentation Sections:</h3>
+                <ul>
+                    <li>System Administration Guide (GSA): Security chapters 9-13</li>
+                    <li>Using InterSystems SQL (GSQL): Dynamic SQL and host variables chapters</li>
+                    <li>Using Globals (GGBL): Encryption features</li>
+                    <li>Object-Oriented Programming (GOBJ): Property encryption</li>
+                    <li>Web Services Security (GSOAPSEC): WS-Security implementation</li>
+                    <li>CSP Guide (GCSP): Web application security features</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T4.2-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T4.2';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T1.1: Determines Database Storage Strategy - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T1.1: Determines Database Storage Strategy, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html">
+    <meta property="og:title" content="T1.1: Determines Database Storage Strategy - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T1.1: Determines Database Storage Strategy - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html">
+    <meta name="twitter:title" content="T1.1: Determines Database Storage Strategy - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T1.1: Determines Database Storage Strategy - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T1.1.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.1.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T1.1: Determines Database Storage Strategy - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T1.1: Determines Database Storage Strategy - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T1.1: Determines Database Storage Strategy - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T1.1.html" class="lang-btn active">EN</a>
+                <a href="es/T1.1.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T1.1-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T1.1: Determines Database Storage Strategy</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Determines which databases to include in namespaces</a></li>
+                <li><a href="#section-2">Recommends architecture based on data growth expectations</a></li>
+                <li><a href="#section-3">Structures data appropriately for global mappings</a></li>
+                <li><a href="#section-4">Assesses mirroring implications for database design</a></li>
+                <li><a href="#section-5">Evaluates configuration settings for scaling applications</a></li>
+                <li><a href="#section-6">Considers upgrade impacts on database architecture</a></li>
+                <li><a href="#section-7">Addresses security requirements in storage design</a></li>
+                <li><a href="#section-8">Evaluates interoperability functionality costs and benefits</a></li>
+                <li><a href="#section-9">Assesses BI (Business Intelligence) integration tradeoffs</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Determines which databases to include in namespaces <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Namespace structure</strong>: Contains default databases for globals, routines, and temporary data</li>
+                        <li><strong>Database separation</strong>: Isolate application data, code, and system components logically</li>
+                        <li><strong>Local vs. Remote</strong>: Choose between local databases or remote databases via ECP connections</li>
+                        <li><strong>Copy from existing</strong>: Duplicate namespace configurations to maintain consistency across environments</li>
+                        <li><strong>Mapping override</strong>: Use global, routine, and package mappings to access data across databases</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>A namespace in InterSystems IRIS serves as a logical workspace that references multiple databases for different purposes. When designing namespace architecture, developers must determine which databases to include based on data access patterns, security requirements, and application boundaries.</p>
+                        <h4>Namespace Components</h4>
+                        <ul>
+                            <li><strong>Default Database for Globals</strong>: Required for data storage</li>
+                            <li><strong>Default Database for Routines</strong>: Optionally separate for code storage</li>
+                            <li><strong>Temporary Database</strong>: Can reference IRISTEMP or a custom temporary database</li>
+                        </ul>
+                        <h4>Best Practices for Database Separation</h4>
+                        <ul>
+                            <li><strong>Functional Domain Isolation</strong>: Application data should reside in dedicated databases separate from code databases, allowing independent backup schedules and security policies</li>
+                            <li><strong>System Database Protection</strong>: IRISSYS and IRISLIB provide core functionality and should not store application data</li>
+                            <li><strong>Shared Reference Data</strong>: When multiple applications share common reference data, store it in a shared database and map into multiple namespaces</li>
+                            <li><strong>Remote Databases</strong>: Use Enterprise Cache Protocol (ECP) for distributed architectures where application servers access data on remote data servers</li>
+                            <li><strong>Environment Consistency</strong>: The "Copy from" feature during namespace creation allows rapid deployment of consistent namespace configurations across development, test, and production environments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irisforhealthlatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_createnamespace" target="_blank">Configuring Namespaces</a></li>
+                        <li><a href="https://docs.intersystems.com/irisforhealthlatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_using_namespaces" target="_blank">Namespace Basics</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Recommends architecture based on data growth expectations <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Initial sizing</strong>: Configure initial database size, expansion increment, and maximum size limits</li>
+                        <li><strong>Vertical scaling</strong>: Add CPU, memory, and disk resources to existing servers for growth</li>
+                        <li><strong>Horizontal scaling</strong>: Distribute data across multiple servers using ECP or sharding</li>
+                        <li><strong>Multivolume databases</strong>: Automatically span multiple disk volumes when size thresholds are reached</li>
+                        <li><strong>Growth monitoring</strong>: Track database size, free space, and expansion patterns over time</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Database architecture must anticipate data growth to avoid performance degradation and system outages. When creating databases, administrators configure three critical size parameters.</p>
+                        <h4>Critical Size Parameters</h4>
+                        <ul>
+                            <li><strong>Initial Size</strong>: Typically starting at 1 MB minimum</li>
+                            <li><strong>Expansion Increment</strong>: Default 12% of current size or 10 MB, whichever is larger</li>
+                            <li><strong>Maximum Size</strong>: Default unlimited unless explicitly set</li>
+                        </ul>
+                        <p>For predictable growth, setting a non-zero expansion value prevents frequent small expansions that can fragment the database.</p>
+                        <h4>Vertical Scaling Approaches</h4>
+                        <ul>
+                            <li><strong>Memory Increases</strong>: Improves database cache efficiency</li>
+                            <li><strong>Faster Disk Subsystems</strong>: Improves I/O throughput</li>
+                            <li><strong>Additional CPU Cores</strong>: Supports more concurrent users</li>
+                        </ul>
+                        <p>However, vertical scaling has practical limits based on hardware maximums and cost constraints.</p>
+                        <h4>Horizontal Scaling Options</h4>
+                        <ul>
+                            <li><strong>Enterprise Cache Protocol (ECP)</strong>: Separates application processing from data storage, allowing multiple application servers to access centralized data servers</li>
+                            <li><strong>Sharding</strong>: Partitions data across multiple data nodes, enabling linear scalability for massive datasets</li>
+                            <li><strong>Multivolume Databases</strong>: Automatically create new volume files when the current volume reaches a configured threshold size, allowing databases to span multiple file systems or storage arrays without application disruption</li>
+                        </ul>
+                        <h4>Cloud and Monitoring Considerations</h4>
+                        <p>For applications with unpredictable growth patterns, cloud deployments with elastic storage and compute resources provide flexibility to scale up or down based on actual demand. Monitoring database free space, expansion frequency, and I/O wait times provides early warning of capacity constraints requiring architectural changes.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_manage_databases#GSA_manage_databases_info" target="_blank">Databases General Information</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability" target="_blank">Scalability Overview</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Structures data appropriately for global mappings <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Subscript-level mapping</strong>: Map specific global subscript ranges to different databases</li>
+                        <li><strong>Wildcard mappings</strong>: Use asterisk (*) to map multiple globals with common naming patterns</li>
+                        <li><strong>Range specifications</strong>: Define subscript ranges using (BEGIN):(END) or literal values</li>
+                        <li><strong>Mapping priority</strong>: Mapped content overrides local content with identical identifiers</li>
+                        <li><strong>Cross-database access</strong>: Enable transparent data access across physical database boundaries</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Global mappings provide a powerful mechanism for structuring data across multiple databases while maintaining transparent application access. When designing global structure for mapping, developers should organize data hierarchically with logical separation at the top-level subscript, enabling efficient subscript-level mappings.</p>
+                        <h4>Example: Facility-Based Partitioning</h4>
+                        <p>Storing patient data by facility in ^Patient(facilityID, patientID) allows:</p>
+                        <ul>
+                            <li>Mapping ^Patient(1) through ^Patient(100) to one database</li>
+                            <li>Mapping ^Patient(101) through ^Patient(200) to another database</li>
+                            <li>Effectively partitioning data by facility across databases</li>
+                        </ul>
+                        <h4>Subscript Mapping Syntax</h4>
+                        <ul>
+                            <li><strong>Numeric Ranges</strong>: (1):(100) maps numeric subscript ranges</li>
+                            <li><strong>Alphabetic Ranges</strong>: ("A"):("M") maps alphabetic ranges</li>
+                            <li><strong>Complex Multi-Level</strong>: ("B",23,"m"):("E",5) maps complex multi-level subscript hierarchies</li>
+                            <li><strong>Special Tokens</strong>: (BEGIN) and (END) represent the first and last possible subscript values in collation order</li>
+                            <li><strong>Wildcard Mappings</strong>: ^ABC* maps all globals beginning with ABC to a specified database</li>
+                        </ul>
+                        <h4>Mapping Precedence</h4>
+                        <p>Critical to understand is mapping precedence: mapped globals take priority over local globals of the same name, potentially hiding local data. Therefore, mappings should be as specific as possible to avoid unintended conflicts.</p>
+                        <h4>Architectural Patterns Enabled by Mappings</h4>
+                        <ul>
+                            <li><strong>Data Archival</strong>: Map historical subscript ranges to archive databases</li>
+                            <li><strong>Multi-Tenancy</strong>: Map tenant-specific subscript ranges to isolated databases</li>
+                            <li><strong>Data Partitioning</strong>: Distribute large globals across multiple databases for I/O parallelism</li>
+                            <li><strong>Distributed Architectures</strong>: Combine with ECP remote database access to run application logic on application servers while data resides on dedicated data servers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_namespace_mappings#GSA_namespace_mappings_global" target="_blank">Global Mappings</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure" target="_blank">Global Structure Overview</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Assesses mirroring implications for database design <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Mirror membership</strong>: Only databases added to the mirror configuration are replicated</li>
+                        <li><strong>Journaling required</strong>: Mirrored databases must have journaling enabled for synchronization</li>
+                        <li><strong>Property synchronization</strong>: Database size and configuration sync from primary to backup/async members</li>
+                        <li><strong>Block size immutability</strong>: Cannot change block size after database creation in mirrored environments</li>
+                        <li><strong>Failover considerations</strong>: Design for automatic failover with mount-at-startup and resource settings</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Database mirroring in InterSystems IRIS provides high availability through automatic failover between primary and backup instances, with optional disaster recovery async members. When designing databases for mirrored environments, several architectural constraints and considerations apply.</p>
+                        <h4>Key Constraints</h4>
+                        <ul>
+                            <li><strong>Explicit Configuration</strong>: Databases must be explicitly added to the mirror configuration; merely existing on a mirror member does not enable mirroring</li>
+                            <li><strong>Journaling Requirement</strong>: Journaling is mandatory for mirrored databases because synchronization relies on journal file transmission from primary to backup members</li>
+                            <li><strong>Block Size Immutability</strong>: Block size cannot be changed after database creation, so initial block size selection (default 8KB) must consider long-term requirements</li>
+                            <li><strong>Encryption Status</strong>: The encryption status of a mirrored database cannot be changed after creation, requiring careful planning during initial database configuration</li>
+                        </ul>
+                        <h4>Property Synchronization</h4>
+                        <p>Database properties on backup and async members synchronize automatically from the primary, including current size, expansion settings, and maximum size. This means manual size adjustments on non-primary members may be overwritten.</p>
+                        <h4>Failover Considerations</h4>
+                        <ul>
+                            <li><strong>Mount Required at Startup</strong>: Should be enabled to ensure the instance will not become primary unless all required databases mount successfully and complete journal recovery</li>
+                            <li><strong>Resource-Based Security</strong>: Settings must be consistent across all mirror members to maintain access control during failover</li>
+                            <li><strong>Stream Data</strong>: File streams are not automatically mirrored, requiring separate replication mechanisms if critical</li>
+                            <li><strong>Multivolume Support</strong>: Mirrored databases support multivolume configuration, but volume expansion occurs independently on each mirror member based on its local disk availability</li>
+                        </ul>
+                        <p>Database architecture should minimize dependencies on non-mirrored components to ensure complete application availability after failover.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror" target="_blank">Mirroring Overview</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config#GHA_mirror_set_configdbs" target="_blank">Configuring Databases in a Mirror</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config#GHA_mirror_set_configdbs_consid" target="_blank">Mirrored Database Considerations</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-5" class="knowledge-item">
+                <h2>5. Evaluates configuration settings for scaling applications <button class="subsection-report-btn" onclick="openReportModal('section-5', 'Section 5')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Database cache sizing</strong>: Allocate memory to minimize disk I/O for working set</li>
+                        <li><strong>Lock table configuration</strong>: Size lock structures for concurrent transaction volume</li>
+                        <li><strong>Journal settings</strong>: Balance data protection with journal write performance impact</li>
+                        <li><strong>ECP configuration</strong>: Tune network buffers and connection parameters for distributed caching</li>
+                        <li><strong>Sharding parameters</strong>: Configure data nodes, compute nodes, and shard key design</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Scaling InterSystems IRIS applications requires careful configuration of multiple system parameters that interact to determine overall performance and capacity.</p>
+                        <h4>Database Cache Configuration</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Database cache (global buffer pool) should be sized to hold the application's working set in memory, minimizing physical disk reads</li>
+                            <li><strong>Undersized Impact</strong>: Causes excessive disk I/O and poor performance</li>
+                            <li><strong>Oversized Impact</strong>: Wastes memory that could support more application processes</li>
+                            <li><strong>Monitoring</strong>: Cache efficiency can be monitored through database cache hit ratios, with targets typically above 95% for OLTP workloads</li>
+                        </ul>
+                        <h4>Key Memory Settings</h4>
+                        <ul>
+                            <li><strong>Lock Table Size</strong>: Determines how many concurrent locks the system can manage; applications with high transaction concurrency or long-held locks require larger lock tables</li>
+                            <li><strong>Routine Buffer Pool</strong>: Stores compiled routine and class code in memory; adequate sizing reduces compilation overhead and code loading time</li>
+                            <li><strong>Generic Memory Heap (gmheap)</strong>: Provides shared memory for system structures; should be sized based on the number of concurrent processes and ECP connections</li>
+                        </ul>
+                        <h4>Distributed Architecture Tuning</h4>
+                        <p>For distributed architectures using ECP, network buffer sizes and connection pools must be tuned based on network latency and bandwidth. Application servers cache data from data servers; sizing application server caches based on locality of reference patterns improves performance.</p>
+                        <h4>Sharded Cluster Decisions</h4>
+                        <ul>
+                            <li><strong>Data Nodes</strong>: Number of data nodes for partitioning</li>
+                            <li><strong>Compute Nodes</strong>: Deployment for workload separation</li>
+                            <li><strong>Shard Key Selection</strong>: Critical for data distribution</li>
+                            <li><strong>Rebalancing Strategies</strong>: Required as data volumes grow</li>
+                        </ul>
+                        <h4>Journaling Considerations</h4>
+                        <ul>
+                            <li><strong>Journaling Requirement</strong>: Journaling is required for transactions and cannot be disabled in most environments</li>
+                            <li><strong>Journal Buffers</strong>: Journal buffers are written to disk every 2 seconds automatically</li>
+                            <li><strong>Non-Journaled Databases</strong>: Use non-journaled databases (like IRISTEMP) only for data that can be recreated, such as print queues, temporary data, or session caches</li>
+                            <li><strong>Production Systems</strong>: Always enable journaling for databases containing critical data to ensure data protection and recovery capabilities</li>
+                        </ul>
+                        <h4>Capacity Planning</h4>
+                        <p>Configuration parameters should be established through capacity planning based on expected workload characteristics (transactions per second, concurrent users, data volume) and validated through performance testing under realistic load conditions.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_mem" target="_blank">Memory and Startup Settings</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp" target="_blank">ECP Configuration</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_sharding" target="_blank">Sharding Deployment</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-6" class="knowledge-item">
+                <h2>6. Considers upgrade impacts on database architecture <button class="subsection-report-btn" onclick="openReportModal('section-6', 'Section 6')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>In-place upgrades</strong>: Database files and configuration preserved during version upgrades</li>
+                        <li><strong>System database conversion</strong>: IRISSYS and IRISLIB upgraded automatically to new version format</li>
+                        <li><strong>Application compatibility</strong>: User databases remain compatible across InterSystems IRIS versions</li>
+                        <li><strong>Feature deprecation</strong>: Review deprecated features that may affect database access patterns</li>
+                        <li><strong>Backup before upgrade</strong>: Always backup databases before performing version upgrades</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS upgrades preserve existing database architecture and data while updating system software and system databases.</p>
+                        <h4>What Gets Preserved</h4>
+                        <p>During an in-place upgrade using the REINSTALL=ALL command-line property, the installer preserves:</p>
+                        <ul>
+                            <li>The iris.cpf configuration file</li>
+                            <li>All user databases (their IRIS.DAT files)</li>
+                            <li>Application code</li>
+                            <li>Namespace configurations</li>
+                        </ul>
+                        <p>System databases IRISSYS and IRISLIB are upgraded to the new version's format, which may involve internal structure changes to support new features or improved performance.</p>
+                        <h4>Database Architecture Considerations</h4>
+                        <ul>
+                            <li><strong>Block Size Compatibility</strong>: Databases created with non-standard block sizes (larger than 8KB) must be validated for continued support in the new version</li>
+                            <li><strong>Encryption Settings</strong>: Keys must be preserved during upgrades, requiring coordination with key management systems</li>
+                            <li><strong>Mirrored Database Procedures</strong>: Typically, the backup member is upgraded first, allowed to rejoin the mirror, then the primary is failed over and upgraded (rolling upgrade approach minimizes downtime)</li>
+                        </ul>
+                        <h4>Application Compatibility</h4>
+                        <ul>
+                            <li><strong>Deprecated API Usage</strong>: Review applications for deprecated ObjectScript functions or SQL syntax that may still work but could impact performance or future compatibility</li>
+                            <li><strong>Class Recompilation</strong>: Class definitions may need recompilation after upgrade to take advantage of new storage optimizations or index implementations</li>
+                            <li><strong>Custom Collation</strong>: Globals using custom collation must be validated for compatibility</li>
+                        </ul>
+                        <h4>Testing and Validation</h4>
+                        <ul>
+                            <li><strong>Pre-Production Testing</strong>: Upgrade impact testing should be performed in non-production environments first</li>
+                            <li><strong>Validation Checks</strong>: Verify database access performance meets expectations, application functionality remains intact, and backup/restore procedures work correctly</li>
+                            <li><strong>Integrity Checks</strong>: Run ^INTEGRIT or DBCHECK utilities post-upgrade to verify database structure consistency</li>
+                            <li><strong>Rollback Planning</strong>: Include rollback procedures in case upgrade issues arise, requiring restoration from pre-upgrade backups</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_upgrade" target="_blank">Upgrading InterSystems IRIS</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIEWIN_clref#GIEWIN_clref_properties" target="_blank">Version Upgrades via Command Line</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-7" class="knowledge-item">
+                <h2>7. Addresses security requirements in storage design <button class="subsection-report-btn" onclick="openReportModal('section-7', 'Section 7')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Database resources</strong>: Assign resource names to control read/write/admin access via roles</li>
+                        <li><strong>Database encryption</strong>: Enable encryption at database creation for data-at-rest protection</li>
+                        <li><strong>Stream location security</strong>: Configure stream directories with appropriate file system permissions</li>
+                        <li><strong>Mount read-only</strong>: Prevent modifications by mounting databases in read-only mode</li>
+                        <li><strong>Audit database isolation</strong>: IRISAUDIT database must be separate and protected</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Security must be integrated into database architecture from initial design through operational deployment.</p>
+                        <h4>Resource-Based Access Control</h4>
+                        <ul>
+                            <li><strong>Database Resources</strong>: Each database is associated with a resource (named %DB_databasename by default) that controls access permissions</li>
+                            <li><strong>Permission Types</strong>: Users and roles are granted permissions (Read, Write, or Use) to database resources</li>
+                            <li><strong>Least Privilege Principle</strong>: Assign minimal necessary permissions to each role, and assign roles to users based on their job functions</li>
+                        </ul>
+                        <h4>Database Encryption</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Protects data at rest from unauthorized access if physical storage media is compromised</li>
+                            <li><strong>Configuration Timing</strong>: Encryption must be enabled during database creation; it cannot be added or removed afterward</li>
+                            <li><strong>Key Management</strong>: Encryption keys must be available during database mount, requiring secure key storage and distribution mechanisms</li>
+                            <li><strong>Mirroring Requirement</strong>: Mirrored databases require consistent encryption settings across all mirror members, with coordinated key management</li>
+                            <li><strong>Performance Impact</strong>: Typically less than 5% for most workloads due to hardware acceleration (AES-NI instructions)</li>
+                        </ul>
+                        <h4>Stream Data Security</h4>
+                        <ul>
+                            <li><strong>Default Storage</strong>: Streams are stored in subdirectories under the database directory</li>
+                            <li><strong>Custom Locations</strong>: Custom stream locations can be specified</li>
+                            <li><strong>File System Permissions</strong>: Stream directories must have appropriate permissions to prevent unauthorized access</li>
+                            <li><strong>Sensitive Data</strong>: For highly sensitive data, streams should be stored on encrypted file systems or within the database itself</li>
+                        </ul>
+                        <h4>Audit and Special Considerations</h4>
+                        <ul>
+                            <li><strong>IRISAUDIT Database</strong>: Must be protected from modification by application code and users; should be on separate physical storage from application databases</li>
+                            <li><strong>Read-Only Mounting</strong>: Prevents all modifications, useful for reference databases, archived data, or reporting databases</li>
+                            <li><strong>Network Security</strong>: Address network-level protection for remote databases accessed via ECP, including TLS encryption and network access controls</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_resource" target="_blank">Using Resources to Protect Assets</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt" target="_blank">Database Encryption</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_audit" target="_blank">Auditing</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-8" class="knowledge-item">
+                <h2>8. Evaluates interoperability functionality costs and benefits <button class="subsection-report-btn" onclick="openReportModal('section-8', 'Section 8')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>ENSLIB database overhead</strong>: Interoperability adds message storage and routing database requirements</li>
+                        <li><strong>Message persistence</strong>: All messages stored persistently, increasing database size and I/O</li>
+                        <li><strong>Production configuration</strong>: Separate namespaces for interoperability productions recommended</li>
+                        <li><strong>Purge management</strong>: Message purge schedules critical to control database growth</li>
+                        <li><strong>ECP for productions</strong>: Distribute production processing across application servers for scalability</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS interoperability functionality (productions, business services, operations, and processes) introduces significant database architecture considerations due to message persistence requirements.</p>
+                        <h4>Message Storage Implications</h4>
+                        <ul>
+                            <li><strong>Persistent Storage</strong>: All messages flowing through productions are stored persistently in the ENSLIB database (or a custom-named database), enabling message resend, replay, and auditing</li>
+                            <li><strong>Database Growth</strong>: High-throughput productions processing millions of messages daily can generate gigabytes of database growth</li>
+                            <li><strong>Capacity Planning</strong>: Requires separate capacity planning for message storage distinct from application data storage</li>
+                        </ul>
+                        <h4>Cost-Benefit Analysis</h4>
+                        <p><strong>Costs:</strong></p>
+                        <ul>
+                            <li>Performance overhead of message persistence (every message requires database writes for headers, bodies, and search tables)</li>
+                        </ul>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Guaranteed message delivery</li>
+                            <li>Automatic retry on failure</li>
+                            <li>Complete message audit trails</li>
+                        </ul>
+                        <h4>Purge Management</h4>
+                        <p>Message purge management becomes a critical operational task:</p>
+                        <ul>
+                            <li>Purge schedules must balance retention requirements for compliance and troubleshooting against database size constraints</li>
+                            <li>Automated purge tasks should run regularly to remove messages beyond retention periods</li>
+                            <li>Consider archiving critical messages to separate storage before purge</li>
+                        </ul>
+                        <h4>Architectural Best Practices</h4>
+                        <ul>
+                            <li><strong>Namespace Isolation</strong>: Deploy interoperability productions in dedicated namespaces separate from application namespaces</li>
+                            <li><strong>Physical Storage Separation</strong>: For high-volume productions, place message database and application database on separate physical storage for I/O parallelism</li>
+                            <li><strong>ECP Scaling</strong>: Production processing on application servers with message storage on data servers provides horizontal scalability</li>
+                        </ul>
+                        <h4>Security and Mirroring Considerations</h4>
+                        <ul>
+                            <li><strong>Message Security</strong>: Message data may contain sensitive information requiring encryption and access controls</li>
+                            <li><strong>Configuration Protection</strong>: Production configuration (routing rules, transformations, credentials) must be protected from unauthorized modification</li>
+                            <li><strong>Mirroring Trade-offs</strong>: Consider whether message databases should be mirrored (for high availability) or excluded (for performance, accepting message loss during failover)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_intro" target="_blank">Interoperability Productions</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_managing_msg_purge" target="_blank">Message Storage and Purge</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_settings" target="_blank">Production Configuration</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-9" class="knowledge-item">
+                <h2>9. Assesses BI (Business Intelligence) integration tradeoffs <button class="subsection-report-btn" onclick="openReportModal('section-9', 'Section 9')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Cube data storage</strong>: OLAP cubes store aggregated data in separate globals and databases</li>
+                        <li><strong>Source data impact</strong>: Cube builds query source data, creating I/O load on operational databases</li>
+                        <li><strong>Build scheduling</strong>: Balance cube freshness against impact to production workloads</li>
+                        <li><strong>Async member for BI</strong>: Use disaster recovery async as read-only BI query target</li>
+                        <li><strong>Fact table design</strong>: Denormalized fact tables improve cube build and query performance</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Business Intelligence integration in InterSystems IRIS using IntegratedML, SQL queries, or InterSystems IRIS Business Intelligence introduces architectural tradeoffs between analytical capabilities and operational performance. BI queries typically involve large data scans, aggregations, and complex joins that consume significant CPU and I/O resources.</p>
+                        <h4>OLAP Cube Storage</h4>
+                        <ul>
+                            <li><strong>Pre-Aggregated Data</strong>: OLAP cubes store pre-aggregated data in cube-specific globals, creating additional database storage requirements</li>
+                            <li><strong>Cube Build Impact</strong>: Cube builds query source data to calculate aggregations, creating substantial I/O load and CPU consumption</li>
+                            <li><strong>Build Frequency Trade-offs</strong>:</li>
+                            <li>Real-time synchronization: Current data but impacts operational performance</li>
+                            <li>Scheduled builds (nightly, hourly): Reduced operational impact but stale data</li>
+                            <li>Incremental builds: Update only changed data, reducing build time and resource consumption</li>
+                        </ul>
+                        <h4>Architectural Patterns for BI Integration</h4>
+                        <ul>
+                            <li><strong>Async Mirror for Reporting</strong>: Use disaster recovery async mirror members as read-only reporting targets; allows intensive BI queries without impacting production users (requires acceptance of data latency)</li>
+                            <li><strong>Dedicated Reporting Databases</strong>: Populate via ETL processes for full isolation of BI from operational systems</li>
+                        </ul>
+                        <h4>Database Design Considerations</h4>
+                        <p><strong>Denormalization Trade-offs:</strong></p>
+                        <ul>
+                            <li><strong>Normalized Schemas</strong>: Reduce operational database size and maintain consistency but require complex joins for BI queries</li>
+                            <li><strong>Denormalized Fact Tables</strong>: Optimize BI query performance at the cost of increased storage and update complexity</li>
+                        </ul>
+                        <p><strong>Additional Considerations:</strong></p>
+                        <ul>
+                            <li><strong>Columnar Storage</strong>: Can accelerate analytical queries by storing column data contiguously but requires additional storage overhead</li>
+                            <li><strong>Index Balancing</strong>: Must balance operational query needs against BI query patterns, potentially requiring BI-specific indexes that impact operational insert/update performance</li>
+                        </ul>
+                        <h4>Sharded Architectures</h4>
+                        <p>Sharded architectures complicate BI: analytical queries may need to aggregate data across all shard nodes, requiring compute nodes to coordinate distributed queries. The namespace-level sharding architecture provides a middle ground, supporting both transactional and analytical workloads on the same data without full sharding complexity.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2IMP_intro" target="_blank">Business Intelligence Overview</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2IMP_ch_cubes" target="_blank">Cubes and Cube Build</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_async" target="_blank">Async Members for Reporting</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master</h3>
+                <ol>
+                    <li><strong>Namespace-Database Relationships</strong>: Understand how namespaces reference multiple databases, the difference between default database assignments and mappings, and when to use local vs. remote databases.</li>
+                    <li><strong>Database Sizing and Growth</strong>: Know initial size, expansion increment, and maximum size settings; understand vertical vs. horizontal scaling approaches; recognize when multivolume databases are appropriate.</li>
+                    <li><strong>Global Mapping Mechanics</strong>: Master subscript-level mapping syntax including ranges, wildcards, BEGIN/END tokens; understand mapping precedence over local content; recognize architectural patterns enabled by mappings.</li>
+                    <li><strong>Mirroring Constraints</strong>: Remember that mirrored databases require journaling, block size is immutable, properties sync from primary to backup, and file streams are not mirrored.</li>
+                    <li><strong>Configuration for Scale</strong>: Know key memory settings (database cache, routine buffer, gmheap), understand ECP configuration for distributed caching, recognize sharding use cases.</li>
+                    <li><strong>Upgrade Preservation</strong>: Understand what is preserved (user databases, configuration) vs. what is upgraded (system databases) during version upgrades.</li>
+                    <li><strong>Security Integration</strong>: Know resource-based database access control, encryption requirements and immutability, read-only mounting, and audit database protection.</li>
+                    <li><strong>Interoperability Overhead</strong>: Recognize message persistence storage requirements, understand purge management importance, know production namespace isolation best practices.</li>
+                    <li><strong>BI Workload Separation</strong>: Understand cube storage requirements, build performance impact, async member usage for reporting, and denormalization tradeoffs.</li>
+                </ol>
+                <h3>Common Exam Scenarios</h3>
+                <ul>
+                    <li><strong>Scenario</strong>: Application with predictable 20% annual data growth over 5 years</li>
+                    <li><strong>Scenario</strong>: Multi-tenant SaaS application with 100 tenants</li>
+                    <li><strong>Scenario</strong>: High-availability requirement with RPO &lt; 1 second</li>
+                    <li><strong>Scenario</strong>: Database experiencing performance degradation as data grows</li>
+                    <li><strong>Scenario</strong>: Regulatory requirement for data-at-rest encryption</li>
+                    <li><strong>Scenario</strong>: Version upgrade from IRIS 2023.x to 2025.x</li>
+                    <li><strong>Scenario</strong>: Interoperability production processing 10 million messages/day</li>
+                    <li><strong>Scenario</strong>: BI cube builds impacting production transaction performance</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations</h3>
+                <ol>
+                    <li><strong>Create and configure namespaces</strong> with multiple database mappings; test global access across mappings</li>
+                    <li><strong>Configure database sizing</strong> with expansion and maximum limits; monitor expansion behavior under load</li>
+                    <li><strong>Implement global mappings</strong> at subscript level; verify mapping precedence and wildcard behavior</li>
+                    <li><strong>Set up a mirror configuration</strong>; add databases to mirror; test failover scenarios</li>
+                    <li><strong>Configure ECP</strong> with application server and data server; monitor network performance</li>
+                    <li><strong>Enable database encryption</strong>; manage encryption keys; measure performance impact</li>
+                    <li><strong>Deploy an interoperability production</strong>; monitor message database growth; configure purge tasks</li>
+                    <li><strong>Build OLAP cubes</strong> from operational data; measure build time and resource consumption; schedule incremental builds</li>
+                </ol>
+                <h3>Key Documentation Sections to Review</h3>
+                <ul>
+                    <li>GSA.pdf: Sections 3 (Namespaces), 4 (Mappings), 5 (Database Configuration), 18 (Database Maintenance)</li>
+                    <li>GHA.pdf: Section 2 (Mirroring Overview), Section 4 (Mirror Configuration), Section 5 (Managing Mirrors)</li>
+                    <li>GSCALE.pdf: Section 1 (Scaling Overview), Section 2 (ECP/Distributed Caching), Section 8 (Sharding)</li>
+                    <li>GGBL.pdf: Section 2 (Global Structure), Section 4 (Global Mappings)</li>
+                    <li>GOBJ.pdf: Section 11 (Persistent Classes), Section 12 (Storage Definitions), Section 13 (Global Names)</li>
+                </ul>
+                <h3>Memory Aids</h3>
+                <ul>
+                    <li><strong>Namespace = Logical Container</strong>: Databases are physical; namespaces provide logical organization</li>
+                    <li><strong>Mirroring = Journaling Required</strong>: If it mirrors, it must journal</li>
+                    <li><strong>Mappings Override Locals</strong>: Mapped content "wins" over local content with same name</li>
+                    <li><strong>Encryption = Immutable</strong>: Set at creation; cannot add or remove later</li>
+                    <li><strong>Scale Up Then Out</strong>: Try vertical scaling before horizontal scaling complexity</li>
+                    <li><strong>BI ≠ OLTP</strong>: Separate analytical workloads from operational transactions</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T1.1-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T1.1';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

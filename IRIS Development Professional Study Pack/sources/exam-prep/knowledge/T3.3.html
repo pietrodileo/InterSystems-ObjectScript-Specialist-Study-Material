@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T3.3: Uses SQL with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T3.3: Uses SQL with InterSystems IRIS, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html">
+    <meta property="og:title" content="T3.3: Uses SQL with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T3.3: Uses SQL with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html">
+    <meta name="twitter:title" content="T3.3: Uses SQL with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T3.3: Uses SQL with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T3.3.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.3.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T3.3: Uses SQL with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T3.3: Uses SQL with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T3.3: Uses SQL with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T3.3.html" class="lang-btn active">EN</a>
+                <a href="es/T3.3.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T3.3-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T3.3: Uses SQL with InterSystems IRIS</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Differentiates between embedded and dynamic SQL</a></li>
+                <li><a href="#section-2">Leverages IRIS-specific SQL features</a></li>
+                <li><a href="#section-3">Interprets query plans for optimization</a></li>
+                <li><a href="#section-4">Uses SQL Statement Index statistics for performance tuning</a></li>
+                <li><a href="#section-5">Implements table statistics gathering strategies</a></li>
+                <li><a href="#section-6">Evaluates SQL security considerations</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Differentiates between embedded and dynamic SQL <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Embedded SQL</strong>: Compiled at class compile time with in-line code generation for optimal performance</li>
+                        <li><strong>Dynamic SQL</strong>: Prepared and executed at runtime using %SQL.Statement class</li>
+                        <li><strong>Privilege checking</strong>: Dynamic SQL enforces privileges; Embedded SQL does not</li>
+                        <li><strong>Use cases</strong>: Embedded for static queries, Dynamic for runtime-constructed queries</li>
+                        <li><strong>Performance</strong>: Embedded faster initially; both use cached queries for re-execution</li>
+                        <li><strong>Parameters</strong>: Dynamic uses ? or :var; Embedded uses :var host variables</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Embedded SQL and Dynamic SQL represent two fundamental approaches to executing SQL in InterSystems IRIS.</p>
+                        <h4>Embedded SQL</h4>
+                        <ul>
+                            <li><strong>Syntax</strong>: Uses the &amp;sql() syntax</li>
+                            <li><strong>Compilation</strong>: Compiled at class compilation time, generating in-line ObjectScript code for maximum execution efficiency</li>
+                            <li><strong>Validation</strong>: Compiler validates syntax and checks for table existence at compile time, allowing early error detection</li>
+                            <li><strong>Privilege Checking</strong>: Does NOT perform privilege checking; assumes applications handle authorization before executing queries</li>
+                        </ul>
+                        <h4>Dynamic SQL</h4>
+                        <ul>
+                            <li><strong>Implementation</strong>: Through the %SQL.Statement class, prepares and executes queries at runtime</li>
+                            <li><strong>Similar To</strong>: ODBC or JDBC programming but executes within the same process context as the database engine</li>
+                            <li><strong>Compile-Time Validation</strong>: Cannot validate at compile time; preprocessor macros cannot be used within them</li>
+                            <li><strong>Advantage</strong>: Flexibility to construct specialized queries based on user input or runtime conditions</li>
+                        </ul>
+                        <h4>Performance Comparison</h4>
+                        <ul>
+                            <li><strong>Cached Queries</strong>: Both approaches support cached queries for improved re-execution performance</li>
+                            <li><strong>Initial Execution</strong>: Dynamic SQL slightly less efficient due to lack of in-line code generation</li>
+                            <li><strong>Subsequent Executions</strong>: Both benefit from query caching</li>
+                        </ul>
+                        <h4>Privilege Checking Behavior</h4>
+                        <ul>
+                            <li><strong>Dynamic SQL</strong>: Enforces SQL privilege checking for ODBC, JDBC, and SQL Shell interfaces</li>
+                            <li><strong>Embedded SQL</strong>: Bypasses privilege checks entirely</li>
+                        </ul>
+                        <h4>Parameter Handling</h4>
+                        <ul>
+                            <li><strong>Dynamic SQL</strong>: Accepts literal input values through ? placeholders and :var host variables</li>
+                            <li><strong>Embedded SQL</strong>: Uses input and output host variables exclusively (:var syntax)</li>
+                        </ul>
+                        <h4>When to Use Each Approach</h4>
+                        <ul>
+                            <li><strong>Embedded SQL</strong>: When queries are known at compile time</li>
+                            <li><strong>Dynamic SQL</strong>: When queries need runtime construction</li>
+                        </ul>
+                        <h4>Internal Usage</h4>
+                        <p>Dynamic SQL is used internally by the SQL Shell, Management Portal Execute Query interface, and data import/export utilities.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql" target="_blank">Using Dynamic SQL</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_embedded" target="_blank">Using Embedded SQL</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Leverages IRIS-specific SQL features <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Arrow syntax (-&gt;)</strong>: Navigate object references and child tables without explicit JOINs</li>
+                        <li><strong>TOP clause</strong>: Limit result set size with optimization benefits</li>
+                        <li><strong>Bitmap indexing</strong>: High-performance indexing for data warehousing applications</li>
+                        <li><strong>Object integration</strong>: Seamless mixing of relational and object access patterns</li>
+                        <li><strong>%CHECKPRIV</strong>: Verify SQL privileges programmatically before execution</li>
+                        <li><strong>TUNE TABLE</strong>: Gather table statistics for query optimizer</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides several SQL extensions beyond SQL-92 standards that leverage its object-oriented architecture and multidimensional database engine.</p>
+                        <h4>Arrow Syntax (-&gt;)</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Enables implicit joins by navigating object references directly in SQL queries</li>
+                            <li><strong>Example</strong>: "SELECT Name, Company-&gt;Name FROM Sample.Employee" retrieves employee names and their company names without explicit JOIN</li>
+                            <li><strong>Compound Navigation</strong>: Supports chained references like Film-&gt;Category-&gt;CategoryName</li>
+                            <li><strong>Child Tables</strong>: Also works with child table references</li>
+                            <li><strong>Privilege Requirements</strong>: Requires SELECT privileges on referenced data in both tables, including column-level privileges on the ID field of referenced tables</li>
+                        </ul>
+                        <h4>TOP Clause</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Controls result set size and provides query optimization benefits</li>
+                            <li><strong>Optimization Change</strong>: When combined with ORDER BY, changes optimization from "fastest time to return all data" to "fastest time to return first row"</li>
+                            <li><strong>Ideal For</strong>: Paginated displays</li>
+                            <li><strong>Accepted Values</strong>: Integer literals, Dynamic SQL input parameters (?), or Embedded SQL host variables (:var)</li>
+                            <li><strong>TOP ALL</strong>: Allows ORDER BY in subqueries and CREATE VIEW statements without restricting row count</li>
+                            <li><strong>Caching Behavior</strong>: TOP values without parentheses are cached as parameter variables, allowing query reuse with different limits without re-preparation</li>
+                        </ul>
+                        <h4>Object Technology Integration</h4>
+                        <p>InterSystems IRIS integrates SQL tightly with its object technology, allowing relational and object access without sacrificing performance.</p>
+                        <h4>Additional IRIS-Specific Features</h4>
+                        <ul>
+                            <li><strong>Bitmap Indexing</strong>: Optimized for data warehouse applications, providing exceptional performance for complex analytical queries</li>
+                            <li><strong>%CHECKPRIV Command</strong>: Enables programmatic privilege verification before executing queries</li>
+                        </ul>
+                        <pre><code class="language-sql">  -- %CHECKPRIV Example:
+  SELECT %CHECKPRIV(&#x27;SELECT&#x27;) FROM Sample.Person
+  -- Returns 1 if user has SELECT privilege, 0 otherwise</code></pre>
+                        <ul>
+                            <li><strong>TUNE TABLE</strong>: Gathers table statistics (selectivity, extent size, map size) for the query optimizer</li>
+                            <li><strong>No Table Compression</strong>: Unlike traditional relational databases, IRIS applications do not require periodic table compression in deployed environments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_implicit" target="_blank">Arrow Syntax</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_top" target="_blank">TOP Clause</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_features" target="_blank">InterSystems SQL Features</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Interprets query plans for optimization <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Show Plan</strong>: Display query execution strategy without running the query</li>
+                        <li><strong>Execution steps</strong>: Understand table access methods, index usage, and join strategies</li>
+                        <li><strong>Optimization indicators</strong>: Identify full table scans vs. index lookups</li>
+                        <li><strong>Performance metrics</strong>: Analyze costs, row estimates, and selectivity values</li>
+                        <li><strong>Validation</strong>: Test Embedded SQL syntax and verify table existence</li>
+                        <li><strong>SET executemode=deferred</strong>: Prepare queries without execution for plan review</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Query plans are essential tools for understanding how InterSystems IRIS executes SQL statements and identifying optimization opportunities.</p>
+                        <h4>Show Plan Feature</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Displays the query execution strategy without actually running the query</li>
+                            <li><strong>Usage</strong>: In Management Portal SQL interface, input a query and click "Show Plan"</li>
+                            <li><strong>Validation</strong>: Validates syntax, checks entity existence, and views the planned execution strategy</li>
+                            <li><strong>Dynamic SQL</strong>: Set executemode=deferred, issue the query, then use SHOW STATEMENT to display the prepared statement and execution plan without consuming execution resources</li>
+                        </ul>
+                        <h4>Information Revealed by Query Plans</h4>
+                        <ul>
+                            <li><strong>Table Access Methods</strong>: Full table scan vs. index scan</li>
+                            <li><strong>Index Selection Decisions</strong>: Which indexes the optimizer chose</li>
+                            <li><strong>Join Strategies</strong>: Nested loop, hash join, merge join</li>
+                            <li><strong>Estimated Row Counts</strong>: At each step of the plan</li>
+                            <li><strong>Order of Operations</strong>: Which tables are accessed first and how intermediate results are processed</li>
+                        </ul>
+                        <h4>Selectivity Values</h4>
+                        <ul>
+                            <li><strong>Definition</strong>: Percentage of rows expected to satisfy each condition</li>
+                            <li><strong>Interpretation</strong>: Lower selectivity values indicate more selective conditions that filter more data</li>
+                            <li><strong>Source</strong>: The optimizer uses table statistics gathered by TUNE TABLE to estimate these values accurately</li>
+                        </ul>
+                        <h4>Interpreting Key Indicators</h4>
+                        <ul>
+                            <li><strong>Full Table Scans</strong>: Appear when no suitable index exists or when scanning is more efficient than index lookups for high-selectivity conditions</li>
+                            <li><strong>Index Usage</strong>: Shows as "Index Used: indexname" in the plan</li>
+                            <li><strong>Cost Estimates</strong>: Help compare alternative query formulations</li>
+                        </ul>
+                        <h4>Embedded SQL Validation</h4>
+                        <ul>
+                            <li><strong>Syntax Checking</strong>: Show Plan checks syntax and verifies referenced entities exist</li>
+                            <li><strong>Error Reporting</strong>: Issues appropriate SQLCODE errors if problems are detected</li>
+                            <li><strong>INTO Clause</strong>: Show Plan will not error on missing INTO clauses in Embedded SQL since they may appear in FETCH statements</li>
+                        </ul>
+                        <h4>SHOW STATEMENT Command</h4>
+                        <p>The %SYSTEM.SQL.Shell() interface provides the SHOW STATEMENT command to display prepared statements along with their execution plans, enabling iterative query refinement and optimization.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_embedded#GSQL_embedded_showplan" target="_blank">Show Plan</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_metadata" target="_blank">SQL Shell Metadata and Query Plan</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Uses SQL Statement Index statistics for performance tuning <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Statement tracking</strong>: Monitor execution frequency and performance of SQL queries</li>
+                        <li><strong>Performance metrics</strong>: Capture execution time, row counts, and resource usage</li>
+                        <li><strong>Index effectiveness</strong>: Identify which indexes are being used by queries</li>
+                        <li><strong>Query optimization</strong>: Find slow-running queries requiring attention</li>
+                        <li><strong>SHOW STATEMENT</strong>: Display prepared statement details and statistics</li>
+                        <li><strong>Cached query analysis</strong>: Review query cache utilization and efficiency</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>SQL Statement Index statistics provide visibility into query execution patterns and performance characteristics across the system.</p>
+                        <h4>SHOW STATEMENT Command</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Displays information about prepared SQL statements in the SQL Shell</li>
+                            <li><strong>Information Shown</strong>: Statement text, preparation status, and execution metadata</li>
+                            <li><strong>Value</strong>: Particularly valuable for identifying performance bottlenecks and understanding which queries consume the most resources</li>
+                            <li><strong>Usage</strong>: Execute a query, then issue SHOW STATEMENT to view detailed information without re-executing</li>
+                            <li><strong>Deferred Mode</strong>: Setting executemode=deferred allows preparing queries and examining statements without incurring execution costs</li>
+                        </ul>
+                        <h4>Performance Metrics Tracked</h4>
+                        <ul>
+                            <li><strong>Execution Frequency</strong>: How many times a query has been executed</li>
+                            <li><strong>Total Execution Time</strong>: Cumulative time across all executions</li>
+                            <li><strong>Average Execution Time</strong>: Per-run execution time</li>
+                            <li><strong>Row Counts</strong>: Number of rows returned</li>
+                        </ul>
+                        <h4>Index Utilization Analysis</h4>
+                        <ul>
+                            <li><strong>Index Usage Visibility</strong>: Statistics reveal which indexes are being utilized during query execution</li>
+                            <li><strong>Unused Index Identification</strong>: Find indexes that waste storage and maintenance overhead</li>
+                            <li><strong>Missing Index Detection</strong>: Identify where new indexes could improve query performance</li>
+                        </ul>
+                        <h4>Ongoing Performance Tuning</h4>
+                        <ul>
+                            <li><strong>Performance Degradation Detection</strong>: Analyze execution patterns over time</li>
+                            <li><strong>Data Growth Impact</strong>: Identify queries affected by data growth</li>
+                            <li><strong>Optimization Validation</strong>: Validate the effectiveness of optimization efforts</li>
+                        </ul>
+                        <h4>Cached Query Analysis</h4>
+                        <ul>
+                            <li><strong>Mechanism</strong>: InterSystems IRIS stores prepared statements for reuse</li>
+                            <li><strong>Cache Utilization</strong>: Statement statistics help understand cache utilization</li>
+                            <li><strong>Optimization Opportunities</strong>: Queries prepared repeatedly that could share cached statements</li>
+                        </ul>
+                        <h4>Data-Driven Decisions</h4>
+                        <p>Understanding statement statistics allows developers to make informed decisions about:</p>
+                        <ul>
+                            <li><strong>Index Creation</strong>: Where to add new indexes</li>
+                            <li><strong>Query Reformulation</strong>: How to rewrite inefficient queries</li>
+                            <li><strong>Schema Design</strong>: Changes to improve overall system performance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_showstatement" target="_blank">SHOW STATEMENT</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_metadata" target="_blank">SQL Metadata</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-5" class="knowledge-item">
+                <h2>5. Implements table statistics gathering strategies <button class="subsection-report-btn" onclick="openReportModal('section-5', 'Section 5')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>TUNE TABLE command</strong>: Gather statistics on map size, extent size, and field selectivity</li>
+                        <li><strong>Representative data</strong>: Run on populated tables with production-like data distribution</li>
+                        <li><strong>Query plan optimization</strong>: Statistics enable optimizer to choose efficient execution plans</li>
+                        <li><strong>Automatic recompilation</strong>: Cached queries updated automatically when statistics change</li>
+                        <li><strong>Sampling options</strong>: %SAMPLE_PERCENT controls data sampling percentage</li>
+                        <li><strong>Execution methods</strong>: SQL command, Management Portal, or $SYSTEM.SQL.Stats.Table.GatherTableStats()</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>Table statistics are fundamental to query optimization in InterSystems IRIS. The TUNE TABLE command gathers critical statistics based on current table data, calculating map size, extent size, and selectivity for each field. These statistics must be based on representative data that reflects the distribution expected in production. TUNE TABLE analyzes the data and sets values that the query optimizer uses to estimate costs and choose optimal execution plans. The optimizer relies heavily on selectivity values to determine which indexes to use, which table to access first in joins, and whether to use full table scans or index lookups.</p>
+                        <p>When TUNE TABLE executes, it updates both the SQL table definition and typically the corresponding persistent class definition, allowing gathered statistics to be used without requiring class recompilation. For deployed classes, TUNE TABLE updates only the SQL table definition, and the optimizer accesses statistics indirectly. If statistics change, TUNE TABLE automatically recompiles all cached queries that reference the table, ensuring they use updated values. However, if running TUNE TABLE does not change any values (for example, when data distribution is unchanged), cached queries are not purged and classes are not flagged for recompilation, avoiding unnecessary overhead.</p>
+                        <p>TUNE TABLE offers several options for fine-tuning the gathering process. The %SAMPLE_PERCENT option specifies what percentage of table rows to sample, useful when outlier values are not evenly distributed. For tables with fewer than 1000 rows, TUNE TABLE always samples the entire extent regardless of this setting. The %CLEAR_VALUES option removes existing statistics from class and table definitions. TUNE TABLE requires %ALTER_TABLE administrative privilege and %ALTER privilege on the specific table. Table owners automatically have %ALTER privilege. The command can be executed via SQL (TUNE TABLE tablename), the Management Portal SQL interface Actions menu, or programmatically using $SYSTEM.SQL.Stats.Table.GatherTableStats(). Best practices include running TUNE TABLE after significant data loads, when query performance degrades unexpectedly, after schema changes that affect data distribution, and periodically in production environments to maintain accurate statistics as data evolves.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable" target="_blank">TUNE TABLE</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_tablestat" target="_blank">Table Statistics for Query Optimizer</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-6" class="knowledge-item">
+                <h2>6. Evaluates SQL security considerations <button class="subsection-report-btn" onclick="openReportModal('section-6', 'Section 6')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>SQL vs system privileges</strong>: SQL privileges are more granular (table/column level)</li>
+                        <li><strong>Privilege enforcement</strong>: ODBC, JDBC, Dynamic SQL, SQL Shell check privileges</li>
+                        <li><strong>Embedded SQL exemption</strong>: No privilege checking; application handles authorization</li>
+                        <li><strong>Table-level privileges</strong>: SELECT, INSERT, UPDATE, DELETE, ALTER on tables/views</li>
+                        <li><strong>Column-level privileges</strong>: Fine-grained control over specific table columns</li>
+                        <li><strong>Administrative privileges</strong>: %ALTER_TABLE for schema modifications like TUNE TABLE</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>InterSystems IRIS implements comprehensive SQL security that complements system-level security with additional granular protections. SQL privileges provide table-level and column-level access control beyond database-level protections. A critical distinction is that SQL privileges can be granted directly to users or to roles, while system-level privileges are assigned only to roles. Holding an SQL privilege implicitly grants related system privileges required to perform the SQL action, but the reverse is not true: system-level privileges do not imply table-level privileges. This separation allows precise control over data access patterns.</p>
+                        <p>SQL privilege checking is enforced for ODBC connections, JDBC connections, Dynamic SQL execution, and SQL Shell operations. However, Embedded SQL statements do not perform privilege checking under the assumption that applications using Embedded SQL implement their own authorization logic before executing queries. Similarly, direct invocation of class queries that do not involve %SQL.Statement objects is considered application access and bypasses SQL privilege checks. This design allows trusted applications to operate efficiently while enforcing security for external connections and ad-hoc queries.</p>
+                        <p>SQL privileges operate at multiple levels of granularity. Table-level privileges (SELECT, INSERT, UPDATE, DELETE, ALTER, REFERENCES) control operations on entire tables or views. Column-level privileges provide finer control, allowing SELECT privilege on specific columns rather than the entire table. This is particularly important for arrow syntax queries, which require SELECT privilege on the ID of referenced tables plus the referenced columns. Administrative privileges like %ALTER_TABLE enable schema modification operations such as TUNE TABLE. Users who create tables automatically receive owner privileges on those tables. The %CHECKPRIV command allows programmatic verification of privileges before executing operations, enabling applications to provide appropriate feedback when users lack necessary permissions. The GRANT and REVOKE commands manage privilege assignments, and privileges can be granted WITH GRANT OPTION to allow recipients to grant those privileges to others. Roles can combine both SQL and system-level privileges, providing flexible security models. Best practices include following the principle of least privilege, using roles for privilege management, implementing column-level privileges for sensitive data, and auditing privilege usage through SQL audit features.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privs" target="_blank">SQL Privileges and System Privileges</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant" target="_blank">GRANT Command</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_implicit#GSQL_implicit_arrow_privs" target="_blank">Arrow Syntax Privileges</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Embedded vs Dynamic SQL</strong>: Understand compilation timing, privilege checking differences, and appropriate use cases</li>
+                    <li><strong>IRIS-Specific Features</strong>: Arrow syntax for implicit joins, TOP clause optimization, bitmap indexing advantages</li>
+                    <li><strong>Query Plan Interpretation</strong>: Identify table scans, index usage, join strategies, and optimization opportunities</li>
+                    <li><strong>Statement Statistics</strong>: Monitor query performance, execution frequency, and resource consumption</li>
+                    <li><strong>TUNE TABLE Strategy</strong>: When to gather statistics, sampling options, and impact on cached queries</li>
+                    <li><strong>SQL Security Model</strong>: Privilege granularity, enforcement points, and differences from system-level security</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Choosing between Embedded SQL and Dynamic SQL for a given requirement</li>
+                    <li>Using arrow syntax to simplify queries and understanding privilege requirements</li>
+                    <li>Interpreting query plans to identify performance bottlenecks</li>
+                    <li>Deciding when to run TUNE TABLE and with what options</li>
+                    <li>Understanding which SQL execution paths enforce privilege checking</li>
+                    <li>Implementing column-level privileges for sensitive data protection</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Write queries using both Embedded SQL and Dynamic SQL approaches</li>
+                    <li>Use arrow syntax for object reference navigation and compare to explicit JOINs</li>
+                    <li>Generate and interpret query plans for complex queries</li>
+                    <li>Execute TUNE TABLE with different sampling percentages and observe effects</li>
+                    <li>Test privilege enforcement differences between Embedded and Dynamic SQL</li>
+                    <li>Use SHOW STATEMENT to examine prepared queries and their execution plans</li>
+                    <li>Practice %CHECKPRIV for programmatic privilege verification</li>
+                    <li>Experiment with TOP clause optimization for paginated result sets</li>
+                </ul>
+                <h3>Key Exam Tips:</h3>
+                <ul>
+                    <li>Remember that Embedded SQL does NOT enforce privilege checking</li>
+                    <li>Arrow syntax requires privileges on both tables including ID columns</li>
+                    <li>TUNE TABLE requires %ALTER_TABLE and %ALTER privileges</li>
+                    <li>TOP with ORDER BY changes optimization to "fastest first row"</li>
+                    <li>Dynamic SQL uses ? or :var for parameters; Embedded uses :var only</li>
+                    <li>Show Plan validates Embedded SQL without executing it</li>
+                    <li>TUNE TABLE only recompiles cached queries if statistics actually change</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T3.3-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T3.3';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

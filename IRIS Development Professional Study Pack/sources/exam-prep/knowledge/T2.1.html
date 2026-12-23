@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T2.1: Uses Recommended Development Tools and Workflows - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T2.1: Uses Recommended Development Tools and Workflows, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html">
+    <meta property="og:title" content="T2.1: Uses Recommended Development Tools and Workflows - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T2.1: Uses Recommended Development Tools and Workflows - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html">
+    <meta name="twitter:title" content="T2.1: Uses Recommended Development Tools and Workflows - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T2.1: Uses Recommended Development Tools and Workflows - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T2.1.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T2.1: Uses Recommended Development Tools and Workflows - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T2.1: Uses Recommended Development Tools and Workflows - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T2.1: Uses Recommended Development Tools and Workflows - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T2.1.html" class="lang-btn active">EN</a>
+                <a href="es/T2.1.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T2.1-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T2.1: Uses Recommended Development Tools and Workflows</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Configures Visual Studio Code connectivity to InterSystems IRIS</a></li>
+                <li><a href="#section-2">Uses debugging tools effectively</a></li>
+                <li><a href="#section-3">Understands Docker Compose file components for IRIS development</a></li>
+                <li><a href="#section-4">Demonstrates proficiency with InterSystems development tools</a></li>
+                <li><a href="#section-5">Understands code documentation options</a></li>
+                <li><a href="#section-6">Implements background execution strategies</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Configures Visual Studio Code connectivity to InterSystems IRIS <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>ObjectScript Extension</strong>: Official extension for VS Code from InterSystems</li>
+                        <li><strong>Server Manager</strong>: Centralized connection management for multiple IRIS instances</li>
+                        <li><strong>Workspace Configuration</strong>: Define server connections in settings.json</li>
+                        <li><strong>Authentication Options</strong>: Username/password or OAuth2 token-based authentication</li>
+                        <li><strong>Port Configuration</strong>: Management Portal (52773), Web Gateway (80/443), SuperServer (1972)</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Visual Studio Code has become the recommended IDE for InterSystems IRIS development through the official InterSystems ObjectScript extension. This extension provides syntax highlighting, IntelliSense code completion, debugging capabilities, and direct connectivity to IRIS instances.</p>
+                        <h4>Initial Setup</h4>
+                        <ul>
+                            <li>Install the extension from the VS Code marketplace</li>
+                            <li>Use the InterSystems Server Manager to define connections to one or more IRIS instances</li>
+                            <li>Configure through Server Manager UI or by editing settings.json directly</li>
+                        </ul>
+                        <h4>Connection Requirements</h4>
+                        <ul>
+                            <li><strong>Hostname</strong>: IP address or FQDN</li>
+                            <li><strong>Web Server Port</strong>: Typically 52773 for embedded web server</li>
+                            <li><strong>Namespace</strong>: Target namespace for development</li>
+                            <li><strong>Authentication</strong>: Username/password or OAuth2 token-based authentication</li>
+                            <li><strong>Advanced Options</strong>: SSL/TLS settings, web application paths, custom API endpoints</li>
+                        </ul>
+                        <h4>Workspace Features</h4>
+                        <ul>
+                            <li><strong>Multi-Instance Support</strong>: Work with multiple IRIS instances simultaneously</li>
+                            <li><strong>Environment Switching</strong>: Easily switch between development, test, and production environments</li>
+                            <li><strong>isfs Protocol</strong>: Browse and edit code directly on the server</li>
+                            <li><strong>Client-Side Editing</strong>: Export/import workflows with local file editing</li>
+                        </ul>
+                        <h4>Best Practices</h4>
+                        <ul>
+                            <li>Use source control integration (Git) with client-side editing to maintain version history</li>
+                            <li>Enable collaborative development through version control</li>
+                            <li>Use integrated ObjectScript debugger for breakpoints, variable inspection, and stepping through code</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF_vscode" target="_blank">Using VS Code with InterSystems ObjectScript</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF_vscode_servermanager" target="_blank">InterSystems Server Manager</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Uses debugging tools effectively <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>ZBREAK Command</strong>: Set conditional breakpoints with execute actions</li>
+                        <li><strong>BREAK Command</strong>: Insert static breakpoints or enable single-stepping</li>
+                        <li><strong>Watchpoints</strong>: Monitor local variable changes and trigger actions</li>
+                        <li><strong>Execution Tracing</strong>: Track program flow and display stack information</li>
+                        <li><strong>Debug Device</strong>: Separate debugging I/O from application I/O</li>
+                        <li><strong>VS Code Debugger</strong>: Modern graphical debugging with breakpoints and variable inspection</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides multiple debugging approaches to suit different development scenarios.</p>
+                        <h4>ZBREAK Command</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Set breakpoints at specific code locations with optional conditions and execute actions</li>
+                            <li><strong>Conditional Breakpoints</strong>: Pause execution when a variable reaches a specific value</li>
+                            <li><strong>Watchpoints</strong>: Monitor local variables and trigger actions when values change</li>
+                            <li><strong>Use Case</strong>: Track state changes without manually inspecting each step</li>
+                        </ul>
+                        <h4>BREAK Command</h4>
+                        <ul>
+                            <li><strong>Static Breakpoints</strong>: BREAK without arguments inserts breakpoints directly into code</li>
+                            <li><strong>Single-Step Execution</strong>: BREAK with letter string arguments:</li>
+                            <li>"L" for line-by-line execution</li>
+                            <li>"S" for step-by-step execution</li>
+                            <li><strong>When Hit</strong>: Execution suspends and returns to terminal prompt for variable examination and command execution</li>
+                            <li><strong>Stack Analysis</strong>: Use $STACK and related functions to understand call hierarchy</li>
+                        </ul>
+                        <h4>Debug Device Feature</h4>
+                        <ul>
+                            <li>Run applications on one device while debugging I/O goes to a separate terminal</li>
+                            <li>Crucial for debugging full-screen applications without disturbing their display</li>
+                        </ul>
+                        <h4>VS Code Integrated Debugger</h4>
+                        <p>Modern development typically uses the VS Code ObjectScript extension's integrated debugger:</p>
+                        <ul>
+                            <li><strong>Breakpoints</strong>: Conditional and unconditional</li>
+                            <li><strong>Watch Expressions</strong>: Monitor specific expressions during execution</li>
+                            <li><strong>Variable Inspection</strong>: Examine current variable values</li>
+                            <li><strong>Call Stack Navigation</strong>: View and navigate the execution stack</li>
+                            <li><strong>Step Execution</strong>: Step over, step into, step out</li>
+                            <li><strong>Connection</strong>: Uses Debug Adapter Protocol for seamless IRIS connectivity</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_debugging" target="_blank">Debugging with the ObjectScript Debugger</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_czbreak" target="_blank">ZBREAK Command</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cbreak" target="_blank">BREAK Command</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Understands Docker Compose file components for IRIS development <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Service Definition</strong>: Define IRIS container with image, ports, and environment variables</li>
+                        <li><strong>Volume Mounts</strong>: Persist data using durable %SYS and external storage</li>
+                        <li><strong>Port Mapping</strong>: Expose SuperServer (1972), Web Server (52773), and custom ports</li>
+                        <li><strong>Environment Variables</strong>: Configure passwords, license keys, and initialization parameters</li>
+                        <li><strong>Networks</strong>: Define custom networks for multi-container topologies</li>
+                        <li><strong>Configuration Merge</strong>: Apply CPF merge files during container deployment</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Docker Compose simplifies the orchestration of containerized IRIS development environments by defining multi-container applications in a YAML configuration file.</p>
+                        <h4>Basic Service Configuration</h4>
+                        <ul>
+                            <li><strong>Image Source</strong>: InterSystems IRIS image from Docker Hub or private registry</li>
+                            <li><strong>Container Name</strong>: Unique identifier for the container</li>
+                            <li><strong>Restart Policies</strong>: Define container restart behavior</li>
+                        </ul>
+                        <h4>Port Mapping</h4>
+                        <ul>
+                            <li><strong>Port 1972</strong>: SuperServer connections</li>
+                            <li><strong>Port 52773</strong>: Management Portal and REST APIs</li>
+                            <li><strong>Custom Ports</strong>: Any application-specific ports</li>
+                        </ul>
+                        <h4>Volume Mounts for Data Persistence</h4>
+                        <ul>
+                            <li><strong>Durable %SYS Approach</strong>: Mount external directory to /durable within the container</li>
+                            <li><strong>Persistent Data</strong>: Databases, configuration files, and journal files</li>
+                            <li><strong>Source Code Volumes</strong>: Mount source code directories for live editing from host</li>
+                        </ul>
+                        <h4>Environment Variables</h4>
+                        <ul>
+                            <li><strong>ISC_DATA_DIRECTORY</strong>: Durable %SYS location</li>
+                            <li><strong>IRIS_PASSWORD</strong>: Default credentials</li>
+                            <li><strong>ISC_CPF_MERGE_FILE</strong>: Apply configuration merge files during startup</li>
+                        </ul>
+                        <h4>Advanced Configurations</h4>
+                        <ul>
+                            <li><strong>Network Definitions</strong>: Enable inter-container communication for mirroring, sharding, or distributed cache clusters</li>
+                            <li><strong>Health Checks</strong>: Monitor container status and automatically restart failed services</li>
+                            <li><strong>depends_on</strong>: Ensure containers start in correct order when services have dependencies</li>
+                            <li><strong>CPF Merge Files</strong>: Vary IRIS configurations across containers deployed from the same image for different environments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK" target="_blank">Running InterSystems IRIS in Containers</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK_iris_containers_automated" target="_blank">Automated Deployment of InterSystems IRIS Containers</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK_iris_containers_durable" target="_blank">Durable %SYS for Persistent Instance Data</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Demonstrates proficiency with InterSystems development tools <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Management Portal</strong>: Web-based IDE for class development, SQL operations, and system management</li>
+                        <li><strong>Studio</strong>: Traditional Windows-based IDE (legacy but still supported)</li>
+                        <li><strong>Atelier</strong>: Eclipse-based IDE (deprecated, replaced by VS Code)</li>
+                        <li><strong>VS Code</strong>: Current recommended IDE with ObjectScript extension</li>
+                        <li><strong>Command-Line Tools</strong>: Terminal access for scripting, debugging, and system administration</li>
+                        <li><strong>WebTerminal</strong>: Browser-based terminal for remote development and troubleshooting</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems provides a comprehensive suite of development tools to support various workflows and developer preferences.</p>
+                        <h4>Management Portal</h4>
+                        <ul>
+                            <li><strong>Access</strong>: Web-based interface accessible via browser on port 52773</li>
+                            <li><strong>Development Capabilities</strong>:</li>
+                            <li>Class Editor for defining and compiling classes</li>
+                            <li>SQL interface for query development and database management</li>
+                            <li>System Explorer for namespace and configuration management</li>
+                            <li>Various monitoring and diagnostic tools</li>
+                            <li><strong>Best For</strong>: Quick edits, system configuration, and administrative tasks</li>
+                        </ul>
+                        <h4>Visual Studio Code (Recommended)</h4>
+                        <ul>
+                            <li><strong>Extension</strong>: InterSystems ObjectScript extension</li>
+                            <li><strong>Modern Features</strong>:</li>
+                            <li>Git version control integration</li>
+                            <li>Debugging with breakpoints and variable inspection</li>
+                            <li>IntelliSense code completion</li>
+                            <li>Multi-language support for ObjectScript with JavaScript, Python, or Java</li>
+                            <li><strong>Editing Modes</strong>:</li>
+                            <li>Server-side editing via isfs protocol</li>
+                            <li>Client-side editing with export/import workflows (preferred for source control)</li>
+                        </ul>
+                        <h4>Command-Line Development</h4>
+                        <ul>
+                            <li><strong>IRIS Terminal</strong>: Direct ObjectScript execution, class compilation, global management, system administration</li>
+                            <li><strong>WebTerminal</strong>: Browser-based terminal access for remote development</li>
+                            <li><strong>Utilities</strong>:</li>
+                            <li>%SYSTEM classes for programmatic system management</li>
+                            <li>ObjectScript Debugger for terminal-based debugging</li>
+                            <li>Batch scripts for automated builds and deployments</li>
+                        </ul>
+                        <h4>Tool Selection Guidelines</h4>
+                        <ul>
+                            <li><strong>VS Code</strong>: Daily coding and development work</li>
+                            <li><strong>Management Portal</strong>: Configuration and troubleshooting</li>
+                            <li><strong>Command-Line</strong>: Automation and scripting tasks</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_portal" target="_blank">Using the Management Portal</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF_vscode" target="_blank">Using Visual Studio Code</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GTER" target="_blank">Using the Terminal</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-5" class="knowledge-item">
+                <h2>5. Understands code documentation options <button class="subsection-report-btn" onclick="openReportModal('section-5', 'Section 5')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Triple-Slash Comments</strong>: Use /// syntax for Class Reference documentation</li>
+                        <li><strong>HTML Markup Support</strong>: Include standard HTML tags for formatting</li>
+                        <li><strong>Special Tags</strong>: Use CLASS, METHOD, PROPERTY, PARAMETER, QUERY, and EXAMPLE tags</li>
+                        <li><strong>Documentation Placement</strong>: Comments must immediately precede class/member declarations</li>
+                        <li><strong>Auto-Generation</strong>: Documentation appears in Class Reference after compilation</li>
+                        <li><strong>Best Practices</strong>: Document purpose, parameters, return values, and usage examples</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides a built-in documentation system that generates Class Reference documentation directly from comments in class definitions.</p>
+                        <h4>Triple-Slash Comment Syntax</h4>
+                        <ul>
+                            <li><strong>Format</strong>: Use /// at the start of each line</li>
+                            <li><strong>Position</strong>: Must appear at the first column position</li>
+                            <li><strong>Placement</strong>: Consecutive block immediately before the class, property, method, or parameter</li>
+                            <li><strong>Compilation</strong>: Comments are processed and incorporated into auto-generated Class Reference documentation</li>
+                        </ul>
+                        <h4>HTML Markup Support</h4>
+                        <ul>
+                            <li><strong>Paragraphs</strong>: p tags</li>
+                            <li><strong>Lists</strong>: ul/ol/li for ordered and unordered lists</li>
+                            <li><strong>Headings</strong>: h2 and below (not h1)</li>
+                            <li><strong>Emphasis</strong>: strong/em tags</li>
+                            <li><strong>Code Formatting</strong>: Standard code tags</li>
+                        </ul>
+                        <h4>Special InterSystems Tags</h4>
+                        <ul>
+                            <li><strong>CLASS</strong>: Creates links to other class documentation</li>
+                            <li><strong>METHOD</strong>: Links to method documentation</li>
+                            <li><strong>PROPERTY</strong>: Links to property documentation</li>
+                            <li><strong>EXAMPLE</strong>: Formats code samples with syntax highlighting</li>
+                        </ul>
+                        <h4>Best Practices</h4>
+                        <p><strong>What to Document:</strong></p>
+                        <ul>
+                            <li>All public APIs comprehensively</li>
+                            <li>Class summaries describing purpose and primary use cases</li>
+                            <li>Method parameters (types, constraints), return values, exceptions, and side effects</li>
+                            <li>Property purpose, valid values, and relationships</li>
+                        </ul>
+                        <p><strong>Documentation Workflow:</strong></p>
+                        <ul>
+                            <li>Include code examples using EXAMPLE blocks</li>
+                            <li>Regular documentation reviews during code reviews</li>
+                            <li>Follow XHTML standards for cross-browser compatibility</li>
+                        </ul>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Reduced onboarding time for new developers</li>
+                            <li>Decreased support requests</li>
+                            <li>Living specifications that stay synchronized with implementation changes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classdoc" target="_blank">Creating Class Documentation</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classdoc_html" target="_blank">Using HTML Markup in Class Documentation</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls" target="_blank">%CSP.Documatic Class Reference</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-6" class="knowledge-item">
+                <h2>6. Implements background execution strategies <button class="subsection-report-btn" onclick="openReportModal('section-6', 'Section 6')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>JOB Command</strong>: Spawn child processes for background execution</li>
+                        <li><strong>Process ID (PID)</strong>: System-generated identifier for each process</li>
+                        <li><strong>Batch Mode Flag</strong>: Use %SYSTEM.Process.BatchFlag() to limit database cache impact</li>
+                        <li><strong>Process Priority</strong>: Configure priority for background vs. foreground processes</li>
+                        <li><strong>Lock Management</strong>: Coordinate shared resource access across processes</li>
+                        <li><strong>%SYS.ProcessQuery</strong>: Monitor and manage running processes programmatically</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Background execution in InterSystems IRIS enables applications to perform long-running tasks, parallel processing, and asynchronous operations without blocking interactive user sessions.</p>
+                        <h4>JOB Command</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Creates child processes (jobbed or spawned processes) that execute independently</li>
+                            <li><strong>Process ID</strong>: Each process receives a unique system-generated PID for identification</li>
+                            <li><strong>Specification</strong>: Entry point (label^routine or ##class(package.class).Method), optional parameters, namespace, and device output</li>
+                        </ul>
+                        <h4>Batch Mode Processing</h4>
+                        <ul>
+                            <li><strong>Use Case</strong>: Processes that access large portions of databases (data compaction, bulk imports, reporting)</li>
+                            <li><strong>Activation</strong>: %SYSTEM.Process.BatchFlag(1)</li>
+                            <li><strong>Behavior</strong>: Uses separate caching strategy that limits impact on shared memory buffers</li>
+                            <li><strong>Key Distinction</strong>: A jobbed process runs in the background but may execute in either batch mode or normal mode depending on cache requirements</li>
+                        </ul>
+                        <h4>Process Coordination</h4>
+                        <ul>
+                            <li><strong>LOCK Commands</strong>: Acquire and release locks on global nodes to prevent race conditions</li>
+                            <li><strong>%SYS.ProcessQuery</strong>: Programmatic access to process information for monitoring and management</li>
+                        </ul>
+                        <h4>Best Practices</h4>
+                        <ul>
+                            <li><strong>Error Handling</strong>: Background processes don't have interactive terminals; implement proper error handling</li>
+                            <li><strong>Logging</strong>: Log to files or globals for troubleshooting</li>
+                            <li><strong>Timeout Mechanisms</strong>: Prevent runaway processes</li>
+                            <li><strong>Graceful Shutdown</strong>: Respond to termination signals properly</li>
+                            <li><strong>Process Pools</strong>: Implement task queues to manage background workload efficiently</li>
+                            <li><strong>Concurrency Control</strong>: Use configurable limits and monitoring for resource utilization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU_process" target="_blank">Process Management</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob" target="_blank">JOB Command</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock" target="_blank">LOCK Command</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&CLASSNAME=%25SYS.ProcessQuery" target="_blank">%SYS.ProcessQuery Class</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>VS Code Configuration</strong>: Understand server connection setup, authentication options, and workspace configuration for InterSystems development</li>
+                    <li><strong>Debugging Techniques</strong>: Know when to use ZBREAK vs. BREAK, how to set conditional breakpoints, and VS Code debugger features</li>
+                    <li><strong>Docker Compose Structure</strong>: Understand service definitions, volume mounts for data persistence, port mappings, and environment variable configuration</li>
+                    <li><strong>Tool Selection</strong>: Know which development tool to use for different scenarios (VS Code for coding, Portal for admin, terminal for scripting)</li>
+                    <li><strong>Documentation Standards</strong>: Master triple-slash comment syntax, HTML markup support, and special documentation tags</li>
+                    <li><strong>Background Processing</strong>: Understand JOB command usage, batch mode vs. normal mode, and process coordination with locks</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Configuring VS Code to connect to an IRIS instance with specific port and authentication settings</li>
+                    <li>Choosing the appropriate debugging technique for a given problem (breakpoints, watchpoints, tracing)</li>
+                    <li>Writing a docker-compose.yml file for an IRIS development environment with persistent data</li>
+                    <li>Selecting the best development tool for a specific task (quick config change vs. full development workflow)</li>
+                    <li>Adding proper Class Reference documentation to a new class with methods and properties</li>
+                    <li>Implementing a background process that accesses large datasets without impacting interactive users</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Install and configure the InterSystems ObjectScript extension in VS Code, connecting to a local IRIS instance</li>
+                    <li>Practice debugging with both ObjectScript debugger (ZBREAK) and VS Code graphical debugger</li>
+                    <li>Create docker-compose.yml files for single-instance and multi-container IRIS deployments</li>
+                    <li>Document a class using /// comments with HTML markup and special tags, then view in Class Reference</li>
+                    <li>Write code using the JOB command to spawn background processes and coordinate them with LOCK commands</li>
+                    <li>Experiment with batch mode flag to understand its impact on database cache behavior</li>
+                    <li>Set up durable %SYS in Docker containers to persist data across container restarts</li>
+                    <li>Use multiple development tools (Portal, VS Code, Terminal, WebTerminal) for various tasks to understand strengths</li>
+                </ul>
+                <h3>Key Documentation References to Review:</h3>
+                <ul>
+                    <li>VS Code Extension documentation and Server Manager configuration</li>
+                    <li>ObjectScript Debugging guide including ZBREAK, BREAK, and watchpoint examples</li>
+                    <li>Docker and Containers guide focusing on docker-compose configurations</li>
+                    <li>Class Documentation creation guide with HTML markup examples</li>
+                    <li>Process Management and JOB command reference</li>
+                    <li>Configuration merge files for Docker deployments</li>
+                </ul>
+                <h3>Common Pitfalls to Avoid:</h3>
+                <ul>
+                    <li>Forgetting to configure durable %SYS when using Docker containers (leads to data loss on restart)</li>
+                    <li>Not understanding the difference between batch mode and background processes</li>
+                    <li>Incorrect port mappings in Docker Compose (especially 52773 for web server and 1972 for SuperServer)</li>
+                    <li>Breaking documentation comment blocks with blank lines (documentation won't generate)</li>
+                    <li>Using BREAK in production code (should only be used during development/debugging)</li>
+                    <li>Not considering lock management when implementing multi-process background execution</li>
+                    <li>Attempting to use NFS mounts as external volumes in IRIS containers (not supported)</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T2.1-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T2.1';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

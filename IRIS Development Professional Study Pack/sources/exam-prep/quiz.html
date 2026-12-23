@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Interactive practice quizzes for InterSystems IRIS Development Professional certification. Test your knowledge of architecture, development lifecycle, data retrieval, and coding best practices.">
+    <meta name="keywords" content="IRIS Development quiz, InterSystems developer certification quiz, ObjectScript practice, IRIS development quiz, coding exam questions">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/quiz.html">
+    <meta property="og:title" content="IRIS Development Professional Quiz - Practice Exams">
+    <meta property="og:description" content="Interactive practice quizzes for InterSystems IRIS Development Professional certification.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image-dev.png">
+    <meta property="og:site_name" content="exam-prep.es">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://exam-prep.es/exams/iris-dev/quiz.html">
+    <meta property="twitter:title" content="IRIS Development Professional Quiz - Practice Exams">
+    <meta property="twitter:description" content="Interactive practice quizzes for InterSystems IRIS Development Professional certification.">
+    <meta property="twitter:image" content="https://exam-prep.es/images/og-image-dev.png">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/consent.css">
+    <link rel="stylesheet" href="colors.css">
+    <title>InterSystems IRIS Development Professional Quiz</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Auth Bar -->
+        <div class="auth-bar" id="authBar">
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-avatar" id="userAvatar">?</div>
+                <span id="userName">User</span>
+            </div>
+            <button class="auth-btn login-btn" id="loginBtn" onclick="Auth.login()">Sign In</button>
+            <button class="auth-btn logout-btn" id="logoutBtn" style="display: none;" onclick="Auth.logout()">Sign Out</button>
+        </div>
+
+        <div class="nav-bar">
+            <a href="../../home.html" class="nav-link">&#8592; All Certifications</a>
+            <a href="index.html" class="nav-link">&#8592; Exam Topics</a>
+        </div>
+        <div class="header">
+            <h1 id="quizTitle">InterSystems IRIS Development Quiz</h1>
+            <p id="quizDescription">Loading...</p>
+            <div id="quizMeta" class="quiz-meta hidden">
+                <span class="quiz-version">Version <span id="quizVersion">1.0</span></span>
+                <span class="quiz-date">Reviewed: <span id="quizDate">-</span></span>
+            </div>
+        </div>
+
+        <div id="loadingDiv" class="loading">
+            <div>Loading quiz...</div>
+        </div>
+
+        <div id="errorDiv" class="error hidden">
+            <h3>Error Loading Quiz</h3>
+            <p id="errorMessage">Could not load the quiz file.</p>
+            <a href="index.html" class="back-btn">Back to Home</a>
+        </div>
+
+        <div id="quizContainer" class="quiz-container hidden">
+            <a href="index.html" class="back-btn">Back to Topics</a>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <form id="quizForm">
+                <div id="questionsContainer"></div>
+                <button type="button" class="submit-btn" onclick="submitQuiz()">Submit Answers</button>
+            </form>
+
+            <div id="results" class="results hidden">
+                <div class="score" id="scoreDisplay"></div>
+                <div class="sync-status" id="syncStatus"></div>
+                <div id="explanations"></div>
+
+                <div class="charts-container">
+                    <div class="chart-section">
+                        <h3>Your Progress - This Quiz</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="quizChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3>Overall Progress - All Quizzes</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="overallChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="index.html" class="back-btn">Back to Topics</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Problem Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal">
+            <h3>Report a Problem</h3>
+            <p id="reportQuestionRef" style="color: #666; margin-bottom: 20px; font-size: 0.9em;"></p>
+
+            <div class="modal-field">
+                <label for="issueType">Issue Type</label>
+                <select id="issueType">
+                    <option value="">Select issue type...</option>
+                    <option value="wrong_answer">Wrong Answer / Incorrect Information</option>
+                    <option value="confusing">Question is Confusing</option>
+                    <option value="outdated">Outdated Information</option>
+                    <option value="typo">Typo or Grammar Error</option>
+                    <option value="formatting">Formatting / Display Issue</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="modal-field">
+                <label for="reportDescription">Description</label>
+                <textarea id="reportDescription" placeholder="Please describe the problem in detail..."></textarea>
+            </div>
+
+            <div class="modal-field" style="display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when this issue is resolved
+                </label>
+            </div>
+
+            <div id="reportSuccess" class="report-success hidden">
+                Thank you for your report! We'll review it soon.
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-btn-cancel" onclick="closeReportModal()">Cancel</button>
+                <button type="button" class="modal-btn modal-btn-submit" id="reportSubmitBtn" onclick="submitReport()">Submit Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/exam-access.js"></script>
+    <script src="../../js/consent.js"></script>
+    <script src="../../js/analytics.js"></script>
+
+    <script>
+        let quizData = null;
+        let totalQuestions = 0;
+        let currentQuizFileName = '';
+        let currentReportQuestionId = null;
+
+        // Certification name for this quiz
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+
+        // Update auth UI
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        // LocalStorage functions for test results
+        function saveTestResult(quizName, score, maxScore, timestamp) {
+            const results = JSON.parse(localStorage.getItem('irisDevQuizResults') || '[]');
+            results.push({
+                quizName: quizName,
+                score: score,
+                maxScore: maxScore,
+                percentage: Math.round((score / maxScore) * 100),
+                timestamp: timestamp
+            });
+            localStorage.setItem('irisDevQuizResults', JSON.stringify(results));
+        }
+
+        function getTestResults() {
+            return JSON.parse(localStorage.getItem('irisDevQuizResults') || '[]');
+        }
+
+        function getResultsByQuiz(quizName) {
+            return getTestResults().filter(r => r.quizName === quizName);
+        }
+
+        // Load quiz from URL parameter
+        async function loadQuiz() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const fileName = urlParams.get('file');
+
+            if (!fileName) {
+                showFileSelector();
+                return;
+            }
+
+            currentQuizFileName = fileName.replace('.json', '');
+
+            try {
+                const response = await fetch(fileName);
+                if (!response.ok) {
+                    throw new Error('File not found');
+                }
+
+                const data = await response.json();
+
+                if (!data.quiz || !data.quiz.questions || !Array.isArray(data.quiz.questions)) {
+                    throw new Error('Invalid quiz format');
+                }
+
+                quizData = data.quiz;
+                totalQuestions = quizData.questions.length;
+
+                document.getElementById('quizTitle').textContent = quizData.title;
+                document.getElementById('quizDescription').textContent = quizData.description;
+
+                // Show version and date
+                if (quizData.version || quizData.publishedDate) {
+                    document.getElementById('quizVersion').textContent = quizData.version || '1.0';
+                    document.getElementById('quizDate').textContent = quizData.publishedDate || '-';
+                    document.getElementById('quizMeta').classList.remove('hidden');
+                }
+
+                generateQuiz();
+
+                document.getElementById('loadingDiv').classList.add('hidden');
+                document.getElementById('quizContainer').classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error loading quiz:', error);
+                showFileSelector();
+            }
+        }
+
+        function showFileSelector() {
+            document.getElementById('loadingDiv').innerHTML = `
+                <div style="padding: 40px; text-align: center;">
+                    <h2 style="color: #2c3e50; margin-bottom: 20px;">Select Quiz File</h2>
+                    <p style="color: #666; margin-bottom: 25px;">Choose a JSON quiz file from the "quizzes" folder:</p>
+                    <input type="file" id="fileInput" accept=".json" onchange="handleFileSelect(event)"
+                           style="padding: 15px; font-size: 1em; border: 2px dashed #7b1fa2; border-radius: 8px; cursor: pointer; background: #f8f9fa;">
+                    <div id="fileError" style="color: #d32f2f; margin-top: 15px; display: none;"></div>
+                    <p style="color: #999; margin-top: 20px; font-size: 0.9em;">
+                        Quiz files are located at: quizzes/T*.json
+                    </p>
+                    <a href="index.html" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background: #546e7a; color: white; text-decoration: none; border-radius: 20px;">
+                        Back to Home
+                    </a>
+                </div>
+            `;
+        }
+
+        async function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.name.endsWith('.json')) {
+                document.getElementById('fileError').textContent = 'Please select a JSON file';
+                document.getElementById('fileError').style.display = 'block';
+                return;
+            }
+
+            try {
+                const text = await file.text();
+                const data = JSON.parse(text);
+
+                if (!data.quiz || !data.quiz.questions || !Array.isArray(data.quiz.questions)) {
+                    throw new Error('Invalid quiz format');
+                }
+
+                quizData = data.quiz;
+                totalQuestions = quizData.questions.length;
+                currentQuizFileName = file.name.replace('.json', '');
+
+                document.getElementById('quizTitle').textContent = quizData.title;
+                document.getElementById('quizDescription').textContent = quizData.description;
+
+                // Show version and date
+                if (quizData.version || quizData.publishedDate) {
+                    document.getElementById('quizVersion').textContent = quizData.version || '1.0';
+                    document.getElementById('quizDate').textContent = quizData.publishedDate || '-';
+                    document.getElementById('quizMeta').classList.remove('hidden');
+                }
+
+                generateQuiz();
+
+                document.getElementById('loadingDiv').classList.add('hidden');
+                document.getElementById('quizContainer').classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error loading quiz:', error);
+                document.getElementById('fileError').textContent = 'Error loading file: ' + error.message;
+                document.getElementById('fileError').style.display = 'block';
+            }
+        }
+
+        function formatQuestionText(text) {
+            // HTML-escape everything first so tags like <DataLocation> display as text
+            let escaped = escapeHTML(text);
+
+            // Convert markdown fenced code blocks (``` ... ```)
+            escaped = escaped.replace(/```[\w]*\n([\s\S]*?)```/g,
+                '<pre><code>$1</code></pre>');
+
+            const lines = escaped.split('\n');
+            let formatted = '';
+            let inCodeBlock = false;
+            let inPreTag = false;
+            let tableRows = [];
+            let inTable = false;
+            const hl7Pattern = /^(MSH|EVN|PID|PV1|PV2|OBR|OBX|NK1|NTE|ORC|RXA|RXE|RXO|RXR|DG1|PR1|GT1|IN1|IN2|AL1|MRG|SCH|AIS|AIL|AIP|AIG|TXA|FT1|ZEN|Z[A-Z0-9]{2})\|/;
+
+            function flushTable(rows) {
+                if (rows.length === 0) return '';
+                function splitRow(row) {
+                    let r = row.replace(/\\\|/g, '\x00');
+                    let cells = r.split('|').slice(1);
+                    if (cells.length && cells[cells.length - 1].trim() === '') cells.pop();
+                    return cells.map(c => c.replace(/\x00/g, '|').trim());
+                }
+                let html = '<table class="detail-table"><thead><tr>';
+                const headers = splitRow(rows[0]);
+                headers.forEach(h => { html += '<th>' + h + '</th>'; });
+                html += '</tr></thead><tbody>';
+                for (let i = 2; i < rows.length; i++) {
+                    html += '<tr>';
+                    splitRow(rows[i]).forEach(c => { html += '<td>' + c + '</td>'; });
+                    html += '</tr>';
+                }
+                html += '</tbody></table>';
+                return html;
+            }
+
+            lines.forEach((line, idx) => {
+                if (line.trim().startsWith('|')) {
+                    if (inCodeBlock) { formatted += '</code></pre>'; inCodeBlock = false; }
+                    tableRows.push(line.trim());
+                    inTable = true;
+                    return;
+                }
+                if (inTable) {
+                    formatted += flushTable(tableRows);
+                    tableRows = [];
+                    inTable = false;
+                }
+                if (line.includes('&lt;pre&gt;') || line.includes('<pre>')) inPreTag = true;
+                if (line.includes('&lt;/pre&gt;') || line.includes('</pre>')) {
+                    inPreTag = false;
+                    formatted += line + '\n';
+                    return;
+                }
+                if (inPreTag) {
+                    formatted += line + '\n';
+                    return;
+                }
+
+                const isHl7 = hl7Pattern.test(line.trim());
+                const isCodeStartRaw = !isHl7 && (
+                    line.match(/^\s*(SET[ :]|DO[ :]|WRITE[ :]|QUIT[ :]|RETURN[ :]|KILL[ :]|MERGE[ :]|LOCK[ :]|TSTART|TCOMMIT|TROLLBACK|HANG[ :]|OPEN[ :]|CLOSE[ :]|USE[ :]|READ[ :]|JOB[ :]|ZWRITE |ZNSPACE )/i) ||
+                    line.match(/^\s*(SELECT .+ FROM|INSERT INTO|UPDATE .+ SET|DELETE FROM|CREATE |ALTER |DROP |GRANT |REVOKE |DECLARE )/i) ||
+                    line.match(/^\s*(Class |Include |Property |Method |ClassMethod |Parameter |Index |Relationship |ForeignKey |Trigger |Storage |XData )/i) ||
+                    line.match(/^\s*(&amp;sql|&amp;html|&amp;js)/i) ||
+                    line.match(/^\s*(\^[A-Z]|%[A-Z]|\$[A-Z]|d \^|w !|s \^|zn )/i) ||
+                    line.match(/^\s*#(Include|Define|Def1Arg|Dim|If|Else|EndIf)\b/i) ||
+                    line.match(/^\s*\w+\s*=\s*(\$|##class)/) ||
+                    line.trim().startsWith('iris ') ||
+                    line.match(/^\s*(import |from .+ import |def |class )\w/) ||
+                    line.match(/^\s*\w+\s*=\s*iris\./) ||
+                    line.match(/^\s*if\s+'?[\$#\(]/i) ||
+                    line.match(/^\s*if\s+.*\{\s*$/i) ||
+                    line.match(/^\s*for(\s+\w+\s*=|\s*\{)/i) ||
+                    line.match(/^\s*(else|elseif |try|catch|throw )\b/i) ||
+                    line.match(/^\s*while\s+[\w\(\$\^%#'"!\d&]/i) ||
+                    line.match(/^\s*--/) ||
+                    line.match(/^\s*;/) ||
+                    line.match(/^\s*\/\//) ||
+                    line.match(/^\s*\{/) ||
+                    line.match(/^\s*[\}]/) ||
+                    line.match(/^\s*&lt;\/?[A-Z]\w*[\s&]/)
+                );
+                // If it matches a code pattern but contains 3+ consecutive lowercase words, it's a sentence
+                const isCodeStart = isCodeStartRaw && !line.match(/[a-z]+\s+[a-z]+\s+[a-z]+/);
+
+                const isCodeContinuation = inCodeBlock && (
+                    line.match(/^\s+/) ||
+                    line.match(/^\s*[\}\)\]]/) ||
+                    line.match(/^\s*&lt;\/?[A-Z]\w*/) ||
+                    line.trim() === ''
+                );
+
+                const isCode = isHl7 || isCodeStart || isCodeContinuation;
+                const isEmpty = line.trim() === '';
+
+                if (isCode && !inCodeBlock) {
+                    formatted += '<pre><code>';
+                    inCodeBlock = true;
+                }
+
+                if (!isCode && !isEmpty && inCodeBlock) {
+                    formatted += '</code></pre>';
+                    inCodeBlock = false;
+                }
+
+                if (inCodeBlock || isCode) {
+                    formatted += line + '\n';
+                } else {
+                    formatted += line + (idx < lines.length - 1 ? '<br>' : '');
+                }
+            });
+
+            if (inCodeBlock) {
+                formatted += '</code></pre>';
+            }
+            if (inTable) {
+                formatted += flushTable(tableRows);
+            }
+
+            return formatted;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/&/g, '&amp;')
+                      .replace(/</g, '&lt;')
+                      .replace(/>/g, '&gt;')
+                      .replace(/"/g, '&quot;')
+                      .replace(/'/g, '&#039;');
+        }
+
+        function linkifyURLs(text) {
+            const urlPattern = /(https?:\/\/[^\s<>]+)/g;
+            return text.replace(urlPattern, (url) => {
+                let cleanUrl = url;
+                const openCount = (url.match(/\(/g) || []).length;
+                let closeCount = (url.match(/\)/g) || []).length;
+                while (closeCount > openCount && cleanUrl.endsWith(')')) {
+                    cleanUrl = cleanUrl.slice(0, -1);
+                    closeCount--;
+                }
+                return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer">${cleanUrl}</a>`;
+            });
+        }
+
+        // Store shuffled indices for each question (for results display)
+        let questionShuffleMaps = {};
+
+        // Fisher-Yates shuffle
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function generateQuiz() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            quizData.questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = `question ${q.type === 'multiple' ? 'multiple-choice' : ''}`;
+
+                const inputType = q.type === 'multiple' ? 'checkbox' : 'radio';
+                const badgeClass = q.type === 'multiple' ? 'multiple-choice-badge' : 'single-choice-badge';
+                const badgeText = q.type === 'multiple' ? 'Multiple Answer' : 'Single Answer';
+                const revisedBadge = q.revised ? '<span class="revised-badge" title="Recently updated">Updated</span>' : '';
+
+                // Shuffle options while preserving original indices
+                const originalIndices = [...Array(q.options.length).keys()];
+                const shuffledIndices = shuffleArray(originalIndices);
+                questionShuffleMaps[q.id] = shuffledIndices;
+
+                let optionsHTML = '';
+                shuffledIndices.forEach((originalIndex, displayIndex) => {
+                    const option = q.options[originalIndex];
+                    const optionId = `q${q.id}opt${displayIndex}`;
+                    const inputName = q.type === 'multiple' ? `q${q.id}[]` : `q${q.id}`;
+                    const hoverClass = q.type === 'multiple' ? 'multiple-hover' : '';
+
+                    optionsHTML += `
+                        <div class="option ${hoverClass}">
+                            <input type="${inputType}" id="${optionId}" name="${inputName}" value="${originalIndex}">
+                            <label for="${optionId}">${formatQuestionText(option)}</label>
+                        </div>
+                    `;
+                });
+
+                questionDiv.innerHTML = `
+                    <button type="button" class="report-btn" onclick="openReportModal(${q.id})" title="Report a problem with this question">Report</button>
+                    <div class="question-type ${badgeClass}">${badgeText}</div>
+                    <h3>${q.id}. ${formatQuestionText(q.question)} ${revisedBadge}</h3>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                `;
+
+                container.appendChild(questionDiv);
+            });
+
+            const inputs = document.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+            inputs.forEach(input => {
+                input.addEventListener('change', updateProgress);
+            });
+        }
+
+        function updateProgress() {
+            const answeredQuestions = new Set();
+
+            quizData.questions.forEach(q => {
+                if (q.type === 'single') {
+                    const checkedRadio = document.querySelector(`input[name="q${q.id}"]:checked`);
+                    if (checkedRadio) {
+                        answeredQuestions.add(q.id);
+                    }
+                } else {
+                    const checkedBoxes = document.querySelectorAll(`input[name="q${q.id}[]"]:checked`);
+                    if (checkedBoxes.length > 0) {
+                        answeredQuestions.add(q.id);
+                    }
+                }
+            });
+
+            const progress = (answeredQuestions.size / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Questions with nothing selected yet.
+        function countUnanswered() {
+            if (!quizData) return 0;
+            return quizData.questions.filter(q => q.type === 'single'
+                ? !document.querySelector(`input[name="q${q.id}"]:checked`)
+                : document.querySelectorAll(`input[name="q${q.id}[]"]:checked`).length === 0
+            ).length;
+        }
+
+        async function submitQuiz() {
+            if (!quizData) return;
+
+            // An unanswered question is scored wrong and the attempt is recorded on
+            // the server either way. Without this, a stray click submits a blank
+            // paper: two 0/68 submissions two minutes apart is exactly how someone
+            // burned an attempt on a full-length simulation.
+            const unanswered = countUnanswered();
+            if (unanswered > 0) {
+                const subject = unanswered === 1 ? 'question is' : 'questions are';
+                const message = unanswered === totalQuestions
+                    ? `You have not answered any of the ${totalQuestions} questions. ` +
+                      `Submitting now records a score of 0%. Submit anyway?`
+                    : `${unanswered} of ${totalQuestions} ${subject} unanswered and ` +
+                      `will be marked wrong. Submit anyway?`;
+                if (!confirm(message)) return;
+            }
+
+            let totalScore = 0;
+            let maxScore = 0;
+            const results = {};
+            const answers = {};
+            const correctAnswers = {};
+
+            quizData.questions.forEach(q => {
+                maxScore += 1;
+                correctAnswers[q.id] = q.correct;
+
+                if (q.type === 'single') {
+                    const checkedRadio = document.querySelector(`input[name="q${q.id}"]:checked`);
+                    const userAnswer = checkedRadio ? parseInt(checkedRadio.value) : null;
+                    const isCorrect = userAnswer === q.correct[0];
+
+                    if (isCorrect) {
+                        totalScore += 1;
+                    }
+
+                    answers[q.id] = userAnswer !== null ? [userAnswer] : [];
+
+                    results[q.id] = {
+                        type: 'single',
+                        correct: isCorrect,
+                        userAnswers: userAnswer !== null ? [userAnswer] : [],
+                        correctAnswers: q.correct,
+                        explanation: q.explanation,
+                        question: q.question,
+                        options: q.options
+                    };
+                } else {
+                    const checkedBoxes = document.querySelectorAll(`input[name="q${q.id}[]"]:checked`);
+                    const userAnswers = Array.from(checkedBoxes).map(cb => parseInt(cb.value));
+
+                    const correctSet = new Set(q.correct);
+                    const userSet = new Set(userAnswers);
+
+                    let questionScore = 0;
+                    if (userSet.size === correctSet.size &&
+                        [...userSet].every(ans => correctSet.has(ans))) {
+                        questionScore = 1;
+                    } else if (userAnswers.length > 0) {
+                        const correctSelections = userAnswers.filter(ans => correctSet.has(ans)).length;
+                        const incorrectSelections = userAnswers.filter(ans => !correctSet.has(ans)).length;
+                        questionScore = Math.max(0, (correctSelections - incorrectSelections) / correctSet.size);
+                    }
+
+                    totalScore += questionScore;
+                    answers[q.id] = userAnswers;
+
+                    results[q.id] = {
+                        type: 'multiple',
+                        score: questionScore,
+                        userAnswers: userAnswers,
+                        correctAnswers: q.correct,
+                        explanation: q.explanation,
+                        question: q.question,
+                        options: q.options
+                    };
+                }
+            });
+
+            // Save to localStorage first
+            saveTestResult(currentQuizFileName, totalScore, maxScore, new Date().toISOString());
+
+            // Submit to server if authenticated
+            let syncStatus = '';
+            if (Auth.isAuthenticated() && ExamPrepConfig.features.serverTracking) {
+                try {
+                    await Api.submitQuiz({
+                        certificationName: CERTIFICATION_NAME,
+                        quizReference: currentQuizFileName.replace('-quiz', ''),
+                        quizVersion: quizData.version || '1.0',
+                        answers: answers,
+                        correctAnswers: correctAnswers,
+                        totalQuestions: totalQuestions
+                    });
+                    syncStatus = 'synced';
+                } catch (error) {
+                    console.error('Failed to sync quiz results:', error);
+                    syncStatus = 'error';
+                }
+            }
+
+            displayResults(totalScore, maxScore, results, syncStatus);
+        }
+
+        function displayResults(score, maxScore, results, syncStatus) {
+            const percentage = Math.round((score / maxScore) * 100);
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const syncStatusEl = document.getElementById('syncStatus');
+            const explanationsDiv = document.getElementById('explanations');
+            const resultsDiv = document.getElementById('results');
+
+            let emoji = '';
+            let message = '';
+            if (percentage >= 90) { emoji = '🏆'; message = 'Excellent!'; }
+            else if (percentage >= 80) { emoji = '🎉'; message = 'Great job!'; }
+            else if (percentage >= 65) { emoji = '✅'; message = 'Passed!'; }
+            else if (percentage >= 50) { emoji = '📚'; message = 'Keep studying!'; }
+            else { emoji = '💪'; message = 'More practice needed'; }
+
+            scoreDisplay.innerHTML = `
+                ${emoji} Your Score: ${score.toFixed(1)}/${maxScore} (${percentage}%) - ${message}
+                <div style="font-size: 0.7em; color: #666; margin-top: 10px;">Passing score: 65%</div>
+            `;
+
+            // Show sync status
+            if (syncStatus === 'synced') {
+                syncStatusEl.textContent = '✓ Results saved to your account';
+                syncStatusEl.className = 'sync-status synced';
+            } else if (syncStatus === 'error') {
+                syncStatusEl.textContent = '⚠ Could not save to server (saved locally)';
+                syncStatusEl.className = 'sync-status error';
+            } else if (!Auth.isAuthenticated()) {
+                syncStatusEl.textContent = 'Sign in to save your progress across devices';
+                syncStatusEl.className = 'sync-status';
+            } else {
+                syncStatusEl.textContent = '';
+            }
+
+            function getLetterLabel(index) {
+                return String.fromCharCode(97 + index);
+            }
+
+            explanationsDiv.innerHTML = '';
+            let questionNumber = 1;
+            Object.entries(results).forEach(([questionId, result]) => {
+                // Create mapping from original index to display position
+                const shuffledIndices = questionShuffleMaps[questionId] || [...Array(result.options.length).keys()];
+                const indexToDisplayPos = {};
+                shuffledIndices.forEach((originalIdx, displayPos) => {
+                    indexToDisplayPos[originalIdx] = displayPos;
+                });
+
+                let statusClass, statusText, userAnswerText;
+
+                if (result.type === 'single') {
+                    statusClass = result.correct ? 'correct' : 'incorrect';
+                    statusText = result.correct ? '✅ Correct' : '❌ Incorrect';
+
+                    if (result.userAnswers.length > 0) {
+                        const originalIdx = result.userAnswers[0];
+                        const displayPos = indexToDisplayPos[originalIdx];
+                        userAnswerText = `Your answer: ${getLetterLabel(displayPos)}) ${formatQuestionText(result.options[originalIdx])}`;
+                    } else {
+                        userAnswerText = 'No answer selected';
+                    }
+                } else {
+                    if (result.score === 1) {
+                        statusClass = 'correct';
+                        statusText = '✅ Correct';
+                    } else if (result.score > 0) {
+                        statusClass = 'partial';
+                        statusText = `🟡 Partially Correct (${(result.score * 100).toFixed(0)}%)`;
+                    } else {
+                        statusClass = 'incorrect';
+                        statusText = '❌ Incorrect';
+                    }
+
+                    if (result.userAnswers.length > 0) {
+                        const selectedOptions = result.userAnswers
+                            .map(originalIdx => ({
+                                displayPos: indexToDisplayPos[originalIdx],
+                                originalIdx: originalIdx
+                            }))
+                            .sort((a, b) => a.displayPos - b.displayPos)
+                            .map(item => `${getLetterLabel(item.displayPos)}) ${formatQuestionText(result.options[item.originalIdx])}`)
+                            .join(', ');
+                        userAnswerText = `Your answers: ${selectedOptions}`;
+                    } else {
+                        userAnswerText = 'No answer selected';
+                    }
+                }
+
+                const correctOptions = result.correctAnswers
+                    .map(originalIdx => ({
+                        displayPos: indexToDisplayPos[originalIdx],
+                        originalIdx: originalIdx
+                    }))
+                    .sort((a, b) => a.displayPos - b.displayPos)
+                    .map(item => `${getLetterLabel(item.displayPos)}) ${formatQuestionText(result.options[item.originalIdx])}`)
+                    .join(', ');
+
+                const explanationDiv = document.createElement('div');
+                explanationDiv.className = `explanation ${statusClass}`;
+                explanationDiv.innerHTML = `
+                    <button type="button" class="report-btn" onclick="openReportModal(${questionNumber})" title="Report a problem" style="top: 15px;">Report</button>
+                    <h4>Q${questionNumber}: ${statusText}</h4>
+                    <p><strong>Question:</strong> ${result.question}</p>
+                    <p class="user-answers">${userAnswerText}</p>
+                    <p><strong>Correct answer${result.correctAnswers.length > 1 ? 's' : ''}:</strong> ${correctOptions}</p>
+                    <p><strong>Explanation:</strong> ${linkifyURLs(result.explanation)}</p>
+                `;
+
+                explanationsDiv.appendChild(explanationDiv);
+                questionNumber++;
+            });
+
+            resultsDiv.classList.remove('hidden');
+            generateCharts();
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+
+            // Disable submit button and lock answers after submission
+            const submitBtn = document.querySelector('.submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Already Submitted';
+            }
+
+            // Disable all answer inputs to prevent changes
+            const allInputs = document.querySelectorAll('#quizForm input[type="radio"], #quizForm input[type="checkbox"]');
+            allInputs.forEach(input => {
+                input.disabled = true;
+            });
+        }
+
+        // Report Problem Modal Functions
+        function openReportModal(questionId) {
+            currentReportQuestionId = questionId;
+            const question = quizData.questions.find(q => q.id === questionId);
+
+            // Build question preview with full text and options (in shuffled order)
+            let questionPreview = `<strong>Question ${questionId}:</strong> ${escapeHTML(question.question)}`;
+            questionPreview += '<div class="question-options-preview">';
+            const shuffledIndices = questionShuffleMaps[questionId] || [...Array(question.options.length).keys()];
+            shuffledIndices.forEach((originalIdx, displayPos) => {
+                const letter = String.fromCharCode(97 + displayPos);
+                const opt = question.options[originalIdx];
+                questionPreview += `<div>${letter}) ${escapeHTML(opt)}</div>`;
+            });
+            questionPreview += '</div>';
+
+            document.getElementById('reportQuestionRef').innerHTML = questionPreview;
+            document.getElementById('issueType').value = '';
+            document.getElementById('reportDescription').value = '';
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportSuccess').classList.add('hidden');
+            document.getElementById('reportSubmitBtn').disabled = false;
+            document.getElementById('reportSubmitBtn').textContent = 'Submit Report';
+            document.getElementById('reportModal').classList.add('show');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('show');
+            currentReportQuestionId = null;
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('reportDescription').value;
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+
+            if (!issueType) {
+                alert('Please select an issue type');
+                return;
+            }
+
+            if (!description.trim()) {
+                alert('Please describe the problem');
+                return;
+            }
+
+            const submitBtn = document.getElementById('reportSubmitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                // Check if user is authenticated
+                if (!Auth.isAuthenticated()) {
+                    alert('Please sign in to report issues. Your session may have expired.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Report';
+                    return;
+                }
+
+                // Check if feature is enabled
+                if (!ExamPrepConfig.features.problemReporting) {
+                    alert('Problem reporting is currently disabled. Please try again later.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Report';
+                    return;
+                }
+
+                // Get current question data for the report
+                const question = quizData.questions.find(q => q.id === currentReportQuestionId);
+
+                // Submit the report
+                await Api.reportProblem({
+                    contentType: 'quiz',
+                    certificationName: CERTIFICATION_NAME,
+                    contentReference: currentQuizFileName.replace('-quiz', ''),
+                    contentVersion: quizData.version || '1.0',
+                    questionId: currentReportQuestionId,
+                    questionText: question ? question.question : null,
+                    questionOptions: question ? question.options : null,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+
+                document.getElementById('reportSuccess').classList.remove('hidden');
+                submitBtn.textContent = 'Submitted!';
+
+                setTimeout(() => {
+                    closeReportModal();
+                }, 2000);
+
+            } catch (error) {
+                console.error('Failed to submit report:', error);
+
+                let errorMessage = 'Failed to submit report. Please try again.';
+
+                if (error.status === 401) {
+                    errorMessage = 'Your session has expired. Please sign in again.';
+                } else if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    errorMessage = `You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`;
+                } else if (error.data?.error) {
+                    errorMessage = error.data.error;
+                    if (error.data.message) {
+                        errorMessage += ': ' + error.data.message;
+                    }
+                } else if (error.message) {
+                    errorMessage = error.message;
+                }
+
+                alert(errorMessage);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Report';
+            }
+        }
+
+        // Close modal on overlay click
+        document.getElementById('reportModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReportModal();
+            }
+        });
+
+        function generateCharts() {
+            const quizCanvas = document.getElementById('quizChart');
+            const overallCanvas = document.getElementById('overallChart');
+
+            if (window.quizChartInstance) {
+                window.quizChartInstance.destroy();
+            }
+            if (window.overallChartInstance) {
+                window.overallChartInstance.destroy();
+            }
+
+            const quizResults = getResultsByQuiz(currentQuizFileName);
+
+            if (quizResults.length > 0) {
+                const labels = quizResults.map((r, idx) => `Attempt ${idx + 1}`);
+                const scores = quizResults.map(r => r.percentage);
+
+                window.quizChartInstance = new Chart(quizCanvas, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Score (%)',
+                            data: scores,
+                            borderColor: '#7b1fa2',
+                            backgroundColor: 'rgba(123, 31, 162, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 7,
+                            pointBackgroundColor: '#7b1fa2'
+                        }, {
+                            label: 'Passing (65%)',
+                            data: Array(scores.length).fill(65),
+                            borderColor: '#ff9800',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const allResults = getTestResults();
+
+            if (allResults.length > 0) {
+                const quizGroups = {};
+                allResults.forEach(r => {
+                    if (!quizGroups[r.quizName]) {
+                        quizGroups[r.quizName] = [];
+                    }
+                    quizGroups[r.quizName].push(r);
+                });
+
+                const quizNames = Object.keys(quizGroups).sort();
+                const avgScores = quizNames.map(name => {
+                    const results = quizGroups[name];
+                    const sum = results.reduce((acc, r) => acc + r.percentage, 0);
+                    return sum / results.length;
+                });
+
+                const backgroundColors = quizNames.map(name =>
+                    name === currentQuizFileName ? 'rgba(123, 31, 162, 0.8)' : 'rgba(123, 31, 162, 0.4)'
+                );
+
+                window.overallChartInstance = new Chart(overallCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: quizNames,
+                        datasets: [{
+                            label: 'Average Score (%)',
+                            data: avgScores,
+                            backgroundColor: backgroundColors,
+                            borderColor: '#7b1fa2',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            CookieConsent.init();
+            Analytics.init();
+
+            Auth.init(window.ExamPrepConfig);
+            if (!Auth.requireAuth()) return; // Redirect to login if not authenticated
+            updateAuthUI();
+            loadQuiz();
+        });
+    </script>
+</body>
+</html>

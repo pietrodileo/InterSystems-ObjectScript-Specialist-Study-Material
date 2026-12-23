@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T3.1: Uses Python with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T3.1: Uses Python with InterSystems IRIS, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.1.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T3.1.html">
+    <meta property="og:title" content="T3.1: Uses Python with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T3.1: Uses Python with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T3.1.html">
+    <meta name="twitter:title" content="T3.1: Uses Python with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T3.1: Uses Python with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.1.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T3.1.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.1.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T3.1: Uses Python with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T3.1: Uses Python with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T3.1: Uses Python with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T3.1.html" class="lang-btn active">EN</a>
+                <a href="es/T3.1.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T3.1-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T3.1: Uses Python with InterSystems IRIS</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Identifies Embedded Python capabilities in InterSystems IRIS</a></li>
+                <li><a href="#section-2">Evaluates Python strategy options for specific use cases</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Identifies Embedded Python capabilities in InterSystems IRIS <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>In-Process Execution</strong>: Python runtime runs inside IRIS kernel for lowest latency</li>
+                        <li><strong>Language Keyword</strong>: Write Python methods in IRIS classes using `Language = python`</li>
+                        <li><strong>iris Module</strong>: Access IRIS features via `import iris` for globals, SQL, transactions, classes</li>
+                        <li><strong>Bidirectional Integration</strong>: Call Python from ObjectScript and ObjectScript from Python</li>
+                        <li><strong>Direct Global Access</strong>: Manipulate multidimensional storage structures with `iris.gref()`</li>
+                        <li><strong>SQL Stored Procedures</strong>: Create SQL functions, procedures, and triggers in Python</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Embedded Python allows the Python runtime to execute within the same process as InterSystems IRIS, providing the tightest possible integration and lowest latency of all Python options. This architecture eliminates network overhead and serialization costs associated with client-server approaches.</p>
+                        <h4>Language Integration</h4>
+                        <ul>
+                            <li><strong>Method Declarations</strong>: Write Python methods directly in IRIS class definitions by adding <code>Language = python</code> to ClassMethod or Method declarations</li>
+                            <li><strong>Bidirectional Calls</strong>: Python methods can be called from ObjectScript and vice versa, enabling seamless polyglot development</li>
+                            <li><strong>Service Requirement</strong>: The %Service_CallIn service must be enabled in the Management Portal for Embedded Python to function</li>
+                        </ul>
+                        <h4>The iris Module</h4>
+                        <p>The iris module serves as the gateway to IRIS functionality from Embedded Python. After importing iris, developers gain access to:</p>
+                        <ul>
+                            <li><strong>Transaction Processing</strong>: <code>iris.tstart()</code>, <code>iris.tcommit()</code></li>
+                            <li><strong>Global Arrays</strong>: <code>iris.gref(&#x27;^globalname&#x27;)</code></li>
+                            <li><strong>Class Instantiation</strong>: <code>iris.Package.ClassName._New()</code></li>
+                            <li><strong>SQL Execution</strong>: <code>iris.sql.prepare()</code></li>
+                        </ul>
+                        <h4>Data Type Handling</h4>
+                        <ul>
+                            <li><strong>Automatic Conversions</strong>: The module automatically handles data type conversions between Python and ObjectScript</li>
+                            <li><strong>Supported Types</strong>: Lists, dictionaries, and custom objects</li>
+                            <li><strong>Property Access</strong>: Embedded Python can access persistent class properties, invoke class methods, and manipulate global nodes using familiar Python syntax</li>
+                        </ul>
+                        <h4>SQL Stored Procedures</h4>
+                        <p>Developers can create SQL stored procedures, functions, and triggers entirely in Python, executing with in-process performance.</p>
+                        <h4>Ideal Use Cases</h4>
+                        <ul>
+                            <li><strong>Machine Learning</strong>: Importing libraries like numpy, pandas, scikit-learn for data analytics</li>
+                            <li><strong>Python Ecosystem</strong>: Leveraging Python's rich ecosystem for specific computations</li>
+                            <li><strong>Migration</strong>: Gradually migrating ObjectScript logic to Python while maintaining full integration with IRIS features</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON" target="_blank">Using Embedded Python</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_using" target="_blank">Embedded Python Quick Start</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_iris" target="_blank">iris Module Reference</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Evaluates Python strategy options for specific use cases <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>DB-API/pyODBC</strong>: External SQL access for client applications and frameworks (pandas, SQLAlchemy)</li>
+                        <li><strong>Native API</strong>: Client-server access to globals and non-relational data structures</li>
+                        <li><strong>Python Gateway (PEX)</strong>: IRIS calls external Python code for interoperability productions</li>
+                        <li><strong>Embedded Python</strong>: In-kernel execution for highest performance and tightest integration</li>
+                        <li><strong>Performance Trade-off</strong>: Client-server has network latency; Embedded Python has in-process speed</li>
+                        <li><strong>Use Case Mapping</strong>: Match architecture to application requirements and deployment constraints</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS offers five distinct Python integration strategies, each optimized for different use cases. Understanding when to use each approach is critical for application architecture decisions.</p>
+                        <h4>DB-API Driver</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: PEP 249-compliant relational database access from external Python applications</li>
+                            <li><strong>Ideal For</strong>: REST APIs, dashboards, web frameworks (Flask, Streamlit), and tools expecting standard database connectivity</li>
+                            <li><strong>Execution</strong>: Runs outside the IRIS process, connecting over TCP/IP or shared memory</li>
+                            <li><strong>Best For</strong>: External data processing and analytics workflows</li>
+                        </ul>
+                        <h4>pyODBC</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Legacy systems or environments requiring ODBC connectivity</li>
+                            <li><strong>Note</strong>: DB-API is now recommended for IRIS 2022.1 and later</li>
+                        </ul>
+                        <h4>Native API</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Client-server access to IRIS-specific features beyond SQL</li>
+                            <li><strong>Features</strong>: Direct global manipulation, class method invocation, and transaction control from external Python processes</li>
+                            <li><strong>Ideal For</strong>: Applications needing hierarchical or multidimensional data access patterns that don't map cleanly to SQL tables</li>
+                        </ul>
+                        <h4>Python Gateway (PEX Framework)</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Inverts control flow, allowing IRIS to initiate execution of external Python code</li>
+                            <li><strong>Architecture</strong>: Supports interoperability productions where IRIS orchestrates Python business services, processes, and adapters running as separate external services</li>
+                            <li><strong>Essential When</strong>: Integrating existing Python applications or when Embedded Python is unavailable</li>
+                        </ul>
+                        <h4>Embedded Python</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Highest-performance option, running Python within the IRIS kernel process</li>
+                            <li><strong>Benefits</strong>: Eliminates network latency, enables direct memory access to globals, allows seamless mixing of Python and ObjectScript within the same class</li>
+                            <li><strong>Excels At</strong>: Data-intensive operations close to the database, importing third-party Python packages, creating SQL stored procedures, augmenting ObjectScript classes with Python methods</li>
+                        </ul>
+                        <h4>Selection Criteria</h4>
+                        <ul>
+                            <li><strong>Execution Location</strong>: Whether Python runs inside or outside IRIS</li>
+                            <li><strong>Performance Requirements</strong>: Latency tolerance for your use case</li>
+                            <li><strong>Direct Global Access</strong>: Need for direct global manipulation</li>
+                            <li><strong>Ecosystem Integration</strong>: Integration with external Python ecosystems</li>
+                            <li><strong>Control Flow</strong>: Whether IRIS initiates Python execution or Python initiates IRIS connections</li>
+                        </ul>
+                        <h4>Python Support Capabilities Matrix</h4>
+                        <ul>
+                            <li><strong>SQL Stored Procedures</strong>: Only Embedded Python</li>
+                            <li><strong>Augmenting IRIS Classes</strong>: Only Embedded Python</li>
+                            <li><strong>External Client Applications</strong>: Only DB-API/Native API</li>
+                            <li><strong>Interoperability</strong>: Python Gateway is primary choice</li>
+                            <li><strong>Direct Global Manipulation</strong>: All except DB-API/pyODBC</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_decide" target="_blank">Python Development Guide - Deciding How to Use IRIS with Python</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BPYNAT_dbapi" target="_blank">Using the Python DB-API</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BPYNAT" target="_blank">Using the Native SDK for Python</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BEXTSERV" target="_blank">Working with External Languages</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Embedded Python Architecture</strong>: Understand that Python runs in-process with IRIS kernel (not client-server)</li>
+                    <li><strong>Language Keyword</strong>: Know how to declare Python methods in IRIS classes with `Language = python`</li>
+                    <li><strong>iris Module</strong>: Memorize key capabilities - transactions, globals, SQL, class access</li>
+                    <li><strong>Five Python Options</strong>: DB-API, pyODBC, Native API, Python Gateway, Embedded Python</li>
+                    <li><strong>Use Case Mapping</strong>: Match each option to appropriate scenarios (client apps, interoperability, in-kernel logic)</li>
+                    <li><strong>Performance Characteristics</strong>: Embedded Python = lowest latency; client-server = network overhead</li>
+                    <li><strong>Global Access</strong>: Know which options support direct global manipulation (not DB-API/pyODBC)</li>
+                    <li><strong>Capabilities Matrix</strong>: Memorize which options support SQL stored procedures, augmenting classes, interoperability</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Identifying when to use Embedded Python vs. DB-API for a given application requirement</li>
+                    <li>Recognizing Python Gateway (PEX) as the solution for IRIS-initiated external Python execution</li>
+                    <li>Understanding that SQL stored procedures in Python require Embedded Python</li>
+                    <li>Knowing that external client applications (Flask, Streamlit) use DB-API, not Embedded Python</li>
+                    <li>Selecting Native API when direct global access is needed from external Python</li>
+                    <li>Understanding that Embedded Python provides lowest latency through in-process execution</li>
+                    <li>Recognizing that augmenting existing IRIS classes with Python methods requires Embedded Python</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Write Python methods in IRIS classes using `Language = python` keyword</li>
+                    <li>Import and use the iris module to access globals, execute SQL, and instantiate IRIS classes</li>
+                    <li>Create a SQL stored procedure in Python and call it from SQL</li>
+                    <li>Compare performance between DB-API (external) and Embedded Python (in-process) for same operation</li>
+                    <li>Use `iris.gref()` to manipulate global nodes from Embedded Python</li>
+                    <li>Build a simple external Python client using DB-API to query IRIS data</li>
+                    <li>Evaluate a use case scenario and justify the selection of appropriate Python strategy</li>
+                    <li>Enable %Service_CallIn in Management Portal to allow Embedded Python execution</li>
+                </ul>
+                <h3>Key Distinctions to Remember:</h3>
+                <ul>
+                    <li><strong>Embedded Python iris module</strong> (in-kernel) vs. <strong>DB-API iris module</strong> (client-server) - different APIs, not interchangeable</li>
+                    <li><strong>Python calls IRIS</strong> (DB-API, Native API) vs. <strong>IRIS calls Python</strong> (Python Gateway, Embedded Python)</li>
+                    <li><strong>SQL-only access</strong> (DB-API, pyODBC) vs. <strong>Full IRIS feature access</strong> (Native API, Embedded Python)</li>
+                    <li><strong>External process</strong> (DB-API, Native API, Python Gateway) vs. <strong>Same process</strong> (Embedded Python)</li>
+                    <li><strong>Shared memory option</strong> (DB-API when client on same machine) vs. <strong>TCP/IP required</strong> (remote clients)</li>
+                </ul>
+                <h3>Quick Reference - Python Strategy Decision Tree:</h3>
+                <ol>
+                    <li><strong>Need SQL stored procedures/functions/triggers?</strong> → Embedded Python</li>
+                    <li><strong>Need to augment existing IRIS classes with Python methods?</strong> → Embedded Python</li>
+                    <li><strong>External Python client application (Flask, Streamlit, analytics)?</strong> → DB-API</li>
+                    <li><strong>IRIS must call external Python code/services?</strong> → Python Gateway (PEX)</li>
+                    <li><strong>Direct global access from external Python?</strong> → Native API</li>
+                    <li><strong>Highest performance, tightest integration, in-process?</strong> → Embedded Python</li>
+                    <li><strong>Interoperability production with Python components?</strong> → Python Gateway (PEX)</li>
+                    <li><strong>Legacy IRIS versions (pre-2022.1) or existing ODBC infrastructure?</strong> → pyODBC</li>
+                </ol>
+                <h3>Important Implementation Details:</h3>
+                <ul>
+                    <li>Python methods in classes must use underscore (_) instead of percent (%) in names: `iris._SYSTEM` not `iris.%SYSTEM`</li>
+                    <li>Enable %Service_CallIn service or Embedded Python will fail with IRIS_ACCESSDENIED error</li>
+                    <li>Use `iris.sql.prepare()` for parameterized SQL queries from Embedded Python</li>
+                    <li>Status codes: 1 = success; use `iris.check_status()` to validate method execution</li>
+                    <li>Global operations: `iris.gref('^globalname')` returns global reference; `.set()`, `.get()`, `.order()` methods available</li>
+                    <li>Embedded Python supports optional shorter syntax for class references (IRIS 2024.2+)</li>
+                    <li>DB-API uses `connect()` method; Embedded Python uses `import iris` (no connection needed - already in-process)</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T3.1-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T3.1';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

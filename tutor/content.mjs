@@ -16,7 +16,7 @@ export function searchCourse(chapters, query) {
   return chapters.flatMap(item => {
     const context = `${item.topic} ${item.title} ${topics[item.topic.split('.')[0]]}`.toLowerCase();
     const sections = item.sections.map((section, index) => ({ section, index })).filter(({ section }) => {
-      const text = `${context} ${section.title} ${section.prose ?? ''} ${(section.points ?? []).join(' ')} ${section.detail ?? ''}`.toLowerCase();
+      const text = `${context} ${section.title} ${section.prose ?? ''} ${(section.points ?? []).join(' ')} ${section.sourceTheory ?? ''} ${section.detail ?? ''}`.toLowerCase();
       return words.every(word => text.includes(word));
     });
     return sections.length || words.every(word => context.includes(word)) ? [{ item, sections }] : [];
@@ -45,13 +45,14 @@ export function studySections(markdown) {
     const body = blocks[i * 2 + 2].split(/^## /m)[0];
     const points = body.match(/^### Key Points\r?\n(?:\r?\n)?(- .+(?:\r?\n- .+)*)/m)?.[1];
     const notes = body.split(/^### Detailed Notes$/m)[1]?.split(/^### Documentation References$/m)[0];
+    const sourceTheory = body.split(/^### Source Theory$/m)[1]?.split(/^### Detailed Notes$/m)[0]?.trim();
     const prose = notes?.replace(/^```[^\n]*\n[\s\S]*?^```[^\n]*$/gm, '').trim().split(/\n\s*\n/)
       .find(block => /^[A-Za-z`*%$]/.test(block) && /[.!?:]$/.test(block));
-    const detail = notes?.replace(prose ?? '', '').trim();
+    const detail = (sourceTheory ? notes : notes?.replace(prose ?? '', ''))?.trim();
     const noteExampleCount = Array.from((detail ?? '').matchAll(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm)).length;
     const references = Array.from(body.matchAll(/^- \[([^\]]+)\]\((https:\/\/docs\.intersystems\.com\/[^\s)]+)\)/gm),
       ([, label, url]) => ({ label, url }));
-    return { title, prose, detail, noteExampleCount, references, points: points?.split(/\r?\n/).map(line => line.slice(2)) ?? [] };
+    return { title, prose, detail, noteExampleCount, ...(sourceTheory ? { sourceTheory } : {}), references, points: points?.split(/\r?\n/).map(line => line.slice(2)) ?? [] };
   });
 }
 

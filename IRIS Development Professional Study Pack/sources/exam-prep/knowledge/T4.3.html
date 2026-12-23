@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T4.3: Ensures Data Integrity - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T4.3: Ensures Data Integrity, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html">
+    <meta property="og:title" content="T4.3: Ensures Data Integrity - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T4.3: Ensures Data Integrity - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html">
+    <meta name="twitter:title" content="T4.3: Ensures Data Integrity - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T4.3: Ensures Data Integrity - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T4.3.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T4.3: Ensures Data Integrity - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T4.3: Ensures Data Integrity - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T4.3: Ensures Data Integrity - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T4.3.html" class="lang-btn active">EN</a>
+                <a href="es/T4.3.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T4.3-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T4.3: Ensures Data Integrity</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Understands journaling behavior within transactions</a></li>
+                <li><a href="#section-2">Understands journaling behavior outside transactions</a></li>
+                <li><a href="#section-3">Minimizes journal volume and performance impact</a></li>
+                <li><a href="#section-4">Manages transactions effectively</a></li>
+                <li><a href="#section-5">Understands automatic rollback causes and prevention</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Understands journaling behavior within transactions <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Automatic journaling</strong>: All global updates within transactions are journaled regardless of database journal state</li>
+                        <li><strong>TSTART to TCOMMIT</strong>: Transaction boundaries define journaled scope</li>
+                        <li><strong>Nested transactions</strong>: Each TSTART increments $TLEVEL, creating nested journaling contexts</li>
+                        <li><strong>Commit guarantee</strong>: Changes only committed when outermost TCOMMIT sets $TLEVEL to 0</li>
+                        <li><strong>Rollback capability</strong>: Journal entries enable complete transaction rollback to pre-TSTART state</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>InterSystems IRIS automatically journals any global update that is part of a transaction, regardless of the global journal state setting for the database in which the affected global resides. This ensures complete transaction integrity and recoverability even for non-journaled databases. When a transaction begins with TSTART, the $TLEVEL special variable increments to track nesting depth. All SET and KILL operations on globals within the transaction are recorded in the journal with transaction markers.</p>
+                        <p>The journal contains specific transaction record types: BT (Begin Transaction) when $TLEVEL was zero, and BTL (Begin Transaction with Level) for nested transactions. During a transaction, journal entries accumulate but actual commitment is deferred until the outermost TCOMMIT decrements $TLEVEL to 0. This deferred commitment allows nested transactions to be individually rolled back while maintaining overall transaction consistency. The journal write cycle ensures that TCOMMIT operations request a flush of journal data to disk, with configurable synchronous commit behavior determining whether the operation waits for disk write completion.</p>
+                        <p>Within transactions, the journal provides both atomicity and durability. If a system crash occurs during a transaction, InterSystems IRIS uses journal entries during startup recovery to roll back any incomplete transactions, ensuring that no partial transaction changes remain in the database. The journal also records transaction markers that identify transaction boundaries, enabling tools like %SYS.Journal.System.GetImageJournalInfo() to analyze transaction history and identify open transactions. This comprehensive journaling of transactional operations is fundamental to ACID compliance in InterSystems IRIS.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal_overview#GCDI_journal_overview_auto" target="_blank">Automatic Journaling of Transactions</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp" target="_blank">Transaction Processing</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Understands journaling behavior outside transactions <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Database journal state</strong>: Journaling controlled by Global Journal State property (Yes/No)</li>
+                        <li><strong>Default behavior</strong>: All user-created databases journaled by default</li>
+                        <li><strong>System databases</strong>: IRISAUDIT, IRISSYS, USER journaled; IRISLIB, IRISTEMP not journaled</li>
+                        <li><strong>IRISTEMP exception</strong>: Operations to temporary globals never journaled</li>
+                        <li><strong>Non-transactional updates</strong>: Journaled only if database Global Journal State is Yes</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>Outside of transactions, journaling behavior is controlled by the database-level Global Journal State property, which can be either Yes or No. The journaling state is a property of the database, not individual globals. By default, all databases you create are journaled. In newly installed InterSystems IRIS instances, the IRISAUDIT, IRISSYS, and USER databases are journaled by default, while IRISLIB, IRISTEMP, and IRISLOCALDATA databases are not journaled. Operations to globals in IRISTEMP are never journaled; you should map temporary globals to the IRISTEMP database to avoid unnecessary journal overhead.</p>
+                        <p>When a global update occurs outside a transaction, InterSystems IRIS checks the Global Journal State of the database containing that global. If the state is Yes, the SET or KILL operation is journaled. If the state is No, the operation is not journaled. This differs fundamentally from transactional behavior, where updates are journaled regardless of the database journal state. The journal write cycle operates continuously, with journal sync operations triggered every two seconds when the system is idle, or more frequently under active load.</p>
+                        <p>Non-transactional journaling provides crash recovery capability but not atomicity guarantees. If a system crash occurs, journal recovery at startup reapplies all journaled operations since the last write daemon pass, ensuring that committed global updates are preserved. However, without transaction boundaries, there is no automatic rollback of incomplete operations. Operations on local variables, process-private globals, and special variables like $TEST are never journaled, whether inside or outside transactions. Understanding this distinction is critical for designing robust applications that balance data integrity requirements with performance optimization through selective journaling.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal_overview#GCDI_journal_overview_intro" target="_blank">Introduction to Journaling</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal_config#GCDI_journal_config_enable" target="_blank">Enabling Journaling</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Minimizes journal volume and performance impact <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Journal file compression</strong>: Enable CompressFiles setting to minimize disk space (enabled by default)</li>
+                        <li><strong>Separate storage devices</strong>: Place journal directories on separate physical drives from databases and WIJ</li>
+                        <li><strong>Primary and alternate</strong>: Configure separate primary and alternate journal directories for resilience</li>
+                        <li><strong>Temporary globals</strong>: Map transient data to IRISTEMP to avoid journaling overhead</li>
+                        <li><strong>Selective journaling</strong>: Disable journaling for databases containing only transient or reconstructible data</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>Minimizing journal volume and performance impact requires careful planning of journal configuration and application design. Journal file compression should be enabled using the CompressFiles CPF setting, which is enabled by default for new InterSystems IRIS installations. This significantly reduces the amount of disk space consumed by journal files without impacting recovery capability. For storage architecture, InterSystems recommends placing the primary and alternate journal directories on storage devices that are separated from the devices used by databases and the write image journal (WIJ). While these different devices may be different logical unit numbers (LUNs) on the same storage area network (SAN), the general rule is the more separation the better, with separate sets of physical drives highly recommended.</p>
+                        <p>The major benefits of separating database/WIJ storage from primary and alternate journal storage include isolating journal directories from failures that may compromise the databases, ensuring journaling can continue when the primary directory becomes unavailable, and achieving I/O concurrency that most applications require. The default installation creates a single journal directory as both primary and alternate, but this should be reconfigured as soon as possible after installation. Application design decisions also significantly impact journal volume: map temporary globals and working data to IRISTEMP database, which is never journaled, and consider disabling journaling for databases that contain only transient data or data that can be easily reconstructed from other sources.</p>
+                        <p>Additional optimization strategies include managing journal file retention policies appropriately - only purge journal files that were closed prior to the last known good backup. Set the number of days and number of successful backups after which to keep journal files based on your recovery time objectives and storage capacity. Consider implementing journal archiving to copy journal files to archive storage when they reach maximum size, optionally purging the original after successful archiving. Monitor journal I/O performance through Management Portal metrics and adjust the journal buffer size if needed. The Freeze on error setting should be carefully considered: setting it to Yes prioritizes data integrity over availability by freezing the system if both primary and alternate journal devices fail, while No allows the system to continue with journaling disabled.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal_config#GCDI_journal_config_bestpract" target="_blank">Journaling Best Practices</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal_config#GCDI_journal_config_settings" target="_blank">Configuring Journal Settings</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Manages transactions effectively <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>TSTART/TCOMMIT pairing</strong>: Every TSTART must have matching TCOMMIT or TROLLBACK</li>
+                        <li><strong>$TLEVEL monitoring</strong>: Track transaction nesting depth (0=no transaction, max 255 levels)</li>
+                        <li><strong>Nested transaction support</strong>: Use TSTART within transactions for modular code design</li>
+                        <li><strong>Error handling</strong>: Always implement TRY-CATCH with TROLLBACK in CATCH block</li>
+                        <li><strong>Lock retention</strong>: Locks acquired in transactions held until outermost TCOMMIT/TROLLBACK</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>Effective transaction management begins with proper pairing of TSTART and TCOMMIT commands. TSTART marks the beginning of a transaction and increments $TLEVEL, while TCOMMIT marks successful completion and decrements $TLEVEL. The transaction is only committed when $TLEVEL returns to 0, meaning the outermost TCOMMIT has been executed. Calling TCOMMIT when $TLEVEL is already 0 results in a COMMAND error, so always check transaction state before issuing transaction control commands. InterSystems IRIS supports nested transactions up to 255 levels, allowing modules to issue their own TSTART/TCOMMIT pairs independently of calling code.</p>
+                        <p>Transaction management requires comprehensive error handling. Use TRY-CATCH blocks with TROLLBACK in the CATCH section to ensure transactions are rolled back on errors. TROLLBACK has two forms: TROLLBACK 1 rolls back only the current nesting level and decrements $TLEVEL by 1, while TROLLBACK (without argument) rolls back all transactions and resets $TLEVEL to 0. Be cautious with nested transactions - if you TROLLBACK 1 an inner transaction and then TCOMMIT the outer transaction, the inner rollback is preserved. Conversely, if you TCOMMIT an inner transaction but TROLLBACK the outer transaction, all changes including the "committed" inner transaction are rolled back because actual commitment is deferred until $TLEVEL reaches 0.</p>
+                        <p>Lock management within transactions requires special attention. By default, locks issued within a transaction are held until the end of the transaction, even if explicitly released. This default can be overridden when setting the lock. Transaction suspension using %SYSTEM.Process.TransactionsSuspended() suspends journaling of changes, and TROLLBACK cannot roll back changes made while transactions were suspended. For performance optimization, consider using synchronous commit (%SYSTEM.Process.SynchCommit()) to control whether TCOMMIT waits for journal data to be written to disk. The default is asynchronous (faster but slightly less durable), while synchronous mode ensures durability at the cost of transaction latency. Monitor transaction duration and avoid long-running transactions that hold locks and increase rollback overhead.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctstart" target="_blank">TSTART Command</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit" target="_blank">TCOMMIT Command</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp" target="_blank">Managing Transactions Within Applications</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-5" class="knowledge-item">
+                <h2>5. Understands automatic rollback causes and prevention <button class="subsection-report-btn" onclick="openReportModal('section-5', 'Section 5')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>System crash recovery</strong>: Incomplete transactions automatically rolled back at startup</li>
+                        <li><strong>Process termination</strong>: Halting or terminating processes triggers transaction rollback</li>
+                        <li><strong>ROLLFAIL errors</strong>: Journal unavailable or corrupted during rollback causes ROLLFAIL</li>
+                        <li><strong>Freeze on error</strong>: Configuration determines system behavior when rollback fails</li>
+                        <li><strong>Operations not rolled back</strong>: Local variables, $INCREMENT, $SEQUENCE, LOCK operations, namespace changes</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>InterSystems IRIS automatically rolls back incomplete transactions in several scenarios. During recovery after a system crash, which occurs as part of InterSystems IRIS startup, the system uses journal entries to roll back any transactions that were in progress at the time of the failure. When you halt your process while transactions are in progress, the system automatically rolls back those transactions. If you terminate a process using the Terminate option from the Processes page of the Management Portal (System Operation &gt; Processes), the system handles rollback differently depending on how the process was initiated: for processes started with the Job command, transactions are automatically rolled back; for user processes, the system prompts whether to commit or roll back incomplete transactions.</p>
+                        <p>ROLLFAIL errors occur when TROLLBACK cannot successfully complete the rollback operation. Common causes include journal files being unavailable, corrupted, or deleted; the database being dismounted during the transaction; or journaling being disabled before database changes were made. The system behavior when a ROLLFAIL occurs depends on the Freeze on error journal configuration setting. If Freeze on error is not set (the default), the process receives a ROLLFAIL error, the transaction is closed, and any locks retained for the transaction are released - this trades data integrity for system availability. If Freeze on error is set, the process halts and the clean job daemon (CLNDMN) retries rolling back the transaction, potentially causing the system to hang while locks remain held - this trades availability for data integrity.</p>
+                        <p>Prevention of rollback failures requires understanding what cannot be rolled back. TROLLBACK does not restore changes to local variables, process-private globals, special variables like $TEST, the current namespace, or LOCK operations. Additionally, $INCREMENT and $SEQUENCE operations on globals are not rolled back - these operations are atomic but not transactional. To prevent ROLLFAIL errors, ensure journaling remains enabled throughout transactions, avoid dismounting databases that contain globals modified in active transactions, maintain adequate disk space for journal files, and configure proper primary and alternate journal directories. When designing applications, structure transactions to be as short as possible, implement proper error handling with explicit TROLLBACK in CATCH blocks, and validate that critical operations completed successfully before committing transactions.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal_overview#GCDI_journal_overview_rollback" target="_blank">Rolling Back Incomplete Transactions</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback" target="_blank">TROLLBACK Command</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal_ioerrors" target="_blank">Journal I/O Errors</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Transaction vs Non-Transaction Journaling</strong>: Understand that transactional updates are always journaled regardless of database journal state, while non-transactional updates honor the database Global Journal State setting</li>
+                    <li><strong>$TLEVEL Management</strong>: Know that $TLEVEL=0 means no transaction, TSTART increments it, and actual commitment only occurs when TCOMMIT returns it to 0</li>
+                    <li><strong>Nested Transaction Behavior</strong>: Understand that nested transaction commitment is deferred until outermost TCOMMIT, and rolling back outer transactions also rolls back "committed" inner transactions</li>
+                    <li><strong>Journal Volume Optimization</strong>: Recognize strategies including compression, separate storage devices, IRISTEMP for temporary data, and selective database journaling</li>
+                    <li><strong>Rollback Scenarios</strong>: Know the three automatic rollback situations (crash recovery, process halt, process termination) and what operations cannot be rolled back</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Predicting $TLEVEL values after sequences of TSTART, TCOMMIT, and TROLLBACK commands</li>
+                    <li>Identifying which database operations will be journaled in transaction vs non-transaction contexts</li>
+                    <li>Recognizing proper error handling patterns with TRY-CATCH and TROLLBACK</li>
+                    <li>Determining the final state of globals and local variables after TROLLBACK operations</li>
+                    <li>Selecting appropriate journal configuration settings for performance vs integrity requirements</li>
+                    <li>Understanding ROLLFAIL error causes and system behavior based on Freeze on error setting</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Write code with nested transactions and experiment with different TCOMMIT/TROLLBACK combinations</li>
+                    <li>Create test databases and toggle Global Journal State to observe journaling behavior differences</li>
+                    <li>Implement error handling with intentional failures to trigger and observe automatic rollback</li>
+                    <li>Use Management Portal to configure journal settings and monitor journal file creation/rollover</li>
+                    <li>Practice with $INCREMENT and $SEQUENCE to understand operations that cannot be rolled back</li>
+                    <li>Simulate ROLLFAIL conditions by disabling journaling mid-transaction</li>
+                    <li>Examine journal files using ^JOURNAL utility to understand transaction markers (BT, BTL)</li>
+                </ul>
+                <h3>Key Commands and Variables:</h3>
+                <ul>
+                    <li><strong>TSTART</strong>: Begin transaction, increment $TLEVEL</li>
+                    <li><strong>TCOMMIT</strong>: Commit transaction, decrement $TLEVEL (actual commit when $TLEVEL=0)</li>
+                    <li><strong>TROLLBACK</strong>: Roll back all transactions, reset $TLEVEL to 0</li>
+                    <li><strong>TROLLBACK 1</strong>: Roll back one nesting level, decrement $TLEVEL by 1</li>
+                    <li><strong>$TLEVEL</strong>: Transaction nesting level (0=no transaction, max=255)</li>
+                    <li><strong>%SYSTEM.Process.SynchCommit()</strong>: Configure synchronous vs asynchronous commit</li>
+                    <li><strong>%SYSTEM.Process.TransactionsSuspended()</strong>: Suspend/resume transaction journaling</li>
+                </ul>
+                <h3>Documentation Quick Reference:</h3>
+                <ul>
+                    <li>Data Integrity Guide (GCDI): Sections 5 (Journaling Overview) and 6 (Configuring Journaling)</li>
+                    <li>ObjectScript Reference (RCOS): TSTART, TCOMMIT, TROLLBACK command reference</li>
+                    <li>Using ObjectScript (GCOS): Transaction Processing chapter</li>
+                    <li>Management Portal: System Configuration &gt; Journal Settings for configuration options</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T4.3-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T4.3';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

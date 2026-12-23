@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T2.2: Integrates InterSystems IRIS with CI/CD Pipelines - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T2.2: Integrates InterSystems IRIS with CI/CD Pipelines, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html">
+    <meta property="og:title" content="T2.2: Integrates InterSystems IRIS with CI/CD Pipelines - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T2.2: Integrates InterSystems IRIS with CI/CD Pipelines - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html">
+    <meta name="twitter:title" content="T2.2: Integrates InterSystems IRIS with CI/CD Pipelines - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T2.2: Integrates InterSystems IRIS with CI/CD Pipelines - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T2.2.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T2.2: Integrates InterSystems IRIS with CI/CD Pipelines - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T2.2: Integrates InterSystems IRIS with CI/CD Pipelines - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T2.2: Integrates InterSystems IRIS with CI/CD Pipelines - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T2.2.html" class="lang-btn active">EN</a>
+                <a href="es/T2.2.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T2.2-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T2.2: Integrates InterSystems IRIS with CI/CD Pipelines</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Understands deployment options for InterSystems IRIS applications</a></li>
+                <li><a href="#section-2">Manages CPF files for continuous deployment</a></li>
+                <li><a href="#section-3">Implements unit testing using %UnitTest framework</a></li>
+                <li><a href="#section-4">Designs and executes integration testing strategies</a></li>
+                <li><a href="#section-5">Tests non-functional requirements (performance, security, etc.)</a></li>
+                <li><a href="#section-6">Understands change promotion implications across environments</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Understands deployment options for InterSystems IRIS applications <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Container-based deployment</strong>: Docker images with automated provisioning and configuration merge</li>
+                        <li><strong>Compiled code deployment</strong>: Deploy pre-compiled code using %Studio.Project.DeployToFile() and InstallFromFile()</li>
+                        <li><strong>Source control integration</strong>: Git-based workflows with client-side or server-side hooks</li>
+                        <li><strong>REST API deployment</strong>: Source Code File REST API for programmatic code management</li>
+                        <li><strong>Kubernetes orchestration</strong>: InterSystems Kubernetes Operator (IKO) for clustered deployments</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS supports multiple deployment strategies to accommodate modern CI/CD pipelines.</p>
+                        <h4>Container-Based Deployment</h4>
+                        <ul>
+                            <li><strong>Approach</strong>: Leverage Docker images with the Configuration Merge feature</li>
+                            <li><strong>Variation</strong>: Apply declarative merge files to update the CPF during deployment</li>
+                            <li><strong>Benefit</strong>: Identical images configured differently for dev, test, and production environments</li>
+                        </ul>
+                        <h4>Compiled Code Deployment</h4>
+                        <ul>
+                            <li><strong>Method</strong>: Package and deploy pre-compiled applications using %Studio.Project class methods</li>
+                            <li><strong>Key Methods</strong>: DeployToFile() and InstallFromFile()</li>
+                            <li><strong>Requirement</strong>: Matching IRIS versions and SQL delimited identifier settings between source and target</li>
+                            <li><strong>Benefit</strong>: Eliminates recompilation on target systems</li>
+                        </ul>
+                        <h4>Source Code File REST API</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Programmatic access for CI/CD tools</li>
+                            <li><strong>Capabilities</strong>: Create, update, compile, and query code programmatically</li>
+                        </ul>
+                        <h4>Kubernetes Deployment</h4>
+                        <ul>
+                            <li><strong>InterSystems Kubernetes Operator (IKO)</strong>: Extends the Kubernetes API with the IrisCluster custom resource</li>
+                            <li><strong>Capabilities</strong>: Automated deployment of sharded clusters, distributed cache clusters, or standalone instances with mirroring</li>
+                        </ul>
+                        <h4>Choosing a Strategy</h4>
+                        <p>Organizations typically combine multiple approaches:</p>
+                        <ul>
+                            <li><strong>Containers</strong>: For infrastructure</li>
+                            <li><strong>REST APIs</strong>: For automation</li>
+                            <li><strong>Source Control</strong>: For version management</li>
+                        </ul>
+                        <p>The choice depends on deployment complexity, environment consistency requirements, and organizational DevOps maturity.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK_containers_auto" target="_blank">Automated Deployment of InterSystems IRIS Containers</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADEPLOY" target="_blank">Adding Compiled Code to Customer Databases</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF" target="_blank">Source Code File REST API</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Manages CPF files for continuous deployment <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>CPF structure</strong>: iris.cpf contains most configuration settings, read at every startup</li>
+                        <li><strong>Configuration merge</strong>: Apply declarative merge files to update CPF during deployment</li>
+                        <li><strong>Environment variation</strong>: Same image, different configurations via merge files</li>
+                        <li><strong>Merge file format</strong>: JSON or XML format specifying configuration changes</li>
+                        <li><strong>Automated application</strong>: Applied during container startup or instance provisioning</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>The Configuration Parameter File (iris.cpf) is the central configuration artifact for InterSystems IRIS, containing database mappings, namespace definitions, security settings, system parameters, and application configurations.</p>
+                        <h4>Configuration Merge Feature</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Declarative configuration management by applying merge files during deployment or startup</li>
+                            <li><strong>Content</strong>: Merge files specify only the configuration differences needed for a specific environment</li>
+                            <li><strong>Version Control</strong>: Merge files become version-controllable artifacts in your CI/CD pipeline</li>
+                        </ul>
+                        <h4>Application Methods</h4>
+                        <ul>
+                            <li><strong>Container Deployments</strong>: Apply via --merge flag to iris-main program or through environment variables</li>
+                            <li><strong>Traditional Installations</strong>: Apply using the CPF merge API or during installation via manifest classes</li>
+                        </ul>
+                        <h4>Immutable Infrastructure Pattern</h4>
+                        <ul>
+                            <li>Same container image deploys to multiple environments</li>
+                            <li>Environment-specific configurations applied at runtime</li>
+                        </ul>
+                        <h4>Best Practices</h4>
+                        <ul>
+                            <li>Store merge files in source control alongside application code</li>
+                            <li>Validate merge files in lower environments before production</li>
+                            <li>Maintain separate merge files for each environment (dev.cpf.merge, test.cpf.merge, prod.cpf.merge)</li>
+                            <li>Document all configuration changes through version-controlled merge files rather than manual portal edits</li>
+                        </ul>
+                        <h4>Benefits</h4>
+                        <ul>
+                            <li>Configuration consistency across environments</li>
+                            <li>Rollback capabilities</li>
+                            <li>Audit trails for compliance requirements</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf_merge" target="_blank">Configuration Merge</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf" target="_blank">Configuration Parameter File</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK_containers_auto" target="_blank">Using Configuration Merge with Containers</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Implements unit testing using %UnitTest framework <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Test case creation</strong>: Extend %UnitTest.TestCase class and add Test* methods</li>
+                        <li><strong>Assertion macros</strong>: $$$AssertEquals, $$$AssertNotEquals, $$$AssertStatusOK, $$$AssertTrue</li>
+                        <li><strong>Setup and teardown</strong>: OnBeforeAllTests(), OnBeforeOneTest(), OnAfterOneTest(), OnAfterAllTests()</li>
+                        <li><strong>Test execution</strong>: ##class(%UnitTest.Manager).RunTest() with qualifiers</li>
+                        <li><strong>Results management</strong>: Programmatic access via %UnitTest.Result.TestAssert table</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>The %UnitTest framework provides xUnit-style testing capabilities essential for CI/CD pipelines.</p>
+                        <h4>Creating Test Cases</h4>
+                        <ul>
+                            <li><strong>Class Extension</strong>: Extend %UnitTest.TestCase</li>
+                            <li><strong>Method Naming</strong>: Methods whose names begin with "Test" are executed</li>
+                            <li><strong>Execution Order</strong>: Test methods run in alphabetical order</li>
+                        </ul>
+                        <h4>Assertion Macros</h4>
+                        <ul>
+                            <li><strong>$$$AssertEquals(actual, expected, description)</strong>: Verifies equality</li>
+                            <li><strong>$$$AssertStatusOK(status, description)</strong>: Validates status codes</li>
+                            <li><strong>$$$AssertTrue(expression, description)</strong>: Checks boolean conditions</li>
+                            <li><strong>$$$AssertFilesSame(file1, file2, description)</strong>: Compares file contents</li>
+                        </ul>
+                        <h4>Setup and Teardown Methods</h4>
+                        <ul>
+                            <li><strong>OnBeforeAllTests()</strong>: Executes once before all tests</li>
+                            <li><strong>OnBeforeOneTest()</strong>: Runs before each test method</li>
+                            <li><strong>OnAfterOneTest()</strong>: Runs after each test</li>
+                            <li><strong>OnAfterAllTests()</strong>: Executes once after all tests complete</li>
+                        </ul>
+                        <h4>Test Execution</h4>
+                        <ul>
+                            <li><strong>Syntax</strong>: ##class(%UnitTest.Manager).RunTest("testspec", "qualifiers")</li>
+                            <li><strong>Key Qualifiers</strong>:</li>
+                            <li>/nodelete: Keeps test classes loaded</li>
+                            <li>/debug: Enables debugging</li>
+                            <li>/autoload: Loads tests from ^UnitTestRoot</li>
+                        </ul>
+                        <h4>Accessing Results</h4>
+                        <ul>
+                            <li><strong>Programmatic</strong>: %UnitTest.Result.TestAssert table</li>
+                            <li><strong>Visual</strong>: Management Portal UnitTest Portal</li>
+                        </ul>
+                        <h4>CI/CD Integration</h4>
+                        <ul>
+                            <li>Set ^UnitTestRoot to your test directory</li>
+                            <li>Execute RunTest() with appropriate qualifiers</li>
+                            <li>Capture return status code</li>
+                            <li>Parse results from TestAssert table to fail builds when tests fail</li>
+                        </ul>
+                        <h4>Test Coverage</h4>
+                        <p>Include positive cases, negative cases, boundary conditions, and error handling scenarios. Run tests after compilation, before deployment promotion, and on scheduled regression test runs.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST" target="_blank">The %UnitTest Framework</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_create" target="_blank">Creating Test Cases</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute" target="_blank">Executing Unit Tests</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Designs and executes integration testing strategies <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Multi-component testing</strong>: Test interactions between classes, databases, and external systems</li>
+                        <li><strong>Test data management</strong>: Use OnBeforeAllTests() to populate test databases, OnAfterAllTests() to clean up</li>
+                        <li><strong>External system mocking</strong>: Isolate dependencies using test doubles and mock services</li>
+                        <li><strong>End-to-end validation</strong>: Test complete workflows including REST APIs, business processes, and data transformations</li>
+                        <li><strong>Test environment consistency</strong>: Use containers and CPF merge to ensure reproducible test environments</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Integration testing validates that multiple components work together correctly, which is critical before promoting changes to production.</p>
+                        <h4>Difference from Unit Tests</h4>
+                        <ul>
+                            <li><strong>Unit Tests</strong>: Isolate individual methods</li>
+                            <li><strong>Integration Tests</strong>: Validate component interactions, database operations, REST API calls, message routing, and external system integrations</li>
+                        </ul>
+                        <h4>Integration Points to Test</h4>
+                        <ul>
+                            <li>Class interactions</li>
+                            <li>Persistent object lifecycle</li>
+                            <li>SQL query results</li>
+                            <li>REST service endpoints</li>
+                            <li>Business process workflows</li>
+                            <li>External API integrations</li>
+                        </ul>
+                        <h4>Test State Management</h4>
+                        <ul>
+                            <li><strong>OnBeforeAllTests()</strong>: Creates databases, populates test data, establishes connections, configures test environment</li>
+                            <li><strong>OnAfterAllTests()</strong>: Removes test data, closes connections, restores state</li>
+                        </ul>
+                        <h4>External System Mocking</h4>
+                        <ul>
+                            <li>Mock REST services that return predictable responses</li>
+                            <li>Stub database calls with test data</li>
+                            <li>Use test message queues instead of production systems</li>
+                        </ul>
+                        <h4>Container-Based Integration Testing</h4>
+                        <ul>
+                            <li>Each test run spins up a fresh IRIS container with test data</li>
+                            <li>Executes integration tests, captures results</li>
+                            <li>Destroys the container after tests complete</li>
+                            <li>Ensures clean state and reproducibility</li>
+                        </ul>
+                        <h4>CI/CD Integration</h4>
+                        <ul>
+                            <li>Execute after unit tests pass, before staging deployment</li>
+                            <li>Use dedicated test environments that mirror production topology with test data</li>
+                        </ul>
+                        <h4>Common Integration Testing Patterns</h4>
+                        <ul>
+                            <li>Test REST API contracts with known request/response pairs</li>
+                            <li>Validate business process message flows with test input messages</li>
+                            <li>Verify database integrity constraints with edge-case data</li>
+                            <li>Confirm interoperability adapter behavior with mock external systems</li>
+                        </ul>
+                        <h4>Measuring Effectiveness</h4>
+                        <p>Track code coverage, scenario coverage, and defect detection rates.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_create_prep" target="_blank">%UnitTest.TestCase Class Preparation Methods</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_testing" target="_blank">Testing REST Services</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK_containers_running" target="_blank">Docker Container Testing</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-5" class="knowledge-item">
+                <h2>5. Tests non-functional requirements (performance, security, etc.) <button class="subsection-report-btn" onclick="openReportModal('section-5', 'Section 5')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Performance testing</strong>: Use $$$LogMessage to capture timing, query execution plans, and resource utilization</li>
+                        <li><strong>Load testing</strong>: Simulate concurrent users, measure response times and throughput</li>
+                        <li><strong>Security testing</strong>: Validate authentication, authorization, encryption, and audit logging</li>
+                        <li><strong>Scalability testing</strong>: Test behavior under increasing data volumes and user loads</li>
+                        <li><strong>Reliability testing</strong>: Validate error handling, failover, and recovery procedures</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Non-functional requirements testing validates that applications meet performance, security, scalability, and reliability standards beyond basic functional correctness.</p>
+                        <h4>Performance Testing</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Measure response times, throughput, and resource consumption</li>
+                            <li><strong>Implementation</strong>: Use $HOROLOG or ##class(%Library.PerfMon) to capture timing metrics</li>
+                            <li><strong>Logging</strong>: Log results with $$$LogMessage</li>
+                            <li><strong>Assertions</strong>: Assert performance thresholds with custom logic</li>
+                            <li><strong>Common Tests</strong>:</li>
+                            <li>SQL query execution time against baselines</li>
+                            <li>Method execution duration under various data volumes</li>
+                            <li>Memory consumption during batch operations</li>
+                        </ul>
+                        <h4>Load Testing</h4>
+                        <ul>
+                            <li>Spawn multiple jobs that execute test scenarios simultaneously</li>
+                            <li>Measure system behavior under realistic and peak loads</li>
+                            <li>Simulate concurrent users</li>
+                        </ul>
+                        <h4>Security Testing</h4>
+                        <ul>
+                            <li><strong>Authentication</strong>: Test login with valid and invalid credentials</li>
+                            <li><strong>Authorization</strong>: Attempt unauthorized access to resources</li>
+                            <li><strong>Encryption</strong>: Verify data at rest and in transit</li>
+                            <li><strong>Audit Logging</strong>: Confirm security events are captured</li>
+                            <li><strong>Assertions</strong>: Use $$$AssertStatusNotOK for denied access, $$$AssertTrue for successful authentication</li>
+                        </ul>
+                        <h4>Scalability Testing</h4>
+                        <ul>
+                            <li>Evaluate performance degradation as data volumes or user counts increase</li>
+                            <li>Identify bottlenecks and capacity limits</li>
+                            <li>Test with progressively larger datasets and user loads</li>
+                        </ul>
+                        <h4>Reliability Testing</h4>
+                        <ul>
+                            <li>Validate error handling and transaction rollback</li>
+                            <li>Test failover scenarios and disaster recovery procedures</li>
+                            <li>Simulate failures (network interruptions, database locks, resource exhaustion)</li>
+                            <li>Verify graceful degradation and recovery</li>
+                        </ul>
+                        <h4>CI/CD Integration</h4>
+                        <ul>
+                            <li>Run in dedicated performance test environments on schedules (nightly, weekly) rather than on every commit</li>
+                            <li>Trend results over time to identify performance regressions before production</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU_performance" target="_blank">Performance Testing</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASECURING_testing" target="_blank">Security Testing</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_optimize" target="_blank">SQL Query Performance</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU_performance_monitor" target="_blank">System Monitoring</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-6" class="knowledge-item">
+                <h2>6. Understands change promotion implications across environments <button class="subsection-report-btn" onclick="openReportModal('section-6', 'Section 6')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Environment parity</strong>: Maintain consistent configurations across dev, test, staging, and production</li>
+                        <li><strong>Version compatibility</strong>: Ensure IRIS versions match when deploying compiled code</li>
+                        <li><strong>Configuration management</strong>: Use CPF merge files for environment-specific settings</li>
+                        <li><strong>Dependency tracking</strong>: Track and deploy dependent classes, globals, and resources together</li>
+                        <li><strong>Rollback procedures</strong>: Maintain ability to revert changes if issues occur in production</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Change promotion across environments requires careful planning to ensure consistency, reliability, and reversibility.</p>
+                        <h4>Environment Parity</h4>
+                        <ul>
+                            <li>Maintain similar configurations, data volumes, and topologies across dev, test, staging, and production</li>
+                            <li>Use containers and infrastructure-as-code for consistent base configurations</li>
+                            <li>Manage environment-specific differences through CPF merge files</li>
+                        </ul>
+                        <h4>Version Compatibility</h4>
+                        <ul>
+                            <li><strong>Compiled Code Requirement</strong>: DeployToFile() and InstallFromFile() require identical IRIS versions and SQL delimited identifier settings</li>
+                            <li><strong>Mismatches</strong>: Cause runtime errors or subtle bugs</li>
+                            <li><strong>Best Practice</strong>: Version deployment artifacts and track IRIS version requirements in deployment manifests</li>
+                        </ul>
+                        <h4>Configuration Management</h4>
+                        <ul>
+                            <li>CPF merge files separate application code from environment-specific configuration</li>
+                            <li>Store merge files in source control, version alongside code</li>
+                            <li>Apply automatically during deployment</li>
+                            <li>Prevents configuration drift and enables environment recreation</li>
+                        </ul>
+                        <h4>Dependency Tracking</h4>
+                        <ul>
+                            <li><strong>Automatic Inclusion</strong>: %Studio.Project.DeployToFile() includes parent classes and relationship-referenced child classes</li>
+                            <li><strong>Not Included</strong>: Subclasses, projections (Java files), or loosely-coupled dependencies</li>
+                            <li><strong>Best Practice</strong>: Explicitly add all required components to deployment projects and test in lower environments</li>
+                        </ul>
+                        <h4>Rollback Procedures</h4>
+                        <ul>
+                            <li>Maintain previous versions of compiled code packages, CPF configurations, and database backups</li>
+                            <li>Test rollback procedures regularly in non-production environments</li>
+                            <li>Document rollback steps in runbooks</li>
+                            <li><strong>Code Behavior</strong>: Running processes continue using old code until restarted; instantiated objects use the class version from instantiation time</li>
+                        </ul>
+                        <h4>Typical Promotion Workflow</h4>
+                        <p>1. Developer commits to feature branch 2. CI builds and runs unit tests 3. Merge to main triggers integration tests 4. Promotion to staging requires manual approval 5. Automated deployment to staging with smoke tests 6. Production deployment during maintenance windows with rollback plan ready</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf_merge" target="_blank">Configuration Merge for Environment Management</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADEPLOY" target="_blank">Deploying Compiled Code</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADEPLOY_effect" target="_blank">Effect on Running Processes</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC" target="_blank">Source Control Integration</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Deployment Options</strong>: Know container deployment, compiled code deployment, REST API deployment, and Kubernetes orchestration</li>
+                    <li><strong>CPF Management</strong>: Understand configuration merge files, environment-specific configurations, and version control integration</li>
+                    <li><strong>%UnitTest Framework</strong>: Master TestCase extension, assertion macros, setup/teardown methods, and test execution</li>
+                    <li><strong>Integration Testing</strong>: Design multi-component tests, manage test data, mock external systems, validate workflows</li>
+                    <li><strong>Non-Functional Testing</strong>: Measure performance, validate security, test scalability and reliability</li>
+                    <li><strong>Change Promotion</strong>: Maintain environment parity, manage dependencies, ensure version compatibility, plan rollbacks</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Selecting appropriate deployment strategy for a given CI/CD pipeline requirement</li>
+                    <li>Writing unit tests with %UnitTest.TestCase and assertion macros</li>
+                    <li>Applying CPF merge files for environment-specific configurations</li>
+                    <li>Designing integration test strategies for multi-component systems</li>
+                    <li>Understanding compiled code deployment requirements (version matching, SQL settings)</li>
+                    <li>Planning change promotion with dependency tracking and rollback procedures</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Create a %UnitTest.TestCase class with multiple test methods using different assertion macros</li>
+                    <li>Practice deploying compiled code using DeployToFile() and InstallFromFile()</li>
+                    <li>Build CPF merge files for different environments and apply them during deployment</li>
+                    <li>Write integration tests that span multiple classes and validate database operations</li>
+                    <li>Implement performance tests that measure and assert timing thresholds</li>
+                    <li>Set up a simple CI/CD pipeline that runs unit tests, builds deployments, and promotes across environments</li>
+                    <li>Practice using the Source Code File REST API for programmatic code management</li>
+                    <li>Deploy containerized IRIS instances with configuration merge files</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T2.2-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T2.2';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

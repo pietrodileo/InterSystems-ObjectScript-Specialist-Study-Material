@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T4.4: Implements Concurrency Controls - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T4.4: Implements Concurrency Controls, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html">
+    <meta property="og:title" content="T4.4: Implements Concurrency Controls - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T4.4: Implements Concurrency Controls - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html">
+    <meta name="twitter:title" content="T4.4: Implements Concurrency Controls - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T4.4: Implements Concurrency Controls - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T4.4.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T4.4.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T4.4: Implements Concurrency Controls - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T4.4: Implements Concurrency Controls - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T4.4: Implements Concurrency Controls - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T4.4.html" class="lang-btn active">EN</a>
+                <a href="es/T4.4.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T4.4-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T4.4: Implements Concurrency Controls</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Understands locking mechanism functionality</a></li>
+                <li><a href="#section-2">Applies best practices for lock usage</a></li>
+                <li><a href="#section-3">Selects between row-level and table-level locks appropriately</a></li>
+                <li><a href="#section-4">Uses Work Queue Manager for parallel processing</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Understands locking mechanism functionality <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>LOCK command</strong>: Controls concurrent access to shared data resources</li>
+                        <li><strong>Lock types</strong>: Exclusive (default), Shared (#"S"), Escalating (#"E")</li>
+                        <li><strong>Lock granularity</strong>: Locks apply to nodes and implicitly affect parent/child relationships</li>
+                        <li><strong>Lock modes</strong>: Incremental locks, timeout options, automatic unlock</li>
+                        <li><strong>Lock table</strong>: System-wide tracking of all locks and waiting requests</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>InterSystems IRIS provides sophisticated locking mechanisms through the LOCK command to control concurrent access to data resources. The fundamental concept is that a lock is a named resource (typically matching a global variable name) that processes must acquire before modifying the corresponding data. Locks follow the same naming conventions as variables and can be local (process-specific) or global (cross-process). When you lock a specific node like ^student(1,2), you have an explicit lock only on that node, but other processes are implicitly barred from locking parent nodes (^student(1)) or child nodes (^student(1,2,3)). This hierarchical lock behavior prevents conflicts across the subscript tree.</p>
+                        <p>The system supports three primary lock types: exclusive (default), shared (#"S"), and escalating (#"E"). Exclusive locks limit a resource to one process, while shared locks allow multiple processes to hold non-conflicting locks simultaneously. An existing shared lock prevents other processes from applying an exclusive lock, and vice versa. However, a process can upgrade its own shared lock to exclusive. Escalating locks provide automatic lock escalation when the number of locks at a subscript level reaches the threshold (default 1000), automatically locking the parent node to prevent lock table overflow.</p>
+                        <p>Lock operations use three indicators: no character (unlock all prior locks then lock), + (incremental lock without unlocking), and - (unlock/decrement). The timeout parameter (specified as :seconds) is critical for preventing process hangs; without a timeout, lock requests wait indefinitely. When successful, $TEST is set to 1; on timeout, $TEST becomes 0. The lock table maintains system-wide information about all locks including exclusive/shared counts, escalating status, delock state, and waiting processes. Locks are automatically released when a process terminates, and within transactions, unlocks may be deferred until commit/rollback.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock" target="_blank">LOCK Command</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics" target="_blank">Lock Basics</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Applies best practices for lock usage <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Always use timeouts</strong>: Prevents indefinite process hangs (LOCK ^data:10)</li>
+                        <li><strong>Minimize lock duration</strong>: Acquire locks late, release early to reduce contention</li>
+                        <li><strong>Avoid deadlocks</strong>: Never upgrade shared to exclusive with +; use consistent lock ordering</li>
+                        <li><strong>Use subscripted locks</strong>: LOCK ^student(1) performs better than LOCK ^student</li>
+                        <li><strong>Monitor lock table</strong>: Use Management Portal or ^LOCKTAB to diagnose contention</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>Best practices for lock usage center on preventing deadlocks, minimizing contention, and maintaining system responsiveness. The most critical practice is always specifying timeout values when acquiring locks. Without timeouts, a LOCK command waits indefinitely if another process holds a conflicting lock, potentially hanging the process. A timeout of 0 makes one attempt and immediately returns, while positive values wait the specified number of seconds. After issuing a lock with timeout, always check $TEST to verify success before proceeding with critical operations.</p>
+                        <p>Deadlock prevention requires understanding the dangerous pattern: requesting an exclusive lock when holding a shared lock. If Process A holds a shared lock on ^data(1) and Process B also holds a shared lock on ^data(1), and both then request exclusive locks with LOCK +^data(1), neither can proceed - each waits for the other to release its shared lock. The solution is to use LOCK ^data(1) (without the plus sign) which first releases the shared lock before requesting the exclusive lock. Consistent lock ordering across all processes also prevents deadlocks: if all processes lock resources in the same sequence (e.g., always lock ^indexA before ^indexB), circular wait conditions cannot occur.</p>
+                        <p>Performance best practices include using subscripted lock names whenever possible (^student(1) rather than ^student) and minimizing lock duration by acquiring locks as late as possible and releasing them as soon as safe. Lock granularity matters: locking at the appropriate level balances concurrency (fine-grained locks allow more parallel operations) against overhead (too many locks consume lock table space). Use escalating locks (#"E") when applying many locks at the same subscript level to prevent lock table overflow. Within transactions, understand that unlocks of non-incremented locks are deferred until transaction commit unless you specify immediate unlock (#"I"). Regular monitoring of the lock table through Management Portal (System Operation &gt; Locks &gt; View Locks) or the ^LOCKTAB utility helps identify contention bottlenecks and deadlock situations before they impact production systems.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics" target="_blank">Lock Basics</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics#GAPPS_lockbasics_deadlocks" target="_blank">Avoiding Deadlocks</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_locktable" target="_blank">Managing the Lock Table</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Selects between row-level and table-level locks appropriately <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Row-level locks</strong>: SQL default; lock individual records for high concurrency</li>
+                        <li><strong>Table-level locks</strong>: Lock escalation at threshold (default 1000 locks)</li>
+                        <li><strong>Lock threshold</strong>: Configurable via $SYSTEM.SQL.Util.SetOption("LockThreshold")</li>
+                        <li><strong>Transaction locks</strong>: Automatic locking for INSERT, UPDATE, DELETE operations</li>
+                        <li><strong>Lock escalation</strong>: Prevents lock table overflow by escalating to parent node</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>InterSystems IRIS automatically manages the choice between row-level and table-level locks during SQL operations, with the ability to configure the escalation threshold based on application requirements. Row-level locking is the default for SQL DML operations (INSERT, UPDATE, DELETE) within transactions. Each row modification acquires a lock on the unique data value, allowing high concurrency as different processes can simultaneously modify different rows in the same table. These locks are held for the duration of the transaction to prevent conflicts and ensure data integrity. For example, if a process deletes a unique data value, this value remains locked until the transaction completes, preventing another process from inserting a record with the same value (which could cause a duplicate after rollback).</p>
+                        <p>Lock escalation occurs automatically when the number of row-level locks for a single table exceeds the lock threshold. The default threshold is 1000 locks per table. When the 1001st lock is requested, the system escalates to a table-level lock, releasing all individual row locks and acquiring a single lock on the parent node. This table lock persists for the duration of the transaction, and subsequent row operations increment the table lock count rather than creating new row locks. Lock escalation prevents lock table overflow but reduces concurrency since the entire table is locked rather than individual rows. The lock threshold is configurable using $SYSTEM.SQL.Util.SetOption("LockThreshold",value) which changes both the current system-wide value and the configuration file setting. You can query the current threshold with $SYSTEM.SQL.Util.GetOption("LockThreshold").</p>
+                        <p>Choosing the appropriate lock granularity depends on transaction patterns. Applications with short transactions modifying few rows benefit from row-level locks maximizing concurrency. Batch operations modifying large numbers of rows might benefit from a lower lock threshold or even explicit table-level locks to reduce lock management overhead. However, lowering the threshold too much increases the chance of lock escalation, which blocks other processes from accessing any rows in the table. In ObjectScript, you can use escalating locks explicitly with the #"E" lock type: LOCK +^data(1,1)#"E",+^data(1,2)#"E",... When the threshold is reached, these automatically escalate to ^data(1). Understanding the escalation mechanism allows developers to design applications that balance concurrency needs against lock table size constraints. The %NOLOCK restriction argument in SQL statements bypasses automatic locking when you have external lock management or read-only operations.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_insert#RSQL_insert_transaction" target="_blank">INSERT Transaction Locking</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_modify#GSQL_modify_transaction_size" target="_blank">Transaction Size and Lock Threshold</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_LockThreshold" target="_blank">LockThreshold Configuration</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Uses Work Queue Manager for parallel processing <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Purpose</strong>: Distributes independent work units across a pool of worker jobs for parallel execution</li>
+                        <li><strong>Main class</strong>: `%SYSTEM.WorkMgr` — accessed via `$SYSTEM.WorkMgr`</li>
+                        <li><strong>Core workflow</strong>: `Initialize()` → repeated `Queue()` → `Sync()` or `WaitForComplete()`</li>
+                        <li><strong>Categories</strong>: DEFAULT, SQL, and custom categories control which worker pool handles the work</li>
+                        <li><strong>Callbacks</strong>: Setup/Teardown callbacks run once per worker (not per work item) for connection setup, etc.</li>
+                        <li><strong>Not for interactive requests</strong>: Designed for CPU-bound or long I/O-bound batch work where parallelism outweighs job-creation overhead</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <p>The Work Queue Manager is InterSystems IRIS's built-in API for parallelizing independent work across multiple background worker jobs. It is fundamentally different from the LOCK-based concurrency control covered earlier in this topic: locks coordinate access to shared data among competing processes, while the Work Queue Manager actively distributes work to achieve parallelism. The primary use cases are CPU-bound batch processing (complex calculations, bulk imports, data transformations), parallelizable I/O (report generation, external API fan-out), and any workload that can be decomposed into independent units with no shared mutable state. Because each work unit runs in a separate worker job, the work must be thread-safe and independent — shared variables from the caller are NOT available inside the worker unless explicitly passed as arguments. The API is accessed through <code>$SYSTEM.WorkMgr</code>, which returns an instance of <code>%SYSTEM.WorkMgr</code>.</p>
+                        <p>The basic workflow has four steps. First, call <code>Set queue = $SYSTEM.WorkMgr.Initialize(,.sc)</code> to obtain a work queue handle — the returned status <code>sc</code> indicates success. Second, repeatedly call <code>queue.Queue(&quot;classname.methodname&quot;, arg1, arg2, ...)</code> to submit work items. The first argument names an entry point (a ClassMethod or a routine tag like <code>TAG^ROUTINE</code>), followed by up to eight positional arguments. Each <code>Queue()</code> call adds one unit of work; worker jobs pick up items as they become available. Third, call <code>queue.Sync()</code> to block until all queued work is complete, or <code>queue.WaitForComplete(timeout)</code> for the same behavior with a timeout. The <code>WaitOne(timeout)</code> method returns as soon as any single item finishes, which is useful for streaming-result patterns. Finally, errors from individual work items are gathered into <code>queue.%OnGetResultInfo()</code> or can be checked via the return status of <code>Sync()</code>. If any work item returns an error, <code>Sync()</code> returns the first error status.</p>
+                        <p>Categories control which pool of workers processes a given queue. The DEFAULT category is used for general-purpose work; the SQL category is reserved for the parallel query executor; and administrators can define custom categories via <code>$SYSTEM.WorkMgr.Setup()</code> or the Management Portal to isolate workloads (for example, a category with a small worker pool for low-priority batch jobs). When initializing a queue you can pass the category as the first argument: <code>$SYSTEM.WorkMgr.Initialize(&quot;CATEGORY_NAME&quot;, .sc)</code>. The number of workers per category is configurable and defaults to one per CPU core. Setup and Teardown callbacks give each worker a chance to initialize state once before processing work items and to clean up after the last item — they do NOT run per work item, which is essential for performance when each unit shares expensive initialization like opening a database connection. Register them on the queue with <code>queue.Setup(...)</code> and <code>queue.Teardown(...)</code> before queuing work. Finally, long-running queues can be paused and resumed via <code>queue.Pause()</code>/<code>queue.Resume()</code>, and a queue can be detached from the current process (<code>queue.Detach()</code>) and reattached later from another process (<code>$SYSTEM.WorkMgr.Attach(token)</code>) — useful for survivability across process restarts. Best practices: make each work unit fully self-contained with no shared mutable state; pass all needed data as arguments to Queue(); always check the status returned by Sync(); keep unit work size large enough to amortize the per-job overhead (worker job startup is non-trivial); avoid Work Queue Manager for sub-second interactive requests.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro" target="_blank">Introduction to the Work Queue Manager</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_jobs" target="_blank">About Worker Jobs</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_using_callbacks" target="_blank">Using Callbacks</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_setup_teardown" target="_blank">Specifying Setup and Teardown Processing</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_categories" target="_blank">Managing Categories</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Lock Fundamentals</strong>: LOCK command syntax, lock types (exclusive/shared/escalating), timeout usage</li>
+                    <li><strong>Hierarchical Locking</strong>: Understand parent/child node lock relationships and implicit locking</li>
+                    <li><strong>Deadlock Prevention</strong>: Never upgrade shared to exclusive with +; use consistent lock ordering</li>
+                    <li><strong>Lock Table Management</strong>: View locks via Management Portal and ^LOCKTAB utility</li>
+                    <li><strong>Row vs Table Locks</strong>: Understand automatic escalation at threshold and when to use each</li>
+                    <li><strong>Transaction Behavior</strong>: Locks deferred in transactions, incremental locking, automatic release</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Identifying deadlock situations and how to prevent them</li>
+                    <li>Choosing appropriate lock granularity for different use cases</li>
+                    <li>Understanding when locks escalate from row-level to table-level</li>
+                    <li>Debugging lock contention using lock table monitoring tools</li>
+                    <li>Determining proper timeout values and error handling strategies</li>
+                    <li>Recognizing lock type indicators (#"S", #"E", #"I", #"D") and their effects</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Practice LOCK command with various timeout scenarios and check $TEST</li>
+                    <li>Create intentional deadlock situations and resolve them</li>
+                    <li>Use Management Portal to monitor locks during concurrent operations</li>
+                    <li>Experiment with lock escalation by setting low LockThreshold values</li>
+                    <li>Test shared vs exclusive locks with multiple Terminal sessions</li>
+                    <li>Practice incremental locking and observe lock counts in lock table</li>
+                    <li>Implement transaction-based locking with deferred unlock behavior</li>
+                    <li>Use ^$LOCK to programmatically query lock information</li>
+                </ul>
+                <h3>Key Syntax to Memorize:</h3>
+                <h3>Important Lock Table Monitoring:</h3>
+                <ul>
+                    <li><strong>Management Portal</strong>: System Operation &gt; Locks &gt; View Locks</li>
+                    <li><strong>^LOCKTAB utility</strong>: DO ^LOCKTAB (from %SYS namespace)</li>
+                    <li><strong>Lock states</strong>: Exclusive, Shared, WaitExclusiveExact, WaitExclusiveParent, WaitExclusiveChild</li>
+                    <li><strong>ModeCount values</strong>: Exclusive/n, Shared/n, Exclusive_e, Shared_e, -&gt;Delock</li>
+                </ul>
+                <h3>Transaction and Lock Interaction:</h3>
+                <ul>
+                    <li>Locks within transactions are held until COMMIT or ROLLBACK</li>
+                    <li>Default unlock behavior in transaction: defers release until transaction end</li>
+                    <li>Use #"I" for immediate unlock within transaction</li>
+                    <li>Lock escalation threshold applies to locks per table per transaction</li>
+                    <li>Automatic locks for INSERT, UPDATE, DELETE unless %NOLOCK specified</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T4.4-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T4.4';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

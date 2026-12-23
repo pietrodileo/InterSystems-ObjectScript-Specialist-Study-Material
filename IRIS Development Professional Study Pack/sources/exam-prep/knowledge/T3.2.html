@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T3.2: Connects to InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T3.2: Connects to InterSystems IRIS, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.2.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T3.2.html">
+    <meta property="og:title" content="T3.2: Connects to InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T3.2: Connects to InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T3.2.html">
+    <meta name="twitter:title" content="T3.2: Connects to InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T3.2: Connects to InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.2.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T3.2.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.2.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T3.2: Connects to InterSystems IRIS - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T3.2: Connects to InterSystems IRIS - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T3.2: Connects to InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T3.2.html" class="lang-btn active">EN</a>
+                <a href="es/T3.2.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T3.2-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T3.2: Connects to InterSystems IRIS</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Configures secure JDBC connections</a></li>
+                <li><a href="#section-2">Configures secure ODBC connections</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Configures secure JDBC connections <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Connection URL format</strong>: jdbc:IRIS://host:port/namespace with optional security parameters</li>
+                        <li><strong>IRISDataSource method</strong>: Preferred approach using com.intersystems.jdbc.IRISDataSource</li>
+                        <li><strong>Connection security levels</strong>: 0=Password, 1=Kerberos, 2=Kerberos+Integrity, 3=Kerberos+Encryption, 10=TLS</li>
+                        <li><strong>TLS configuration</strong>: Set ssl=true in URL or connectionSecurityLevel=10 in DataSource</li>
+                        <li><strong>Authentication options</strong>: Username/password, Kerberos, or OAuth access tokens</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides robust JDBC connectivity through the InterSystems JDBC driver, which supports both standard and secure connection methods. The basic JDBC connection URL follows the format jdbc:IRIS://host:port/namespace, where host is the IP address or FQDN, port is the SuperServer port (default 1972), and namespace is the target IRIS namespace.</p>
+                        <h4>IRISDataSource Method (Preferred)</h4>
+                        <ul>
+                            <li><strong>Class</strong>: com.intersystems.jdbc.IRISDataSource provides comprehensive control over connection parameters</li>
+                            <li><strong>Key Methods</strong>: setServerName(), setPortNumber(), setDatabaseName(), setUser(), setPassword()</li>
+                            <li><strong>Security Level</strong>: setConnectionSecurityLevel() accepts values from 0 to 10</li>
+                        </ul>
+                        <h4>Connection Security Levels</h4>
+                        <ul>
+                            <li><strong>Level 0</strong>: Basic password authentication</li>
+                            <li><strong>Levels 1-3</strong>: Kerberos authentication modes (authentication only, with packet integrity, or with encryption)</li>
+                            <li><strong>Level 10</strong>: TLS/SSL encryption for the entire connection</li>
+                        </ul>
+                        <h4>TLS Configuration</h4>
+                        <ul>
+                            <li><strong>URL Parameter</strong>: Include ssl=true in the connection URL</li>
+                            <li><strong>DataSource Method</strong>: Call setConnectionSecurityLevel(10)</li>
+                            <li><strong>Certificate Requirements</strong>: Client application must have access to appropriate certificate files and trust stores</li>
+                            <li><strong>Java Keystores</strong>: The JDBC driver supports standard Java keystore and truststore configurations through system properties or connection parameters</li>
+                            <li><strong>Validation Control</strong>: Use sslServerName property to control certificate validation behavior</li>
+                        </ul>
+                        <h4>Alternative Connection Methods</h4>
+                        <ul>
+                            <li><strong>DriverManager</strong>: Use with a Properties object containing connection parameters</li>
+                            <li><strong>URL Format</strong>: jdbc:IRIS://host:port/namespace/logfile:eventclass:nodelay:ssl for specifying security options directly</li>
+                        </ul>
+                        <h4>Best Practices</h4>
+                        <ul>
+                            <li><strong>Credentials</strong>: Never hardcode credentials</li>
+                            <li><strong>Connection Pooling</strong>: Use IRISConnectionPoolDataSource for pooled connections</li>
+                            <li><strong>Statement Pooling</strong>: Enable for performance</li>
+                            <li><strong>Exception Handling</strong>: Implement proper handling for connection failures</li>
+                            <li><strong>Security Level</strong>: Always use the highest appropriate security level</li>
+                            <li><strong>Certificate Validation</strong>: Validate server certificates in production</li>
+                            <li><strong>Credential Rotation</strong>: Implement rotation policies</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA_connecturl" target="_blank">Defining a JDBC Connection URL</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA_connectds" target="_blank">Using IRISDataSource to Connect</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA_ref_connectionparams" target="_blank">Connection Parameter Options</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_ssl" target="_blank">Configuring TLS</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Configures secure ODBC connections <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>DSN configuration</strong>: Use ODBC Data Source Administrator (Windows) or odbc.ini files (UNIX)</li>
+                        <li><strong>Connection methods</strong>: Registry DSN, File DSN, or DSN-less connection strings</li>
+                        <li><strong>Security levels</strong>: Password, Password with SSL/TLS, or Kerberos authentication</li>
+                        <li><strong>TLS setup</strong>: Requires Authentication Method=2, Security Level=10, and SSL configuration file</li>
+                        <li><strong>Platform differences</strong>: Windows uses Registry, UNIX uses initialization files and odbcinst utility</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS ODBC connectivity supports ODBC 3.5 standards and provides flexible configuration options for both Windows and UNIX platforms. ODBC connections require configuring a Data Source Name (DSN) that contains connection details including the server location, port, namespace, and authentication credentials.</p>
+                        <h4>Platform-Specific Configuration</h4>
+                        <ul>
+                            <li><strong>Windows</strong>: DSNs stored in Windows Registry under HKLM\SOFTWARE\ODBC, created using ODBC Data Source Administrator utility</li>
+                            <li><strong>UNIX</strong>: DSNs defined in initialization files (commonly odbc.ini), registered using odbcinst command-line utility</li>
+                            <li><strong>Driver Managers</strong>: InterSystems supports both iODBC and unixODBC on UNIX platforms</li>
+                        </ul>
+                        <h4>ODBC Connection Architecture</h4>
+                        <ul>
+                            <li><strong>Client Application</strong>: Makes ODBC API calls</li>
+                            <li><strong>ODBC Driver Manager</strong>: Routes calls to the appropriate driver</li>
+                            <li><strong>InterSystems ODBC Client Driver</strong>: Communicates with the IRIS server</li>
+                            <li><strong>IRIS Database</strong>: Processes the requests</li>
+                        </ul>
+                        <h4>Connection Methods</h4>
+                        <ul>
+                            <li><strong>Standard DSN</strong>: Stored in registry or initialization file</li>
+                            <li><strong>File DSN</strong>: Stored as text file with .dsn extension</li>
+                            <li><strong>DSN-less</strong>: Connection string embedding all parameters directly in SQLDriverConnect calls</li>
+                        </ul>
+                        <h4>Authentication Options</h4>
+                        <ul>
+                            <li><strong>Password</strong>: Basic username/password authentication</li>
+                            <li><strong>Password with SSL/TLS</strong>: Encrypted connection</li>
+                            <li><strong>Kerberos</strong>: Authentication only, packet integrity, or full encryption options</li>
+                        </ul>
+                        <h4>TLS Configuration Requirements</h4>
+                        <p>For TLS-enabled connections, three critical parameters must be configured:</p>
+                        <ul>
+                            <li><strong>Authentication Method</strong>: Must be set to 2</li>
+                            <li><strong>Security Level</strong>: Must be set to 10</li>
+                            <li><strong>SSL Server Name</strong>: Must reference a named configuration in the TLS configuration file</li>
+                        </ul>
+                        <h4>UNIX TLS Configuration Files</h4>
+                        <ul>
+                            <li><strong>odbc.ini</strong>: DSN entry specifying TLS parameters</li>
+                            <li><strong>odbcssl.ini</strong>: Defines actual TLS configuration (path specified in ISC_SSLconfigurations environment variable)</li>
+                        </ul>
+                        <h4>Key TLS Settings</h4>
+                        <ul>
+                            <li><strong>CAFile</strong>: Certificate authority certificates for server verification</li>
+                            <li><strong>CertFile</strong>: Client certificate</li>
+                            <li><strong>KeyFile</strong>: Client private key</li>
+                            <li><strong>Protocols</strong>: Supported TLS versions</li>
+                            <li><strong>VerifyPeer</strong>: Enable/disable certificate verification</li>
+                        </ul>
+                        <h4>Security Considerations</h4>
+                        <ul>
+                            <li><strong>Password Storage</strong>: Never store passwords in plaintext in DSN configurations</li>
+                            <li><strong>Certificate Validation</strong>: Use appropriate certificate validation</li>
+                            <li><strong>Kerberos</strong>: Implement when domain authentication is available</li>
+                            <li><strong>TLS Versions</strong>: Ensure protocol versions meet organizational security policies</li>
+                            <li><strong>OAuth Alternative</strong>: Connection strings can include ACCESSTOKEN parameter instead of username/password</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_overview#BNETODBC_overview_connection" target="_blank">ODBC Connection Details</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_dsn_windows" target="_blank">Creating a DSN with ODBC Data Source Administrator</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_dsn_unix_tls" target="_blank">Setting up TLS Configuration Files</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_dsn_windows_filedsn#BNETODBC_dsn_windows_filedsn_strings" target="_blank">ODBC Connection Strings</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>JDBC Connection URL Structure</strong>: Understand the format jdbc:IRIS://host:port/namespace and optional parameters</li>
+                    <li><strong>IRISDataSource vs DriverManager</strong>: Know when to use IRISDataSource (preferred) versus DriverManager</li>
+                    <li><strong>Connection Security Levels</strong>: Memorize the numeric values (0=Password, 1-3=Kerberos variants, 10=TLS)</li>
+                    <li><strong>ODBC DSN Types</strong>: Distinguish between Registry DSN, File DSN, and DSN-less connections</li>
+                    <li><strong>TLS Configuration Requirements</strong>: Understand the three required settings (Authentication Method=2, Security Level=10, SSL Server Name)</li>
+                    <li><strong>Platform Differences</strong>: Know Windows uses Registry/Administrator GUI, UNIX uses odbc.ini/odbcinst</li>
+                    <li><strong>Security Best Practices</strong>: Never store passwords in plaintext, use appropriate certificate validation</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Configuring a secure JDBC connection using IRISDataSource with TLS</li>
+                    <li>Creating an ODBC DSN on Windows using the Data Source Administrator</li>
+                    <li>Setting up TLS-enabled ODBC connections on UNIX with odbcssl.ini configuration</li>
+                    <li>Troubleshooting connection failures related to security level misconfigurations</li>
+                    <li>Converting between DSN and DSN-less ODBC connection approaches</li>
+                    <li>Implementing Kerberos authentication for enterprise environments</li>
+                    <li>Using OAuth access tokens in ODBC connection strings</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Create JDBC connections using both IRISDataSource and DriverManager methods</li>
+                    <li>Configure ODBC DSNs on both Windows and UNIX platforms</li>
+                    <li>Set up TLS-enabled connections for both JDBC and ODBC</li>
+                    <li>Practice writing connection strings for DSN-less ODBC connections</li>
+                    <li>Test different connection security levels and observe authentication behavior</li>
+                    <li>Configure Kerberos authentication with Service Principal Names</li>
+                    <li>Implement connection pooling with IRISConnectionPoolDataSource</li>
+                    <li>Review certificate files and TLS configuration parameters</li>
+                    <li>Use Test Connection buttons in ODBC Administrator to validate configurations</li>
+                    <li>Practice reading JDBC and ODBC connection error messages for troubleshooting</li>
+                </ul>
+                <h3>Key Differences Between JDBC and ODBC:</h3>
+                <ul>
+                    <li><strong>Configuration</strong>: JDBC uses programmatic configuration or URL parameters; ODBC uses DSN files/registry</li>
+                    <li><strong>Security Setup</strong>: JDBC sets connectionSecurityLevel property; ODBC uses Authentication Method + Security Level fields</li>
+                    <li><strong>Platform Tools</strong>: JDBC is Java-specific with consistent tools; ODBC has platform-specific tools (Administrator vs odbcinst)</li>
+                    <li><strong>TLS Files</strong>: JDBC uses Java keystores; ODBC uses odbcssl.ini configuration with separate certificate files</li>
+                    <li><strong>Connection Pooling</strong>: JDBC uses IRISConnectionPoolDataSource; ODBC connection pooling managed by driver manager</li>
+                </ul>
+                <h3>Connection Security Level Quick Reference:</h3>
+                <h3>Essential Connection Parameters:</h3>
+                <ul>
+                    <li>host/ServerName: IP address or FQDN</li>
+                    <li>port/PortNumber: SuperServer port (default 1972)</li>
+                    <li>namespace/DatabaseName: Target namespace</li>
+                    <li>user/User: Username (default _SYSTEM)</li>
+                    <li>password/Password: User password</li>
+                    <li>connectionSecurityLevel: Security mode (0-10)</li>
+                    <li>Host IP Address: Server location</li>
+                    <li>Host Port Number: SuperServer port</li>
+                    <li>Namespace: Target namespace</li>
+                    <li>User Name: Username</li>
+                    <li>Password: User password</li>
+                    <li>Authentication Method: Security type</li>
+                    <li>Security Level: Encryption level</li>
+                    <li>SSL Server Name: TLS configuration reference (for TLS mode)</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T3.2-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T3.2';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

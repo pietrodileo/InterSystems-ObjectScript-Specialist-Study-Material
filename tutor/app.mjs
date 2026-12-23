@@ -1,5 +1,5 @@
 import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
-import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reconcilePracticeAnswers, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-reviewed-quizzes-1';
+import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reconcilePracticeAnswers, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-source-theory-20261223-1';
 import { createSimulationView } from './simulation-view.mjs?v=iris-reviewed-quizzes-1';
 import { simulationLimitsFor } from './simulation.mjs?v=iris-course-1';
 import { bindSidebarSections } from './sidebar-sections.mjs?v=independent-exam-topic-accordion-1';
@@ -1147,8 +1147,9 @@ function renderTheory(panel) {
       <details class="reading" ${i === 0 ? 'open' : ''}>
         <summary><span class="concept-number">${String(i + 1).padStart(2, '0')}</span><h2 class="concept-heading">${markdownText(conceptTitle)}</h2></summary>
         <div class="disclosure-body">
+          ${section.sourceTheory ? renderStudyNotes(section.sourceTheory, chapter.diagrams) : `
           <p>${markdownText(section.prose)}</p>
-          <ul>${section.points.map(point => `<li>${markdownText(point)}</li>`).join('')}</ul>
+          <ul>${section.points.map(point => `<li>${markdownText(point)}</li>`).join('')}</ul>`}
           ${renderCodeExamples(examples)}
           <details class="reading inset" ${examples.length ? '' : 'open'}>
             <summary>${noteExampleCount ? `Full explanation and ${noteExampleCount} ${noteExampleCount === 1 ? 'code example' : 'code examples'}` : 'Full explanation'}</summary>

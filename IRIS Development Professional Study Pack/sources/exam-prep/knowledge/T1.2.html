@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T1.2: Determines Data Structures in InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T1.2: Determines Data Structures in InterSystems IRIS, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html">
+    <meta property="og:title" content="T1.2: Determines Data Structures in InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T1.2: Determines Data Structures in InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html">
+    <meta name="twitter:title" content="T1.2: Determines Data Structures in InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T1.2: Determines Data Structures in InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T1.2.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.2.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T1.2: Determines Data Structures in InterSystems IRIS - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T1.2: Determines Data Structures in InterSystems IRIS - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T1.2: Determines Data Structures in InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T1.2.html" class="lang-btn active">EN</a>
+                <a href="es/T1.2.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T1.2-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T1.2: Determines Data Structures in InterSystems IRIS</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Differentiates between registered objects, serial objects, and persistent classes</a></li>
+                <li><a href="#section-2">Selects appropriate indexes for performance optimization</a></li>
+                <li><a href="#section-3">Understands relationships between globals, objects, and SQL</a></li>
+                <li><a href="#section-4">Determines when to use stream data types appropriately</a></li>
+                <li><a href="#section-5">Leverages JSON support in InterSystems IRIS</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Differentiates between registered objects, serial objects, and persistent classes <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Registered Objects (%RegisteredObject)</strong>: Transient objects that exist only in memory without persistence</li>
+                        <li><strong>Persistent Classes (%Persistent)</strong>: Objects saved to disk with full CRUD operations and SQL projection</li>
+                        <li><strong>Serial Objects (%SerialObject)</strong>: Embedded objects serialized within parent persistent objects</li>
+                        <li><strong>Storage Location</strong>: Registered (memory only), Serial (embedded in parent), Persistent (independent globals)</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides three fundamental object class categories, each serving distinct architectural purposes.</p>
+                        <h4>Registered Objects (%RegisteredObject)</h4>
+                        <ul>
+                            <li><strong>Nature</strong>: Transient objects that exist only in memory during runtime</li>
+                            <li><strong>Capabilities</strong>: Provide the core object interface including methods for creating instances, setting properties, and invoking instance methods</li>
+                            <li><strong>Limitation</strong>: Cannot be saved to disk</li>
+                            <li><strong>Use Cases</strong>: Ideal for temporary data structures, utility classes, and in-memory processing where persistence is not required</li>
+                        </ul>
+                        <h4>Persistent Classes (%Persistent)</h4>
+                        <ul>
+                            <li><strong>Inheritance</strong>: Extend %Persistent, which itself extends %RegisteredObject, inheriting all object interface capabilities</li>
+                            <li><strong>Persistence Interface</strong>: Provides methods like %Save(), %OpenId(), %Delete(), and %Exists() for full CRUD operations</li>
+                            <li><strong>Storage</strong>: Each persistent object instance is assigned a unique Object ID (OID) and stored in its own global node using a $List structure</li>
+                            <li><strong>SQL Projection</strong>: Automatically projected to SQL tables, making them accessible through both object access and SQL queries</li>
+                            <li><strong>Default Storage</strong>: Uses globals named with the class name appended with "D" for data and "I" for indexes</li>
+                        </ul>
+                        <h4>Serial Objects (%SerialObject)</h4>
+                        <ul>
+                            <li><strong>Nature</strong>: Special category designed for embedding within other objects</li>
+                            <li><strong>No Independent Identity</strong>: Does not have an independent existence or unique OID</li>
+                            <li><strong>Storage</strong>: Serialized and stored as part of parent object's data structure</li>
+                            <li><strong>Example</strong>: An Address class defined as a serial object can be embedded in a Customer persistent class</li>
+                            <li><strong>SQL Projection</strong>: Appear as multiple columns in the parent table, with column names formed by combining the property name, an underscore, and each embedded property name (e.g., Home_Street, Home_City)</li>
+                            <li><strong>Use Cases</strong>: Ideal for complex data types that have no meaning independent of their parent entity</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_kinds" target="_blank">Object Classes</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj_intro" target="_blank">Persistent Classes</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Selects appropriate indexes for performance optimization <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Standard Indexes</strong>: Ordered sets mapping property values to Object IDs for efficient lookups</li>
+                        <li><strong>Bitmap Indexes</strong>: Use compressed bitstrings for low-cardinality columns and complex queries</li>
+                        <li><strong>Index Storage</strong>: Stored in globals with "I" suffix, subscripted by index name and collated values</li>
+                        <li><strong>Performance Rule</strong>: Index fields used in WHERE clauses to avoid full table scans</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Index selection is critical for optimizing query performance in InterSystems IRIS.</p>
+                        <h4>Standard Indexes</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Create an ordered mapping between one or more property values and the Object IDs of objects containing those properties</li>
+                            <li><strong>Global Structure</strong>: Uses the class name with an "I" appended (e.g., ^MyApp.PersonI for MyApp.Person class)</li>
+                            <li><strong>Subscript Layout</strong>:</li>
+                            <li>First subscript: Index name (allows multiple indexes in the same global)</li>
+                            <li>Second subscript: Collated data value (default SQLUPPER collation for case-insensitive sorting)</li>
+                            <li>Third subscript: Object ID</li>
+                            <li><strong>Benefit</strong>: Enables rapid retrieval of objects matching specific criteria without scanning the entire extent</li>
+                        </ul>
+                        <h4>Bitmap Indexes</h4>
+                        <ul>
+                            <li><strong>Structure</strong>: Use compressed bitstrings where each bit position corresponds to an Object ID</li>
+                            <li><strong>How They Work</strong>: For a given indexed value, the bitmap contains 1 for rows where that value is present and 0 where it is absent</li>
+                            <li><strong>Best For</strong>: Low-cardinality columns (columns with few distinct values like State, Status, or Category) and complex queries combining multiple conditions</li>
+                            <li><strong>Bitstring Functions</strong>: $Bit, $BitCount, $BitFind, $BitLogic for efficient logical operations (AND, OR) across multiple bitmap indexes</li>
+                            <li><strong>Limitation</strong>: Only work with default storage structures using system-assigned numeric Object IDs</li>
+                        </ul>
+                        <h4>Index Selection Strategy</h4>
+                        <ul>
+                            <li><strong>When to Index</strong>: Fields frequently used in WHERE clauses, JOIN conditions, or ORDER BY clauses</li>
+                            <li><strong>Without Indexes</strong>: The query optimizer must perform full table scans, examining every row to find matches</li>
+                            <li><strong>High-Cardinality Columns</strong>: Use standard indexes for columns with many distinct values</li>
+                            <li><strong>Low-Cardinality Columns</strong>: Consider bitmap indexes for columns with few distinct values</li>
+                            <li><strong>Overhead Awareness</strong>: Indexes consume storage space and incur maintenance overhead during INSERT, UPDATE, and DELETE operations</li>
+                            <li><strong>Special Index Types</strong>:</li>
+                            <li>IDKEY indexes: Define the unique identifier for objects</li>
+                            <li>Unique indexes: Enforce uniqueness constraints on specific fields or field combinations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persist_ch_indices" target="_blank">Defining Indices</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT" target="_blank">Tuning SQL Performance</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Understands relationships between globals, objects, and SQL <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Single Storage Model</strong>: All three views access the same underlying global data structures</li>
+                        <li><strong>Global Structure</strong>: Data stored in $List format, subscripted by Object ID in ^ClassNameD globals</li>
+                        <li><strong>SQL Projection</strong>: Automatic table creation with columns matching properties, rows matching objects</li>
+                        <li><strong>Bidirectional Access</strong>: Changes via objects, SQL, or globals immediately visible in all views</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS implements a unique unified data architecture where globals, objects, and SQL are three different views of the same underlying multidimensional storage.</p>
+                        <h4>Object Storage Model</h4>
+                        <ul>
+                            <li><strong>Storage Type</strong>: Every persistent class that uses %Storage.Persistent (the default) stores object instances in global nodes</li>
+                            <li><strong>Storage Definition</strong>: Automatically managed by the class compiler, determines how properties map to global structures</li>
+                            <li><strong>Default Naming</strong>: Data is stored in a global named with the complete class name plus a "D" suffix (^MyApp.PersonD)</li>
+                            <li><strong>Node Structure</strong>: Each object instance occupies a single global node subscripted by its Object ID</li>
+                            <li><strong>Property Storage</strong>: All non-transient properties are stored within that node using a $List structure</li>
+                        </ul>
+                        <h4>SQL Projection</h4>
+                        <ul>
+                            <li><strong>Automatic Table Creation</strong>: Each persistent class becomes a table with the same name</li>
+                            <li><strong>Mapping</strong>: Properties become columns, each object instance becomes a row</li>
+                            <li><strong>Object ID Access</strong>: Becomes the table's ID column (also accessible as %ID or ROWID)</li>
+                            <li><strong>Bidirectional Definition</strong>: Define classes first and get SQL tables automatically, or define tables via DDL and get persistent classes automatically</li>
+                            <li><strong>Identical Storage</strong>: The storage structures are identical regardless of which approach you use</li>
+                        </ul>
+                        <h4>Access Method Consistency</h4>
+                        <ul>
+                            <li><strong>Immediate Visibility</strong>: Data inserted via SQL INSERT is immediately accessible via object methods like %OpenId(), and objects saved via %Save() are immediately queryable via SQL SELECT</li>
+                            <li><strong>Global Access</strong>: Provides the lowest-level view with direct manipulation using SET, KILL, MERGE, $ORDER, and $QUERY</li>
+                        </ul>
+                        <h4>Choosing Access Methods</h4>
+                        <ul>
+                            <li><strong>Object Access</strong>: For transactional business logic with strong typing and encapsulation</li>
+                            <li><strong>SQL Access</strong>: For set-based operations and reporting</li>
+                            <li><strong>Global Access</strong>: For low-level optimization or specialized data structures</li>
+                        </ul>
+                        <p>All three access methods maintain consistency because they operate on the same underlying storage.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_storage" target="_blank">Globals and Persistent Storage</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persist_ch_proj" target="_blank">SQL Projection of Classes</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Determines when to use stream data types appropriately <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Use Case</strong>: Data exceeding string length limits (documents, images, videos, large text)</li>
+                        <li><strong>Stream Types</strong>: Global streams (stored in database) vs. File streams (external files)</li>
+                        <li><strong>Character vs. Binary</strong>: GlobalCharacter/FileCharacter for text, GlobalBinary/FileBinary for binary data</li>
+                        <li><strong>Temporary Streams</strong>: TmpCharacter and TmpBinary for transient processing without persistence</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Stream data types solve the problem of storing and manipulating data larger than standard string length limits in InterSystems IRIS. Streams are essential for handling large objects such as documents, images, videos, XML files, or any content that exceeds the maximum string size.</p>
+                        <h4>Stream Class Hierarchy</h4>
+                        <p>InterSystems IRIS provides six main stream classes, all inheriting from %Stream.Object which defines the common stream interface.</p>
+                        <h4>Global Streams</h4>
+                        <ul>
+                            <li><strong>Classes</strong>: %Stream.GlobalCharacter and %Stream.GlobalBinary</li>
+                            <li><strong>Storage</strong>: Data within the database in global nodes</li>
+                            <li><strong>Chunking</strong>: System automatically splits stream data into chunks smaller than 32KB and writes into sequential global nodes</li>
+                            <li><strong>Benefits</strong>: Full database integration, backup, restore, mirroring, and transaction processing participation</li>
+                            <li><strong>Character Streams</strong>: Handle text data with character encoding awareness</li>
+                            <li><strong>Binary Streams</strong>: Handle raw binary data like images or PDFs</li>
+                            <li><strong>Use Cases</strong>: When you need full database integration, transactional consistency, and manageable data volume</li>
+                        </ul>
+                        <h4>File Streams</h4>
+                        <ul>
+                            <li><strong>Classes</strong>: %Stream.FileCharacter and %Stream.FileBinary</li>
+                            <li><strong>Storage</strong>: External files on the file system; database stores only a reference to the file path</li>
+                            <li><strong>Use Cases</strong>: Extremely large objects, or when files need to be shared with external applications</li>
+                            <li><strong>Considerations</strong>:</li>
+                            <li>Require careful backup procedures (both database and referenced files)</li>
+                            <li>Don't participate in database mirroring</li>
+                            <li>Introduce dependencies on file system paths and permissions</li>
+                        </ul>
+                        <h4>Temporary Streams</h4>
+                        <ul>
+                            <li><strong>Classes</strong>: %Stream.TmpCharacter and %Stream.TmpBinary</li>
+                            <li><strong>Purpose</strong>: Provide stream interfaces for transient data that doesn't need persistence</li>
+                            <li><strong>Use Cases</strong>: Processing pipelines, data transformations, building responses for web services</li>
+                        </ul>
+                        <h4>Common Stream Methods</h4>
+                        <ul>
+                            <li><strong>Sequential Processing</strong>: Read(), Write(), Rewind(), AtEnd()</li>
+                            <li><strong>Searching</strong>: FindAt() for searching within streams</li>
+                            <li><strong>Error Handling</strong>: Always check status return values and examine %objlasterror when setting Filename property</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream" target="_blank">Working with Streams</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&CLASSNAME=%25Stream.Object" target="_blank">Stream Classes Reference</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-5" class="knowledge-item">
+                <h2>5. Leverages JSON support in InterSystems IRIS <button class="subsection-report-btn" onclick="openReportModal('section-5', 'Section 5')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Dynamic Entities</strong>: %DynamicObject and %DynamicArray for runtime JSON structures without predefined schemas</li>
+                        <li><strong>Literal Constructors</strong>: Use {} and [] syntax to create JSON objects and arrays inline</li>
+                        <li><strong>Serialization</strong>: %ToJSON(), %FromJSON(), %FromJSONFile() for converting between JSON and objects</li>
+                        <li><strong>JSON Adaptor</strong>: %JSON.Adaptor enables any class to export/import JSON with mapping parameters</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides comprehensive native JSON support through multiple complementary approaches.</p>
+                        <h4>Dynamic Entities</h4>
+                        <ul>
+                            <li><strong>Classes</strong>: %Library.DynamicObject and %Library.DynamicArray</li>
+                            <li><strong>Flexibility</strong>: Create and manipulate JSON structures at runtime without predefining schemas</li>
+                            <li><strong>Literal Constructors</strong>: <code>set obj = {&quot;name&quot;:&quot;John&quot;, &quot;age&quot;:30}</code> or <code>set arr = [&quot;value1&quot;, &quot;value2&quot;]</code></li>
+                            <li><strong>Dynamic Expressions</strong>: Use parentheses for runtime evaluation, e.g., <code>{&quot;date&quot;:($ZD($H,3))}</code></li>
+                        </ul>
+                        <h4>Dynamic Entity Operations</h4>
+                        <p><strong>Property Access:</strong></p>
+                        <ul>
+                            <li>Dot syntax: <code>obj.name</code></li>
+                            <li>Method syntax: <code>obj.%Get(&quot;name&quot;)</code></li>
+                        </ul>
+                        <p><strong>Modification:</strong></p>
+                        <ul>
+                            <li><code>obj.age = 31</code> or <code>obj.%Set(&quot;age&quot;, 31)</code></li>
+                            <li><code>obj.%Remove(&quot;name&quot;)</code> to remove properties</li>
+                        </ul>
+                        <p><strong>Array Operations:</strong></p>
+                        <ul>
+                            <li><code>%Push()</code> and <code>%Pop()</code> for stack operations</li>
+                            <li>Methods can be chained for fluent interfaces</li>
+                        </ul>
+                        <p><strong>Serialization:</strong></p>
+                        <ul>
+                            <li><code>%ToJSON()</code>: Serialize dynamic entity to canonical JSON string</li>
+                            <li><code>%FromJSON()</code> and <code>%FromJSONFile()</code>: Deserialize JSON strings or files back to dynamic entities</li>
+                        </ul>
+                        <h4>%JSON.Adaptor for Typed Classes</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Enable any registered, serial, or persistent class to import and export JSON</li>
+                            <li><strong>Usage</strong>: Add %JSON.Adaptor as a superclass</li>
+                            <li><strong>Methods Gained</strong>: %JSONExport(), %JSONExportToStream(), %JSONExportToString(), %JSONImport()</li>
+                            <li><strong>Customization</strong>: Property parameters for custom field names, inclusion/exclusion, and special formatting</li>
+                            <li><strong>XData Mapping Blocks</strong>: Define multiple mappings for different JSON representations</li>
+                            <li><strong>%JSON.Formatter</strong>: Additional control over JSON output formatting with indentation and line breaks</li>
+                        </ul>
+                        <h4>JSON and SQL Integration</h4>
+                        <ul>
+                            <li>Store JSON in VARCHAR fields</li>
+                            <li>Use JSON functions in SQL queries</li>
+                            <li>Create indexes on JSON properties for efficient querying</li>
+                        </ul>
+                        <p>This comprehensive JSON support makes InterSystems IRIS ideal for modern API-driven applications, microservices architectures, and scenarios requiring flexible schema-less data alongside traditional relational structures.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON" target="_blank">Using JSON</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor" target="_blank">JSON Adaptor</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Object Class Hierarchy</strong>: Understand %RegisteredObject, %Persistent, and %SerialObject inheritance and use cases</li>
+                    <li><strong>Index Selection</strong>: Know when to use standard vs. bitmap indexes based on cardinality and query patterns</li>
+                    <li><strong>Unified Data Model</strong>: Grasp how globals, objects, and SQL represent the same underlying storage</li>
+                    <li><strong>Stream Selection</strong>: Choose appropriate stream types based on data size, type, and storage requirements</li>
+                    <li><strong>JSON Approaches</strong>: Differentiate between dynamic entities and %JSON.Adaptor for different scenarios</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Determining which object class type to use for a given business requirement</li>
+                    <li>Selecting optimal index strategy for a persistent class with specific query patterns</li>
+                    <li>Explaining how object changes are visible in SQL and vice versa</li>
+                    <li>Choosing between global streams and file streams for large binary data</li>
+                    <li>Implementing JSON import/export for RESTful APIs and web services</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Create examples of registered, serial, and persistent classes with relationships</li>
+                    <li>Define and test both standard and bitmap indexes, examining global structure</li>
+                    <li>Access the same data via ObjectScript objects, SQL queries, and direct global commands</li>
+                    <li>Implement classes with stream properties and practice reading/writing large data</li>
+                    <li>Build classes with %JSON.Adaptor and work with dynamic entities for schema-less data</li>
+                    <li>Use Management Portal SQL interface to examine global structure and index storage</li>
+                    <li>Practice examining global structures using Terminal and ^%G utility</li>
+                </ul>
+                <h3>Key Documentation Sections:</h3>
+                <ul>
+                    <li>GOBJ.pdf: Complete object-oriented programming reference (Sections 2, 11, 23, 24)</li>
+                    <li>GGBL.pdf: Global structure and storage details (Section 6)</li>
+                    <li>GJSON.pdf: JSON integration and dynamic entities (Sections 1-6)</li>
+                    <li>GSQL.pdf: SQL projection and query optimization (Sections 11, 19)</li>
+                </ul>
+                <h3>Memory Aids:</h3>
+                <ul>
+                    <li><strong>RPS Hierarchy</strong>: Registered (memory) -&gt; Persistent (disk) -&gt; Serial (embedded)</li>
+                    <li><strong>Index Naming</strong>: ClassD (data), ClassI (indexes), global suffix pattern</li>
+                    <li><strong>Stream Types</strong>: Global (in database), File (external), Tmp (temporary)</li>
+                    <li><strong>JSON Classes</strong>: Dynamic (runtime), Adaptor (compile-time mapping)</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T1.2-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T1.2';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

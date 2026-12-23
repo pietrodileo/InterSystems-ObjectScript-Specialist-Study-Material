@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T2.3: Uses Source Control with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T2.3: Uses Source Control with InterSystems IRIS, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.3.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T2.3.html">
+    <meta property="og:title" content="T2.3: Uses Source Control with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T2.3: Uses Source Control with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T2.3.html">
+    <meta name="twitter:title" content="T2.3: Uses Source Control with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T2.3: Uses Source Control with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.3.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T2.3.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T2.3.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T2.3: Uses Source Control with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T2.3: Uses Source Control with InterSystems IRIS - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T2.3: Uses Source Control with InterSystems IRIS - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T2.3.html" class="lang-btn active">EN</a>
+                <a href="es/T2.3.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T2.3-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T2.3: Uses Source Control with InterSystems IRIS</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Understands source control system integration options (client-side vs. server-side)</a></li>
+                <li><a href="#section-2">Implements mitigation strategies for updated class/schema imports</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Understands source control system integration options (client-side vs. server-side) <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Client-Side Integration</strong>: VS Code and IDEs manage source files locally with Git workflows</li>
+                        <li><strong>Server-Side Integration</strong>: %Studio.SourceControl hooks execute on IRIS server during compile/save</li>
+                        <li><strong>REST API Foundation</strong>: Source Code File REST API enables modern client-side tooling</li>
+                        <li><strong>Hybrid Approach</strong>: Combine client Git repositories with server-side validation hooks</li>
+                        <li><strong>Development Models</strong>: Server-first (traditional) vs. client-first (modern) development patterns</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS supports two primary source control integration architectures, each with distinct characteristics and use cases.</p>
+                        <h4>Client-Side Integration</h4>
+                        <ul>
+                            <li><strong>Tools</strong>: VS Code with the ObjectScript extension using the Source Code File REST API</li>
+                            <li><strong>Workflow</strong>: Developers maintain Git repositories on their local workstations, edit code in text editors, and synchronize changes to IRIS</li>
+                            <li><strong>REST API Methods</strong>: GetDoc, PutDoc, GetDocNames, and Compile for retrieving, updating, and compiling code remotely</li>
+                            <li><strong>Benefits</strong>: Aligns with contemporary development practices, supports standard Git workflows (branching, merging, pull requests)</li>
+                        </ul>
+                        <h4>Server-Side Integration</h4>
+                        <ul>
+                            <li><strong>Framework</strong>: %Studio.SourceControl class framework with hooks executing within the IRIS server</li>
+                            <li><strong>Event Hooks</strong>: Intercept events such as before/after save, before/after compile, before/after delete, and check-in/check-out</li>
+                            <li><strong>Capabilities</strong>: Direct access to IRIS internals, policy enforcement before allowing operations</li>
+                            <li><strong>Limitations</strong>: Requires developers to work primarily within IRIS-centric tools</li>
+                        </ul>
+                        <h4>Hybrid Approach</h4>
+                        <ul>
+                            <li>Developers use Git and VS Code for their daily workflow</li>
+                            <li>Server-side hooks provide additional validation, logging, or integration with enterprise systems</li>
+                            <li>Example: Client-side Git for version control with server-side hooks preventing deployment of classes without proper documentation</li>
+                        </ul>
+                        <h4>Choosing a Model</h4>
+                        <p>Development teams must choose their model based on:</p>
+                        <ul>
+                            <li>Team size</li>
+                            <li>Existing tooling</li>
+                            <li>CI/CD requirements</li>
+                            <li>Organizational standards</li>
+                        </ul>
+                        <p>Modern IRIS development increasingly favors client-side integration due to its alignment with DevOps practices and cloud-native development patterns.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF" target="_blank">Source Code File REST API</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO" target="_blank">VS Code ObjectScript Extension</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC" target="_blank">Source Control Hooks</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Implements mitigation strategies for updated class/schema imports <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Compilation Order</strong>: Class compiler generates dependency lists and compiles dependencies first</li>
+                        <li><strong>Import Directive</strong>: Use Import directive to resolve package dependencies during compilation</li>
+                        <li><strong>Incremental Compilation</strong>: Compile modified dependencies automatically with /compile flag</li>
+                        <li><strong>Schema Conflicts</strong>: Address table/column changes with $SYSTEM.SQL.Schema.ImportDDL() validation</li>
+                        <li><strong>Deployment Strategies</strong>: Use $SYSTEM.OBJ.LoadDir() with flags for controlled imports</li>
+                        <li><strong>Rollback Protection</strong>: Validate imports in test environments before production deployment</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>When importing updated classes and schema definitions into InterSystems IRIS, developers must implement strategies to mitigate risks associated with compilation dependencies, schema changes, and deployment failures.</p>
+                        <h4>Automatic Dependency Management</h4>
+                        <p>The class compiler automatically manages basic dependencies by:</p>
+                        <ul>
+                            <li>Generating a list of classes that must be compiled first</li>
+                            <li>Resolving inheritance hierarchies</li>
+                            <li>Determining storage structures for persistent classes</li>
+                        </ul>
+                        <p>Complex scenarios require explicit management through Import directives and compilation flags.</p>
+                        <h4>Import Directive</h4>
+                        <ul>
+                            <li><strong>Syntax</strong>: <code>Import (Package1, Package2)</code> before the Class definition</li>
+                            <li><strong>Function</strong>: Allows the compiler to resolve short class names by searching specified packages</li>
+                            <li><strong>Default Packages</strong>: Current package, %Library, and User packages</li>
+                            <li><strong>Benefit</strong>: Prevents compilation errors when classes reference other classes without fully qualified names</li>
+                        </ul>
+                        <h4>Compilation Flags</h4>
+                        <ul>
+                            <li><strong>/compile</strong>: Automatically compile modified dependencies</li>
+                            <li><strong>"ck"</strong>: Compile with check compile</li>
+                            <li><strong>"d"</strong>: Display output</li>
+                            <li><strong>"k"</strong>: Keep source code</li>
+                        </ul>
+                        <p>Use $SYSTEM.OBJ methods like Compile(), Load(), and CompileList() with these flags.</p>
+                        <h4>Schema-Related Challenges</h4>
+                        <ul>
+                            <li>Persistent class changes affect underlying SQL tables and indices</li>
+                            <li>Conflicting changes (datatype modifications, adding required properties with existing data) can cause import failures</li>
+                        </ul>
+                        <h4>Mitigation Strategies</h4>
+                        <ul>
+                            <li>Pre-validate schema changes using $SYSTEM.SQL.Schema.ImportDDL()</li>
+                            <li>Use Storage Default mechanism to customize class-to-storage mapping</li>
+                            <li>Implement data migration routines in %OnBeforeSave() or separate utility classes</li>
+                            <li>Test imports in non-production environments before production deployment</li>
+                        </ul>
+                        <h4>Deployment Best Practices</h4>
+                        <ul>
+                            <li>Use $SYSTEM.OBJ.LoadDir() with flags "/compile/displaylog/displayerror"</li>
+                            <li>Maintain source control tags/branches corresponding to deployed versions</li>
+                            <li>Use GetModifiedDocNames REST API for hash-based change detection</li>
+                            <li>Export classes using $SYSTEM.OBJ.Export() for backup before major imports</li>
+                            <li>Maintain separate dev/test/prod environments with controlled promotion processes</li>
+                            <li>Implement automated testing that runs after imports</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compiling" target="_blank">Class Compiler Basics</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_packages_import" target="_blank">Importing Packages</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_compile" target="_blank">Loading and Compiling Code</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage_evolution" target="_blank">Schema Evolution</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Source Control Models</strong>: Understand differences between client-side (REST API/Git) and server-side (%Studio.SourceControl hooks)</li>
+                    <li><strong>REST API Methods</strong>: Know key methods (GetDoc, PutDoc, GetDocNames, GetModifiedDocNames, Compile)</li>
+                    <li><strong>VS Code Integration</strong>: Understand how modern IDEs connect to IRIS using the Source Code File REST API</li>
+                    <li><strong>Server-Side Hooks</strong>: Recognize when server-side source control hooks execute (save, compile, delete operations)</li>
+                    <li><strong>Compilation Dependencies</strong>: Understand how the class compiler resolves dependencies and import directives</li>
+                    <li><strong>Import Strategies</strong>: Know how to use $SYSTEM.OBJ methods with appropriate flags for controlled imports</li>
+                    <li><strong>Schema Changes</strong>: Understand risks when importing updated persistent classes with schema modifications</li>
+                    <li><strong>Rollback Protection</strong>: Know techniques for validating imports and maintaining backup/recovery options</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Selecting appropriate source control integration approach for a development team</li>
+                    <li>Troubleshooting compilation errors related to package imports and dependencies</li>
+                    <li>Implementing deployment procedures that handle schema evolution safely</li>
+                    <li>Configuring VS Code connectivity to IRIS using the REST API</li>
+                    <li>Using GetModifiedDocNames to detect changed files and avoid conflicts</li>
+                    <li>Applying compilation flags to manage dependency updates during imports</li>
+                    <li>Designing rollback strategies for failed class/schema imports</li>
+                    <li>Distinguishing when to use client-side vs. server-side source control integration</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Configure VS Code ObjectScript extension and connect to an IRIS instance</li>
+                    <li>Experiment with the Source Code File REST API using tools like Postman or curl</li>
+                    <li>Import classes using $SYSTEM.OBJ.Load() and CompileList() with various flags</li>
+                    <li>Create test scenarios that modify persistent class schemas and handle migration</li>
+                    <li>Use GetModifiedDocNames to track changes and implement change detection logic</li>
+                    <li>Practice export/import cycles with XML files as backup/recovery mechanism</li>
+                    <li>Implement simple %Studio.SourceControl subclass to understand server-side hooks</li>
+                    <li>Test deployment workflows across development, test, and production environments</li>
+                    <li>Use Import directives to resolve package dependencies in class definitions</li>
+                    <li>Validate schema changes using $SYSTEM.SQL.Schema methods before production import</li>
+                </ul>
+                <h3>Key Terms and Definitions:</h3>
+                <ul>
+                    <li><strong>Client-Side Integration</strong>: Source control managed in developer workspace using Git and modern IDEs</li>
+                    <li><strong>Server-Side Integration</strong>: Source control hooks executing within IRIS server during operations</li>
+                    <li><strong>Source Code File REST API</strong>: HTTP REST API providing access to IRIS source code files for IDEs</li>
+                    <li><strong>GetDoc/PutDoc</strong>: REST API methods to retrieve and update source code files remotely</li>
+                    <li><strong>GetModifiedDocNames</strong>: REST API method returning file names with hash for change detection</li>
+                    <li><strong>%Studio.SourceControl</strong>: Base class for implementing server-side source control hooks</li>
+                    <li><strong>Import Directive</strong>: Class declaration directive specifying packages for short class name resolution</li>
+                    <li><strong>Compilation Flags</strong>: Parameters like "ck", "d", "k" controlling compile behavior</li>
+                    <li><strong>Schema Evolution</strong>: Process of modifying persistent class storage structures with existing data</li>
+                    <li><strong>$SYSTEM.OBJ</strong>: System class providing methods for loading, compiling, and managing code</li>
+                    <li><strong>Storage Compiler</strong>: Component determining storage structures for persistent/serial classes</li>
+                    <li><strong>Dependency Resolution</strong>: Compiler process identifying and compiling dependent classes first</li>
+                    <li><strong>Incremental Compilation</strong>: Compiling only modified classes and their changed dependencies</li>
+                    <li><strong>LoadDir()</strong>: Method importing all source files from a directory with compilation options</li>
+                    <li><strong>Export/Import XML</strong>: Backup/restore mechanism using XML file format for classes and routines</li>
+                </ul>
+                <h3>Important Configuration Points:</h3>
+                <ul>
+                    <li>REST API endpoint: `https://server:port/api/atelier/`</li>
+                    <li>API version paths: `/v1/` and `/v2/` for different API generations</li>
+                    <li>Authentication: Requires Authorization header with username/password credentials</li>
+                    <li>Content-Type: Must specify `application/json` for POST/PUT operations</li>
+                    <li>If-None-Match header: Enables conditional GET to retrieve only modified files</li>
+                    <li>Web application: REST API exposed through web app with %Api.Atelier dispatch class</li>
+                    <li>Compile flags: "/compile", "/displaylog", "/displayerror" for LoadDir operations</li>
+                    <li>Namespace context: All REST API calls specify target namespace in URL path</li>
+                </ul>
+                <h3>Risk Mitigation Checklist:</h3>
+                <ol>
+                    <li>Always export classes to XML backup before major imports</li>
+                    <li>Test schema changes in non-production environments first</li>
+                    <li>Use GetModifiedDocNames hash values to detect concurrent modifications</li>
+                    <li>Implement automated tests that run after imports to validate functionality</li>
+                    <li>Maintain separate dev/test/prod environments with controlled promotion</li>
+                    <li>Document dependencies and import order for complex class hierarchies</li>
+                    <li>Use version control tags/branches corresponding to deployed versions</li>
+                    <li>Validate DDL changes with $SYSTEM.SQL.Schema methods before import</li>
+                    <li>Plan data migration strategies for persistent classes with existing data</li>
+                    <li>Establish rollback procedures and practice recovery scenarios</li>
+                </ol>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T2.3-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T2.3';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

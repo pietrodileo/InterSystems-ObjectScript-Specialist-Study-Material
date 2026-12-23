@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T3.4: Creates REST Services - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T3.4: Creates REST Services, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html">
+    <meta property="og:title" content="T3.4: Creates REST Services - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T3.4: Creates REST Services - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html">
+    <meta name="twitter:title" content="T3.4: Creates REST Services - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T3.4: Creates REST Services - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T3.4.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T3.4.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T3.4: Creates REST Services - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T3.4: Creates REST Services - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T3.4: Creates REST Services - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T3.4.html" class="lang-btn active">EN</a>
+                <a href="es/T3.4.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T3.4-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T3.4: Creates REST Services</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Creates REST services in InterSystems IRIS</a></li>
+                <li><a href="#section-2">Evaluates REST implementation options (spec-first vs. code-first)</a></li>
+                <li><a href="#section-3">Understands API Manager monitoring and control features</a></li>
+                <li><a href="#section-4">Implements REST service security (JWT, OAuth)</a></li>
+                <li><a href="#section-5">Documents REST services effectively</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Creates REST services in InterSystems IRIS <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Specification class</strong>: Extends %REST.Spec, contains OpenAPI 2.0 specification in XData block</li>
+                        <li><strong>Dispatch class</strong>: Extends %CSP.REST, auto-generated, routes HTTP requests to implementation methods</li>
+                        <li><strong>Implementation class</strong>: Extends %REST.Impl, contains business logic for REST endpoints</li>
+                        <li><strong>Web application</strong>: Configured in Management Portal, enables REST access via Web Gateway</li>
+                        <li><strong>Naming convention</strong>: appname.spec, appname.disp, appname.impl classes with /csp/appname web app</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides a comprehensive framework for creating RESTful web services that follow the OpenAPI 2.0 specification. A complete REST service consists of four components working together: the specification class, dispatch class, implementation class, and web application.</p>
+                        <h4>Specification Class</h4>
+                        <p>The specification class (extending <strong>%REST.Spec</strong>) serves as the contract definition, containing an XData block with the complete OpenAPI 2.0 specification in JSON format. This specification defines all endpoints, HTTP methods, parameters, request/response formats, and documentation.</p>
+                        <h4>Dispatch Class</h4>
+                        <p>The dispatch class (extending <strong>%CSP.REST</strong>) is automatically generated from the specification and should never be manually edited. It handles HTTP request routing, validates incoming requests against the specification, performs content-type checking, and invokes the appropriate implementation methods.</p>
+                        <h4>Implementation Class</h4>
+                        <p>The implementation class (extending <strong>%REST.Impl</strong>) is where developers write the actual business logic. It contains stub methods initially generated from the specification that developers then complete with database queries, calculations, and data transformations. The %REST.Impl superclass provides essential utility methods like %SetStatusCode(), %SetHeader(), %WriteResponse(), and %ReportRESTError() for controlling HTTP responses.</p>
+                        <h4>Web Application Configuration</h4>
+                        <p>The web application configuration in the Management Portal connects everything together, specifying the dispatch class, enabling REST functionality, and controlling security settings.</p>
+                        <h4>Naming Convention and Class Regeneration</h4>
+                        <p>InterSystems enforces a strict naming convention: given application name "myapp", the classes are named myapp.spec, myapp.disp, and myapp.impl, with the default web application path /csp/myapp. When the specification class is recompiled, the dispatch class regenerates automatically and the implementation class updates intelligently, preserving developer code while adding new stub methods for new endpoints.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro" target="_blank">Introduction to InterSystems REST Services</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_create" target="_blank">Creating REST Services</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Evaluates REST implementation options (spec-first vs. code-first) <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Spec-first (recommended)</strong>: Create OpenAPI 2.0 specification, then generate classes via API management tools</li>
+                        <li><strong>Code-first (legacy)</strong>: Manually code %CSP.REST subclass with URLMap XData block</li>
+                        <li><strong>Spec-first advantages</strong>: Automatic code generation, built-in documentation, regeneration support, API contract</li>
+                        <li><strong>Code-first advantages</strong>: Quick prototyping, no specification overhead, direct control of implementation</li>
+                        <li><strong>Migration path</strong>: Can generate OpenAPI specs from manually-coded services for documentation</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS supports two distinct approaches for REST service development, each with specific use cases and tradeoffs.</p>
+                        <h4>Specification-First Approach (Recommended)</h4>
+                        <p>The specification-first approach, introduced in IRIS 2019.2 and now recommended, begins with creating or obtaining an OpenAPI 2.0 specification document that formally defines the REST API contract. This JSON specification describes all endpoints, HTTP methods, parameters, request/response schemas, content types, and human-readable documentation. Developers use the API management tools (/api/mgmnt service, ^%REST routine, or %REST.API class) to generate the three-class structure automatically. The major advantages include automatic code generation reducing manual errors, built-in support for regeneration when specifications change, interactive documentation via Swagger UI, clear separation of contract from implementation, and easier collaboration between API designers and implementers.</p>
+                        <h4>Code-First Approach (Legacy)</h4>
+                        <p>The code-first approach, used before 2019.2 and still supported, involves manually creating a class that extends %CSP.REST directly, defining a URLMap XData block that maps URL patterns to ObjectScript methods, and implementing those methods in the same class or separate implementation classes. This approach offers faster initial development for simple services, no requirement to learn OpenAPI specification format, and complete control over routing logic and error handling. However, it lacks automatic documentation generation, requires manual updates for all changes, and doesn't integrate with all API management tools.</p>
+                        <h4>Migration and Best Practices</h4>
+                        <p>For manually-coded services, InterSystems provides utilities to generate OpenAPI specifications retroactively for documentation purposes. Best practices recommend specification-first for production services, team collaboration, public APIs, and services requiring formal documentation. Code-first may be appropriate for internal prototypes, simple utility endpoints, or services with unusual routing requirements not easily expressed in OpenAPI format. Organizations can also adopt hybrid approaches, starting with manual coding for rapid prototyping and migrating to specification-first when services mature.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro#GREST_intro_create" target="_blank">Overview of Creating REST Services</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_manual" target="_blank">Creating a REST Service Manually</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Understands API Manager monitoring and control features <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>/api/mgmnt service</strong>: RESTful API for creating, updating, deleting, and discovering REST services</li>
+                        <li><strong>^%REST routine</strong>: Command-line interface for listing, creating, and deleting REST services</li>
+                        <li><strong>%REST.API class</strong>: Programmatic class methods for REST service lifecycle management</li>
+                        <li><strong>Discovery capabilities</strong>: List all REST services and web applications across namespaces</li>
+                        <li><strong>Logging support</strong>: Configurable logging for API management operations and debugging</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides comprehensive API management tools that enable developers and administrators to control, monitor, and discover REST services throughout their lifecycle.</p>
+                        <h4>The /api/mgmnt Service</h4>
+                        <p>The /api/mgmnt service is itself a REST API that provides endpoints for complete service management. Key endpoints include POST /api/mgmnt/v2/:namespace/:application to create new REST services from OpenAPI specifications, GET /api/mgmnt/v2/:namespace/:application to retrieve service specifications in JSON format, DELETE /api/mgmnt/v2/:namespace/:application to remove services, and GET /api/mgmnt/v1/:namespace/restapps to list all REST-enabled web applications. This service accepts OpenAPI 2.0 specifications in JSON format via POST request bodies and can be invoked from tools like Postman, curl, or custom scripts.</p>
+                        <h4>The ^%REST Routine</h4>
+                        <p>The ^%REST routine provides a simpler command-line interface accessible from the IRIS terminal, useful for quick operations during development without requiring HTTP tools.</p>
+                        <h4>The %REST.API Class</h4>
+                        <p>The %REST.API class offers programmatic access to the same functionality, with class methods like CreateApplication(), UpdateApplication(), DeleteApplication(), GetAllRESTApps(), and GetRESTApps() that return %Status values for error handling. These methods return %ListOfObjects containing %REST.Application instances with detailed information about each service.</p>
+                        <h4>Discovery Capabilities</h4>
+                        <p>Discovery capabilities are particularly valuable in large deployments, allowing administrators to inventory all REST services, identify which namespaces contain which services, retrieve OpenAPI specifications for documentation, and verify web application configurations. The tools support both specification-first services (with .spec classes) and manually-coded services (without .spec classes), though some operations like regeneration only work with specification-first services.</p>
+                        <h4>Logging and Integration</h4>
+                        <p>Logging can be configured to track API management operations, service creation timestamps, specification changes, and errors during code generation. These logs are essential for troubleshooting deployment issues and maintaining audit trails. Third-party tools integrate well with these management APIs, including Swagger Editor for specification development and validation, Postman collections for testing endpoints, and CI/CD pipelines for automated deployment. Best practices include using /api/mgmnt for automated deployments and integration with external tools, using ^%REST for interactive development sessions, and using %REST.API when building custom administration utilities or dashboards.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro#GREST_intro_apitools" target="_blank">Introduction to InterSystems API Management Tools</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_create#GREST_apimgmnt" target="_blank">Using the /api/mgmnt Service</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-4" class="knowledge-item">
+                <h2>4. Implements REST service security (JWT, OAuth) <button class="subsection-report-btn" onclick="openReportModal('section-4', 'Section 4')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>HTTP authentication headers</strong>: Recommended approach, standard Basic/Bearer authentication</li>
+                        <li><strong>OAuth 2.0 support</strong>: Configure resource server, enable delegated authentication, implement ZAUTHENTICATE routine</li>
+                        <li><strong>Role-based access control</strong>: Use x-ISC_RequiredResource in OpenAPI spec for endpoint-level authorization</li>
+                        <li><strong>SECURITYRESOURCE parameter</strong>: Class-level resource protection for entire REST service</li>
+                        <li><strong>Web session authentication</strong>: Alternative using URL parameters, less secure than headers</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Securing REST services in InterSystems IRIS involves multiple layers of authentication and authorization working together to protect sensitive data and operations.</p>
+                        <h4>Authentication Methods</h4>
+                        <p>For authentication, IRIS supports three primary mechanisms. <strong>HTTP authentication headers</strong> are the recommended approach for production REST services, supporting both Basic authentication (username:password base64-encoded) and Bearer token authentication (JWT or OAuth access tokens) sent in the Authorization header. <strong>Web session authentication</strong> allows credentials in URL query parameters but is less secure and should be avoided for production. <strong>OAuth 2.0</strong> provides enterprise-grade authentication with token-based access control.</p>
+                        <h4>OAuth 2.0 Implementation</h4>
+                        <p>To implement OAuth 2.0, administrators must configure the IRIS instance as an OAuth 2.0 resource server, configure the REST service's web application to use delegated authentication, and create a ZAUTHENTICATE routine in the %SYS namespace that validates incoming OAuth tokens and maps them to IRIS user accounts. InterSystems provides a sample routine (REST.ZAUTHENTICATE.mac) in the Samples-Security GitHub repository that developers can copy and customize. This routine extracts the access token from requests, validates it against the authorization server, retrieves user claims, and establishes the IRIS security context.</p>
+                        <h4>Authorization with RBAC</h4>
+                        <p>For authorization (controlling what authenticated users can do), IRIS uses role-based access control (RBAC) with resources and privileges. Developers specify required privileges using the OpenAPI extension property <strong>x-ISC_RequiredResource</strong> in the specification class. This property can appear in the info object to protect the entire service or in individual operation objects to protect specific endpoints. The value is an array of resource:mode pairs like ["PatientData:READ","Prescriptions:WRITE"]. When the specification compiles, these requirements are embedded in the dispatch class, which automatically performs authorization checks before invoking implementation methods. If users lack required privileges, they receive HTTP 403 Forbidden responses. Additionally, the <strong>SECURITYRESOURCE parameter</strong> of %CSP.REST provides class-level protection, requiring specific resource access before any endpoint can be invoked.</p>
+                        <h4>Web Application Security and Best Practices</h4>
+                        <p>The web application configuration in the Management Portal provides another security layer, controlling allowed authentication methods (Password, Unauthenticated, Kerberos, Delegated), enabling SSL/TLS requirements, and setting password policies. Best practices include always using HTTPS in production to encrypt credentials in transit, implementing OAuth 2.0 for public-facing APIs and microservices architectures, using x-ISC_RequiredResource for fine-grained endpoint protection, regularly rotating JWT signing keys, implementing token expiration and refresh workflows, logging authentication failures for security monitoring, and never embedding credentials in client-side code or URLs.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_secure" target="_blank">Securing REST Services</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_secure#GREST_oauth" target="_blank">REST Applications and OAuth 2.0</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_secure#GREST_privileges" target="_blank">Specifying Privileges</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-5" class="knowledge-item">
+                <h2>5. Documents REST services effectively <button class="subsection-report-btn" onclick="openReportModal('section-5', 'Section 5')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>OpenAPI specification</strong>: Self-documenting contract with descriptions, examples, and schemas</li>
+                        <li><strong>Swagger UI integration</strong>: Interactive documentation from OpenAPI spec JSON endpoint</li>
+                        <li><strong>Description fields</strong>: Add detailed documentation to operations, parameters, and responses</li>
+                        <li><strong>Examples and schemas</strong>: Include request/response examples in OpenAPI specification</li>
+                        <li><strong>Discovery endpoints</strong>: Use /api/mgmnt to expose specifications programmatically</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Effective REST API documentation is critical for developer adoption, maintenance, and long-term success. InterSystems IRIS's specification-first approach inherently supports comprehensive documentation through the OpenAPI 2.0 specification format. The specification serves as both executable contract and human-readable documentation.</p>
+                        <h4>OpenAPI Description Fields</h4>
+                        <p>Developers should populate all description fields throughout the OpenAPI specification, including the <strong>info object</strong> (API overview, version, contact information, license), <strong>operation objects</strong> (what each endpoint does, expected behavior, edge cases), <strong>parameter objects</strong> (purpose of each parameter, valid value ranges, default values), <strong>response objects</strong> (success and error scenarios, status codes, response structures), and <strong>schema objects</strong> (data models, field meanings, constraints). The x-ISC extensions used by InterSystems should also be documented for maintainers.</p>
+                        <h4>Swagger UI Integration</h4>
+                        <p>Once the specification is complete, Swagger UI provides interactive documentation that developers can access through web browsers. To set up Swagger UI, organizations can host their own instance or use the public Swagger Editor online. The documentation displays all endpoints organized by tags, shows HTTP methods with appropriate color coding, allows developers to execute test requests directly from the documentation, displays request/response examples with syntax highlighting, and shows parameter requirements and data types.</p>
+                        <h4>Accessing Specifications Programmatically</h4>
+                        <p>InterSystems IRIS exposes OpenAPI specifications through the GET /api/mgmnt/v2/:namespace/:application endpoint, which returns the complete specification in JSON format. This endpoint can be used directly with Swagger UI by entering the URL in the Swagger UI explorer box. For static documentation, third-party tools can generate HTML, PDF, or Markdown documentation from OpenAPI specifications, useful for offline distribution or embedding in larger documentation sets.</p>
+                        <h4>Documentation Best Practices</h4>
+                        <p>Additional documentation best practices include maintaining a changelog in the info.description field tracking API version changes, using meaningful operationId values that describe operations clearly, providing realistic examples in parameter and response descriptions, documenting all possible HTTP status codes including error conditions, explaining authentication requirements explicitly, including rate limiting and quota information if applicable, providing code examples for common operations in multiple languages, and maintaining separate specifications for different API versions. The specification class itself should include ObjectScript comments explaining complex business logic in the implementation class, particularly database query optimization, data transformation rules, and error handling strategies. For manually-coded REST services without specification classes, developers can still generate OpenAPI specifications using the API management tools for documentation purposes. Organizations should establish documentation review processes, ensuring specifications are updated when endpoints change, reviewing documentation for clarity and completeness before releases, and gathering feedback from API consumers to improve documentation quality. Well-documented REST services reduce support burden, accelerate developer onboarding, minimize integration errors, and improve overall API adoption rates.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_discover#GREST_discover_document" target="_blank">Providing Documentation for a REST Service</a></li>
+                        <li><a href="https://swagger.io/specification/v2/" target="_blank">OpenAPI 2.0 Specification</a></li>
+                        <li><a href="https://swagger.io/tools/swagger-ui/" target="_blank">Swagger UI Tools</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Three-class architecture</strong>: Understand specification (.spec), dispatch (.disp), and implementation (.impl) roles</li>
+                    <li><strong>Spec-first vs code-first</strong>: Know when to use each approach and their tradeoffs</li>
+                    <li><strong>OpenAPI 2.0 structure</strong>: Understand info, paths, operations, parameters, responses, and x-ISC extensions</li>
+                    <li><strong>API management tools</strong>: Know capabilities of /api/mgmnt, ^%REST, and %REST.API</li>
+                    <li><strong>OAuth 2.0 implementation</strong>: Configure resource server, delegated auth, and ZAUTHENTICATE routine</li>
+                    <li><strong>RBAC with x-ISC_RequiredResource</strong>: Specify endpoint-level authorization in OpenAPI spec</li>
+                    <li><strong>Documentation workflow</strong>: Generate interactive docs with Swagger UI from OpenAPI specifications</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Choosing between specification-first and manually-coded REST service approaches</li>
+                    <li>Implementing OAuth 2.0 authentication for REST services with ZAUTHENTICATE routine</li>
+                    <li>Adding role-based authorization to specific REST endpoints using x-ISC_RequiredResource</li>
+                    <li>Using /api/mgmnt service to create REST services from OpenAPI specifications</li>
+                    <li>Modifying implementation class methods with %REST.Impl utility methods</li>
+                    <li>Configuring web applications for REST services with proper security settings</li>
+                    <li>Generating and hosting documentation using Swagger UI and OpenAPI specifications</li>
+                    <li>Troubleshooting dispatch class regeneration and implementation class preservation</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Create REST service using /api/mgmnt POST endpoint with OpenAPI 2.0 specification</li>
+                    <li>Implement business logic in implementation class using %SetStatusCode() and %WriteResponse()</li>
+                    <li>Configure OAuth 2.0 resource server and create ZAUTHENTICATE routine for token validation</li>
+                    <li>Add x-ISC_RequiredResource properties to OpenAPI specification for endpoint authorization</li>
+                    <li>Use ^%REST routine from terminal to list and manage REST services</li>
+                    <li>Generate interactive documentation using Swagger UI with /api/mgmnt GET endpoints</li>
+                    <li>Modify specification class parameters (CONTENTTYPE, CONVERTINPUTSTREAM) and observe effects</li>
+                    <li>Practice manually-coded REST service creation by extending %CSP.REST with URLMap</li>
+                    <li>Implement CORS support by adding x-ISC_CORS property to specification class</li>
+                    <li>Test REST services with Postman including authentication headers and various HTTP methods</li>
+                </ul>
+                <h3>Key Class Methods to Remember:</h3>
+                <ul>
+                    <li><strong>%REST.Impl methods</strong>: %SetStatusCode(), %SetHeader(), %WriteResponse(), %ReportRESTError(), %CheckAccepts()</li>
+                    <li><strong>%REST.API methods</strong>: CreateApplication(), UpdateApplication(), DeleteApplication(), GetAllRESTApps()</li>
+                    <li><strong>Web application settings</strong>: Enable REST, configure dispatch class, set authentication methods</li>
+                </ul>
+                <h3>Important Parameters and Properties:</h3>
+                <ul>
+                    <li><strong>CONTENTTYPE</strong>: Default content type for REST service (usually "application/json")</li>
+                    <li><strong>CONVERTINPUTSTREAM</strong>: Whether to convert input to Unicode (default 1)</li>
+                    <li><strong>CHARSET</strong>: Response character set (usually "utf-8")</li>
+                    <li><strong>SECURITYRESOURCE</strong>: Class-level resource requirement for authorization</li>
+                    <li><strong>x-ISC_RequiredResource</strong>: OpenAPI extension for endpoint-level authorization</li>
+                    <li><strong>x-ISC_ServiceMethod</strong>: Override implementation method name in OpenAPI spec</li>
+                    <li><strong>x-ISC_CORS</strong>: Enable cross-origin resource sharing in OpenAPI spec</li>
+                </ul>
+                <h3>Security Best Practices:</h3>
+                <ul>
+                    <li>Always use HTTPS in production for encrypted credential transmission</li>
+                    <li>Implement OAuth 2.0 for public-facing APIs and microservices</li>
+                    <li>Use x-ISC_RequiredResource for fine-grained endpoint protection</li>
+                    <li>Configure web application authentication methods appropriately</li>
+                    <li>Regularly rotate JWT signing keys and implement token expiration</li>
+                    <li>Log authentication failures for security monitoring</li>
+                    <li>Never embed credentials in URLs or client-side code</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T3.4-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T3.4';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>

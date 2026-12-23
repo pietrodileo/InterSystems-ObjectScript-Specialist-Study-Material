@@ -85,6 +85,16 @@ The official KSA chart defines 14 chapters and 62 skill statements. Those skill 
 The official KSA was used to define all 14 chapters and their study-section counts. Each chapter lists its technical references beside the supported concepts. Selected high-impact details received an additional focused check against the linked official documentation; this was not an exhaustive audit of every API behavior across every IRIS release. The corrections and scope differences above record the findings that affect study decisions.
 
 
-## Complete practice review
+## Study-source completeness review — 23 December 2026
+
+The maintainer explicitly confirmed that reproduction permission includes the Study pages. The 14 English pages linked by the source index have now been downloaded in full, with all 65 numbered sections and 14 exam-preparation recaps extracted into the active Study theory. The index and shared quiz viewer are archived alongside the existing quiz snapshots. No lesson images occur in these 14 source pages. Spanish translations, authentication/reporting UI, site scripts/styles and linked third-party documentation are outside this English lesson import.
+
+The source has more numbered sections than the KSA: JDBC and ODBC are combined into T3.2/1; REST creation and implementation choices into T3.4/1; journaling inside/outside transactions into T4.3/1; Work Queue Manager is retained as supplementary material in T4.4/3. T1.1/10 remains the original KSA-only secure REST section. Source recaps appear at the end of the last mapped source section. This preserves the 62 stable section positions.
+
+All 14 quiz JSON files were fetched again and compare equal as parsed JSON to the archived versions. Source HTML hashes and the exact 65-to-62 mapping are in `sources/exam-prep/study-import-manifest.json`. The importer is `.github/scripts/import-iris-source-theory.py` and operates offline on these snapshots.
+
+Source Theory is a faithful reproduction, including potentially inaccurate or release-dependent claims. The separate Full explanation layer has not been expanded by this import. [The implementation plan](../IRIS-DEVELOPMENT-FULL-EXPLANATION-PLAN.md) identifies 62 expansion tasks, question-derived coverage and priority clarifications. Official documentation remains authoritative for those clarifications. The previous technical checks and quiz corrections continue to apply; verbatim source wording does not supersede them.
+
+## Practice review totals
 
 The 23 December review covers every practice question and supplies 1,045 wrong-option explanations with 94 official source pages. See [question-audit.md](question-audit.md) for the correction summary and scope. This review does not certify every code fragment on every IRIS release.

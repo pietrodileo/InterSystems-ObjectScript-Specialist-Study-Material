@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Study guide for T1.3: Plans Data Lifecycle - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="keywords" content="InterSystems certification, IRIS Development Professional, T1.3: Plans Data Lifecycle, exam preparation, practice quiz">
+    <meta name="author" content="exam-prep.es">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html">
+    <meta property="og:title" content="T1.3: Plans Data Lifecycle - InterSystems IRIS Development Professional Study Guide">
+    <meta property="og:description" content="Study guide for T1.3: Plans Data Lifecycle - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta property="og:image" content="https://exam-prep.es/images/og-image.png">
+    <meta property="og:site_name" content="InterSystems Certification Prep">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html">
+    <meta name="twitter:title" content="T1.3: Plans Data Lifecycle - InterSystems IRIS Development Professional Study Guide">
+    <meta name="twitter:description" content="Study guide for T1.3: Plans Data Lifecycle - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.">
+    <meta name="twitter:image" content="https://exam-prep.es/images/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html" />
+    <link rel="alternate" hreflang="es" href="https://exam-prep.es/exams/iris-dev/knowledge/es/T1.3.html" />
+    <link rel="alternate" hreflang="x-default" href="https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../colors.css">
+    <link rel="stylesheet" href="../../../css/common.css">
+    <link rel="stylesheet" href="../../../css/consent.css">
+
+    <title>T1.3: Plans Data Lifecycle - InterSystems IRIS Development Professional Study Guide | exam-prep.es</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "T1.3: Plans Data Lifecycle - InterSystems IRIS Development Professional Study Guide",
+    "description": "Study guide for T1.3: Plans Data Lifecycle - part of the InterSystems IRIS Development Professional certification. Learn key concepts, best practices, and exam preparation tips.",
+    "author": {
+        "@type": "Organization",
+        "name": "exam-prep.es"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "InterSystems Certification Prep",
+        "url": "https://exam-prep.es"
+    },
+    "inLanguage": "en",
+    "about": {
+        "@type": "Course",
+        "name": "InterSystems IRIS Development Professional"
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="back-link">&#8592; Back to Topics</a>
+            <div class="lang-toggle">
+                <a href="T1.3.html" class="lang-btn active">EN</a>
+                <a href="es/T1.3.html" class="lang-btn">ES</a>
+            </div>
+            <a href="../quiz.html?file=quizzes/T1.3-quiz.json" class="quiz-link">Take Quiz &#8594;</a>
+            <div class="auth-bar">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="Auth.login()">Sign In</button>
+                <div id="userInfo" class="user-info">
+                    <div id="userAvatar" class="user-avatar">?</div>
+                    <span id="userName" class="user-name">User</span>
+                </div>
+                <button id="logoutBtn" class="auth-btn logout-btn" onclick="Auth.logout()">Sign Out</button>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1>T1.3: Plans Data Lifecycle</h1>
+            <p>Knowledge Review - InterSystems IRIS Development Professional</p>
+        </header>
+
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#section-1">Evaluates storage and retrieval strategies (MDX, SQL, object access)</a></li>
+                <li><a href="#section-2">Manages CRUD operations effectively</a></li>
+                <li><a href="#section-3">Predicts application performance based on data volumes, user counts, and concurrent processes</a></li>
+            </ol>
+        </nav>
+
+        <main class="content">
+            <section id="section-1" class="knowledge-item">
+                <h2>1. Evaluates storage and retrieval strategies (MDX, SQL, object access) <button class="subsection-report-btn" onclick="openReportModal('section-1', 'Section 1')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Object Access</strong>: Direct object manipulation via %OpenId(), %Save(), and property methods</li>
+                        <li><strong>SQL Access</strong>: Relational queries with embedded SQL or dynamic SQL for set-based operations</li>
+                        <li><strong>MDX Access</strong>: Multidimensional queries for OLAP/Business Intelligence pivot tables</li>
+                        <li><strong>Strategy Selection</strong>: Choose based on use case - transactional vs. analytical vs. navigational</li>
+                        <li><strong>Performance Trade-offs</strong>: Object access for single records, SQL for sets, MDX for aggregations</li>
+                        <li><strong>Hybrid Approaches</strong>: Combine methods within applications for optimal performance</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>InterSystems IRIS provides three primary data access patterns, each optimized for different use cases.</p>
+                        <h4>Object Access</h4>
+                        <ul>
+                            <li><strong>Programming Model</strong>: Most natural for transactional applications</li>
+                            <li><strong>Operations</strong>: Use %OpenId() to load objects from disk into memory, modify properties via dot syntax, persist changes with %Save()</li>
+                            <li><strong>Swizzling</strong>: Automatically handles lazy loading of referenced objects</li>
+                            <li><strong>Referential Integrity</strong>: Maintains integrity across related objects</li>
+                            <li><strong>Ideal For</strong>: Single-record operations, complex object graphs, business logic encapsulated in class methods</li>
+                        </ul>
+                        <h4>SQL Access</h4>
+                        <ul>
+                            <li><strong>Capabilities</strong>: Set-based operations optimized for querying, filtering, and aggregating data across multiple records</li>
+                            <li><strong>Implementation Options</strong>: Embedded SQL (&amp;sql()) and dynamic SQL (%SQL.Statement)</li>
+                            <li><strong>Compatibility</strong>: Standards-based relational access to the same persistent objects accessible via object methods</li>
+                            <li><strong>Query Optimization</strong>: SQL query optimizer automatically selects indexes and generates execution plans</li>
+                            <li><strong>Ideal For</strong>: Reporting, batch updates, data analysis, and integration with external tools via JDBC/ODBC</li>
+                        </ul>
+                        <h4>MDX Access</h4>
+                        <ul>
+                            <li><strong>Purpose</strong>: Specialized query language for OLAP databases used in Business Intelligence applications</li>
+                            <li><strong>Operation</strong>: Queries operate against cubes defined in BI models, returning result sets displayed as pivot tables</li>
+                            <li><strong>Capabilities</strong>: Complex analytical queries involving dimensions, hierarchies, levels, and measures, with automatic aggregation</li>
+                            <li><strong>Key Difference</strong>: While object access and SQL query individual records, MDX aggregates values across groups and represents them with single computed values</li>
+                        </ul>
+                        <h4>Choosing the Right Strategy</h4>
+                        <ul>
+                            <li><strong>Transactional Systems</strong>: Favor object access for strong typing and business logic encapsulation</li>
+                            <li><strong>Reporting and Analytics</strong>: Favor SQL for set-based operations and standard query syntax</li>
+                            <li><strong>Business Intelligence</strong>: Require MDX for multidimensional analysis</li>
+                            <li><strong>High-Performance Applications</strong>: Often combine all three approaches for optimal performance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj_intro" target="_blank">Working with Persistent Objects</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_using" target="_blank">Using SQL</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2GMDX_intro_mdx" target="_blank">Introduction to MDX</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-2" class="knowledge-item">
+                <h2>2. Manages CRUD operations effectively <button class="subsection-report-btn" onclick="openReportModal('section-2', 'Section 2')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Create</strong>: Use %New() to instantiate, set properties, call %Save() within transactions</li>
+                        <li><strong>Read</strong>: %OpenId() for single objects, SQL SELECT for sets, swizzling for related objects</li>
+                        <li><strong>Update</strong>: Modify properties on opened objects, %Save() commits changes atomically</li>
+                        <li><strong>Delete</strong>: %DeleteId() for single objects, %DeleteExtent() for entire class extents</li>
+                        <li><strong>Transaction Control</strong>: All CRUD operations support TSTART/TCOMMIT for data consistency</li>
+                        <li><strong>Callback Hooks</strong>: %OnBeforeSave(), %OnAfterSave(), %OnDelete() for business logic</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Effective CRUD operation management in InterSystems IRIS requires understanding the persistence API and transaction semantics.</p>
+                        <h4>Create Operations</h4>
+                        <ul>
+                            <li><strong>Process</strong>: Instantiate with %New(), set properties via dot syntax, call %Save() to persist</li>
+                            <li><strong>Return Value</strong>: %Save() returns a %Status value indicating success or failure</li>
+                            <li><strong>Failure Causes</strong>: Invalid property values, violated uniqueness constraints, or failed validation</li>
+                            <li><strong>Object ID Assignment</strong>: System automatically assigns an Object ID using $Increment by default, or uses user-provided ID based on IDKEY index properties</li>
+                            <li><strong>Atomic Transaction</strong>: %Save() automatically saves all modified embedded objects, collections, streams, referenced objects, and relationships, rolling back completely if any component fails</li>
+                        </ul>
+                        <h4>Read Operations</h4>
+                        <ul>
+                            <li><strong>Primary Method</strong>: %OpenId(id, concurrency, .sc) returns an OREF if successful or null string if object doesn't exist</li>
+                            <li><strong>Error Information</strong>: The sc parameter receives a %Status value for detailed error information</li>
+                            <li><strong>Swizzling</strong>: Referenced objects are automatically opened (lazy loaded) when first accessed via dot syntax</li>
+                            <li><strong>Manual Control</strong>: Use propertyGetSwizzled() methods to control swizzling</li>
+                            <li><strong>Bulk Reading</strong>: SQL SELECT statements offer superior performance through set-based operations</li>
+                            <li><strong>Existence Check</strong>: Use %ExistsId() or SQL SELECT %ID queries</li>
+                        </ul>
+                        <h4>Update Operations</h4>
+                        <ul>
+                            <li><strong>Process</strong>: Open with %OpenId(), modify properties, call %Save() to commit</li>
+                            <li><strong>Atomicity</strong>: Updates are atomic when using appropriate concurrency settings (concurrency &gt; 0)</li>
+                            <li><strong>Viewing Original Values</strong>: Use propertyGetStored(id) to query database directly without affecting in-memory object</li>
+                            <li><strong>Bulk Updates</strong>: SQL UPDATE statements for set-based modifications across multiple records</li>
+                        </ul>
+                        <h4>Delete Operations</h4>
+                        <ul>
+                            <li><strong>Primary Method</strong>: %DeleteId(id, concurrency) removes individual objects including associated stream data</li>
+                            <li><strong>Callbacks</strong>:</li>
+                            <li>%OnDelete(): Called before deletion for validation logic</li>
+                            <li>%OnAfterDelete(): Called after successful deletion for cleanup</li>
+                            <li>%OnDeleteFinally(): Executes after transaction completion</li>
+                            <li><strong>Bulk Deletion</strong>: %DeleteExtent() iterates through entire extent invoking %Delete() on each instance</li>
+                            <li><strong>Memory Note</strong>: %DeleteId() does not affect objects already loaded in memory</li>
+                        </ul>
+                        <p>All CRUD operations integrate with TSTART/TCOMMIT transaction control for multi-operation consistency.</p>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persist_save" target="_blank">Saving Objects</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persist_open" target="_blank">Opening Saved Objects</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persist_delete" target="_blank">Deleting Saved Objects</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_dml" target="_blank">SQL DML Statements</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="knowledge-item">
+                <h2>3. Predicts application performance based on data volumes, user counts, and concurrent processes <button class="subsection-report-btn" onclick="openReportModal('section-3', 'Section 3')">Report Issue</button></h2>
+
+                <div class="key-points">
+                    <h3>Key Points</h3>
+                    <ul>
+                        <li><strong>Data Volume Impact</strong>: Indexes critical for large tables, query plans vary with row counts</li>
+                        <li><strong>Concurrency Levels</strong>: Values 0-4 control locking behavior and atomic operation guarantees</li>
+                        <li><strong>Lock Escalation</strong>: Multiple concurrent users require appropriate concurrency settings</li>
+                        <li><strong>Query Optimization</strong>: Use EXPLAIN/SHOW PLAN to analyze execution plans and costs</li>
+                        <li><strong>Performance Metrics</strong>: Monitor prepare time, execute time, globals, commands, disk I/O</li>
+                        <li><strong>Scalability Patterns</strong>: Design for horizontal scaling with proper transaction boundaries</li>
+                    </ul>
+                </div>
+
+                <div class="detailed-notes">
+                    <h3 onclick="this.parentElement.classList.toggle('collapsed')">Detailed Notes</h3>
+                    <div class="notes-content">
+                        <h4>Overview</h4>
+                        <p>Predicting application performance requires analyzing the interaction between data volumes, concurrent user counts, and process contention.</p>
+                        <h4>Data Volume Impact</h4>
+                        <ul>
+                            <li><strong>Small Tables</strong>: Hundreds of rows may perform adequately with full table scans</li>
+                            <li><strong>Large Tables</strong>: Millions of rows require proper indexes on frequently queried columns</li>
+                            <li><strong>Query Optimization</strong>: SQL query optimizer generates execution plans based on table statistics</li>
+                            <li><strong>Plan Analysis</strong>: Use EXPLAIN and SHOW PLAN commands to review plans and identify missing indexes or suboptimal join orders</li>
+                            <li><strong>Query Plan Information</strong>: Display cost values, index usage, and execution strategy for performance predictions</li>
+                        </ul>
+                        <h4>Concurrency Levels</h4>
+                        <p>InterSystems IRIS provides five concurrency levels (0-4) that determine locking behavior:</p>
+                        <ul>
+                            <li><strong>Concurrency 0</strong>: No locking; maximum performance but no atomic write guarantees (read-only or single-user only)</li>
+                            <li><strong>Concurrency 1</strong>: Atomic read (default); acquires and releases shared locks as needed with minimal lock retention</li>
+                            <li><strong>Concurrency 2</strong>: Shared locks; always acquires shared locks when opening objects, preventing modifications by others</li>
+                            <li><strong>Concurrency 3</strong>: Shared/retained locks; retains locks after saving new objects for consistency</li>
+                            <li><strong>Concurrency 4</strong>: Exclusive/retained locks; maximum isolation, preventing concurrent access</li>
+                        </ul>
+                        <p>Set concurrency via method arguments, DEFAULTCONCURRENCY class parameter, or $system.OBJ.SetConcurrencyMode().</p>
+                        <h4>Managing Lock Contention</h4>
+                        <ul>
+                            <li><strong>Transaction Design</strong>: Short transactions with narrow scope reduce contention</li>
+                            <li><strong>Bottleneck Cause</strong>: Long-running transactions holding locks on frequently accessed objects</li>
+                            <li><strong>Swizzling Awareness</strong>: Traversing object relationships can trigger cascading lock acquisitions</li>
+                            <li><strong>High-Concurrency Strategies</strong>: Optimistic locking patterns, queuing mechanisms, or data partitioning</li>
+                        </ul>
+                        <h4>Performance Metrics</h4>
+                        <p>The SQL Shell and %SYSTEM.SQL classes expose key metrics:</p>
+                        <ul>
+                            <li><strong>Prepare Time</strong>: Statement compilation and cache lookup</li>
+                            <li><strong>Execute Time</strong>: Elapsed execution duration</li>
+                            <li><strong>Global References</strong>: Database block accesses</li>
+                            <li><strong>Commands</strong>: ObjectScript commands executed</li>
+                            <li><strong>Disk I/O Operations</strong>: Physical disk access count</li>
+                        </ul>
+                        <h4>Capacity Planning</h4>
+                        <ul>
+                            <li>Extrapolate from sample metrics (e.g., 100ms for 1,000 rows) to predict behavior at scale</li>
+                            <li>Conduct load testing with production-like data volumes and concurrent user counts</li>
+                            <li>Monitor production metrics for continuous optimization and proactive scaling decisions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>Documentation References</h3>
+                    <ul>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persist_concurrency" target="_blank">Object Concurrency Options</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_plan" target="_blank">SQL Query Plans</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_performance" target="_blank">SQL Shell Performance</a></li>
+                        <li><a href="https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPERF_optimize" target="_blank">Optimizing Performance</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="exam-prep">
+                <h2>Exam Preparation Summary</h2>
+                <h3>Critical Concepts to Master:</h3>
+                <ol>
+                    <li><strong>Access Pattern Selection</strong>: Understand when to use object access vs. SQL vs. MDX</li>
+                    <li><strong>CRUD API Methods</strong>: Memorize %Save(), %OpenId(), %DeleteId(), and their parameters</li>
+                    <li><strong>Transaction Semantics</strong>: Know that %Save() is atomic and rolls back on failure</li>
+                    <li><strong>Concurrency Values</strong>: Understand levels 0-4 and their locking behavior differences</li>
+                    <li><strong>Swizzling Mechanism</strong>: Recognize automatic loading of related objects and performance implications</li>
+                    <li><strong>Query Optimization</strong>: Use EXPLAIN/SHOW PLAN to predict query performance</li>
+                    <li><strong>Performance Metrics</strong>: Interpret prepare/execute time, globals, commands, disk metrics</li>
+                </ol>
+                <h3>Common Exam Scenarios:</h3>
+                <ul>
+                    <li>Selecting appropriate access method for reporting vs. transactional operations</li>
+                    <li>Designing CRUD operations with proper error handling and transactions</li>
+                    <li>Choosing concurrency levels for single-user vs. multi-user applications</li>
+                    <li>Predicting performance impact of increasing data volumes on un-indexed queries</li>
+                    <li>Analyzing query plans to identify performance bottlenecks</li>
+                    <li>Understanding lock contention in concurrent update scenarios</li>
+                    <li>Recognizing when swizzling impacts application performance</li>
+                </ul>
+                <h3>Hands-On Practice Recommendations:</h3>
+                <ul>
+                    <li>Implement CRUD operations using object methods with proper error handling</li>
+                    <li>Write equivalent operations using embedded SQL and compare performance</li>
+                    <li>Create MDX queries for Business Intelligence cubes</li>
+                    <li>Experiment with different concurrency values and observe locking behavior</li>
+                    <li>Use EXPLAIN to analyze query plans for indexed vs. non-indexed queries</li>
+                    <li>Monitor SQL Shell performance metrics during query execution</li>
+                    <li>Test concurrent updates with multiple terminal sessions</li>
+                    <li>Profile application performance with varying data volumes (1K, 10K, 100K rows)</li>
+                    <li>Practice reading and interpreting query execution plans</li>
+                    <li>Implement callback methods (%OnBeforeSave, %OnDelete) for business logic</li>
+                </ul>
+                <h3>Key Documentation Sections to Review:</h3>
+                <ul>
+                    <li>GOBJ.pdf Chapter 15: Complete persistence API reference</li>
+                    <li>GSQL.pdf Chapter 8: Dynamic SQL programming patterns</li>
+                    <li>GSQL.pdf Chapter 9: SQL Shell commands and performance analysis</li>
+                    <li>D2GMDX.pdf Chapter 1-2: MDX fundamentals and query syntax</li>
+                    <li>GOBJ.pdf Chapter 16: Concurrency options and locking strategies</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="../quiz.html?file=quizzes/T1.3-quiz.json" class="take-quiz-btn">Take the Quiz</a>
+        </footer>
+    </div>
+
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <h3>Report an Issue</h3>
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+                <option value="confusing">Confusing Content</option>
+                <option value="wrong_answer">Incorrect Information</option>
+                <option value="outdated">Outdated Content</option>
+                <option value="formatting">Formatting Issue</option>
+                <option value="typo">Typo</option>
+                <option value="other">Other</option>
+            </select>
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" placeholder="Please describe the issue..."></textarea>
+            <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="wantEmailNotification" style="width: 18px; height: 18px;">
+                <label for="wantEmailNotification" style="margin: 0; cursor: pointer;">
+                    Notify me by email when resolved
+                </label>
+            </div>
+            <div class="report-actions">
+                <button class="report-cancel" onclick="closeReportModal()">Cancel</button>
+                <button class="report-submit" onclick="submitReport()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../js/config.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script>
+        const CERTIFICATION_NAME = 'IRIS-Development-Professional';
+        const TOPIC_REF = 'T1.3';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            trackKnowledgeView();
+        });
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+
+            if (typeof Auth !== 'undefined' && Auth.isAuthenticated()) {
+                const user = Auth.getUser();
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userInfo.style.display = 'flex';
+                if (user) {
+                    const initial = (user.name || user.email || '?')[0].toUpperCase();
+                    userAvatar.textContent = initial;
+                    userName.textContent = user.name || user.email || 'User';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        async function trackKnowledgeView() {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                return;
+            }
+
+            try {
+                await Api.trackKnowledge(CERTIFICATION_NAME, TOPIC_REF);
+                console.log('Knowledge view tracked:', TOPIC_REF);
+            } catch (error) {
+                console.log('View tracking skipped:', error.message);
+            }
+        }
+
+        function openReportModal(sectionId, sectionTitle) {
+            if (typeof Auth === 'undefined' || !Auth.isAuthenticated()) {
+                alert('Please sign in to report issues.');
+                return;
+            }
+            // Store section context
+            window.currentReportSection = {
+                id: sectionId || 'general',
+                title: sectionTitle || 'General'
+            };
+            // Update modal header to show section
+            const modalHeader = document.querySelector('#reportModal h3');
+            if (modalHeader && sectionTitle) {
+                modalHeader.textContent = 'Report Issue: ' + sectionTitle;
+            } else if (modalHeader) {
+                modalHeader.textContent = 'Report an Issue';
+            }
+            document.getElementById('wantEmailNotification').checked = false;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('issueType').value = 'confusing';
+            document.getElementById('issueDescription').value = '';
+        }
+
+        async function submitReport() {
+            const issueType = document.getElementById('issueType').value;
+            const description = document.getElementById('issueDescription').value.trim();
+            const wantEmailNotification = document.getElementById('wantEmailNotification').checked;
+            const sectionContext = window.currentReportSection || { id: 'general', title: 'General' };
+
+            if (!description) {
+                alert('Please provide a description of the issue.');
+                return;
+            }
+
+            // Build content reference with section context
+            const contentRef = sectionContext.id !== 'general'
+                ? `${TOPIC_REF} (${sectionContext.title})`
+                : TOPIC_REF;
+
+            try {
+                await Api.reportProblem({
+                    certificationName: CERTIFICATION_NAME,
+                    contentType: 'knowledge',
+                    contentReference: contentRef,
+                    issueType: issueType,
+                    description: description,
+                    wantEmailNotification: wantEmailNotification
+                });
+                alert('Thank you! Your report has been submitted.');
+                closeReportModal();
+            } catch (error) {
+                if (error.status === 429) {
+                    const retryMinutes = Math.ceil((error.data?.retryAfter || 3600) / 60);
+                    alert(`You've submitted too many reports recently. Please wait ${retryMinutes} minutes before submitting another report.`);
+                } else {
+                    alert('Failed to submit report: ' + error.message);
+                }
+            }
+        }
+
+        document.querySelectorAll('.detailed-notes h3').forEach(h3 => {
+            h3.style.cursor = 'pointer';
+        });
+    </script>
+    <script src="../../../js/consent.js"></script>
+    <script src="../../../js/analytics.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            CookieConsent.init();
+            Analytics.init();
+        });
+    </script>
+</body>
+</html>
