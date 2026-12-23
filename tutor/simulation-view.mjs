@@ -1,4 +1,4 @@
-import { createAttempt, elapsedMs, finishAttempt, formatDuration, remainingMs, simulationItems, simulationLimitsFor, simulationStats, togglePause } from './simulation.mjs';
+import { createAttempt, elapsedMs, finishAttempt, formatDuration, remainingMs, simulationAvailabilityMessage, simulationItems, simulationLimitsFor, simulationStats, togglePause } from './simulation.mjs';
 import { simulationPdf } from './pdf-content.mjs?v=iris-reviewed-quizzes-1';
 
 const labels = { correct: 'Correct', incorrect: 'Incorrect', unanswered: 'Unanswered' };
@@ -10,7 +10,8 @@ export function createSimulationView({ getChapters, courseInfo, topics, escape, 
   let root;
   let ticker;
   let filter = 'attention';
-  let settings = { count: 22, mode: 'free', minutes: 60 };
+  let settings = { count: null, mode: 'free', minutes: 60 };
+  let setupActive = false;
   const badge = status => `<span class="sim-badge sim-${status}"><span aria-hidden="true">${symbols[status]}</span> ${labels[status]}</span>`;
   const answered = () => attempt.answers.filter(answer => answer?.length).length;
   const focusHeading = () => {
@@ -33,10 +34,14 @@ export function createSimulationView({ getChapters, courseInfo, topics, escape, 
   function discard() {
     clearInterval(ticker);
     attempt = null;
+    setupActive = false;
   }
 
   function leave() {
-    if (!attempt) return true;
+    if (!attempt) {
+      setupActive = false;
+      return true;
+    }
     const message = attempt.finishedAt === null
       ? 'Leave this simulation? Your answers, notes and time will be lost.'
       : 'Leave these results? They are not saved. Download the PDF first if you want to keep them.';
@@ -70,7 +75,9 @@ export function createSimulationView({ getChapters, courseInfo, topics, escape, 
   function setup() {
     const chapters = getChapters();
     const limits = simulationLimitsFor(chapters);
-    settings.count = Math.max(limits.min, Math.min(settings.count, limits.max));
+    if (!setupActive) settings.count = limits.min;
+    setupActive = true;
+    const unavailableMessage = simulationAvailabilityMessage(chapters);
     root.innerHTML = `
       <div class="sim-setup">
         <section class="sim-intro" aria-labelledby="sim-setup-title">
@@ -86,7 +93,7 @@ export function createSimulationView({ getChapters, courseInfo, topics, escape, 
         <form class="sim-config" data-sim-setup>
           <h3>Your simulation</h3>
           <label for="sim-count">Number of questions</label>
-          <div class="sim-count-control"><input id="sim-count" name="count" type="number" min="${limits.min}" max="${limits.max}" step="1" value="${settings.count}" required aria-describedby="sim-count-hint"><span>${limits.min}–${limits.max}</span></div>
+          <div class="sim-count-control"><input id="sim-count" name="count" type="number" min="${limits.min}" max="${limits.max}" step="1" value="${settings.count}" ${unavailableMessage ? 'disabled' : ''} required aria-describedby="sim-count-hint"><span>${limits.min}–${limits.max}</span></div>
           <p id="sim-count-hint" class="muted">All ${chapters.length} chapters are always included.</p>
           <fieldset class="sim-mode"><legend>Time mode</legend>
             <label><input type="radio" name="mode" value="free" ${settings.mode === 'free' ? 'checked' : ''}><span><strong>Free pace</strong><small>Count up, pause when needed.</small></span></label>
@@ -97,8 +104,8 @@ export function createSimulationView({ getChapters, courseInfo, topics, escape, 
             <input id="sim-minutes" name="minutes" type="number" min="1" max="1440" step="1" value="${settings.minutes}" ${settings.mode === 'free' ? 'disabled' : ''} required>
             <p class="muted">1–1440 minutes. No pause in this mode.</p>
           </div>
-          <p class="validation" role="alert"></p>
-          <button type="submit" class="primary">Start simulation</button>
+          <p class="validation" role="alert">${unavailableMessage}</p>
+          <button type="submit" class="primary" ${unavailableMessage ? 'disabled' : ''}>Start simulation</button>
         </form>
       </div>`;
   }
@@ -239,6 +246,9 @@ export function createSimulationView({ getChapters, courseInfo, topics, escape, 
       updateMap();
     };
     root.oninput = event => {
+      if (event.target.matches('#sim-count')) {
+        settings.count = event.target.value;
+      }
       if (event.target.matches('[data-sim-note]') && attempt?.finishedAt === null) {
         const value = event.target.value;
         tick();

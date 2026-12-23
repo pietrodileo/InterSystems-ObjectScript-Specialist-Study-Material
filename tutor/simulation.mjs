@@ -1,13 +1,24 @@
 import { correctSelection, topics } from './content.mjs?v=chapter-revision-3';
 
-export const simulationLimits = { min: 22, max: 60 };
+export const simulationLimits = { max: 60 };
 
 export function simulationLimitsFor(chapters) {
   if (!chapters.length) return { min: 0, max: 0 };
   const min = chapters.length;
-  const total = chapters.reduce((sum, chapter) => sum + chapter.quiz.length, 0);
-  const perChapterMaximum = Math.min(...chapters.map(chapter => chapter.quiz.length * chapters.length));
+  const questionCounts = chapters.map(chapter => Array.isArray(chapter.quiz) ? chapter.quiz.length : 0);
+  const total = questionCounts.reduce((sum, count) => sum + count, 0);
+  const perChapterMaximum = Math.min(...questionCounts) * chapters.length;
   return { min, max: Math.min(simulationLimits.max, total, perChapterMaximum) };
+}
+
+export function simulationAvailabilityMessage(chapters) {
+  if (!chapters.length) return 'Simulation requires at least one chapter.';
+  if (chapters.some(chapter => !Array.isArray(chapter.quiz) || chapter.quiz.length === 0)) {
+    return 'Every chapter must have at least one usable question before a simulation can start.';
+  }
+  const { min, max } = simulationLimitsFor(chapters);
+  if (max < min) return 'There are not enough questions to cover every chapter.';
+  return '';
 }
 
 function shuffle(items, random) {
@@ -20,9 +31,11 @@ function shuffle(items, random) {
 
 // Deal a shuffled round to every chapter before starting the next round.
 export function simulationRefs(chapters, count, random = Math.random) {
+  const unavailableMessage = simulationAvailabilityMessage(chapters);
+  if (unavailableMessage) throw new RangeError(unavailableMessage);
   const limits = simulationLimitsFor(chapters);
   if (!Number.isInteger(count) || count < limits.min || count > limits.max ||
-      !chapters.length || chapters.some(chapter => chapter.quiz.length < Math.ceil(count / chapters.length))) {
+      chapters.some(chapter => chapter.quiz.length < Math.ceil(count / chapters.length))) {
     throw new RangeError(`Choose between ${limits.min} and ${limits.max} questions.`);
   }
   const pools = chapters.map(chapter => ({ topic: chapter.topic, questions: shuffle([...chapter.quiz], random) }));
@@ -36,7 +49,7 @@ export function simulationRefs(chapters, count, random = Math.random) {
   return shuffle(refs, random);
 }
 
-export function createAttempt(chapters, { count = 22, mode = 'free', minutes = 60 } = {}, now = Date.now()) {
+export function createAttempt(chapters, { count = simulationLimitsFor(chapters).min, mode = 'free', minutes = 60 } = {}, now = Date.now()) {
   if (!['free', 'timed'].includes(mode) || (mode === 'timed' && (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440))) {
     throw new RangeError('Choose a time limit from 1 to 1440 minutes.');
   }

@@ -3,11 +3,77 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 import { loadCourse, orderLabKey, orderLabTopic, topics } from './content.mjs';
-import { createAttempt, elapsedMs, finishAttempt, formatDuration, remainingMs, simulationItems, simulationRefs, simulationStats, togglePause } from './simulation.mjs';
+import { createAttempt, elapsedMs, finishAttempt, formatDuration, remainingMs, simulationItems, simulationLimitsFor, simulationRefs, simulationStats, togglePause } from './simulation.mjs';
 import { simulationPdf } from './pdf-content.mjs';
 import { makePdfDocument } from './pdf-document.mjs';
+import { createSimulationView } from './simulation-view.mjs';
 
 const chapters = await loadCourse(file => readFile(new URL(`../ObjectScript%20Study%20Pack/${file}`, import.meta.url), 'utf8'));
+const irisChapters = await loadCourse(file => readFile(new URL(`../IRIS%20Development%20Professional%20Study%20Pack/${file}`, import.meta.url), 'utf8'));
+
+test('simulation defaults and minimum follow the active course chapter count', () => {
+  for (const [courseChapters, count] of [[chapters, 22], [irisChapters, 14]]) {
+    assert.equal(simulationLimitsFor(courseChapters).min, count);
+    const attempt = createAttempt(courseChapters);
+    assert.equal(attempt.refs.length, count);
+    assert.equal(new Set(attempt.refs.map(ref => ref.topic)).size, count);
+    assert.throws(() => createAttempt(courseChapters, { count: count - 1 }), RangeError);
+    const additionalRound = simulationRefs(courseChapters, count + 1);
+    const counts = courseChapters.map(chapter => additionalRound.filter(ref => ref.topic === chapter.topic).length);
+    assert.equal(new Set(additionalRound.map(ref => `${ref.topic}/${ref.id}`)).size, count + 1);
+    assert.equal(Math.min(...counts), 1);
+    assert.equal(Math.max(...counts), 2);
+  }
+});
+
+test('simulation reports a chapter with no usable questions before starting', () => {
+  const unavailable = chapters.map((chapter, index) => index === 0 ? { ...chapter, quiz: [] } : chapter);
+  assert.throws(() => createAttempt(unavailable), /every chapter.*question/i);
+});
+
+test('simulation setup initializes its question count from the active course', () => {
+  const previousWindow = globalThis.window;
+  const previousDocument = globalThis.document;
+  globalThis.window = { addEventListener() {} };
+  globalThis.document = { addEventListener() {} };
+  try {
+    for (const [courseChapters, count] of [[chapters, 22], [irisChapters, 14]]) {
+      const view = createSimulationView({
+        getChapters: () => courseChapters,
+        courseInfo: {}, topics, escape: String, quizText: String, questionExplanation: String,
+        questionPrompt: String, theoryHref: () => '', download() {}, syncDownloads() {},
+      });
+      const root = { classList: { add() {} }, innerHTML: '' };
+      view.mount(root);
+      assert.match(root.innerHTML, new RegExp(`<input id="sim-count"[^>]*min="${count}"[^>]*value="${count}"`));
+      assert.match(root.innerHTML, new RegExp(`<span>${count}–60</span>`));
+      assert.match(root.innerHTML, new RegExp(`All ${count} chapters are always included\\.`));
+      root.oninput({ target: { matches: selector => selector === '#sim-count', value: String(count + 1) } });
+      view.mount(root);
+      assert.match(root.innerHTML, new RegExp(`<input id="sim-count"[^>]*value="${count + 1}"`));
+      view.leave();
+      view.mount(root);
+      assert.match(root.innerHTML, new RegExp(`<input id="sim-count"[^>]*min="${count}"[^>]*value="${count}"`));
+    }
+    const unavailableChapters = chapters.map((chapter, index) => index === 0 ? { ...chapter, quiz: [] } : chapter);
+    const unavailableView = createSimulationView({
+      getChapters: () => unavailableChapters,
+      courseInfo: {}, topics, escape: String, quizText: String, questionExplanation: String,
+      questionPrompt: String, theoryHref: () => '', download() {}, syncDownloads() {},
+    });
+    const unavailableRoot = { classList: { add() {} }, innerHTML: '' };
+    unavailableView.mount(unavailableRoot);
+    assert.match(unavailableRoot.innerHTML, /every chapter must have at least one usable question/i);
+    assert.match(unavailableRoot.innerHTML, /id="sim-count"[^>]*disabled/);
+    assert.match(unavailableRoot.innerHTML, /Start simulation<\/button>/);
+    assert.match(unavailableRoot.innerHTML, /class="primary" disabled>Start simulation/);
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+  }
+});
 
 test('every supported simulation size covers every chapter, balances rounds and never repeats a question', () => {
   for (let count = 22; count <= 60; count++) {
