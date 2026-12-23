@@ -16,7 +16,7 @@ export function searchCourse(chapters, query) {
   return chapters.flatMap(item => {
     const context = `${item.topic} ${item.title} ${topics[item.topic.split('.')[0]]}`.toLowerCase();
     const sections = item.sections.map((section, index) => ({ section, index })).filter(({ section }) => {
-      const text = `${context} ${section.title} ${section.prose ?? ''} ${(section.points ?? []).join(' ')} ${section.sourceTheory ?? ''} ${section.detail ?? ''}`.toLowerCase();
+      const text = `${context} ${section.title} ${section.prose ?? ''} ${(section.points ?? []).join(' ')} ${section.studyContent ?? ''} ${section.sourceTheory ?? ''} ${section.detail ?? ''}`.toLowerCase();
       return words.every(word => text.includes(word));
     });
     return sections.length || words.every(word => context.includes(word)) ? [{ item, sections }] : [];
@@ -44,15 +44,20 @@ export function studySections(markdown) {
   return blocks.filter((_, i) => i % 2 === 1).map((title, i) => {
     const body = blocks[i * 2 + 2].split(/^## /m)[0];
     const points = body.match(/^### Key Points\r?\n(?:\r?\n)?(- .+(?:\r?\n- .+)*)/m)?.[1];
+    const officialDocumentation = body.split(/^### Official documentation$/m);
+    const studyContent = officialDocumentation.length > 1 && !/^### (?:Key Points|Source Theory|Detailed Notes)$/m.test(body)
+      ? officialDocumentation[0].trim() : undefined;
     const notes = body.split(/^### Detailed Notes$/m)[1]?.split(/^### Documentation References$/m)[0];
     const sourceTheory = body.split(/^### Source Theory$/m)[1]?.split(/^### Detailed Notes$/m)[0]?.trim();
-    const prose = notes?.replace(/^```[^\n]*\n[\s\S]*?^```[^\n]*$/gm, '').trim().split(/\n\s*\n/)
+    const proseSource = studyContent ?? notes;
+    const prose = proseSource?.replace(/^```[^\n]*\n[\s\S]*?^```[^\n]*$/gm, '').trim().split(/\n\s*\n/)
       .find(block => /^[A-Za-z`*%$]/.test(block) && /[.!?:]$/.test(block));
-    const detail = (sourceTheory ? notes : notes?.replace(prose ?? '', ''))?.trim();
+    const detail = studyContent ? undefined : (sourceTheory ? notes : notes?.replace(prose ?? '', ''))?.trim();
     const noteExampleCount = Array.from((detail ?? '').matchAll(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm)).length;
-    const references = Array.from(body.matchAll(/^- \[([^\]]+)\]\((https:\/\/docs\.intersystems\.com\/[^\s)]+)\)/gm),
+    const referenceBody = studyContent ? officialDocumentation[1] : body;
+    const references = Array.from(referenceBody.matchAll(/^- \[([^\]]+)\]\((https:\/\/docs\.intersystems\.com\/[^\s)]+)\)/gm),
       ([, label, url]) => ({ label, url }));
-    return { title, prose, detail, noteExampleCount, ...(sourceTheory ? { sourceTheory } : {}), references, points: points?.split(/\r?\n/).map(line => line.slice(2)) ?? [] };
+    return { title, prose, detail, noteExampleCount, ...(studyContent ? { studyContent } : {}), ...(sourceTheory ? { sourceTheory } : {}), references, points: points?.split(/\r?\n/).map(line => line.slice(2)) ?? [] };
   });
 }
 
@@ -289,6 +294,7 @@ export async function loadCourse(read) {
     const { questions } = rawQuiz.quiz;
     const sections = studySections(study);
     const glossary = study.split(/^## Glossary & Cheat Sheet$/m)[1]?.trim();
+    const chapterSummary = study.split(/^## Chapter summary$/m)[1]?.split(/^## Glossary & Cheat Sheet$/m)[0]?.trim();
     const diagrams = Array.from(study.matchAll(/^!\[([^\]]+)\]\(([^)]+\.png)\)$/gm),
       ([, alt, file]) => {
         const [width, height] = studyDiagramSizes[`${chapter.topic}/${file}`] ?? [1536, 1024];
@@ -297,7 +303,7 @@ export async function loadCourse(read) {
           return { alt, shortCaption: `${chapter.topic} · Visual cards · ${alt.split(' — ')[1]?.split(':')[0] ?? file}`, description,
             file: `${chapter.folder}/${file}`, width, height, glossary: true };
         }
-        const section = sections.find(section => section.detail.includes(file));
+        const section = sections.find(section => section.detail?.includes(file) || section.studyContent?.includes(file));
         const range = alt.match(/sections? (\d+)(?:[–-](\d+))?/);
         const covered = range ? sections.slice(Number(range[1]) - 1, Number(range[2] ?? range[1])) : sections;
         const description = range ? covered.map(section => `${section.title}: ${section.prose}`) :
@@ -323,7 +329,7 @@ export async function loadCourse(read) {
       });
     const panels = exercisePanels(illustrated);
     if (questions.length !== chapter.questions || sections.length !== chapter.sections ||
-        sections.some(section => !section.points.length || !section.prose || !section.detail ||
+        sections.some(section => (section.studyContent ? !section.prose : (!section.points.length || !section.prose || !section.detail)) ||
           (chapter.optionalExamples !== true && !section.noteExampleCount) || !section.references.length) ||
         !exercise.cases.length || exerciseDiagrams.length !== (chapter.exerciseDiagrams ?? 2) || panels.length < exercise.cases.length) {
       throw new Error(`Incomplete study material for ${chapter.topic}`);
@@ -348,6 +354,6 @@ export async function loadCourse(read) {
       }
       return { ...question, feedback: { explanation: entry.explanation, alternatives, example: entry.example, references, diagram } };
     });
-    return { ...chapter, cases, panels, sections, glossary, diagrams, exerciseDiagrams, quiz };
+    return { ...chapter, cases, panels, sections, glossary, chapterSummary, diagrams, exerciseDiagrams, quiz };
   }));
 }

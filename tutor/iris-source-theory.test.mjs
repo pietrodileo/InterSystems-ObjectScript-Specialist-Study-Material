@@ -8,7 +8,7 @@ import { markdownPdf } from './pdf-document.mjs';
 const pack = new URL('../IRIS%20Development%20Professional%20Study%20Pack/', import.meta.url);
 const read = file => readFile(new URL(file, pack), 'utf8');
 
-test('all 65 imported source lessons and 14 recaps reach Study without shifting the 62 KSA sections', async () => {
+test('all imported lessons and recaps remain traceable without shifting the 62 KSA sections', async () => {
   const manifest = JSON.parse(await read('sources/exam-prep/study-import-manifest.json'));
   const chapters = await loadCourse(read);
   assert.deepEqual(manifest.totals, { studyPages: 14, sourceSections: 65, ksaSections: 62, sourceQuestions: 326 });
@@ -21,32 +21,45 @@ test('all 65 imported source lessons and 14 recaps reach Study without shifting 
     assert.equal(chapter.sections.length, entry.ksaSections);
     for (const lesson of entry.sourceSections) {
       const section = chapter.sections[lesson.targetSection - 1];
-      assert.ok(section.sourceTheory.includes(lesson.markdown), `${chapter.topic}/${lesson.sourceSection} source lesson reaches Study`);
-      assert.ok(!section.detail.includes('Reproduced with permission.'), 'source text is separate from additional explanation');
+      assert.equal(lesson.sourceSection, entry.sourceSections[lesson.sourceSection - 1].sourceSection);
+      if (chapter.topic === 'T1.1') {
+        assert.ok(section.studyContent, `T1.1/${lesson.sourceSection} has integrated study content`);
+      } else {
+        assert.ok(section.sourceTheory.includes(lesson.markdown), `${chapter.topic}/${lesson.sourceSection} source lesson remains available in Study`);
+        assert.ok(!section.detail.includes('Reproduced with permission.'), 'source attribution is not duplicated inside the explanation');
+      }
     }
     assert.ok(entry.sourceRecap.length > 100);
-    assert.ok(chapter.sections.some(s => s.sourceTheory?.includes(entry.sourceRecap)), 'full source recap reaches Study');
+    if (chapter.topic === 'T1.1') assert.ok(chapter.chapterSummary, 'the T1.1 recap is consolidated at chapter level');
+    else assert.ok(chapter.sections.some(s => s.sourceTheory?.includes(entry.sourceRecap)), 'other source recaps remain in Study pending editorial review');
   }
-  assert.equal(chapters[0].sections[9].sourceTheory, undefined, 'KSA-only secure REST section retains its original base');
+  assert.equal(chapters[0].sections[9].sourceTheory, undefined, 'KSA-only secure REST section retains its original source status');
+  assert.ok(chapters[0].sections[9].studyContent.includes('GET /patients/482'));
   const wqm = chapters.find(c => c.topic === 'T4.4').sections[2];
   assert.match(wqm.sourceTheory, /supplementary source topic/);
   assert.match(wqm.sourceTheory, /Work Queue Manager/);
 });
 
-test('source-only details are searchable and the existing mapping clarification stays in Full explanation', async () => {
+test('T1.1 integrates source topics, keeps mapping boundaries searchable, and exports its chapter summary', async () => {
   const chapters = await loadCourse(read);
-  assert.ok(searchCourse(chapters, 'Subscript Mapping Syntax').some(m => m.item.topic === 'T1.1' && m.sections.some(s => s.index === 2)));
+  assert.ok(searchCourse(chapters, 'lower-inclusive').some(m => m.item.topic === 'T1.1' && m.sections.some(s => s.index === 2)));
   const mapping = chapters[0].sections[2];
-  assert.match(mapping.sourceTheory, /\(1\):\(100\)/);
-  assert.match(mapping.detail, /lower-inclusive, upper-exclusive/);
-  assert.match(mapping.detail, /\(1\):\(101\)/);
-  assert.match(mapping.detail, /^Global mappings choose the database/);
+  assert.match(mapping.studyContent, /lower-inclusive and upper-exclusive/);
+  assert.match(mapping.studyContent, /\(1\):\(101\)/);
+  assert.equal(mapping.detail, undefined);
   const jdbc = chapters.find(c => c.topic === 'T3.2').sections[0];
   assert.match(jdbc.sourceTheory, /Configures secure JDBC/);
   assert.match(jdbc.sourceTheory, /Configures secure ODBC/);
-  const pdfText = JSON.stringify(markdownPdf(await read(`${chapters[0].folder}/study.md`), 'https://example.test/'));
-  assert.match(pdfText, /Subscript Mapping Syntax/);
-  assert.match(pdfText, /lower-inclusive, upper-exclusive/);
+  const study = await read(`${chapters[0].folder}/study.md`);
+  assert.equal((study.match(/^### Official documentation$/gm) ?? []).length, 10);
+  assert.doesNotMatch(study, /^### (?:Key Points|Source Theory|Detailed Notes|Exam Preparation Summary)$/m);
+  assert.match(chapters[0].chapterSummary, /20% annual growth/);
+  assert.match(chapters[0].chapterSummary, /10 million messages per day/);
+  assert.match(chapters[0].glossary, /changes resolution/);
+  const pdfText = JSON.stringify(markdownPdf(study, 'https://example.test/'));
+  assert.match(pdfText, /subscript range/);
+  assert.match(pdfText, /Chapter summary/);
+  assert.match(pdfText, /10 million messages per day/);
 });
 
 test('legacy Study documents retain their existing paragraph and disclosure behavior', () => {

@@ -2,6 +2,8 @@
 
 Documento di consegna per l'agente che implementerà gli approfondimenti. Data: 23 dicembre 2026. Lingua delle istruzioni: italiano; lingua dei contenuti da realizzare nel corso: inglese.
 
+**Aggiornamento operativo — 23 dicembre 2026.** Il proprietario ha confermato che l'autorizzazione comprende riproduzione, adattamento e redistribuzione dei contenuti; ha inoltre richiesto push e deploy. È stato realizzato localmente il pilot editoriale completo di T1.1: la guida integrata sostituisce la teoria importata attiva in quel capitolo, mantenendo archivio, hash, 10 sezioni KSA e quiz. Per T1.1 prevalgono questo formato, il chiarimento tecnico e la rimozione dell'attribuzione ripetuta descritti nella revisione corrente, non le vecchie istruzioni qui sotto che chiedevano teoria verbatim in `Source Theory`. Pubblicare e verificare il pilot, poi fermarsi in attesa della revisione dell'utente prima di estendere il lavoro agli altri 13 capitoli. L'autorizzazione di pubblicazione è già data.
+
 ## Obiettivo e autorizzazione
 
 Il proprietario vuole che Study contenga esattamente la teoria delle pagine inglesi di exam-prep.es, mentre Full explanation deve aggiungere ragionamento, casi d'uso, esempi svolti, codice, immagini e schemi come nel corso ObjectScript Specialist. Ha esplicitamente confermato in questa conversazione che il permesso di riproduzione comprende anche le pagine Study. La richiesta corrente autorizza l'importazione della teoria e la preparazione di questo piano; l'implementazione degli approfondimenti è affidata all'agente successivo. Non confondere le note originali con le Detailed Notes del sito: queste ultime appartengono alla teoria di base importata.

@@ -14,3 +14,5 @@
 8. [Evaluates interoperability](study.md#8-evaluates-interoperability)
 9. [Evaluates IRIS BI tradeoffs](study.md#9-evaluates-iris-bi-tradeoffs)
 10. [Designs secure REST access](study.md#10-designs-secure-rest-access)
+
+[Chapter summary and practice checks](study.md#chapter-summary)

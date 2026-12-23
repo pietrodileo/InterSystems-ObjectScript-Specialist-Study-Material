@@ -1147,14 +1147,14 @@ function renderTheory(panel) {
       <details class="reading" ${i === 0 ? 'open' : ''}>
         <summary><span class="concept-number">${String(i + 1).padStart(2, '0')}</span><h2 class="concept-heading">${markdownText(conceptTitle)}</h2></summary>
         <div class="disclosure-body">
-          ${section.sourceTheory ? renderStudyNotes(section.sourceTheory, chapter.diagrams) : `
+          ${section.studyContent ? renderStudyNotes(section.studyContent, chapter.diagrams) : section.sourceTheory ? renderStudyNotes(section.sourceTheory, chapter.diagrams) : `
           <p>${markdownText(section.prose)}</p>
           <ul>${section.points.map(point => `<li>${markdownText(point)}</li>`).join('')}</ul>`}
           ${renderCodeExamples(examples)}
-          <details class="reading inset" ${examples.length ? '' : 'open'}>
+          ${section.detail ? `<details class="reading inset" ${examples.length ? '' : 'open'}>
             <summary>${noteExampleCount ? `Full explanation and ${noteExampleCount} ${noteExampleCount === 1 ? 'code example' : 'code examples'}` : 'Full explanation'}</summary>
             <div class="disclosure-body">${renderStudyNotes(section.detail, chapter.diagrams)}</div>
-          </details>
+          </details>` : ''}
           <div class="documentation">
             <h3>Official documentation</h3>
             <ul>${section.references.map(({ url, label }) => `<li>${link(url, label)}</li>`).join('')}</ul>
@@ -1165,6 +1165,9 @@ function renderTheory(panel) {
     <details class="reading chapter-diagrams"><summary><h2 class="concept-heading">Chapter diagrams</h2></summary>
       <div class="disclosure-body">${renderDiagrams(chapter.diagrams.filter(diagram => !diagram.glossary))}</div>
     </details>
+    ${chapter.chapterSummary ? `<details class="reading chapter-summary"><summary><h2 class="concept-heading">Chapter summary</h2></summary>
+      <div class="disclosure-body">${renderStudyNotes(chapter.chapterSummary, chapter.diagrams)}</div>
+    </details>` : ''}
     <section class="controls-panel" aria-labelledby="chapter-controls-title">
       <h2 id="chapter-controls-title" class="concept-heading">Chapter controls</h2>
       <div class="controls-row">

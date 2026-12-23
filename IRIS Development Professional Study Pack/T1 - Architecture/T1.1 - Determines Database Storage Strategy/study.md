@@ -4,207 +4,96 @@
 
 ## 1. Selects databases for namespaces
 
-### Key Points
-- A namespace is a logical view over globals, routines, temporary storage, and mappings.
-- Separate databases when backup, security, lifecycle, or workload needs differ.
-- A mapping changes where a namespace resolves data; it does not move existing data.
+### Namespace and database responsibilities
 
-### Source Theory
+A **namespace** is the logical environment through which an application resolves data and code. A **database** is a storage unit represented by an `IRIS.DAT` file. A namespace provides a logical view over one or more databases, and the same database can be available to more than one namespace. This separation lets an application change its view of resources without changing the shape of its global or class references.
 
-#### 1. Determines which databases to include in namespaces
+Each namespace has default database assignments for persistent globals, routines and classes, and temporary globals. The globals database is required; the routines database can be separate or can default to the globals database; the temporary database normally defaults to `IRISTEMP`. System databases such as `IRISSYS` and `IRISLIB` support the platform and should not be treated as general application storage.
 
-#### Key Points
+Separating application data from code can help when they have different deployment, security, backup, restore, or maintenance needs. Sharing a database across namespaces can also be deliberate: for example, several applications may use one managed reference-data store. These choices do not create security isolation by themselves. Database resources, application authorization, and operational procedures still determine who may access or change the data.
 
-- **Namespace structure**: Contains default databases for globals, routines, and temporary data
-- **Database separation**: Isolate application data, code, and system components logically
-- **Local vs. Remote**: Choose between local databases or remote databases via ECP connections
-- **Copy from existing**: Duplicate namespace configurations to maintain consistency across environments
-- **Mapping override**: Use global, routine, and package mappings to access data across databases
+### Mappings expose shared resources
 
-#### Detailed Notes
+Default assignments are only the starting point. **Global mappings** can route all or part of a global to another database; **routine mappings** and **package mappings** can resolve code from another database. A mapping exposes only the mapped resources from that database through the namespace. It changes name resolution, not the physical location of existing nodes, routines, or classes, so data and code must be moved or copied separately when a mapping change requires it.
 
-##### Overview
+Keep mappings specific enough to make resolution predictable. If a namespace has a local copy of a global and a mapping directs that name or subscript range elsewhere, applications should not assume the local copy will still be the one they read. Review overlapping mappings and local data before changing configuration.
 
-A namespace in InterSystems IRIS serves as a logical workspace that references multiple databases for different purposes. When designing namespace architecture, developers must determine which databases to include based on data access patterns, security requirements, and application boundaries.
+### Local and remote database access
 
-##### Namespace Components
+A namespace can use local databases or, in supported configurations, remote databases. With **Enterprise Cache Protocol (ECP)**, an application server can access databases hosted by a data server. The data server owns the database storage; application servers run request logic and maintain coherent caches. This can scale the application tier across users, but it does not partition the stored database across those application servers. Network latency, connection recovery, cache behavior, and data-server capacity remain part of the design.
 
-- **Default Database for Globals**: Required for data storage
-- **Default Database for Routines**: Optionally separate for code storage
-- **Temporary Database**: Can reference IRISTEMP or a custom temporary database
+The Management Portal can copy the configuration of an existing namespace when creating another one. This can reduce manual setup for development, test, or production environments, but the copied database locations, mappings, resource grants, web application settings, and remote-server dependencies must still be checked for the target environment.
 
-##### Best Practices for Database Separation
+### Example: sharing reference data without merging workloads
 
-- **Functional Domain Isolation**: Application data should reside in dedicated databases separate from code databases, allowing independent backup schedules and security policies
-- **System Database Protection**: IRISSYS and IRISLIB provide core functionality and should not store application data
-- **Shared Reference Data**: When multiple applications share common reference data, store it in a shared database and map into multiple namespaces
-- **Remote Databases**: Use Enterprise Cache Protocol (ECP) for distributed architectures where application servers access data on remote data servers
-- **Environment Consistency**: The "Copy from" feature during namespace creation allows rapid deployment of consistent namespace configurations across development, test, and production environments
+Suppose `APP` handles order writes and `REPORT` runs read-only reporting. Give each namespace a default globals database when their data lifecycle or recovery needs differ. Both can map a narrow `^Country` reference global to a shared `LOOKUP` database. A shared routines database is also possible when code deployment and access policy are intentionally shared.
 
-#### Documentation References
-
-- [Configuring Namespaces](https://docs.intersystems.com/irisforhealthlatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_createnamespace)
-- [Namespace Basics](https://docs.intersystems.com/irisforhealthlatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_using_namespaces)
-
-### Detailed Notes
-A namespace is the logical environment in which code runs. It can use different databases for globals and routines, a temporary database, and mappings to additional databases. The globals and routines databases may be shared or separated according to the application's operational needs.
-
-When a namespace maps a global or package to a database, that mapping affects resolution within the namespace. Existing content remains where it is until it is moved. Plan the data move and namespace mapping together, and keep mappings narrow enough to avoid hiding local content.
-
-#### Worked scenario: route an application through namespaces
-
-Assume `APP` serves writes to customer orders and `REPORT` serves read-only analytics. Give each namespace its own default data database when its lifecycle differs, and use a shared code database only when the deployment and access policy are intentionally shared. A narrow `^Country` global mapping can expose reference data from `LOOKUP` to both namespaces. The resolution path is then explicit: `APP` writes `^Order` to its default data database and reads `^Country` from `LOOKUP`; `REPORT` reads mapped order data only if that database is mounted or reachable through its configured topology.
-
-| Namespace | Globals default | Routines default | Mapping | Purpose |
+| Namespace | Globals default | Routines default | Shared mapping | Intended workload |
 | --- | --- | --- | --- | --- |
-| APP | APPDATA | APPCODE | `^Country` → LOOKUP | transactional work |
-| REPORT | REPORTDATA | APPCODE | `^Country` → LOOKUP | reports and shared reference data |
+| `APP` | `APPDATA` | `APPCODE` | `^Country` → `LOOKUP` | transactional order work |
+| `REPORT` | `REPORTDATA` | `APPCODE` | `^Country` → `LOOKUP` | reports and reference lookups |
 
-A mapping changes name resolution; it does not copy the existing nodes. Validate the destination and migrate data before switching the mapping, then test through each namespace. For tenant isolation, separate namespaces and data databases can provide a clearer security and restore boundary. A tenant subscript alone is not an authorization boundary: all callers still need the right resource permissions and record-level checks. Avoid putting application data in system databases, and document which databases, mappings, and resources each namespace depends on.
+Before `REPORT` reads order data, the order database must also be available through a supported local or remote assignment and an appropriate mapping. A mapping does not copy `^Order` into `REPORTDATA`. For tenant isolation, separate namespaces and databases can clarify backup and access boundaries, but a tenant ID in a global subscript is not an authorization check.
 
-### Documentation References
+### Official documentation
+
 - [Namespaces and databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
+- [Configuring namespaces](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace)
 - [Adding mappings to a namespace](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap)
+- [Overview of distributed caching with ECP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview)
 
 ## 2. Plans storage for expected growth
 
-### Key Points
-- Estimate data volume, growth rate, concurrency, and retention before choosing a layout.
-- Vertical resources, ECP, sharding, and multivolume databases solve different scaling needs.
-- Validate capacity plans with representative workloads and monitoring.
+### Build a capacity model from the workload
 
-### Source Theory
+Estimate more than the current size of the main data globals. A useful model includes record and index growth, transaction rate, concurrent users, retention periods, journal and message data, backups, replicas, and the free-space margin needed for maintenance and recovery. Storage pressure, CPU saturation, memory pressure, and network delay are different constraints; increasing a database's configured maximum does not add physical disk or fix a non-storage bottleneck.
 
-#### 2. Recommends architecture based on data growth expectations
+Database configuration includes an initial allocation, an expansion setting, and a maximum size. IRIS can expand a database when it needs space and the file system has capacity, but valid ranges and defaults depend on the database format, release, and configuration. Use the documentation for the target release instead of treating a remembered default as a universal sizing rule.
 
-#### Key Points
+The database block size is selected when a database is created and cannot be changed through its normal database properties. Choose among the sizes supported by the target instance and account for the memory buffers and database-format compatibility they require; block size is not a routine scale-tuning setting.
 
-- **Initial sizing**: Configure initial database size, expansion increment, and maximum size limits
-- **Vertical scaling**: Add CPU, memory, and disk resources to existing servers for growth
-- **Horizontal scaling**: Distribute data across multiple servers using ECP or sharding
-- **Multivolume databases**: Automatically span multiple disk volumes when size thresholds are reached
-- **Growth monitoring**: Track database size, free space, and expansion patterns over time
+### Choose where growth is handled
 
-#### Detailed Notes
+Vertical scaling adds resources such as memory, CPU, or faster storage to an instance. A larger database cache can reduce physical reads when the working set benefits from being cached, but it competes with memory needed by processes and other services. Faster storage helps I/O-bound work; additional CPU helps only when profiling shows CPU is the limit.
 
-##### Overview
+ECP distributes application processing and caches across application servers while the data server continues to store and manage the databases. It is a candidate when application-server capacity or user volume is the constraint. **Sharding** distributes selected table data and indexes across data nodes and can add cache and query-processing capacity for suitable data and workloads. Its benefit depends on shard-key distribution, query shape, cross-shard work, and ingestion patterns; adding nodes does not guarantee a proportional speedup for every operation.
 
-Database architecture must anticipate data growth to avoid performance degradation and system outages. When creating databases, administrators configure three critical size parameters.
+A **multivolume database** can create additional volume files when a configured volume threshold is reached. The volumes may use multiple directories or file systems, which helps with operating-system or storage layout constraints. Multivolume layout does not raise the database's normal maximum size or improve IRIS operations by itself; use it when the storage layout requires it.
 
-##### Critical Size Parameters
+### Example: check a forecast against the observed rate
 
-- **Initial Size**: Typically starting at 1 MB minimum
-- **Expansion Increment**: Default 12% of current size or 10 MB, whichever is larger
-- **Maximum Size**: Default unlimited unless explicitly set
-
-For predictable growth, setting a non-zero expansion value prevents frequent small expansions that can fragment the database.
-
-##### Vertical Scaling Approaches
-
-- **Memory Increases**: Improves database cache efficiency
-- **Faster Disk Subsystems**: Improves I/O throughput
-- **Additional CPU Cores**: Supports more concurrent users
-
-However, vertical scaling has practical limits based on hardware maximums and cost constraints.
-
-##### Horizontal Scaling Options
-
-- **Enterprise Cache Protocol (ECP)**: Separates application processing from data storage, allowing multiple application servers to access centralized data servers
-- **Sharding**: Partitions data across multiple data nodes, enabling linear scalability for massive datasets
-- **Multivolume Databases**: Automatically create new volume files when the current volume reaches a configured threshold size, allowing databases to span multiple file systems or storage arrays without application disruption
-
-##### Cloud and Monitoring Considerations
-
-For applications with unpredictable growth patterns, cloud deployments with elastic storage and compute resources provide flexibility to scale up or down based on actual demand. Monitoring database free space, expansion frequency, and I/O wait times provides early warning of capacity constraints requiring architectural changes.
-
-#### Documentation References
-
-- [Databases General Information](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_manage_databases#GSA_manage_databases_info)
-- [Scalability Overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability)
-
-### Detailed Notes
-Storage planning starts with the shape of the workload: record size, index growth, transaction rate, retention, concurrent users, and recovery requirements. A larger database file alone does not address a CPU, memory, or I/O bottleneck.
-
-Vertical scaling adds resources to an instance. ECP separates application processing from data storage. Sharding distributes data across nodes when partitioning is appropriate. Multivolume databases address storage layout across volumes. Select an option from measured constraints and operational requirements; do not treat these approaches as interchangeable or assume that adding nodes always improves a workload.
-
-#### Worked estimate: capacity is a workload model
-
-Suppose the service currently stores 100 GB and product forecasts point toward 10 TB over three years. First separate live records, indexes, journal volume, backups, and retained messages; the database file size is not the whole storage requirement. For an illustrative 5% monthly growth rate, live data after 36 months is about `100 × 1.05^36 ≈ 580 GB`, before index overhead, replicas, backups, or safety margin. A 10 TB forecast therefore needs another explanation, such as a much higher ingest rate or long retention. Write assumptions beside each estimate so the team can revise them.
+Suppose a service stores 100 GB today and a forecast says it will reach 10 TB in three years. At a constant illustrative growth rate of 5% per month, the main live dataset would reach roughly `100 × 1.05^36 ≈ 580 GB` before index overhead, replicas, journals, backups, and safety margin. That does not support a 10 TB estimate on its own. The forecast needs another assumption, such as a higher ingest rate, longer retention, larger records, or a wider definition of what is being counted.
 
 | Observed constraint | Measure first | Candidate response |
 | --- | --- | --- |
-| CPU saturated, storage wait low | CPU by process and query | tune work or add compute after profiling |
-| application servers repeat remote reads | ECP latency and cache hit behavior | evaluate ECP with a data server |
-| one dataset exceeds a node’s practical capacity | partition key and cross-shard queries | evaluate sharding |
-| filesystem nearly full | physical free space and database growth | add capacity; a larger configured maximum alone does not add disk |
+| CPU is saturated while storage wait is low | CPU by process, query plan, and request time | profile and reduce work, or add compute after measuring |
+| many application servers repeat remote reads | ECP latency, cache behavior, and request locality | evaluate distributed caching and request routing |
+| one dataset exceeds a node's practical capacity | table size, shard key, and cross-shard queries | evaluate sharding with representative data |
+| file system is nearly full | physical free space, growth rate, and recovery requirements | add storage or change the storage layout |
 
-Estimate peak concurrent transactions and retention, not just average rows per day. Test with representative distributions: an index can add substantial write and storage cost. Keep a capacity buffer sized to recovery and operational needs, and monitor actual growth against the forecast. Multivolume storage can span configured volumes; it does not remove filesystem, throughput, or failure-domain planning.
+Document the assumptions beside each estimate, then compare actual growth and workload measurements with the forecast. Elastic compute or storage may help where the deployment provides it, but it does not remove retention, backup, throughput, or failure-domain planning.
 
-### Documentation References
-- [Namespaces and databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
-- [InterSystems IRIS documentation: scalability and database configuration](https://docs.intersystems.com/irislatest/)
+### Official documentation
+
+- [Configuring local databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database)
+- [Overview of distributed caching with ECP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview)
+- [InterSystems IRIS sharding](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_SHARDING)
 
 ## 3. Structures globals for mappings
 
-### Key Points
-- Put partition boundaries in stable, meaningful global subscripts.
-- Global and subscript mappings route reads and writes through namespace configuration.
-- Mapping precedence and collation can affect which data a namespace sees.
+### Put routing information in a stable subscript
 
-### Source Theory
+A **global mapping** selects which database resolves a global name or a specified subscript path. A **subscript-level mapping** is useful when one global contains records for separate, stable partitions. Put the partition key at a consistent point in the global structure so every writer and reader uses the same route. A mapping can support archival or tenant-oriented storage, but it does not enforce tenant authorization and does not by itself guarantee better I/O throughput.
 
-#### 3. Structures data appropriately for global mappings
+A global-name wildcard such as `^PAT*` selects global names with that prefix; it does not select arbitrary subscripts within one global. For subscript-level mappings, specify the target subscript or range. `BEGIN` and `END` identify the first and last possible subscripts in collation order, so the global's actual collation and keys matter when defining a boundary.
 
-#### Key Points
+### Define range boundaries precisely
 
-- **Subscript-level mapping**: Map specific global subscript ranges to different databases
-- **Wildcard mappings**: Use asterisk (*) to map multiple globals with common naming patterns
-- **Range specifications**: Define subscript ranges using (BEGIN):(END) or literal values
-- **Mapping priority**: Mapped content overrides local content with identical identifiers
-- **Cross-database access**: Enable transparent data access across physical database boundaries
+A subscript range is **lower-inclusive and upper-exclusive**. For numeric facility IDs 1 through 100, `(1):(101)` includes all those IDs; `(1):(100)` ends before 100. The same rule makes adjacent mappings unambiguous: `(1):(101)` and `(101):(201)` do not overlap at 101. Multi-level ranges can express longer subscript paths, and alphabetic or mixed-type ranges must be evaluated using the namespace's subscript collation rather than ordinary string-order assumptions.
 
-#### Detailed Notes
+### Example: map facilities into separate databases
 
-##### Overview
-
-Global mappings provide a powerful mechanism for structuring data across multiple databases while maintaining transparent application access. When designing global structure for mapping, developers should organize data hierarchically with logical separation at the top-level subscript, enabling efficient subscript-level mappings.
-
-##### Example: Facility-Based Partitioning
-
-Storing patient data by facility in ^Patient(facilityID, patientID) allows:
-
-- Mapping ^Patient(1) through ^Patient(100) to one database
-- Mapping ^Patient(101) through ^Patient(200) to another database
-- Effectively partitioning data by facility across databases
-
-##### Subscript Mapping Syntax
-
-- **Numeric Ranges**: (1):(100) maps numeric subscript ranges
-- **Alphabetic Ranges**: ("A"):("M") maps alphabetic ranges
-- **Complex Multi-Level**: ("B",23,"m"):("E",5) maps complex multi-level subscript hierarchies
-- **Special Tokens**: (BEGIN) and (END) represent the first and last possible subscript values in collation order
-- **Wildcard Mappings**: ^ABC* maps all globals beginning with ABC to a specified database
-
-##### Mapping Precedence
-
-Critical to understand is mapping precedence: mapped globals take priority over local globals of the same name, potentially hiding local data. Therefore, mappings should be as specific as possible to avoid unintended conflicts.
-
-##### Architectural Patterns Enabled by Mappings
-
-- **Data Archival**: Map historical subscript ranges to archive databases
-- **Multi-Tenancy**: Map tenant-specific subscript ranges to isolated databases
-- **Data Partitioning**: Distribute large globals across multiple databases for I/O parallelism
-- **Distributed Architectures**: Combine with ECP remote database access to run application logic on application servers while data resides on dedicated data servers
-
-#### Documentation References
-
-- [Global Mappings](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_namespace_mappings#GSA_namespace_mappings_global)
-- [Global Structure Overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure)
-
-### Detailed Notes
-Global mappings choose the database that stores a global. A mapping can cover the whole global, a particular subscript, or a range of subscripts. Use a range when the first subscript is a stable partition key, such as a facility number, tenant ID, or date bucket. Keep the key at a consistent level in the global tree so that related records follow the same routing rule.
-
-For example, suppose patient nodes use `^Patient(facilityID, patientID, field)`, and facility IDs 1–100 should live in one database while IDs 101–200 live in another. Subscript ranges use a **lower-inclusive, upper-exclusive** boundary. The first mapping is therefore `(1):(101)`, and the next is `(101):(201)`. The shared boundary `101` belongs only to the second range. Using `(1):(100)` would stop before 100, so facility 100 would not match that range.
+Assume patient globals use `^Patient(facilityID, patientID, field)`, with IDs 1–100 in `DB-A` and IDs 101–200 in `DB-B`. The following references keep the same form in ObjectScript; the namespace mapping determines their physical destination.
 
 ```objectscript
 set ^Patient(17,9001,"Name") = "Ada"
@@ -212,587 +101,234 @@ set ^Patient(117,9002,"Name") = "Grace"
 write ^Patient(17,9001,"Name"), !
 ```
 
-With the two mappings configured, the first write is routed by facility 17 and the second by facility 117. The ObjectScript references keep the same form: the namespace resolves the mapped database for reads and writes. The application must still use the same subscript convention on every code path; a record written under a different key shape will not follow the intended partition rule.
-
-An exact subscript mapping can target one branch, such as `(17)`. A range can also contain multiple subscripts, for example `("B",23,"m"): ("E",5)`, so the mapping boundary can describe a path through a multi-level tree. `BEGIN` and `END` stand for the first and last possible subscripts in collation order. Since ordering is part of the boundary, check the global's collation and real keys before relying on an alphabetic or mixed-type partition.
-
-The `*` wildcard applies to **global names**, such as `PAT*`; it does not select arbitrary subscripts inside a global. For subscript-level mappings, specify the subscript or range explicitly. If a mapped global name overlaps content in the namespace's local database, the mapped content is visible in place of that local content, so keep rules narrow and review overlaps before saving them.
-
-Finally, adding a mapping does not move existing nodes. It changes where the namespace looks for matching content. If the records still reside only in the old database, the new mapping can make them appear missing. Plan and verify a data move or copy, then test representative reads and writes through the target namespace before switching traffic.
-
-#### Check the routing boundary before moving data
-
-For a global shaped as `^Patient(facilityID, patientID, field)`, a first-subscript range is useful only if all writers use the same key shape. With lower-inclusive and upper-exclusive ranges, `(1):(101)` includes facility IDs 1 through 100 and `(101):(201)` includes 101 through 200.
-
-| Facility | Route | Reason |
+| Facility ID | Mapping range | Result |
 | ---: | --- | --- |
-| 1, 99, 100 | DB-A | `1 <= facilityID < 101` |
-| 101, 200 | DB-B | `101 <= facilityID < 201` |
-| 201 | neither range above | needs an explicit next range or default route |
+| 1, 99, 100 | `(1):(101)` | routes to `DB-A` |
+| 101, 200 | `(101):(201)` | routes to `DB-B` |
+| 201 | neither range above | uses another applicable mapping or the namespace default |
 
-For date keys, `(1900):(2020)` places years before 2020 in the archive and `2020` onward in a second range such as `(2020):(10000)`. A careless `(1):(100)` ends before 100. Alphabetic and mixed-type keys also depend on subscript collation; inspect the actual keys and collation instead of assuming ordinary string order. A global-name wildcard such as `PAT*` selects names beginning with that prefix, not any subscript branch. A mapping can also shadow same-named local content. Before cutover, inventory the old and new locations, move or copy nodes deliberately, then read and write boundary values through the target namespace. Routing alone is not migration.
+### Plan a mapping change as a data migration
 
-### Documentation References
+Adding or editing a mapping changes where a namespace resolves matching content; it does not move existing nodes. If data remains only in the old database, the new route can make it appear absent through that namespace. Inventory the source and destination, move or copy the data deliberately, then test representative reads and writes through the target namespace, especially at range boundaries. Keep the old copy until the cutover and recovery plan have been verified.
+
+### Official documentation
+
+- [Global mappings and subscript-level mappings](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_mapping)
 - [Adding mappings to a namespace](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap)
-- [Global mapping and subscript-level mapping](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_mapping)
-- [Global configuration parameters and subscript mappings](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_Global)
+- [Global structure](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure)
 
 ## 4. Designs for mirroring
 
-### Key Points
-- Mirroring supports availability and disaster-recovery designs with different member roles.
-- Decide which databases belong in the mirror and plan failover behavior.
-- External filesystem data needs a separate replication plan.
+### Decide which failures the mirror should cover
 
-### Source Theory
+A **mirror** sends journaled changes from a primary instance to its failover backup and any asynchronous members. A backup can take a configured failover role; an asynchronous member may serve disaster-recovery or reporting needs. Select the databases that must be available together, configure the mirror membership, and define the expected recovery point objective (RPO) and recovery time objective (RTO). Application connection behavior, network failures, database activation, and operator procedures are part of the same design.
 
-#### 4. Assesses mirroring implications for database design
+Every database added to a mirror must be journaled. The mirror uses journal records to replay updates on backup and asynchronous members. The mirror also synchronizes selected database properties, including maximum size, expansion size, resource name, and collation, with documented exceptions for asynchronous members. Do not assume every setting is mirrored; check the target release's rules before depending on member-specific configuration.
 
-#### Key Points
+### Understand what is and is not mirrored
 
-- **Mirror membership**: Only databases added to the mirror configuration are replicated
-- **Journaling required**: Mirrored databases must have journaling enabled for synchronization
-- **Property synchronization**: Database size and configuration sync from primary to backup/async members
-- **Block size immutability**: Cannot change block size after database creation in mirrored environments
-- **Failover considerations**: Design for automatic failover with mount-at-startup and resource settings
+Only data stored in `IRIS.DAT` files is mirrored. Data stored as separate file-system content, including external stream files and uploaded attachments, needs its own replication or restore plan. Current IRIS documentation also lists system databases including `IRISAUDIT` and `ENSLIB` as unavailable for mirroring, so audit records and default interoperability state require separate recovery planning.
 
-#### Detailed Notes
+Mirroring does not replace independent backups or a restore drill. A reporting asynchronous member can reduce query pressure on the primary, but it receives updates asynchronously and may lag. Applications must accept that lag, and the reporting workload still consumes resources on the member. For databases that must be mounted before a member can safely become primary, configure and test the required startup behavior on each failover member.
 
-##### Overview
+### Example: recover data and attachments separately
 
-Database mirroring in InterSystems IRIS provides high availability through automatic failover between primary and backup instances, with optional disaster recovery async members. When designing databases for mirrored environments, several architectural constraints and considerations apply.
+A primary stores `APPDATA` and `APPCODE` in the mirror, while uploaded PDFs live in an external directory and audit records are written to `IRISAUDIT`. After a primary failure, the backup can assume its configured role for the mirrored databases, but the external PDF directory is not recreated by the database mirror and the audit database is not a mirror database. The recovery inventory therefore needs a file replication or restore step, a separate audit retention plan, and checks that document references still point to restored files.
 
-##### Key Constraints
-
-- **Explicit Configuration**: Databases must be explicitly added to the mirror configuration; merely existing on a mirror member does not enable mirroring
-- **Journaling Requirement**: Journaling is mandatory for mirrored databases because synchronization relies on journal file transmission from primary to backup members
-- **Block Size Immutability**: Block size cannot be changed after database creation, so initial block size selection (default 8KB) must consider long-term requirements
-- **Encryption Status**: The encryption status of a mirrored database cannot be changed after creation, requiring careful planning during initial database configuration
-
-##### Property Synchronization
-
-Database properties on backup and async members synchronize automatically from the primary, including current size, expansion settings, and maximum size. This means manual size adjustments on non-primary members may be overwritten.
-
-##### Failover Considerations
-
-- **Mount Required at Startup**: Should be enabled to ensure the instance will not become primary unless all required databases mount successfully and complete journal recovery
-- **Resource-Based Security**: Settings must be consistent across all mirror members to maintain access control during failover
-- **Stream Data**: File streams are not automatically mirrored, requiring separate replication mechanisms if critical
-- **Multivolume Support**: Mirrored databases support multivolume configuration, but volume expansion occurs independently on each mirror member based on its local disk availability
-
-Database architecture should minimize dependencies on non-mirrored components to ensure complete application availability after failover.
-
-#### Documentation References
-
-- [Mirroring Overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror)
-- [Configuring Databases in a Mirror](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config#GHA_mirror_set_configdbs)
-- [Mirrored Database Considerations](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config#GHA_mirror_set_configdbs_consid)
-
-### Detailed Notes
-Mirroring is a deployment and recovery design. The database set, member roles, failover resources, network, and recovery objectives determine whether an application can continue after a member failure. A design should include application connection behavior and how operators confirm that required databases are available after failover.
-
-Data stored outside IRIS databases, such as external filesystem content, is not replicated by database mirroring itself. Identify those dependencies explicitly. Do not equate mirroring with backups: a mirror does not replace a tested backup and restore plan.
-
-#### Worked recovery scenario: what is in the mirror?
-
-A primary holds `APPDATA` and `APPCODE` in a mirror set; uploaded PDFs are stored in a separate filesystem path, and audit records use the instance audit database. After primary failure, a backup member can take the configured failover role for databases actually added to that mirror. The mirror does not automatically reproduce the external PDF directory, and `IRISAUDIT` cannot be mirrored. Put each dependency in a recovery inventory and define how it is replicated or restored.
-
-| Dependency | Mirror outcome | Separate plan |
+| Dependency | Mirror behavior | Recovery planning |
 | --- | --- | --- |
-| mirrored data and code databases | journal updates are transmitted to mirror members | test failover and database-set consistency |
-| external uploaded file | outside the database mirror | replicate or restore files and reconcile references |
-| audit records | depends on the audit configuration | protect and retain according to audit policy |
-| asynchronous reporting member | receives updates with possible lag | measure lag and accept a nonzero data-loss window |
+| database added to the mirror | journal updates are applied on mirror members | test activation, catch-up, failover, and restore |
+| external file or stream content | not included in the database mirror | replicate or restore files and reconcile references |
+| audit records | `IRISAUDIT` is not a mirror database | protect and retain according to the audit policy |
+| reporting async member | receives updates with possible lag | measure lag and set a freshness and recovery target |
 
-State the required RPO and RTO, then test whether the topology meets them under network interruption and member restart. An async reporting member is useful for offloading queries but is not a zero-loss promise. A mirror supports availability and recovery; it does not replace independent backups or a restore drill. Keep related databases that must fail over consistently in the same planned set, and verify supported membership and upgrade procedures for the exact release.
+### Official documentation
 
-### Documentation References
-- [Configuring mirroring](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config)
-- [Mirroring overview](https://docs.intersystems.com/irislatest/)
+- [Mirroring architecture and planning](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set)
+- [Configuring mirroring and mirrored database requirements](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config)
+- [Reporting asynchronous mirror members](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_async)
 
 ## 5. Plans configuration for scale
 
-### Key Points
-- Buffer pools, lock structures, process memory, and workload concurrency interact.
-- Measure the bottleneck before changing instance settings.
-- Test changes under representative load and keep a rollback path.
+### Tune settings from measurements
 
-### Source Theory
+Configuration affects how IRIS uses memory, handles concurrent work, and reaches storage. The database cache holds database blocks in memory; the routine cache holds compiled routines. A larger database cache can reduce disk reads when the workload reuses a fitting working set, while allocating too much memory to caches can leave too little for application processes or other shared structures. The shared memory heap (`gmheap`) and lock table also need capacity appropriate to the instance's processes and concurrency.
 
-#### 5. Evaluates configuration settings for scaling applications
+Use observed symptoms to choose what to investigate. High physical reads may justify a cache experiment; high CPU with low storage wait points elsewhere. Long lock waits can result from transaction design or long-held locks, not only from a small lock table. Measure process and system memory, query behavior, lock waits, storage latency, and network activity before changing settings. Change one relevant factor at a time and define a rollback condition.
 
-#### Key Points
+### Treat journaling and cache behavior correctly
 
-- **Database cache sizing**: Allocate memory to minimize disk I/O for working set
-- **Lock table configuration**: Size lock structures for concurrent transaction volume
-- **Journal settings**: Balance data protection with journal write performance impact
-- **ECP configuration**: Tune network buffers and connection parameters for distributed caching
-- **Sharding parameters**: Configure data nodes, compute nodes, and shard key design
+Journaling records database updates for recovery and is required for mirrored databases. Journal synchronization is triggered by multiple events, including transaction commits, database write activity, buffer conditions, and an idle interval; it is not a universal fixed two-second durability guarantee. Keep journal space, destination storage, recovery behavior, and any separate journal-encryption requirements in the capacity and security design.
 
-#### Detailed Notes
+Temporary databases such as `IRISTEMP` can hold data that is expected to be temporary or recreated. Do not route durable business records there. Non-journaled or temporary storage choices should follow the database's recovery role and the target release's configuration rules.
 
-##### Overview
+### ECP and sharding have different tuning questions
 
-Scaling InterSystems IRIS applications requires careful configuration of multiple system parameters that interact to determine overall performance and capacity.
+For ECP, assess application-server request distribution, cache reuse, network latency, connection recovery, and data-server load. ECP shares data access, locks, and executable code across the distributed-cache architecture while the data server manages the stored databases. It can add application-tier capacity, but it is not the same as partitioning a database across nodes.
 
-##### Database Cache Configuration
+For sharding, assess the shard key, distribution of rows, data-node capacity, and query or ingestion pattern. Compute nodes can separate read-query execution from data ingestion and increase concurrent query throughput in suitable workloads, but they do not increase the speed of one query simply by being added. Evaluate the basic cluster first and add nodes according to the bottleneck shown by representative measurements.
 
-- **Purpose**: Database cache (global buffer pool) should be sized to hold the application's working set in memory, minimizing physical disk reads
-- **Undersized Impact**: Causes excessive disk I/O and poor performance
-- **Oversized Impact**: Wastes memory that could support more application processes
-- **Monitoring**: Cache efficiency can be monitored through database cache hit ratios, with targets typically above 95% for OLTP workloads
+### Official documentation
 
-##### Key Memory Settings
-
-- **Lock Table Size**: Determines how many concurrent locks the system can manage; applications with high transaction concurrency or long-held locks require larger lock tables
-- **Routine Buffer Pool**: Stores compiled routine and class code in memory; adequate sizing reduces compilation overhead and code loading time
-- **Generic Memory Heap (gmheap)**: Provides shared memory for system structures; should be sized based on the number of concurrent processes and ECP connections
-
-##### Distributed Architecture Tuning
-
-For distributed architectures using ECP, network buffer sizes and connection pools must be tuned based on network latency and bandwidth. Application servers cache data from data servers; sizing application server caches based on locality of reference patterns improves performance.
-
-##### Sharded Cluster Decisions
-
-- **Data Nodes**: Number of data nodes for partitioning
-- **Compute Nodes**: Deployment for workload separation
-- **Shard Key Selection**: Critical for data distribution
-- **Rebalancing Strategies**: Required as data volumes grow
-
-##### Journaling Considerations
-
-- **Journaling Requirement**: Journaling is required for transactions and cannot be disabled in most environments
-- **Journal Buffers**: Journal buffers are written to disk every 2 seconds automatically
-- **Non-Journaled Databases**: Use non-journaled databases (like IRISTEMP) only for data that can be recreated, such as print queues, temporary data, or session caches
-- **Production Systems**: Always enable journaling for databases containing critical data to ensure data protection and recovery capabilities
-
-##### Capacity Planning
-
-Configuration parameters should be established through capacity planning based on expected workload characteristics (transactions per second, concurrent users, data volume) and validated through performance testing under realistic load conditions.
-
-#### Documentation References
-
-- [Memory and Startup Settings](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_mem)
-- [ECP Configuration](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp)
-- [Sharding Deployment](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_sharding)
-
-### Detailed Notes
-Configuration affects how IRIS uses memory, handles concurrent work, and accesses storage. An undersized cache can increase physical I/O; a larger cache can compete with memory needed by processes and other services. Lock pressure can reflect transaction design or long-held locks as well as a configured limit.
-
-Use monitoring and load tests to identify the resource under pressure. Change one relevant setting at a time, compare before-and-after measurements, and check application behavior. Numeric settings and defaults depend on the IRIS version and the deployment, so avoid memorizing a universal target without context.
-
-#### Diagnose before changing a setting
-
-Treat configuration as a hypothesis about a measured bottleneck. If a repeatable query workload has high physical reads and the working set is larger than cache, test a cache change against the same workload and compare I/O, latency, and memory pressure. If CPU is already saturated while physical reads are low, a larger global buffer cache may consume memory without fixing the limit. Measure process capacity, routine/global buffers, lock waits, storage latency, and network behavior in the environment where the issue occurs.
-
-A useful experiment changes one factor, records a baseline, defines a success measure, and has a rollback. For an ECP design, application servers can run request logic while a data server hosts databases; evaluate network latency, ECP cache behavior, failover, and process capacity. “Stateless” application servers still have process state during a request and still need correctly configured credentials and services. Licensing and connection limits depend on the product and deployment contract, so do not infer them from CPU count alone. Buffer percentages, expansion defaults, and flush intervals are not universal tuning rules. Revisit them after a release, hardware, or workload change.
-
-### Documentation References
-- [Memory and startup settings](https://docs.intersystems.com/irislatest/)
-- [Monitoring and performance documentation](https://docs.intersystems.com/irislatest/)
+- [Allocating memory to database and routine caches](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_system)
+- [Journaling overview and journal sync behavior](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal)
+- [Overview of distributed caching with ECP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview)
+- [Sharding reference and compute nodes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_sharding_reference)
 
 ## 6. Plans for upgrades
 
-### Key Points
-- Review supported upgrade paths, compatibility notes, and deprecated features.
-- Test application behavior and database operations on a representative non-production system.
-- Back up and verify recovery procedures before changing production.
+### Check the supported path before rehearsing
 
-### Source Theory
+An IRIS instance runs one product version. Separating code and data into different databases can make deployment and restore planning clearer, but it does not let modules in the same instance run on different engine versions. Before an upgrade, identify the starting and target releases, supported upgrade path, database-format constraints, client drivers, external libraries, services, extensions, and application dependencies.
 
-#### 6. Considers upgrade impacts on database architecture
+An upgrade can update system components and configuration-file structure, and it can affect APIs, compiler behavior, and compatibility requirements. Do not assume that every user database, application class, or integration remains compatible across every release pair. Release-specific procedures determine what the installer preserves or updates and which application steps are required.
 
-#### Key Points
+### Plan and validate the changes
 
-- **In-place upgrades**: Database files and configuration preserved during version upgrades
-- **System database conversion**: IRISSYS and IRISLIB upgraded automatically to new version format
-- **Application compatibility**: User databases remain compatible across InterSystems IRIS versions
-- **Feature deprecation**: Review deprecated features that may affect database access patterns
-- **Backup before upgrade**: Always backup databases before performing version upgrades
+Back up the instance and test restoration before the production change. Rehearse the supported upgrade on a representative non-production copy, then check database mounts, class and routine compilation, mappings, security, query behavior, scheduled tasks, integration credentials, and application health. Review release notes for deprecated behavior and changes to storage or client compatibility. Keep rollback steps tied to tested backups rather than relying on an unverified assumption that an upgrade can be reversed in place.
 
-#### Detailed Notes
+Validate custom collations and any database block sizes against the target release. Run the integrity checks specified by the applicable upgrade procedure; utilities such as `^INTEGRIT` should be used only where the release documentation recommends them and their output should be reviewed.
 
-##### Overview
+For a mirrored deployment, use the procedure for the specific version pair and topology. Some upgrade paths require the backup to be upgraded before the primary; others have different sequencing or downtime requirements. During a mixed-version upgrade, follow the documented limits on which members may become primary or serve the application. Do not treat one rolling-upgrade order as valid for every mirror.
 
-InterSystems IRIS upgrades preserve existing database architecture and data while updating system software and system databases.
+### Example: upgrade a mirrored service
 
-##### What Gets Preserved
+Before upgrading an order service, list its local and mirrored databases, ECP connections, namespaces, mappings, web applications, drivers, integrations, and data-volume assumptions. Rehearse the upgrade and restore path in a representative environment. Then follow the applicable mirror procedure, checking the mirror monitor after shutdown, restart, and failover steps. After the change, verify that required databases mount, credentials work, scheduled jobs run, and query latency remains within the service target.
 
-During an in-place upgrade using the REINSTALL=ALL command-line property, the installer preserves:
-
-- The iris.cpf configuration file
-- All user databases (their IRIS.DAT files)
-- Application code
-- Namespace configurations
-
-System databases IRISSYS and IRISLIB are upgraded to the new version's format, which may involve internal structure changes to support new features or improved performance.
-
-##### Database Architecture Considerations
-
-- **Block Size Compatibility**: Databases created with non-standard block sizes (larger than 8KB) must be validated for continued support in the new version
-- **Encryption Settings**: Keys must be preserved during upgrades, requiring coordination with key management systems
-- **Mirrored Database Procedures**: Typically, the backup member is upgraded first, allowed to rejoin the mirror, then the primary is failed over and upgraded (rolling upgrade approach minimizes downtime)
-
-##### Application Compatibility
-
-- **Deprecated API Usage**: Review applications for deprecated ObjectScript functions or SQL syntax that may still work but could impact performance or future compatibility
-- **Class Recompilation**: Class definitions may need recompilation after upgrade to take advantage of new storage optimizations or index implementations
-- **Custom Collation**: Globals using custom collation must be validated for compatibility
-
-##### Testing and Validation
-
-- **Pre-Production Testing**: Upgrade impact testing should be performed in non-production environments first
-- **Validation Checks**: Verify database access performance meets expectations, application functionality remains intact, and backup/restore procedures work correctly
-- **Integrity Checks**: Run ^INTEGRIT or DBCHECK utilities post-upgrade to verify database structure consistency
-- **Rollback Planning**: Include rollback procedures in case upgrade issues arise, requiring restoration from pre-upgrade backups
-
-#### Documentation References
+### Official documentation
 
 - [Upgrading InterSystems IRIS](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_upgrade)
-- [Version Upgrades via Command Line](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIEWIN_clref#GIEWIN_clref_properties)
-
-### Detailed Notes
-An upgrade can change system components, supported APIs, compiler behavior, and operational requirements. Inventory application dependencies, installed extensions, integrations, and data volumes before selecting an upgrade path.
-
-Test a restored production-like copy, then validate schema compilation, queries, jobs, security, interoperability, and recovery. Keep a documented rollback or restore plan. The exact upgrade procedure and compatibility constraints depend on the starting and target releases; follow the matching release documentation rather than assuming every release can be crossed in one step.
-
-#### A release runbook begins with dependencies
-
-An IRIS instance has one engine version. Placing two modules in different databases can separate their storage and restore needs, but it does not let them run on separate engine versions inside that instance. Before an upgrade, inventory databases, namespaces, mappings, compiled classes, client drivers, external libraries, services, and operational procedures. Test the application against the target release using a representative copy of data and the same relevant configuration.
-
-A practical sequence is: verify supported source-to-target paths; back up and test restore; review release notes and deprecated behavior; compile/import into a test instance; run compatibility, data-shape, security, and performance checks; rehearse rollback; then schedule the production change. For mirrored systems, follow the vendor procedure for the specific version pair and topology. Do not assume every mirror supports a rolling upgrade. After the change, verify database mounting, services, scheduled tasks, query plans, integration credentials, and application health. Keep code/data separation and mapping documentation because they make deployment and restore planning clearer, not because they isolate engine upgrades.
-
-### Documentation References
-- [InterSystems IRIS upgrade documentation](https://docs.intersystems.com/irislatest/)
-- [InterSystems product release notes](https://www.intersystems.com/support/)
+- [Upgrade a mirrored system](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_mirror)
+- [Supported version compatibility](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ISP_interop)
 
 ## 7. Includes security in storage design
 
-### Key Points
-- Separate access control, encryption at rest, and transport security.
-- Choose database-level or data-element encryption according to the threat model.
-- Protect key material, backups, audit data, and external stream locations.
+### Apply controls to each storage path
 
-### Source Theory
+Storage security combines database resource permissions, application authorization, operating-system controls, encryption, key management, backup handling, and network protection. A database resource governs whether an IRIS identity can perform database operations; it does not decide whether an application user may read a particular patient's record. Assign roles only the permissions they need, and enforce record-level policy in the application.
 
-#### 7. Addresses security requirements in storage design
+Database resource permissions can distinguish operations such as reading, writing, or using a database. When data is archival, reference-only, or used for reporting, mounting a database as read-only can add a storage-level guard against writes, provided that mode fits the database's role and the required product configuration.
 
-#### Key Points
+Database encryption protects covered database files at rest. Data-element encryption is an application-level choice for selected values and has separate key and access requirements. Encryption does not replace access checks, and a protected database does not prove that copies, journals, backups, exports, or external stream files have the same protection.
 
-- **Database resources**: Assign resource names to control read/write/admin access via roles
-- **Database encryption**: Enable encryption at database creation for data-at-rest protection
-- **Stream location security**: Configure stream directories with appropriate file system permissions
-- **Mount read-only**: Prevent modifications by mounting databases in read-only mode
-- **Audit database isolation**: IRISAUDIT database must be separate and protected
+### Database encryption and key management
 
-#### Detailed Notes
+Encryption is not limited to a one-time choice during database creation. IRIS provides a supported utility to convert an existing database between encrypted and unencrypted states or to change its key. The conversion is an in-place operation: follow the release-specific procedure, make a verified backup first, ensure the needed key is available, and schedule the dismount/remount and interruption it requires. For mirrored databases, make the required keys available on the other members and coordinate the conversion with the mirror procedure.
 
-##### Overview
+Database encryption does not automatically encrypt IRIS online backup files. Journal files can be encrypted separately, and external stream or attachment files follow their file-system and storage controls. Protect the backup destination, key files or key-management service, journal location, and external file directories according to the threat model. IRIS audit records also need a protection and retention plan; `IRISAUDIT` cannot be mirrored as a system database.
 
-Security must be integrated into database architecture from initial design through operational deployment.
+### Example: protect a clinical record and its attachments
 
-##### Resource-Based Access Control
+For a service that stores notes in a database and PDFs in an external directory, first assign database resources to the service identities and enforce the clinician-to-patient authorization rule in application code. Require TLS for network connections and protect the attachment directory with file-system permissions and storage encryption where required. Keep database and data-element keys available to authorized recovery operators, protect online backup files separately, and record which audit events are retained. The fact that the database is encrypted does not establish that the PDF, backup, or exported report is encrypted too.
 
-- **Database Resources**: Each database is associated with a resource (named %DB_databasename by default) that controls access permissions
-- **Permission Types**: Users and roles are granted permissions (Read, Write, or Use) to database resources
-- **Least Privilege Principle**: Assign minimal necessary permissions to each role, and assign roles to users based on their job functions
-
-##### Database Encryption
-
-- **Purpose**: Protects data at rest from unauthorized access if physical storage media is compromised
-- **Configuration Timing**: Encryption must be enabled during database creation; it cannot be added or removed afterward
-- **Key Management**: Encryption keys must be available during database mount, requiring secure key storage and distribution mechanisms
-- **Mirroring Requirement**: Mirrored databases require consistent encryption settings across all mirror members, with coordinated key management
-- **Performance Impact**: Typically less than 5% for most workloads due to hardware acceleration (AES-NI instructions)
-
-##### Stream Data Security
-
-- **Default Storage**: Streams are stored in subdirectories under the database directory
-- **Custom Locations**: Custom stream locations can be specified
-- **File System Permissions**: Stream directories must have appropriate permissions to prevent unauthorized access
-- **Sensitive Data**: For highly sensitive data, streams should be stored on encrypted file systems or within the database itself
-
-##### Audit and Special Considerations
-
-- **IRISAUDIT Database**: Must be protected from modification by application code and users; should be on separate physical storage from application databases
-- **Read-Only Mounting**: Prevents all modifications, useful for reference databases, archived data, or reporting databases
-- **Network Security**: Address network-level protection for remote databases accessed via ECP, including TLS encryption and network access controls
-
-#### Documentation References
-
-- [Using Resources to Protect Assets](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_resource)
-- [Database Encryption](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt)
-- [Auditing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_audit)
-
-### Detailed Notes
-Storage security spans database resources and roles, encryption keys, operating-system permissions, backup handling, and connections to remote systems. Database encryption protects database blocks at rest; data-element encryption is an application-level choice for selected fields. Neither replaces authorization checks.
-
-Include key availability and rotation in recovery plans. Check whether backups, journals, exported files, and filesystem-based stream content have the protection the application requires. Secure network access separately with the supported TLS and authentication configuration for each connection.
-
-#### Map controls to the artifact they protect
-
-Consider a service that stores medical notes, billing data, and attached documents. Database resources and role permissions control which IRIS identities can access database operations; application authorization must still decide whether a clinician may see a particular patient. TLS protects data in transit when configured and verified at both ends. Database encryption protects covered database files at rest, while data-element encryption is for selected values that need application-level handling. Audit policy records selected security events and is not the same as a complete record of every read.
-
-| Artifact or path | Question to answer |
+| Artifact or path | Control to verify |
 | --- | --- |
-| live database | which identities have read/write resources; is database encryption enabled? |
-| selected sensitive field | where are keys managed and how are values decrypted for authorized use? |
-| journal and backup | are these files protected by the relevant backup, storage, and key procedures? |
-| external stream/file | what filesystem ACL, encryption, replication, and retention apply? |
-| network connection | is TLS required, and are peer and host identity checked? |
+| live database | resource grants, database encryption state, and key availability |
+| selected sensitive field | application authorization and data-element key handling |
+| journal and online backup | journal encryption choice and separate backup-storage protection |
+| external stream or attachment | file-system access, encryption, replication, and retention |
+| network connection | TLS, endpoint identity, and caller authentication |
+| audit record | protected storage, authorized review, and retention process |
 
-A protected database does not prove that exported files, backups, journals, or external streams are encrypted. IRIS online backup files are not encrypted merely because the source database is encrypted; protect the backup destination separately. Rehearse restore with the required keys and least-privilege operator access. Separate databases where security, lifecycle, or recovery requirements differ, and document the resource grants and key custody needed to recover them.
+Performance costs depend on hardware, workload, and configuration. Measure an encryption change on representative systems instead of relying on a fixed overhead percentage.
 
-### Documentation References
-- [Encryption](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt)
-- [Using resources to protect assets](https://docs.intersystems.com/irislatest/)
-- [Namespaces and databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
-- [Backup and restore](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_backup)
+### Official documentation
+
+- [Using resources to protect assets](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_resource)
+- [Using encrypted databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt)
+- [Additional encryption information, including online backups](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_other)
+- [Auditing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_audit)
 
 ## 8. Evaluates interoperability
 
-### Key Points
-- Interoperability productions add message processing, persistence, retries, and operational tooling.
-- Estimate message retention and throughput when planning storage and I/O.
-- Balance replay and audit needs with purge and capacity policies.
+### Account for message data as well as production code
 
-### Source Theory
+Interoperability productions add services, processes, operations, message routing, monitoring, and retry behavior to an application. Message headers and bodies can create substantial storage and I/O demand, especially during high traffic or a downstream outage that causes a backlog. Message data is stored in the production's configured database locations; a separate message database can be useful, but it must be mapped and configured according to the supported guidance rather than assumed to be a universal `ENSLIB` layout.
 
-#### 8. Evaluates interoperability functionality costs and benefits
+A separate namespace or database can isolate message retention, access, and recovery needs from application data. It is a design option rather than a requirement for every production. Physical storage separation may help when measured I/O contention justifies it. ECP can be part of a supported distributed deployment, but it adds network, cache, connection, and recovery considerations and should not be treated as a guaranteed throughput gain.
 
-#### Key Points
+Persisted messages can help operators inspect or resend work when the production and retention configuration support it. Persistence alone does not guarantee end-to-end delivery or create a complete audit trail; external systems, business acknowledgements, retry policy, and audit requirements still need explicit design.
 
-- **ENSLIB database overhead**: Interoperability adds message storage and routing database requirements
-- **Message persistence**: All messages stored persistently, increasing database size and I/O
-- **Production configuration**: Separate namespaces for interoperability productions recommended
-- **Purge management**: Message purge schedules critical to control database growth
-- **ECP for productions**: Distribute production processing across application servers for scalability
+### Set retention with purge behavior in mind
 
-#### Detailed Notes
+Estimate volume from observed message size, daily throughput, retention period, and peak backlog. Define which messages must remain available for troubleshooting, replay, compliance, or long-running sessions. IRIS purge settings distinguish headers from bodies: headers are purged according to the configured lifecycle, while purging message bodies is a separate setting and is disabled by default in current documentation. If bodies remain after their headers are purged, they can continue to consume space; verify the target version's behavior and schedule the intended purge policy.
 
-##### Overview
+Production definitions and code can be versioned and promoted; environment-specific settings and credentials need their own secure deployment path; runtime message data needs capacity, purge, and recovery policies. Avoid unsupported direct edits to internal production globals. When retaining messages as audit evidence, confirm that the selected message data and purge mechanism meet the required audit policy rather than assuming ordinary production persistence is sufficient.
 
-InterSystems IRIS interoperability functionality (productions, business services, operations, and processes) introduces significant database architecture considerations due to message persistence requirements.
+### Example: estimate payload retention
 
-##### Message Storage Implications
+A production receives 1,000,000 messages each day and retains them for 30 days. At an illustrative average payload of 4 KiB, the payload alone is roughly 123 GiB (`1,000,000 × 30 × 4 KiB`). Message headers, indexes, journal activity, retries, stored object properties, backups, and a backlog can increase the actual requirement. Measure representative message classes and test the purge settings with complete and incomplete sessions before using the estimate for capacity planning.
 
-- **Persistent Storage**: All messages flowing through productions are stored persistently in the ENSLIB database (or a custom-named database), enabling message resend, replay, and auditing
-- **Database Growth**: High-throughput productions processing millions of messages daily can generate gigabytes of database growth
-- **Capacity Planning**: Requires separate capacity planning for message storage distinct from application data storage
+### Official documentation
 
-##### Cost-Benefit Analysis
-
-**Costs:**
-
-- Performance overhead of message persistence (every message requires database writes for headers, bodies, and search tables)
-
-**Benefits:**
-
-- Guaranteed message delivery
-- Automatic retry on failure
-- Complete message audit trails
-
-##### Purge Management
-
-Message purge management becomes a critical operational task:
-
-- Purge schedules must balance retention requirements for compliance and troubleshooting against database size constraints
-- Automated purge tasks should run regularly to remove messages beyond retention periods
-- Consider archiving critical messages to separate storage before purge
-
-##### Architectural Best Practices
-
-- **Namespace Isolation**: Deploy interoperability productions in dedicated namespaces separate from application namespaces
-- **Physical Storage Separation**: For high-volume productions, place message database and application database on separate physical storage for I/O parallelism
-- **ECP Scaling**: Production processing on application servers with message storage on data servers provides horizontal scalability
-
-##### Security and Mirroring Considerations
-
-- **Message Security**: Message data may contain sensitive information requiring encryption and access controls
-- **Configuration Protection**: Production configuration (routing rules, transformations, credentials) must be protected from unauthorized modification
-- **Mirroring Trade-offs**: Consider whether message databases should be mirrored (for high availability) or excluded (for performance, accepting message loss during failover)
-
-#### Documentation References
-
-- [Interoperability Productions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_intro)
-- [Message Storage and Purge](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_managing_msg_purge)
-- [Production Configuration](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_settings)
-
-### Detailed Notes
-Interoperability can connect applications through services, processes, and operations. Its value depends on message routing, transformation, monitoring, retry, and operational support needs. Persistent messages can improve troubleshooting and replay, while increasing database, journal, and I/O demand.
-
-Estimate message volume and retention from the production's real workload. Define purge, error handling, sensitive-data protection, and recovery behavior. A separate namespace or database can help isolate operational needs, but it is a design option rather than a universal requirement.
-
-#### Worked message-retention estimate
-
-Suppose an interoperability production accepts 1,000,000 messages each day and must retain 30 days. At an illustrative average payload of 4 KB, raw payload alone is about 120 GB for the period (`1,000,000 × 30 × 4 KB`). This is not a capacity quote: message metadata, indexes, transformations, retries, journaling, growth, and backups add storage. Measure a representative production-like message and use observed size and backlog to refine the model. A failed downstream system can make the backlog, rather than normal daily volume, the dominant case.
-
-Separate three kinds of state in the design: production definitions and code, environment-specific settings/credentials, and runtime message data. The definitions can be versioned and promoted; secrets belong in the deployment’s credential mechanism; message records need capacity, retention, purge, and recovery policies. Keep production class data in supported configuration and avoid unsupported direct edits to internal production globals. A purge job should target the documented message lifecycle and record deletion outcome. Confirm that the oldest message remains available for the promised retention period, that failed items are handled according to policy, and that deleting a message does not remove required audit evidence. Performance work should be based on measured database and I/O activity rather than assuming a single cache setting cures queue latency.
-
-### Documentation References
-- [Interoperability productions](https://docs.intersystems.com/irislatest/)
-- [InterSystems IRIS documentation](https://docs.intersystems.com/irislatest/)
+- [Interoperability productions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_intro)
+- [Managing databases for productions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGBP_messages_db)
+- [Purging production data](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGMG_purge)
 
 ## 9. Evaluates IRIS BI tradeoffs
 
-### Key Points
-- Analytical queries can compete with transactional workloads for CPU and I/O.
-- Consider freshness, storage, build cost, and workload isolation together.
-- Object and relational access can coexist with analytical models.
+### Separate analytical and operational work
 
-### Source Theory
+Business Intelligence (BI) workloads often scan and aggregate more data than short operational transactions. They can compete with transactional work for CPU, memory, and I/O, so a design must balance query latency, data freshness, storage, and the effect on operational users. The right choice depends on the questions, dataset size, concurrency, refresh target, and measured resource impact.
 
-#### 9. Assesses BI (Business Intelligence) integration tradeoffs
+An IRIS BI cube defines dimensions and measures over source data. Building it populates fact and related tables and creates indexes used by the analytical model; the build can read source data and consume CPU and I/O. A full build and a selective build have different scopes, and selective build operations must match the model changes. Schedule or isolate builds when their resource demand would interfere with operational work, and verify the build options supported by the target release.
 
-#### Key Points
+Schema shape also changes the cost. Normalized tables help control duplication and update consistency, while repeated analytical joins may be expensive. A denormalized fact table can simplify recurring aggregates but adds redundant storage and data-maintenance work. BI-specific indexes can improve selected queries while increasing storage and write cost, so validate both sides with representative data.
 
-- **Cube data storage**: OLAP cubes store aggregated data in separate globals and databases
-- **Source data impact**: Cube builds query source data, creating I/O load on operational databases
-- **Build scheduling**: Balance cube freshness against impact to production workloads
-- **Async member for BI**: Use disaster recovery async as read-only BI query target
-- **Fact table design**: Denormalized fact tables improve cube build and query performance
+### Compare query and isolation options
 
-#### Detailed Notes
+Direct SQL can be appropriate for a small number of bounded reports when measured query cost fits the operational workload. A reporting copy populated by an ETL process gives more control over the analytical schema and refresh schedule but adds synchronization and storage. A reporting asynchronous mirror can offload reads from the primary, with replication lag and member resource use as explicit tradeoffs.
 
-##### Overview
+SQL columnar storage is a separate layout option for analytical patterns that aggregate across columns; it is not the same feature as a BI cube. Row-oriented layouts generally suit frequent transactional row operations, while columnar layouts can help selected analytical queries. Indexes, layout choices, and cube builds should be compared using representative data because their write, storage, and maintenance costs differ.
 
-Business Intelligence integration in InterSystems IRIS using IntegratedML, SQL queries, or InterSystems IRIS Business Intelligence introduces architectural tradeoffs between analytical capabilities and operational performance. BI queries typically involve large data scans, aggregations, and complex joins that consume significant CPU and I/O resources.
+Sharded tables can execute shard-local portions of a query across data nodes and combine the results, which can help large analytical scans. The query still depends on how its data is partitioned and on the cost of coordinating work across nodes; do not assume that every BI query or table benefits from sharding.
 
-##### OLAP Cube Storage
-
-- **Pre-Aggregated Data**: OLAP cubes store pre-aggregated data in cube-specific globals, creating additional database storage requirements
-- **Cube Build Impact**: Cube builds query source data to calculate aggregations, creating substantial I/O load and CPU consumption
-- **Build Frequency Trade-offs**:
-- Real-time synchronization: Current data but impacts operational performance
-- Scheduled builds (nightly, hourly): Reduced operational impact but stale data
-- Incremental builds: Update only changed data, reducing build time and resource consumption
-
-##### Architectural Patterns for BI Integration
-
-- **Async Mirror for Reporting**: Use disaster recovery async mirror members as read-only reporting targets; allows intensive BI queries without impacting production users (requires acceptance of data latency)
-- **Dedicated Reporting Databases**: Populate via ETL processes for full isolation of BI from operational systems
-
-##### Database Design Considerations
-
-**Denormalization Trade-offs:**
-
-- **Normalized Schemas**: Reduce operational database size and maintain consistency but require complex joins for BI queries
-- **Denormalized Fact Tables**: Optimize BI query performance at the cost of increased storage and update complexity
-
-**Additional Considerations:**
-
-- **Columnar Storage**: Can accelerate analytical queries by storing column data contiguously but requires additional storage overhead
-- **Index Balancing**: Must balance operational query needs against BI query patterns, potentially requiring BI-specific indexes that impact operational insert/update performance
-
-##### Sharded Architectures
-
-Sharded architectures complicate BI: analytical queries may need to aggregate data across all shard nodes, requiring compute nodes to coordinate distributed queries. The namespace-level sharding architecture provides a middle ground, supporting both transactional and analytical workloads on the same data without full sharding complexity.
-
-#### Documentation References
-
-- [Business Intelligence Overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2IMP_intro)
-- [Cubes and Cube Build](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2IMP_ch_cubes)
-- [Async Members for Reporting](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_async)
-
-#### Source study recap
-
-### Exam Preparation Summary
-
-#### Critical Concepts to Master
-
-1. **Namespace-Database Relationships**: Understand how namespaces reference multiple databases, the difference between default database assignments and mappings, and when to use local vs. remote databases.
-2. **Database Sizing and Growth**: Know initial size, expansion increment, and maximum size settings; understand vertical vs. horizontal scaling approaches; recognize when multivolume databases are appropriate.
-3. **Global Mapping Mechanics**: Master subscript-level mapping syntax including ranges, wildcards, BEGIN/END tokens; understand mapping precedence over local content; recognize architectural patterns enabled by mappings.
-4. **Mirroring Constraints**: Remember that mirrored databases require journaling, block size is immutable, properties sync from primary to backup, and file streams are not mirrored.
-5. **Configuration for Scale**: Know key memory settings (database cache, routine buffer, gmheap), understand ECP configuration for distributed caching, recognize sharding use cases.
-6. **Upgrade Preservation**: Understand what is preserved (user databases, configuration) vs. what is upgraded (system databases) during version upgrades.
-7. **Security Integration**: Know resource-based database access control, encryption requirements and immutability, read-only mounting, and audit database protection.
-8. **Interoperability Overhead**: Recognize message persistence storage requirements, understand purge management importance, know production namespace isolation best practices.
-9. **BI Workload Separation**: Understand cube storage requirements, build performance impact, async member usage for reporting, and denormalization tradeoffs.
-
-#### Common Exam Scenarios
-
-- **Scenario**: Application with predictable 20% annual data growth over 5 years
-- **Scenario**: Multi-tenant SaaS application with 100 tenants
-- **Scenario**: High-availability requirement with RPO < 1 second
-- **Scenario**: Database experiencing performance degradation as data grows
-- **Scenario**: Regulatory requirement for data-at-rest encryption
-- **Scenario**: Version upgrade from IRIS 2023.x to 2025.x
-- **Scenario**: Interoperability production processing 10 million messages/day
-- **Scenario**: BI cube builds impacting production transaction performance
-
-#### Hands-On Practice Recommendations
-
-1. **Create and configure namespaces** with multiple database mappings; test global access across mappings
-2. **Configure database sizing** with expansion and maximum limits; monitor expansion behavior under load
-3. **Implement global mappings** at subscript level; verify mapping precedence and wildcard behavior
-4. **Set up a mirror configuration**; add databases to mirror; test failover scenarios
-5. **Configure ECP** with application server and data server; monitor network performance
-6. **Enable database encryption**; manage encryption keys; measure performance impact
-7. **Deploy an interoperability production**; monitor message database growth; configure purge tasks
-8. **Build OLAP cubes** from operational data; measure build time and resource consumption; schedule incremental builds
-
-#### Key Documentation Sections to Review
-
-- GSA.pdf: Sections 3 (Namespaces), 4 (Mappings), 5 (Database Configuration), 18 (Database Maintenance)
-- GHA.pdf: Section 2 (Mirroring Overview), Section 4 (Mirror Configuration), Section 5 (Managing Mirrors)
-- GSCALE.pdf: Section 1 (Scaling Overview), Section 2 (ECP/Distributed Caching), Section 8 (Sharding)
-- GGBL.pdf: Section 2 (Global Structure), Section 4 (Global Mappings)
-- GOBJ.pdf: Section 11 (Persistent Classes), Section 12 (Storage Definitions), Section 13 (Global Names)
-
-#### Memory Aids
-
-- **Namespace = Logical Container**: Databases are physical; namespaces provide logical organization
-- **Mirroring = Journaling Required**: If it mirrors, it must journal
-- **Mappings Override Locals**: Mapped content "wins" over local content with same name
-- **Encryption = Immutable**: Set at creation; cannot add or remove later
-- **Scale Up Then Out**: Try vertical scaling before horizontal scaling complexity
-- **BI ≠ OLTP**: Separate analytical workloads from operational transactions
-
-### Detailed Notes
-Business intelligence adds analytical structures and query patterns to an application. Cube or aggregate builds may scan source data, and analytical queries may have a different resource profile from short transactional requests. The design decision includes how current the results must be and where the analytic work should run.
-
-Compare direct SQL or object access with precomputed analytical data for the required questions. Consider build frequency, incremental updates, storage overhead, and workload isolation. Measure the impact with representative data before selecting a refresh schedule or deployment topology.
-
-#### Choose analytics from freshness and workload requirements
-
-A dashboard needs totals by month and must show data no more than five minutes old. A direct SQL aggregate is simplest when the query is selective and its measured CPU cost does not harm transactional requests. A separate reporting path or asynchronous mirror can isolate reads but introduces refresh or replication lag. A cube supports multidimensional analysis when the model, dimensions, measures, and build/refresh process fit the questions; it adds design and maintenance work. iKnow/NLP capabilities depend on the product release and support status, so use them only after checking the target environment’s documentation and availability.
-
-| Option | Data freshness | Main cost to measure | Good fit |
+| Approach | Freshness | Main cost to measure | Candidate fit |
 | --- | --- | --- | --- |
-| direct SQL | current committed data | query CPU, reads, lock/transaction impact | a small number of bounded reports |
-| ETL/reporting copy | schedule or pipeline dependent | transfer, refresh, duplicate storage | independent reporting lifecycle |
-| async mirror | replication-lag dependent | member resources and lag | offloaded read workload |
-| cube/aggregate | build and refresh dependent | initial build, incremental update, query load | repeated multidimensional analysis |
+| direct SQL or object queries | current committed database state | query CPU, reads, and operational contention | bounded reports with measured low impact |
+| ETL reporting copy | pipeline-dependent | transfer, refresh, duplicate storage, and recovery | independent reporting lifecycle or schema |
+| reporting async mirror | replication-lag dependent | member resources, lag, and failover plan | read offload when stale results are acceptable |
+| BI cube | build and refresh dependent | source reads, fact/index storage, build time, and maintenance | repeated multidimensional analysis |
+| SQL columnar tables or indexes | current table data | storage, update cost, and query-plan behavior | supported aggregate-heavy SQL workloads |
 
-Set an explicit freshness target, test realistic concurrency, and measure both report latency and OLTP impact. Do not treat a fast single-user query as evidence that analytics are free. Design for lag and refresh failure, and document whether stale answers are acceptable.
+### IntegratedML addresses a different need
 
-### Documentation References
-- [InterSystems IRIS Business Intelligence documentation](https://docs.intersystems.com/irislatest/)
-- [InterSystems SQL features](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
+**IntegratedML** uses SQL to create, train, validate, and invoke predictive machine-learning models. It is not another name for BI cubes or a general replacement for analytical query design. Include it when the application requires predictions from models; plan its data, model, and compute requirements separately from reporting and aggregation.
+
+### Example: a five-minute dashboard target
+
+A dashboard needs monthly totals with no more than five minutes of staleness. A direct SQL aggregate is the simplest choice if it is selective and representative concurrency tests show no unacceptable impact on transactions. A reporting copy or asynchronous mirror can isolate reads but adds refresh or replication delay. A cube may fit repeated multidimensional analysis when its model and build lifecycle justify the extra structures and operations.
+
+For every option, measure both report latency and operational impact. A fast single-user query does not show how analytics behave under concurrency, and a stale result is acceptable only if the product requirement says so.
+
+### Official documentation
+
+- [InterSystems IRIS Business Intelligence](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2IMP_intro)
+- [Compiling and building cubes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2MODEL_ch_build_etc)
+- [Reporting asynchronous mirror members](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_async)
+- [Choosing a SQL table storage layout](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_storage)
+- [InterSystems IRIS sharding](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_SHARDING)
+- [IntegratedML basics](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIML_Basics)
 
 ## 10. Designs secure REST access
 
-### Key Points
-- Define authentication, authorization, input validation, and transport protection.
-- Apply least privilege to the service identity and its database access.
-- Document resource, method, error, and data-handling behavior.
+### Protect each request boundary
 
-### Detailed Notes
-A REST endpoint is an application boundary. Design it around the data and operations each caller is allowed to use. Validate request parameters and bodies, bind values safely in database operations, and return errors without exposing credentials, internal paths, or sensitive implementation details.
+A REST endpoint should authenticate the caller, authorize the requested operation, validate its input, and return only permitted data. HTTP authentication headers are the recommended authentication form in the IRIS REST documentation; OAuth 2.0 is another supported option when the application is configured as a resource server. TLS protects data in transit when both ends are configured and validated, but it does not decide which records a caller may see.
 
-Use the authentication and authorization mechanisms supported by the deployment, protect connections with TLS, and store secrets outside source code. Review logging, rate or resource controls, and API documentation as part of the design. A generated service framework does not decide the application's business authorization policy for it.
+Keep service identities narrow. Database resource permissions can limit what the IRIS identity can access, while application-level checks enforce rules such as a clinician's access to assigned patients. Bind data values in SQL rather than concatenating untrusted input into a statement. Return deliberate error responses without disclosing credentials, internal paths, or unrelated fields, and document the endpoint's methods, resources, parameters, and error behavior.
 
-#### Walk through a record-level REST decision
+Logs should support investigation without recording tokens, passwords, or unnecessary sensitive fields. Set request-size, timeout, and rate controls where the application and hosting layer support them, and test that rejected requests do not bypass authorization or leave partial writes.
 
-For `GET /patients/482`, first authenticate the service caller and establish which IRIS identity or application principal is in effect. Check the endpoint’s required resource permission, parse the identifier as data, and then apply business authorization: for example, a clinician may read only patients assigned to their care team. Only after both checks should the handler fetch and serialize permitted fields. Return a deliberate `404` or `403` according to the API’s information-disclosure policy, and avoid returning internal identifiers or unrelated clinical fields.
+### Example: enforce record-level access
 
-TLS protects the connection when correctly configured; it does not answer whether the caller is allowed to see patient 482. A valid JWT likewise establishes claims only after signature, issuer, audience, and expiry validation; scopes and record-level policy still need enforcement. Keep database permissions narrow for the service identity and avoid granting broad administrative resources to make the endpoint work. Test an authenticated caller with no role, a role with no patient relationship, a malformed identifier, and an authorized request. The endpoint contract and its security checks belong in the REST implementation; the storage model should make the required checks and audit events possible.
+For `GET /patients/482`, validate the token or other configured credentials, determine the caller's identity and permissions, parse `482` as an identifier, and check the caller's relationship to that patient before reading or serializing the record. A valid JWT is not sufficient until its signature, issuer, audience, and expiry are checked and the application's authorization policy is applied. Test a caller with no role, a role with no patient relationship, malformed input, and an authorized request. Choose `403` or `404` according to the API's information-disclosure policy.
 
-### Documentation References
+### Official documentation
+
 - [Introduction to creating REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)
-- [Securing REST services](https://docs.intersystems.com/irislatest/)
-
+- [Securing REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing)
+- [Using resources to protect assets](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_resource)
 
 ![T1.1 — sections 1–4: Selects databases for namespaces; Plans storage for expected growth; Structures globals for mappings; Designs for mirroring](visual-guide-01.png)
 
@@ -800,12 +336,35 @@ TLS protects the connection when correctly configured; it does not answer whethe
 
 ![T1.1 — sections 8–10: Evaluates interoperability; Evaluates IRIS BI tradeoffs; Designs secure REST access](visual-guide-03.png)
 
+## Chapter summary
+
+Storage architecture follows the workload and its failure consequences. A namespace decides how an application sees databases; mappings route data and code without moving them; ECP distributes application processing and caches; sharding partitions selected tables; mirrors replicate journaled database updates; and backups and external files need their own recovery plans. Security, capacity, and upgrade decisions must account for the complete path from request to stored data and back.
+
+### Practical checks
+
+Use a representative non-production environment to:
+
+1. Create namespaces with separate defaults and a shared mapping, then verify which database resolves each read and write.
+2. Compare a growth forecast with measured records, indexes, retention, journal, and backup requirements.
+3. Test global mapping boundaries, collation, wildcard scope, and the data migration that precedes a mapping cutover.
+4. Add a database to a mirror, test member activation and failover, and restore from an independent backup.
+5. Measure an ECP or sharded workload before and after the planned topology change.
+6. Enable or convert database encryption using the documented procedure, then rehearse key availability and restore.
+7. Estimate interoperability message growth, configure purge behavior, and verify retained messages and bodies.
+8. Compare a representative analytical query or cube build with operational transactions at the required freshness target.
+
+### Design prompts
+
+Use these as practice scenarios, not as claims about questions that appear on a certification exam: estimate a five-year forecast at 20% annual growth; isolate data for 100 tenants; design for an RPO below one second; diagnose performance degradation as a database grows; meet a data-at-rest encryption requirement; plan an upgrade from IRIS 2023.x to 2025.x; size an interoperability production handling 10 million messages per day; and reduce the operational impact of BI cube builds.
+
 ## Glossary & Cheat Sheet
 
-- **Namespace** — logical IRIS environment that resolves code and data through database assignments and mappings.
-- **Database** — physical IRIS data store used by namespaces.
-- **Global mapping** — namespace rule that routes a global or part of one to a database.
-- **Mirror** — group of IRIS instances configured to replicate selected databases for availability or recovery.
-- **Data-element encryption** — application-level encryption for selected data fields.
-- **Interoperability production** — IRIS configuration that runs message-based integration components.
-- **BI** — business intelligence workloads and models used for analytical queries.
+- **Namespace** — logical IRIS environment that resolves code and data through database assignments and mappings; it is distinct from the database files that store the data.
+- **Database** — IRIS storage unit represented by an `IRIS.DAT` file, with configuration for such properties as block size, expansion, maximum size, resources, and mounting. Block size is selected at creation and is not changed through the normal database properties.
+- **Global mapping** — namespace rule that routes a global or selected subscript range to a database; it changes resolution, not the location of existing nodes.
+- **ECP** — Enterprise Cache Protocol, used by distributed caching between application servers and data servers; it scales application processing and caches while data stays on data servers.
+- **Sharding** — horizontal partitioning of selected table data and indexes across data nodes, with query and ingestion benefits that depend on the data and workload.
+- **Mirror** — group of IRIS instances that replicate journaled changes for selected databases; a mirror supports availability and recovery but does not replace backups or replicate external files.
+- **BI cube** — analytical model with dimensions and measures, built from source data into fact and related structures used by BI queries.
+- **IntegratedML** — IRIS feature for creating, training, validating, and using predictive models through SQL; distinct from BI aggregation and cube design.
+- **Interoperability production** — IRIS configuration that runs message-based integration components and requires deliberate message retention and purge policies.
