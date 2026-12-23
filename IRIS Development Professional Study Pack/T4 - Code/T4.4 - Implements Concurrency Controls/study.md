@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** An **application lock** is a named coordination mechanism for application processes that follow the same locking convention. SQL **row locks** protect narrower record scope, while **table locks** cover broader scope and can block more concurrent work. **Lock escalation** changes many fine-grained locks into a broader lock; its behavior and thresholds depend on the configured mechanism. A **deadlock** is a cycle in which processes wait for locks held by one another. After a timed ObjectScript `LOCK`, **`$TEST`** indicates whether the lock attempt succeeded; check it immediately before entering the protected section. Application locks, SQL locks and authorization checks solve different problems.
+
+
 #### 1. Understands locking mechanism functionality
 
 #### Key Points
@@ -243,3 +246,7 @@ For independent batch units, the Work Queue Manager can schedule work across wor
 - **Lock escalation** — transition from multiple fine-grained locks to a broader lock.
 - **Deadlock** — processes wait on locks held by one another in a cycle.
 - **`$TEST`** — ObjectScript status indicator used after timed lock operations.
+
+### Visual recap
+
+![T4.4 Glossary & Cheat Sheet | Application lock; Row lock; Table lock; Lock escalation; Deadlock; $TEST](visual-guide-glossary-01.png)

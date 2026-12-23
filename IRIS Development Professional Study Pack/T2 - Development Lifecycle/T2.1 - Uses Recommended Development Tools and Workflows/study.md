@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** A **client-side workspace** keeps project files in the editor and synchronizes them with a selected server; it is distinct from a workspace whose files live on the IRIS server. The **CPF** is the InterSystems configuration parameter file, and a **configuration merge** applies reviewed declarative changes to CPF settings for an environment. Secret values need a separate protected source. A **profile** is sampled execution evidence that helps locate time-consuming code paths; it points to where to investigate, not by itself to a cause. A **background process** continues work beyond the lifetime of the foreground request, so its status, completion, failure and retry behavior need explicit handling.
+
+
 #### 1. Configures Visual Studio Code connectivity to InterSystems IRIS
 
 #### Key Points
@@ -568,3 +571,7 @@ A timed `JOB` timeout only tells the caller whether the child process started be
 - **Configuration merge** — declarative changes applied to CPF configuration.
 - **Profile** — sampled execution evidence used to identify time-consuming code paths.
 - **Background process** — process whose work is not tied to the foreground request's lifetime.
+
+### Visual recap
+
+![T2.1 Glossary & Cheat Sheet | Client-side workspace; CPF; Configuration merge; Profile; Background process](visual-guide-glossary-01.png)

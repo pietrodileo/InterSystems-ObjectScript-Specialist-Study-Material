@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** A **journal** records database changes for IRIS recovery and operational workflows; it is not the same as a backup and does not undo unrelated external effects. A **transaction** groups database work so it reaches a commit or rollback outcome. **`$TLEVEL`** reports the current ObjectScript transaction nesting level. The outermost **commit** completes the transaction, while **rollback** reverses database changes in the active transaction scope. A database rollback cannot retract an email, payment or other external action already performed; **compensation** is a separate follow-up action designed to address that effect.
+
+
 #### 1. Understands journaling behavior within transactions
 
 #### Key Points
@@ -308,3 +311,7 @@ A `TSTART` does not give direct global reads SQL-style read-committed isolation;
 - **Commit** — successful completion of the outermost transaction.
 - **Rollback** — reversal of database changes in the active transaction scope.
 - **Compensation** — follow-up action used to address an external effect that a database rollback cannot undo.
+
+### Visual recap
+
+![T4.3 Glossary & Cheat Sheet | Journal; Transaction; $TLEVEL; Commit; Rollback; Compensation](visual-guide-glossary-01.png)

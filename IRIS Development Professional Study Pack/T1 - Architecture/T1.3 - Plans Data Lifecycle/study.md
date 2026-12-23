@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** **CRUD** names the create, read, update and delete operations applied to application data. SQL and object APIs can work with related data but return different kinds of results; **MDX** queries multidimensional analytical models rather than relational rows. **Latency** is the time one operation takes, while **throughput** is the amount of work completed per unit of time. A **baseline** is measured workload behavior kept for comparison after a change. These measures answer different questions, so compare them using the same representative workload and note the query shape, data volume and concurrency.
+
+
 #### 1. Evaluates storage and retrieval strategies (MDX, SQL, object access)
 
 #### Key Points
@@ -326,3 +329,7 @@ Separate users signed in, active sessions, concurrent requests, and transactions
 - **Latency** — time required to complete an operation.
 - **Throughput** — amount of work completed per unit of time.
 - **Baseline** — measured workload behavior used for comparison after a change.
+
+### Visual recap
+
+![T1.3 Glossary & Cheat Sheet | CRUD; MDX; Latency; Throughput; Baseline](visual-guide-glossary-01.png)

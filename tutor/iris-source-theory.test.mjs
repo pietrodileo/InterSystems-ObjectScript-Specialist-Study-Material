@@ -62,6 +62,50 @@ test('T1.1 integrates source topics, keeps mapping boundaries searchable, and ex
   assert.match(pdfText, /10 million messages per day/);
 });
 
+test('IRIS glossary cards cover every glossary term and retain their prompt-first source', async () => {
+  const chapters = await loadCourse(read);
+  const promptSpec = JSON.parse(await read('glossary-image-prompts.json'));
+  assert.equal(promptSpec.prompts.length, 14);
+  assert.equal(promptSpec.styleReference, 'ObjectScript Study Pack/T1 - Manages Data Model/T1.1 - Uses Classes/visual-guide-glossary-01.png');
+  assert.ok(await readFile(new URL(`../${promptSpec.styleReference}`, pack)), 'the second-attachment style reference remains available in the repository');
+  const promptByTopic = new Map(promptSpec.prompts.map(item => [item.topic, item]));
+  assert.match(promptByTopic.get('T1.3').revisionPrompt, /two equal-height, unscaled bar sets/);
+  assert.match(promptByTopic.get('T1.3').revisionPrompt, /do not use a rising\/falling arrow/);
+  let assignedTermCount = 0;
+
+  for (const chapter of chapters) {
+    const item = promptByTopic.get(chapter.topic);
+    assert.ok(item, `${chapter.topic} has a saved visual prompt`);
+    assert.equal(item.panels.length, 4, `${chapter.topic} follows the four-panel reference composition`);
+    const glossaryTerms = [...chapter.glossary.matchAll(/^- \*\*(.+?)\*\* — (.+)$/gm)]
+      .map(([, term]) => term.replaceAll('`', ''));
+    const panelTerms = item.panels.flatMap(panel => panel.terms.map(term => term.replaceAll('`', '')));
+    assert.deepEqual([...panelTerms].sort(), [...glossaryTerms].sort(), `${chapter.topic} prompt assigns each glossary term exactly once`);
+    assert.equal(new Set(panelTerms).size, panelTerms.length, `${chapter.topic} has no repeated term assignment`);
+    assignedTermCount += panelTerms.length;
+
+    for (const [, term, definition] of chapter.glossary.matchAll(/^- \*\*(.+?)\*\* — (.+)$/gm)) {
+      assert.ok(item.prompt.includes(`- ${term}: ${definition}`), `${chapter.topic}/${term} definition is present verbatim in its prompt`);
+    }
+
+    const imagePath = new URL(`${chapter.folder}/visual-guide-glossary-01.png`, pack);
+    const image = await readFile(imagePath);
+    assert.equal(image.readUInt32BE(16), 1536, `${chapter.topic} card width`);
+    assert.equal(image.readUInt32BE(20), 1024, `${chapter.topic} card height`);
+    const diagram = chapter.diagrams.filter(entry => entry.file.endsWith('/visual-guide-glossary-01.png'));
+    assert.equal(diagram.length, 1, `${chapter.topic} card is available to the Study and Glossary renderers`);
+    assert.equal(diagram[0].glossary, true);
+    const study = await read(`${chapter.folder}/study.md`);
+    const recap = study.split(/^### Visual recap$/m)[1] ?? '';
+    assert.match(recap, /!\[[^\]]+\]\(visual-guide-glossary-01\.png\)/, `${chapter.topic} card is linked in the Visual recap section`);
+    assert.equal((study.match(/visual-guide-glossary-01\.png/g) ?? []).length, 1, `${chapter.topic} card is linked exactly once`);
+    if (chapter.topic !== 'T1.1') assert.match(study, /\*\*Concepts in context\.\*\*/);
+  }
+
+  assert.equal(promptByTopic.size, chapters.length);
+  assert.equal(assignedTermCount, 80);
+});
+
 test('legacy Study documents retain their existing paragraph and disclosure behavior', () => {
   const [section] = studySections('## 1. Legacy\n\n### Key Points\n- One point\n\n### Detailed Notes\nOpening paragraph.\n\nAdditional paragraph.\n\n### Documentation References\n- [Docs](https://docs.intersystems.com/irislatest/)');
   assert.equal(section.sourceTheory, undefined);

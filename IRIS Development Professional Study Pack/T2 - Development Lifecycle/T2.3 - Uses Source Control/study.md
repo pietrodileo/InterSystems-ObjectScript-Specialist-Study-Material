@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** The **source of truth** is the canonical versioned representation from which a release is built. Importing source targets a specific **target namespace**, where **compilation** transforms class or routine definitions into executable IRIS code. Compilation confirms that definitions can be processed; it does not prove that the resulting application works with existing data. A **schema migration** is a planned change to stored data or its relational structure, so it needs representative-data checks, dependency and compatibility review, and a recovery plan in addition to source review.
+
+
 #### 1. Understands source control system integration options (client-side vs. server-side)
 
 #### Key Points
@@ -265,3 +268,7 @@ Use a migration plan for data transformations and keep a tested backup/restore p
 - **Compilation** — transformation of class or routine source into executable IRIS code.
 - **Schema migration** — planned change to stored data or its relational structure.
 - **Target namespace** — namespace in which imported definitions will be compiled or used.
+
+### Visual recap
+
+![T2.3 Glossary & Cheat Sheet | Source of truth; Compilation; Target namespace; Schema migration](visual-guide-glossary-01.png)

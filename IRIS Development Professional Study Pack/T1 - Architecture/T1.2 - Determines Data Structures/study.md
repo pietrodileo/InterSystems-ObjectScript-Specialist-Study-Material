@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** A **persistent class** gives its instances durable storage and a relational table interface. A **registered class** provides runtime object behavior without implying that instances are stored; a **serial class** represents a value embedded in a parent object and shares that parent’s persistence lifecycle. These roles differ in identity and storage, even though all are object classes. Choose a **bitmap index** for suitable filters over relatively few distinct values, while accounting for its storage and write-maintenance cost. A **stream** reads or writes large character or binary content incrementally. A **dynamic object / array** represents JSON-shaped key-value data or ordered values without a fixed persistent class schema; parsing JSON creates a structure but does not validate trust or business rules.
+
+
 #### 1. Differentiates between registered objects, serial objects, and persistent classes
 
 #### Key Points
@@ -463,3 +466,7 @@ The expected value is `A-7`. A parser can tell whether a value is present and de
 - **Bitmap index** — index structure suited to filtering on values with relatively few distinct values.
 - **Stream** — API for incrementally reading or writing large text or binary content.
 - **Dynamic object / array** — JSON-shaped object or ordered collection without a fixed persistent class schema.
+
+### Visual recap
+
+![T1.2 Glossary & Cheat Sheet | Persistent class; Registered class; Serial class; Bitmap index; Stream; Dynamic object / array](visual-guide-glossary-01.png)

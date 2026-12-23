@@ -368,3 +368,7 @@ Use these as practice scenarios, not as claims about questions that appear on a 
 - **BI cube** — analytical model with dimensions and measures, built from source data into fact and related structures used by BI queries.
 - **IntegratedML** — IRIS feature for creating, training, validating, and using predictive models through SQL; distinct from BI aggregation and cube design.
 - **Interoperability production** — IRIS configuration that runs message-based integration components and requires deliberate message retention and purge policies.
+
+### Visual recap
+
+![T1.1 Glossary & Cheat Sheet | Namespace; Database; Global mapping; ECP; Sharding; Mirror; BI cube; IntegratedML; Interoperability production](visual-guide-glossary-01.png)
