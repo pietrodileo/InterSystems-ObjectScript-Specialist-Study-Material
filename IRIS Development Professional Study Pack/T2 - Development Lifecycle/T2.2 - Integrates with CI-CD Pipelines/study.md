@@ -13,8 +13,6 @@
 
 #### 1. Understands deployment options for InterSystems IRIS applications
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Container-based deployment**: Docker images with automated provisioning and configuration merge
@@ -94,8 +92,6 @@ A pipeline can check out an immutable commit, import sources into a clean build 
 
 #### 2. Manages CPF files for continuous deployment
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html#section-2) · Reproduced with permission.
-
 #### Key Points
 
 - **CPF structure**: iris.cpf contains most configuration settings, read at every startup
@@ -170,8 +166,6 @@ The deployment sequence should identify when the merge is applied, which service
 ### Source Theory
 
 #### 3. Implements unit testing using %UnitTest framework
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html#section-3) · Reproduced with permission.
 
 #### Key Points
 
@@ -263,8 +257,6 @@ Separate a unit test from an integration test. A unit test can replace or contro
 ### Source Theory
 
 #### 4. Designs and executes integration testing strategies
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html#section-4) · Reproduced with permission.
 
 #### Key Points
 
@@ -361,8 +353,6 @@ Test timeouts, malformed input, duplicate submissions, unavailable dependencies,
 
 #### 5. Tests non-functional requirements (performance, security, etc.)
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html#section-5) · Reproduced with permission.
-
 #### Key Points
 
 - **Performance testing**: Use $$$LogMessage to capture timing, query execution plans, and resource utilization
@@ -454,8 +444,6 @@ Measure latency percentiles, errors, queue depth, CPU, memory, I/O, lock waits, 
 
 #### 6. Understands change promotion implications across environments
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html#section-6) · Reproduced with permission.
-
 #### Key Points
 
 - **Environment parity**: Maintain consistent configurations across dev, test, staging, and production
@@ -514,8 +502,6 @@ Change promotion across environments requires careful planning to ensure consist
 - [Source Control Integration](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.2.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

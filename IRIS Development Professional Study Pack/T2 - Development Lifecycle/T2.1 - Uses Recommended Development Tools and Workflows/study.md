@@ -13,8 +13,6 @@
 
 #### 1. Configures Visual Studio Code connectivity to InterSystems IRIS
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **ObjectScript Extension**: Official extension for VS Code from InterSystems
@@ -86,8 +84,6 @@ For a feature change, edit the class in the intended workspace, review the diff,
 ### Source Theory
 
 #### 2. Uses debugging tools effectively
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -167,8 +163,6 @@ A local method can often be launched directly. For a method called by an HTTP re
 ### Source Theory
 
 #### 3. Understands Docker Compose file components for IRIS development
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html#section-3) · Reproduced with permission.
 
 #### Key Points
 
@@ -255,8 +249,6 @@ A container running does not prove that IRIS is ready to accept SQL or that the 
 ### Source Theory
 
 #### 4. Demonstrates proficiency with InterSystems development tools
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html#section-4) · Reproduced with permission.
 
 #### Key Points
 
@@ -350,8 +342,6 @@ Capture the time window, namespace, statement or process identity, parameter dis
 ### Source Theory
 
 #### 5. Understands code documentation options
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html#section-5) · Reproduced with permission.
 
 #### Key Points
 
@@ -450,8 +440,6 @@ The reference documentation can then expose the member and its comment to develo
 
 #### 6. Implements background execution strategies
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html#section-6) · Reproduced with permission.
-
 #### Key Points
 
 - **JOB Command**: Spawn child processes for background execution
@@ -502,8 +490,6 @@ Background execution in InterSystems IRIS enables applications to perform long-r
 - [%SYS.ProcessQuery Class](https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&CLASSNAME=%25SYS.ProcessQuery)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T2.1.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

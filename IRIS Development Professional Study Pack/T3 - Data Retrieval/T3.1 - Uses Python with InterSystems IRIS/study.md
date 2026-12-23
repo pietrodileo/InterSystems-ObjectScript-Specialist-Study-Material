@@ -13,8 +13,6 @@
 
 #### 1. Identifies Embedded Python capabilities in InterSystems IRIS
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.1.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **In-Process Execution**: Python runtime runs inside IRIS kernel for lowest latency
@@ -94,8 +92,6 @@ A sound use case is a method that receives a validated object ID, performs a foc
 
 #### 2. Evaluates Python strategy options for specific use cases
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.1.html#section-2) · Reproduced with permission.
-
 #### Key Points
 
 - **DB-API/pyODBC**: External SQL access for client applications and frameworks (pandas, SQLAlchemy)
@@ -165,8 +161,6 @@ InterSystems IRIS offers five distinct Python integration strategies, each optim
 - [Working with External Languages](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BEXTSERV)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T3.1.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

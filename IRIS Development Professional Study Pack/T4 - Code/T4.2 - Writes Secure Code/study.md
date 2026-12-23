@@ -13,8 +13,6 @@
 
 #### 1. Implements database and data element encryption
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Database encryption**: Entire database encrypted at rest using AES in CBC mode with transparent application access
@@ -97,8 +95,6 @@ A backup that contains encrypted database files is useful only if authorized rec
 
 #### 2. Establishes secure connections to external systems
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html#section-2) · Reproduced with permission.
-
 #### Key Points
 
 - **TLS/SSL configurations**: Create named TLS configurations in Management Portal for encrypted connections
@@ -161,8 +157,6 @@ A call has at least two outcomes: transport status and HTTP response status. Che
 ### Source Theory
 
 #### 3. Prevents SQL injection vulnerabilities
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html#section-3) · Reproduced with permission.
 
 #### Key Points
 
@@ -234,8 +228,6 @@ This illustrates value binding; the caller must also handle execution errors and
 
 #### 4. Prevents remote code execution vulnerabilities
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html#section-4) · Reproduced with permission.
-
 #### Key Points
 
 - **Avoid XECUTE with user input**: Never execute user-supplied strings as ObjectScript code
@@ -303,8 +295,6 @@ Use a small server-owned mapping such as `GET-ORDER` → `OrderService.Get`, `CA
 
 #### 5. Leverages InterSystems IRIS security models effectively
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html#section-5) · Reproduced with permission.
-
 #### Key Points
 
 - **Role-based access control (RBAC)**: Assign users to roles, grant permissions to roles not users
@@ -352,8 +342,6 @@ Auditing provides comprehensive logging of security-relevant events. Enable audi
 - [Auditing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_audit)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.2.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

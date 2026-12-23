@@ -13,8 +13,6 @@
 
 #### 1. Understands journaling behavior within transactions
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Automatic journaling**: All global updates within transactions are journaled regardless of database journal state
@@ -37,8 +35,6 @@ Within transactions, the journal provides both atomicity and durability. If a sy
 - [Transaction Processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 
 #### 2. Understands journaling behavior outside transactions
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -95,8 +91,6 @@ At crash recovery, IRIS uses journal/database state to recover committed work an
 
 #### 3. Minimizes journal volume and performance impact
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html#section-3) · Reproduced with permission.
-
 #### Key Points
 
 - **Journal file compression**: Enable CompressFiles setting to minimize disk space (enabled by default)
@@ -150,8 +144,6 @@ Measure bytes written to journal, commit latency, lock wait, and recovery implic
 ### Source Theory
 
 #### 4. Manages transactions effectively
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html#section-4) · Reproduced with permission.
 
 #### Key Points
 
@@ -209,8 +201,6 @@ Check every returned `%Status` and SQL result; failure does not always throw. On
 
 #### 5. Understands automatic rollback causes and prevention
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html#section-5) · Reproduced with permission.
-
 #### Key Points
 
 - **System crash recovery**: Incomplete transactions automatically rolled back at startup
@@ -234,8 +224,6 @@ Prevention of rollback failures requires understanding what cannot be rolled bac
 - [Journal I/O Errors](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal_ioerrors)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.3.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

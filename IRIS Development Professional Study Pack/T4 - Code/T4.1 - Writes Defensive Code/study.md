@@ -13,8 +13,6 @@
 
 #### 1. Selects appropriate error handling strategies (TRY-CATCH, $ZTRAP)
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.1.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **TRY-CATCH**: Modern structured exception handling with block-level error processing
@@ -78,8 +76,6 @@ A method can fail by returning a `%Status`, an embedded SQL statement can set `S
 
 #### 2. Diagnoses system performance issues
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.1.html#section-2) · Reproduced with permission.
-
 #### Key Points
 
 - **Management Portal**: System Operation > Processes page displays real-time process information
@@ -139,8 +135,6 @@ For an illustrative CPU-bound case, routine profiling may show one transformatio
 ### Source Theory
 
 #### 3. Manages process memory effectively
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.1.html#section-3) · Reproduced with permission.
 
 #### Key Points
 
@@ -206,8 +200,6 @@ A diagnostic experiment records `$STORAGE` before and after each batch, then com
 
 #### 4. Implements process management best practices
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.1.html#section-4) · Reproduced with permission.
-
 #### Key Points
 
 - **JOB command**: Spawn new processes with proper device and namespace parameters
@@ -268,8 +260,6 @@ Give each job an ID, input reference, current state, heartbeat, checkpoint, and 
 
 #### 5. Understands system limits and constraints
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.1.html#section-5) · Reproduced with permission.
-
 #### Key Points
 
 - **Database limit**: Maximum 15,998 databases per instance
@@ -305,8 +295,6 @@ Concurrency constraints include lock resource limits, which are system-dependent
 - [Configuration Parameter File Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_intro)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T4.1.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 

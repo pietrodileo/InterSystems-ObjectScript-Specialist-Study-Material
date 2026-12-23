@@ -13,8 +13,6 @@
 
 #### 1. Evaluates storage and retrieval strategies (MDX, SQL, object access)
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html#section-1) · Reproduced with permission.
-
 #### Key Points
 
 - **Object Access**: Direct object manipulation via %OpenId(), %Save(), and property methods
@@ -98,8 +96,6 @@ A useful experiment is to render 500 orders and count related-object reads. If e
 ### Source Theory
 
 #### 2. Manages CRUD operations effectively
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html#section-2) · Reproduced with permission.
 
 #### Key Points
 
@@ -186,8 +182,6 @@ A single object save and a multi-record business action are different boundaries
 
 #### 3. Predicts application performance based on data volumes, user counts, and concurrent processes
 
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html#section-3) · Reproduced with permission.
-
 #### Key Points
 
 - **Data Volume Impact**: Indexes critical for large tables, query plans vary with row counts
@@ -254,8 +248,6 @@ The SQL Shell and %SYSTEM.SQL classes expose key metrics:
 - [Optimizing Performance](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPERF_optimize)
 
 #### Source study recap
-
-[Source: exam-prep.es](https://exam-prep.es/exams/iris-dev/knowledge/T1.3.html) · Reproduced with permission.
 
 ### Exam Preparation Summary
 
