@@ -149,7 +149,8 @@ button.primary:disabled { background: var(--quiet); border-color: var(--line); c
 .topbar :focus-visible { outline-color: #a9ece6; }
 .header-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .brand { display: flex; gap: .7rem; align-items: center; font-weight: 750; }
-.brand-detail { color: var(--topbar-muted); font-size: .88rem; font-weight: 500; border-inline-start: 1px solid var(--topbar-outline); padding-inline-start: .7rem; }
+.brand-certification { display: inline-flex; align-items: center; gap: .55rem; min-width: 0; }
+.brand-detail { display: inline-flex; align-items: center; min-height: 1.25em; color: var(--topbar-muted); font-size: .88rem; font-weight: 500; line-height: 1.2; border-inline-start: 1px solid var(--topbar-outline); padding-inline-start: .55rem; }
 .sidebar-toggle {
   display: inline-grid;
   flex: 0 0 auto;
@@ -1797,6 +1798,21 @@ summary::after { color: var(--color-accent); }
   .resume-button { min-width: 4.7rem; padding-inline: .7rem; }
   .resume-chapter strong { font-size: .92rem; }
 }
+
+/* Generic disclosure summaries need the full text column; only numbered
+   study concepts reserve the leading number column. */
+.reading > summary { grid-template-columns: minmax(0, 1fr) auto; }
+.reading > summary::after { grid-column: 2; grid-row: 1; }
+.reading > summary:has(.concept-number) { grid-template-columns: 1.7rem minmax(0, 1fr) auto; }
+.reading > summary:has(.concept-number)::after { grid-column: 3; }
+
+@media (max-width: 450px) {
+  .home-area > summary { grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .55rem; }
+  .home-area-title { grid-column: 1; }
+  .home-area > summary small { grid-column: 1; grid-row: 2; white-space: normal; }
+  .home-area > summary::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
@@ -1831,7 +1847,7 @@ summary::after { color: var(--color-accent); }
 .brand-detail {
   flex: 0 0 auto;
   border-inline-start: 1px solid var(--topbar-outline);
-  padding-inline-start: .7rem;
+  padding-inline-start: .55rem;
 }
 .brand-certification.is-compact .brand-detail { display: none; }
 .sidebar-toggle .sidebar-state-icon,
@@ -2036,7 +2052,7 @@ summary::after { color: var(--color-accent); }
   }
   .brand-certification:not(.is-compact) .brand-detail { display: inline; }
   .topbar .brand-name { max-width: none; overflow: visible; text-overflow: clip; }
-  .brand-detail { padding-inline-start: .45rem; font-size: inherit; }
+  .brand-detail { padding-inline-start: .55rem; font-size: inherit; }
   .mobile-navigation-trigger {
     grid-column: 3;
     grid-row: 1;
