@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** **Embedded Python** runs in an IRIS process and can work closely with ObjectScript and IRIS data or services. An external Python client instead crosses a **process boundary** and can connect through a Python **DB-API** driver or a **Native API** interface. A **Python Gateway** bridges certain IRIS integration components to an external-language process. The boundary determines where code and packages run and changes communication, deployment, security and failure behavior; a network call has different operational costs and failure modes from an in-process call.
+
+
 #### 1. Identifies Embedded Python capabilities in InterSystems IRIS
 
 #### Key Points
@@ -257,3 +260,7 @@ If Python initiates ordinary relational queries, DB-API is often the simplest st
 - **Native API** — client interface that exposes IRIS capabilities to external applications.
 - **Python Gateway** — bridge for integrating external-language processes with IRIS.
 - **Process boundary** — separation that affects communication, deployment, security and failure behavior.
+
+### Visual recap
+
+![T3.1 Glossary & Cheat Sheet | Embedded Python; DB-API; Native API; Python Gateway; Process boundary](visual-guide-glossary-01.png)

@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** **CI** automates integration of changes with build and validation steps. **CD** makes delivery or deployment of reviewed artifacts repeatable; neither term means that a release is safe without suitable checks. The **CPF** carries IRIS configuration, which can be reviewed and applied as part of deployment while secrets stay in a protected store. An **integration test** checks behavior across a component boundary such as a service or database driver. **Promotion** moves a release through controlled environments toward production, with health gates and an owner for each decision. Rolling back code does not automatically undo a data migration or an external side effect.
+
+
 #### 1. Understands deployment options for InterSystems IRIS applications
 
 #### Key Points
@@ -562,3 +565,7 @@ A practical release record identifies artifact digest, database changes, configu
 - **CPF** — InterSystems configuration parameter file.
 - **Integration test** — test across a component boundary such as a service or database driver.
 - **Promotion** — movement of a release through controlled environments toward production.
+
+### Visual recap
+
+![T2.2 Glossary & Cheat Sheet | CI; CD; CPF; Integration test; Promotion](visual-guide-glossary-01.png)

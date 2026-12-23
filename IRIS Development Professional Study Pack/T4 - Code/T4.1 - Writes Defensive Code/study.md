@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** **`%Status`** is a structured status value returned by many IRIS APIs; callers must inspect it because a failure is not always raised as an exception. **`$STORAGE`** reports memory available to the process for further allocation, while **`$ZSTORAGE`** represents a process memory limit. A **profile** is sampled execution data used to find time-consuming code paths, not a complete explanation of why they are slow. A **stream** handles large text or binary content incrementally. An **idempotent job** can be retried without creating unintended duplicate effects, usually by making the operation safe to repeat or recording a stable work identity.
+
+
 #### 1. Selects appropriate error handling strategies (TRY-CATCH, $ZTRAP)
 
 #### Key Points
@@ -386,3 +389,7 @@ If an uploaded report may exceed the safe in-memory/string size, use a stream an
 - **Profile** — sampled execution data used to locate time-consuming code.
 - **Stream** — incremental representation for large text or binary content.
 - **Idempotent job** — retryable work that avoids unintended duplicate effects.
+
+### Visual recap
+
+![T4.1 Glossary & Cheat Sheet | %Status; $STORAGE; $ZSTORAGE; Profile; Stream; Idempotent job](visual-guide-glossary-01.png)

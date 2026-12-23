@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** **Embedded SQL** is SQL included in ObjectScript source; **Dynamic SQL** is statement text prepared and executed at runtime. Dynamic statements should bind data values separately from SQL text, while identifiers such as table or column names need an allow-list. A **query plan** is the optimizer’s chosen operations for accessing and combining data. **Selectivity** describes how narrowly a predicate reduces candidate rows and contributes to optimizer estimates, not a guarantee of runtime speed. The **Statement Index** helps locate SQL statements, plans and performance information. A **SQL privilege** governs which SQL operations an identity may perform; safe parameter binding is not an authorization check.
+
+
 #### 1. Differentiates between embedded and dynamic SQL
 
 #### Key Points
@@ -502,3 +505,7 @@ Embedded SQL is different: it does not automatically enforce SQL privileges. Whe
 - **Statement Index** — registry of SQL statements, plans and performance information.
 - **Selectivity** — how narrowly a predicate reduces candidate rows.
 - **SQL privilege** — permission governing SQL operations for an identity.
+
+### Visual recap
+
+![T3.3 Glossary & Cheat Sheet | Embedded SQL; Dynamic SQL; Query plan; Selectivity; Statement Index; SQL privilege](visual-guide-glossary-01.png)

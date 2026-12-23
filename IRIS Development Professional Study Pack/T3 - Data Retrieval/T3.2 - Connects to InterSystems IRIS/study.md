@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** **JDBC** is the Java database connectivity interface, and **ODBC** is a native client interface for relational database access; both can connect applications to the IRIS SQL service. **TLS** protects data in transit and can authenticate the server when certificate validation is configured correctly. A client **trust store** contains certificate material used to decide whether the presented server certificate chain is trusted; the client should also verify the expected server identity. **Least privilege** means granting an application identity only the permissions it needs. Encryption protects the connection but does not grant or restrict SQL permissions.
+
+
 #### 1. Configures secure JDBC connections
 
 #### Key Points
@@ -236,3 +239,7 @@ A connection test should include both success and expected failures: an expired 
 - **TLS** — transport protocol for protecting a network connection.
 - **Trust store** — client-side certificate material used to validate a server certificate.
 - **Least privilege** — granting only permissions needed by the application identity.
+
+### Visual recap
+
+![T3.2 Glossary & Cheat Sheet | JDBC; ODBC; TLS; Trust store; Least privilege](visual-guide-glossary-01.png)

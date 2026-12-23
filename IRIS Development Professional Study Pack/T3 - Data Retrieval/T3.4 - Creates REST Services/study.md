@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** A **REST service** exposes resources and operations over HTTP. **OpenAPI** describes the external API contract, including methods and request or response schemas; generated scaffolding still needs application logic and validation. **IAM** here means InterSystems API Manager, a separate gateway component that can manage API traffic in front of services. **Authentication** verifies who is calling; **authorization** decides which operations or data that identity may access. **Idempotency** means repeated requests do not create unintended additional effects, which matters when a client retries after a timeout. A gateway does not replace business authorization inside the service.
+
+
 #### 1. Creates REST services in InterSystems IRIS
 
 #### Key Points
@@ -371,3 +374,7 @@ A compatible change may add an optional response field. Removing a required fiel
 - **Authentication** — verifies the caller's identity.
 - **Authorization** — decides which operations or data the caller may access.
 - **Idempotency** — property that repeated requests do not create unintended additional effects.
+
+### Visual recap
+
+![T3.4 Glossary & Cheat Sheet | REST service; OpenAPI; IAM; Authentication; Authorization; Idempotency](visual-guide-glossary-01.png)

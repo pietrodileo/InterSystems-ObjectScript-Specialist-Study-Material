@@ -11,6 +11,9 @@
 
 ### Source Theory
 
+**Concepts in context.** **Database encryption** protects database blocks at rest, while **data-element encryption** protects selected values at the application level; their scope and key-handling needs differ. **TLS** protects network transport and supports peer authentication when certificate validation is configured. **SQL injection** occurs when untrusted input changes the structure or meaning of a SQL statement; bind values separately and restrict dynamic identifiers with an allow-list. **Remote code execution** happens when remote input reaches a path that runs code or commands. In the IRIS security model, a **resource** is a protected capability or asset; grant access through roles and identities with only the required permissions.
+
+
 #### 1. Implements database and data element encryption
 
 #### Key Points
@@ -433,3 +436,7 @@ For example, a `Physician` role may be granted an application permission to call
 - **SQL injection** — untrusted input changes the structure of a SQL statement.
 - **Remote code execution** — untrusted request causes code or commands to run remotely.
 - **Resource** — protected IRIS capability or asset in the security model.
+
+### Visual recap
+
+![T4.2 Glossary & Cheat Sheet | Database encryption; Data-element encryption; TLS; SQL injection; Remote code execution; Resource](visual-guide-glossary-01.png)

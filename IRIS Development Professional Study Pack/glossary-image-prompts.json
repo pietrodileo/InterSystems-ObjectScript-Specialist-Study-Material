@@ -1,0 +1,563 @@
+{
+  "styleReference": "ObjectScript Study Pack/T1 - Manages Data Model/T1.1 - Uses Classes/visual-guide-glossary-01.png",
+  "stylePrompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.",
+  "prompts": [
+    {
+      "topic": "T1.1",
+      "title": "T1.1: Determines Database Storage Strategy",
+      "folder": "T1 - Architecture/T1.1 - Determines Database Storage Strategy",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Namespaces, databases and mappings",
+          "terms": [
+            "Namespace",
+            "Database",
+            "Global mapping"
+          ],
+          "diagram": "Show a namespace as a labeled logical workspace that resolves a global through a mapping to a separate database cylinder. Add a small warning that routing changes resolution but does not move existing nodes."
+        },
+        {
+          "title": "Two ways to scale distributed work",
+          "terms": [
+            "ECP",
+            "Sharding"
+          ],
+          "diagram": "Contrast several application servers with shared access to a data server against table rows partitioned across data nodes. Use separate, clearly differentiated diagrams."
+        },
+        {
+          "title": "Mirroring and recovery boundaries",
+          "terms": [
+            "Mirror"
+          ],
+          "diagram": "Show a primary instance sending journaled changes to a failover backup and an asynchronous member. Put an external file folder outside the mirror boundary."
+        },
+        {
+          "title": "Analytics and message integration",
+          "terms": [
+            "BI cube",
+            "IntegratedML",
+            "Interoperability production"
+          ],
+          "diagram": "Show a dimensional analytics cube beside a predictive-model workflow and a message-based production pipeline. Keep BI aggregation, machine learning and message routing visually distinct."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T1.1: Determines Database Storage Strategy.\n\nPanel 1 heading: Namespaces, databases and mappings.\nDiagram brief: Show a namespace as a labeled logical workspace that resolves a global through a mapping to a separate database cylinder. Add a small warning that routing changes resolution but does not move existing nodes.\nRender these term rows verbatim:\n- Namespace: logical IRIS environment that resolves code and data through database assignments and mappings; it is distinct from the database files that store the data.\n- Database: IRIS storage unit represented by an `IRIS.DAT` file, with configuration for such properties as block size, expansion, maximum size, resources, and mounting. Block size is selected at creation and is not changed through the normal database properties.\n- Global mapping: namespace rule that routes a global or selected subscript range to a database; it changes resolution, not the location of existing nodes.\n\nPanel 2 heading: Two ways to scale distributed work.\nDiagram brief: Contrast several application servers with shared access to a data server against table rows partitioned across data nodes. Use separate, clearly differentiated diagrams.\nRender these term rows verbatim:\n- ECP: Enterprise Cache Protocol, used by distributed caching between application servers and data servers; it scales application processing and caches while data stays on data servers.\n- Sharding: horizontal partitioning of selected table data and indexes across data nodes, with query and ingestion benefits that depend on the data and workload.\n\nPanel 3 heading: Mirroring and recovery boundaries.\nDiagram brief: Show a primary instance sending journaled changes to a failover backup and an asynchronous member. Put an external file folder outside the mirror boundary.\nRender these term rows verbatim:\n- Mirror: group of IRIS instances that replicate journaled changes for selected databases; a mirror supports availability and recovery but does not replace backups or replicate external files.\n\nPanel 4 heading: Analytics and message integration.\nDiagram brief: Show a dimensional analytics cube beside a predictive-model workflow and a message-based production pipeline. Keep BI aggregation, machine learning and message routing visually distinct.\nRender these term rows verbatim:\n- BI cube: analytical model with dimensions and measures, built from source data into fact and related structures used by BI queries.\n- IntegratedML: IRIS feature for creating, training, validating, and using predictive models through SQL; distinct from BI aggregation and cube design.\n- Interoperability production: IRIS configuration that runs message-based integration components and requires deliberate message retention and purge policies."
+    },
+    {
+      "topic": "T1.2",
+      "title": "T1.2: Determines Data Structures",
+      "folder": "T1 - Architecture/T1.2 - Determines Data Structures",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Class roles and object lifecycle",
+          "terms": [
+            "Persistent class",
+            "Registered class",
+            "Serial class"
+          ],
+          "diagram": "Show a stored object linked to a table, an in-memory helper object, and an embedded value inside a parent object."
+        },
+        {
+          "title": "Indexes match different access needs",
+          "terms": [
+            "Bitmap index"
+          ],
+          "diagram": "Show a small status column transformed into colored bit rows used to combine filters; include a small amber write-cost cue."
+        },
+        {
+          "title": "Large content uses streams",
+          "terms": [
+            "Stream"
+          ],
+          "diagram": "Show large text and binary files read or written in chunks, with global storage inside the database and file storage outside it."
+        },
+        {
+          "title": "Flexible JSON-shaped data",
+          "terms": [
+            "Dynamic object / array"
+          ],
+          "diagram": "Show a JSON object with named key-value pairs beside an ordered array, both parsed into in-memory structures and serialized back to JSON."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T1.2: Determines Data Structures.\n\nPanel 1 heading: Class roles and object lifecycle.\nDiagram brief: Show a stored object linked to a table, an in-memory helper object, and an embedded value inside a parent object.\nRender these term rows verbatim:\n- Persistent class: class whose instances have persistent storage and a relational table interface.\n- Registered class: class whose objects participate in the runtime object model without persistence implied by the category.\n- Serial class: class used to represent values embedded in another object.\n\nPanel 2 heading: Indexes match different access needs.\nDiagram brief: Show a small status column transformed into colored bit rows used to combine filters; include a small amber write-cost cue.\nRender these term rows verbatim:\n- Bitmap index: index structure suited to filtering on values with relatively few distinct values.\n\nPanel 3 heading: Large content uses streams.\nDiagram brief: Show large text and binary files read or written in chunks, with global storage inside the database and file storage outside it.\nRender these term rows verbatim:\n- Stream: API for incrementally reading or writing large text or binary content.\n\nPanel 4 heading: Flexible JSON-shaped data.\nDiagram brief: Show a JSON object with named key-value pairs beside an ordered array, both parsed into in-memory structures and serialized back to JSON.\nRender these term rows verbatim:\n- Dynamic object / array: JSON-shaped object or ordered collection without a fixed persistent class schema."
+    },
+    {
+      "topic": "T1.3",
+      "title": "T1.3: Plans Data Lifecycle",
+      "folder": "T1 - Architecture/T1.3 - Plans Data Lifecycle",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Four operations in a data lifecycle",
+          "terms": [
+            "CRUD"
+          ],
+          "diagram": "Show create, read, update and delete as four distinct steps around one application record."
+        },
+        {
+          "title": "Multidimensional analytics",
+          "terms": [
+            "MDX"
+          ],
+          "diagram": "Show a cube with dimensions and measures being queried from different perspectives; keep it separate from a relational table."
+        },
+        {
+          "title": "Measure speed and volume",
+          "terms": [
+            "Latency",
+            "Throughput"
+          ],
+          "diagram": "Contrast a stopwatch for per-operation completion time with a conveyor of completed operations per unit time."
+        },
+        {
+          "title": "Compare against a baseline",
+          "terms": [
+            "Baseline"
+          ],
+          "diagram": "Show the same controlled workload before and after one change with two equal-height, unscaled bar sets. Do not use a trend arrow or imply that the change improved or worsened the result; no numeric values."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T1.3: Plans Data Lifecycle.\n\nPanel 1 heading: Four operations in a data lifecycle.\nDiagram brief: Show create, read, update and delete as four distinct steps around one application record.\nRender these term rows verbatim:\n- CRUD: create, read, update and delete operations over application data.\n\nPanel 2 heading: Multidimensional analytics.\nDiagram brief: Show a cube with dimensions and measures being queried from different perspectives; keep it separate from a relational table.\nRender these term rows verbatim:\n- MDX: query language used for multidimensional analytical models.\n\nPanel 3 heading: Measure speed and volume.\nDiagram brief: Contrast a stopwatch for per-operation completion time with a conveyor of completed operations per unit time.\nRender these term rows verbatim:\n- Latency: time required to complete an operation.\n- Throughput: amount of work completed per unit of time.\n\nPanel 4 heading: Compare against a baseline.\nDiagram brief: Show the same controlled workload before and after one change with two equal-height, unscaled bar sets. Do not use a trend arrow or imply that the change improved or worsened the result; no numeric values.\nRender these term rows verbatim:\n- Baseline: measured workload behavior used for comparison after a change.",
+      "revisionPrompt": "Use case: infographic-diagram. Asset type: educational glossary visual card. Input images: Image 1 is the existing T1.3 card and is the edit target. Image 2 is the ObjectScript Specialist glossary card and is the mandatory style reference. Edit only panel 4, “Compare against a baseline,” in Image 1. Keep the title, subtitle, panels 1–3, panel 4 wording, glossary definitions, grid-paper background, palette, typography, borders, panel positions and 1536×1024 landscape layout unchanged. In panel 4, show the same controlled workload before and after a single change with two equal-height, unscaled bar sets. Remove any visual suggestion that results necessarily improve or worsen; do not use a rising/falling arrow and do not add numeric values. Preserve the reference image’s bold navy rounded headings, cyan subtitle, four navy-bordered panels, turquoise numbered circles, pastel blue/violet/mint/amber palette and clean technical illustrations. Render every term and existing definition exactly as in the target. Avoid adding any new content, labels, logos or marks."
+    },
+    {
+      "topic": "T2.1",
+      "title": "T2.1: Uses Recommended Development Tools and Workflows",
+      "folder": "T2 - Development Lifecycle/T2.1 - Uses Recommended Development Tools and Workflows",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "A workspace and its IRIS target",
+          "terms": [
+            "Client-side workspace"
+          ],
+          "diagram": "Show a developer editing local project files and explicitly selecting an IRIS server and namespace."
+        },
+        {
+          "title": "Declarative environment settings",
+          "terms": [
+            "CPF",
+            "Configuration merge"
+          ],
+          "diagram": "Show a reviewed base configuration and environment-specific file being merged into an effective IRIS deployment configuration; keep secrets outside."
+        },
+        {
+          "title": "Profile execution evidence",
+          "terms": [
+            "Profile"
+          ],
+          "diagram": "Show a sampled execution path with one highlighted slow routine and qualitative bars labelled “hot path” and “other”; do not show numbers or percentages, and do not claim profiling proves a cause."
+        },
+        {
+          "title": "Work beyond a request",
+          "terms": [
+            "Background process"
+          ],
+          "diagram": "Show a foreground request starting a monitored job that continues independently, with status and completion returning later."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T2.1: Uses Recommended Development Tools and Workflows.\n\nPanel 1 heading: A workspace and its IRIS target.\nDiagram brief: Show a developer editing local project files and explicitly selecting an IRIS server and namespace.\nRender these term rows verbatim:\n- Client-side workspace: source files live in the editor workspace and are synchronized with a server.\n\nPanel 2 heading: Declarative environment settings.\nDiagram brief: Show a reviewed base configuration and environment-specific file being merged into an effective IRIS deployment configuration; keep secrets outside.\nRender these term rows verbatim:\n- CPF: InterSystems configuration parameter file.\n- Configuration merge: declarative changes applied to CPF configuration.\n\nPanel 3 heading: Profile execution evidence.\nDiagram brief: Show a sampled execution path with one highlighted slow routine and qualitative bars labelled “hot path” and “other”; do not show numbers or percentages, and do not claim profiling proves a cause.\nRender these term rows verbatim:\n- Profile: sampled execution evidence used to identify time-consuming code paths.\n\nPanel 4 heading: Work beyond a request.\nDiagram brief: Show a foreground request starting a monitored job that continues independently, with status and completion returning later.\nRender these term rows verbatim:\n- Background process: process whose work is not tied to the foreground request's lifetime."
+    },
+    {
+      "topic": "T2.2",
+      "title": "T2.2: Integrates with CI-CD Pipelines",
+      "folder": "T2 - Development Lifecycle/T2.2 - Integrates with CI-CD Pipelines",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Integrate changes, deliver releases",
+          "terms": [
+            "CI",
+            "CD"
+          ],
+          "diagram": "Show a versioned change entering automated build and validation, then a reviewed artifact moving through delivery or deployment."
+        },
+        {
+          "title": "Configuration travels with the release",
+          "terms": [
+            "CPF"
+          ],
+          "diagram": "Show reviewed environment configuration applied at deployment while credential and key icons remain in a protected secret store."
+        },
+        {
+          "title": "Test across service boundaries",
+          "terms": [
+            "Integration test"
+          ],
+          "diagram": "Show a test client calling an IRIS service and checking success, timeout and malformed-response outcomes against a real boundary."
+        },
+        {
+          "title": "Promote with health gates",
+          "terms": [
+            "Promotion"
+          ],
+          "diagram": "Show one versioned artifact moving through development, test, staging and production with explicit health checks at each stage."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T2.2: Integrates with CI-CD Pipelines.\n\nPanel 1 heading: Integrate changes, deliver releases.\nDiagram brief: Show a versioned change entering automated build and validation, then a reviewed artifact moving through delivery or deployment.\nRender these term rows verbatim:\n- CI: automated integration of changes with build and validation steps.\n- CD: repeatable delivery or deployment of reviewed artifacts.\n\nPanel 2 heading: Configuration travels with the release.\nDiagram brief: Show reviewed environment configuration applied at deployment while credential and key icons remain in a protected secret store.\nRender these term rows verbatim:\n- CPF: InterSystems configuration parameter file.\n\nPanel 3 heading: Test across service boundaries.\nDiagram brief: Show a test client calling an IRIS service and checking success, timeout and malformed-response outcomes against a real boundary.\nRender these term rows verbatim:\n- Integration test: test across a component boundary such as a service or database driver.\n\nPanel 4 heading: Promote with health gates.\nDiagram brief: Show one versioned artifact moving through development, test, staging and production with explicit health checks at each stage.\nRender these term rows verbatim:\n- Promotion: movement of a release through controlled environments toward production."
+    },
+    {
+      "topic": "T2.3",
+      "title": "T2.3: Uses Source Control",
+      "folder": "T2 - Development Lifecycle/T2.3 - Uses Source Control",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "One canonical versioned source",
+          "terms": [
+            "Source of truth"
+          ],
+          "diagram": "Show reviewed source control feeding workspace and automated import paths, with one clearly marked canonical source."
+        },
+        {
+          "title": "Source becomes runnable code",
+          "terms": [
+            "Compilation"
+          ],
+          "diagram": "Show a class or routine source file passing through the IRIS compiler into executable runtime form."
+        },
+        {
+          "title": "Import into the intended namespace",
+          "terms": [
+            "Target namespace"
+          ],
+          "diagram": "Show reviewed source entering a specifically named namespace, then being compiled and tested there."
+        },
+        {
+          "title": "Plan schema changes as migrations",
+          "terms": [
+            "Schema migration"
+          ],
+          "diagram": "Show a before-and-after table shape, representative data validation, a migration step and a recovery path."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T2.3: Uses Source Control.\n\nPanel 1 heading: One canonical versioned source.\nDiagram brief: Show reviewed source control feeding workspace and automated import paths, with one clearly marked canonical source.\nRender these term rows verbatim:\n- Source of truth: canonical versioned representation from which a release is built.\n\nPanel 2 heading: Source becomes runnable code.\nDiagram brief: Show a class or routine source file passing through the IRIS compiler into executable runtime form.\nRender these term rows verbatim:\n- Compilation: transformation of class or routine source into executable IRIS code.\n\nPanel 3 heading: Import into the intended namespace.\nDiagram brief: Show reviewed source entering a specifically named namespace, then being compiled and tested there.\nRender these term rows verbatim:\n- Target namespace: namespace in which imported definitions will be compiled or used.\n\nPanel 4 heading: Plan schema changes as migrations.\nDiagram brief: Show a before-and-after table shape, representative data validation, a migration step and a recovery path.\nRender these term rows verbatim:\n- Schema migration: planned change to stored data or its relational structure."
+    },
+    {
+      "topic": "T3.1",
+      "title": "T3.1: Uses Python with InterSystems IRIS",
+      "folder": "T3 - Data Retrieval/T3.1 - Uses Python with InterSystems IRIS",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Python inside the IRIS process",
+          "terms": [
+            "Embedded Python"
+          ],
+          "diagram": "Show ObjectScript and Python working side by side in one IRIS process with shared access to IRIS data and services."
+        },
+        {
+          "title": "External Python client interfaces",
+          "terms": [
+            "DB-API",
+            "Native API"
+          ],
+          "diagram": "Show an external Python process connecting across a network through database-driver and native-client interfaces."
+        },
+        {
+          "title": "A gateway crosses process boundaries",
+          "terms": [
+            "Python Gateway"
+          ],
+          "diagram": "Show an IRIS production component passing work through a gateway to an external Python process and receiving a result."
+        },
+        {
+          "title": "The process boundary changes operations",
+          "terms": [
+            "Process boundary"
+          ],
+          "diagram": "Contrast an in-process call with a network call and label the separate deployment, security, communication and failure zones."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T3.1: Uses Python with InterSystems IRIS.\n\nPanel 1 heading: Python inside the IRIS process.\nDiagram brief: Show ObjectScript and Python working side by side in one IRIS process with shared access to IRIS data and services.\nRender these term rows verbatim:\n- Embedded Python: Python runtime integrated into an IRIS process.\n\nPanel 2 heading: External Python client interfaces.\nDiagram brief: Show an external Python process connecting across a network through database-driver and native-client interfaces.\nRender these term rows verbatim:\n- DB-API: Python database driver interface used by an external Python client.\n- Native API: client interface that exposes IRIS capabilities to external applications.\n\nPanel 3 heading: A gateway crosses process boundaries.\nDiagram brief: Show an IRIS production component passing work through a gateway to an external Python process and receiving a result.\nRender these term rows verbatim:\n- Python Gateway: bridge for integrating external-language processes with IRIS.\n\nPanel 4 heading: The process boundary changes operations.\nDiagram brief: Contrast an in-process call with a network call and label the separate deployment, security, communication and failure zones.\nRender these term rows verbatim:\n- Process boundary: separation that affects communication, deployment, security and failure behavior."
+    },
+    {
+      "topic": "T3.2",
+      "title": "T3.2: Connects to InterSystems IRIS",
+      "folder": "T3 - Data Retrieval/T3.2 - Connects to InterSystems IRIS",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Java and native relational drivers",
+          "terms": [
+            "JDBC",
+            "ODBC"
+          ],
+          "diagram": "Show a Java client using a JDBC driver and another client using an ODBC driver to reach the IRIS SQL service."
+        },
+        {
+          "title": "Protect the connection in transit",
+          "terms": [
+            "TLS"
+          ],
+          "diagram": "Show an encrypted tunnel between client and server with a lock and a verified server certificate."
+        },
+        {
+          "title": "Trust the expected server identity",
+          "terms": [
+            "Trust store"
+          ],
+          "diagram": "Show trusted certificate authorities in a client trust store validating the server certificate chain and hostname."
+        },
+        {
+          "title": "Grant only the needed permissions",
+          "terms": [
+            "Least privilege"
+          ],
+          "diagram": "Show an application identity receiving a narrow set of SQL permissions while unrelated resources remain closed."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T3.2: Connects to InterSystems IRIS.\n\nPanel 1 heading: Java and native relational drivers.\nDiagram brief: Show a Java client using a JDBC driver and another client using an ODBC driver to reach the IRIS SQL service.\nRender these term rows verbatim:\n- JDBC: Java database connectivity interface used by client applications.\n- ODBC: native client interface for relational database access.\n\nPanel 2 heading: Protect the connection in transit.\nDiagram brief: Show an encrypted tunnel between client and server with a lock and a verified server certificate.\nRender these term rows verbatim:\n- TLS: transport protocol for protecting a network connection.\n\nPanel 3 heading: Trust the expected server identity.\nDiagram brief: Show trusted certificate authorities in a client trust store validating the server certificate chain and hostname.\nRender these term rows verbatim:\n- Trust store: client-side certificate material used to validate a server certificate.\n\nPanel 4 heading: Grant only the needed permissions.\nDiagram brief: Show an application identity receiving a narrow set of SQL permissions while unrelated resources remain closed.\nRender these term rows verbatim:\n- Least privilege: granting only permissions needed by the application identity."
+    },
+    {
+      "topic": "T3.3",
+      "title": "T3.3: Uses SQL with InterSystems IRIS",
+      "folder": "T3 - Data Retrieval/T3.3 - Uses SQL with InterSystems IRIS",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "SQL fixed at compile time or prepared at runtime",
+          "terms": [
+            "Embedded SQL",
+            "Dynamic SQL"
+          ],
+          "diagram": "Show a schematic ObjectScript source card compiling to a routine beside abstract runtime SQL text being prepared and executed with bound values. Do not show executable code, SQL syntax or placeholder examples."
+        },
+        {
+          "title": "A plan depends on estimated selectivity",
+          "terms": [
+            "Query plan",
+            "Selectivity"
+          ],
+          "diagram": "Show a query optimizer comparing table scan and index paths after estimating how narrowly a predicate filters rows."
+        },
+        {
+          "title": "Find important statements and plans",
+          "terms": [
+            "Statement Index"
+          ],
+          "diagram": "Show a registry of SQL text, selected plan, execution count and runtime evidence, with frequent and slow statements highlighted."
+        },
+        {
+          "title": "Identity and SQL permissions",
+          "terms": [
+            "SQL privilege"
+          ],
+          "diagram": "Show an authenticated database identity passing through a SQL privilege check before an operation is allowed."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T3.3: Uses SQL with InterSystems IRIS.\n\nPanel 1 heading: SQL fixed at compile time or prepared at runtime.\nDiagram brief: Show a schematic ObjectScript source card compiling to a routine beside abstract runtime SQL text being prepared and executed with bound values. Do not show executable code, SQL syntax or placeholder examples.\nRender these term rows verbatim:\n- Embedded SQL: SQL included in ObjectScript source.\n- Dynamic SQL: statement text prepared and executed at runtime.\n\nPanel 2 heading: A plan depends on estimated selectivity.\nDiagram brief: Show a query optimizer comparing table scan and index paths after estimating how narrowly a predicate filters rows.\nRender these term rows verbatim:\n- Query plan: optimizer-selected operations for accessing and combining data.\n- Selectivity: how narrowly a predicate reduces candidate rows.\n\nPanel 3 heading: Find important statements and plans.\nDiagram brief: Show a registry of SQL text, selected plan, execution count and runtime evidence, with frequent and slow statements highlighted.\nRender these term rows verbatim:\n- Statement Index: registry of SQL statements, plans and performance information.\n\nPanel 4 heading: Identity and SQL permissions.\nDiagram brief: Show an authenticated database identity passing through a SQL privilege check before an operation is allowed.\nRender these term rows verbatim:\n- SQL privilege: permission governing SQL operations for an identity."
+    },
+    {
+      "topic": "T3.4",
+      "title": "T3.4: Creates REST Services",
+      "folder": "T3 - Data Retrieval/T3.4 - Creates REST Services",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Describe the HTTP service contract",
+          "terms": [
+            "REST service",
+            "OpenAPI"
+          ],
+          "diagram": "Show an API specification describing resources, methods and schemas, then linking to an IRIS REST service."
+        },
+        {
+          "title": "A gateway manages API traffic",
+          "terms": [
+            "IAM"
+          ],
+          "diagram": "Show external HTTP consumers reaching an API gateway that monitors and controls traffic before the IRIS service."
+        },
+        {
+          "title": "Verify identity, then check permission",
+          "terms": [
+            "Authentication",
+            "Authorization"
+          ],
+          "diagram": "Show a caller identity being verified first, followed by a separate permission decision for a requested operation."
+        },
+        {
+          "title": "Retries without duplicate effects",
+          "terms": [
+            "Idempotency"
+          ],
+          "diagram": "Show two repeated requests with the same idempotency key producing one business effect and a consistent response."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T3.4: Creates REST Services.\n\nPanel 1 heading: Describe the HTTP service contract.\nDiagram brief: Show an API specification describing resources, methods and schemas, then linking to an IRIS REST service.\nRender these term rows verbatim:\n- REST service: HTTP API exposing resources and operations.\n- OpenAPI: specification format for describing an HTTP API contract.\n\nPanel 2 heading: A gateway manages API traffic.\nDiagram brief: Show external HTTP consumers reaching an API gateway that monitors and controls traffic before the IRIS service.\nRender these term rows verbatim:\n- IAM: InterSystems API Manager, an API gateway component.\n\nPanel 3 heading: Verify identity, then check permission.\nDiagram brief: Show a caller identity being verified first, followed by a separate permission decision for a requested operation.\nRender these term rows verbatim:\n- Authentication: verifies the caller's identity.\n- Authorization: decides which operations or data the caller may access.\n\nPanel 4 heading: Retries without duplicate effects.\nDiagram brief: Show two repeated requests with the same idempotency key producing one business effect and a consistent response.\nRender these term rows verbatim:\n- Idempotency: property that repeated requests do not create unintended additional effects."
+    },
+    {
+      "topic": "T4.1",
+      "title": "T4.1: Writes Defensive Code",
+      "folder": "T4 - Code/T4.1 - Writes Defensive Code",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "A status value reports an outcome",
+          "terms": [
+            "`%Status`"
+          ],
+          "diagram": "Show an IRIS operation returning a structured status that branches into success handling or explicit error handling."
+        },
+        {
+          "title": "Available memory and process limit differ",
+          "terms": [
+            "`$STORAGE`",
+            "`$ZSTORAGE`"
+          ],
+          "diagram": "Show a process memory gauge with current available space and a separate configured limit marker; do not include numeric defaults."
+        },
+        {
+          "title": "Find the code path consuming time",
+          "terms": [
+            "Profile"
+          ],
+          "diagram": "Show sampled execution evidence highlighting a hot routine in a call path, without claiming it proves causality."
+        },
+        {
+          "title": "Large data and safe retries",
+          "terms": [
+            "Stream",
+            "Idempotent job"
+          ],
+          "diagram": "Show a large file read in chunks and a retryable job using a stable key to avoid repeating the same business effect."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T4.1: Writes Defensive Code.\n\nPanel 1 heading: A status value reports an outcome.\nDiagram brief: Show an IRIS operation returning a structured status that branches into success handling or explicit error handling.\nRender these term rows verbatim:\n- `%Status`: structured status value used by many IRIS APIs.\n\nPanel 2 heading: Available memory and process limit differ.\nDiagram brief: Show a process memory gauge with current available space and a separate configured limit marker; do not include numeric defaults.\nRender these term rows verbatim:\n- `$STORAGE`: process memory available for further allocation.\n- `$ZSTORAGE`: process memory limit value.\n\nPanel 3 heading: Find the code path consuming time.\nDiagram brief: Show sampled execution evidence highlighting a hot routine in a call path, without claiming it proves causality.\nRender these term rows verbatim:\n- Profile: sampled execution data used to locate time-consuming code.\n\nPanel 4 heading: Large data and safe retries.\nDiagram brief: Show a large file read in chunks and a retryable job using a stable key to avoid repeating the same business effect.\nRender these term rows verbatim:\n- Stream: incremental representation for large text or binary content.\n- Idempotent job: retryable work that avoids unintended duplicate effects."
+    },
+    {
+      "topic": "T4.2",
+      "title": "T4.2: Writes Secure Code",
+      "folder": "T4 - Code/T4.2 - Writes Secure Code",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Encrypt the database or selected values",
+          "terms": [
+            "Database encryption",
+            "Data-element encryption"
+          ],
+          "diagram": "Contrast a lock around an entire database cylinder with a lock around one selected field in a record."
+        },
+        {
+          "title": "Secure data in transit",
+          "terms": [
+            "TLS"
+          ],
+          "diagram": "Show a client-server connection protected by a TLS tunnel and a validated server certificate."
+        },
+        {
+          "title": "Keep input out of SQL structure",
+          "terms": [
+            "SQL injection"
+          ],
+          "diagram": "Show unsafe string concatenation blocked with a red cross and bound values passed safely through a prepared statement."
+        },
+        {
+          "title": "Constrain executable paths and access",
+          "terms": [
+            "Remote code execution",
+            "Resource"
+          ],
+          "diagram": "Show untrusted input blocked from an interpreter while an authenticated identity passes only through approved resource gates."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T4.2: Writes Secure Code.\n\nPanel 1 heading: Encrypt the database or selected values.\nDiagram brief: Contrast a lock around an entire database cylinder with a lock around one selected field in a record.\nRender these term rows verbatim:\n- Database encryption: block-level protection for database files at rest.\n- Data-element encryption: application-level protection for selected data values.\n\nPanel 2 heading: Secure data in transit.\nDiagram brief: Show a client-server connection protected by a TLS tunnel and a validated server certificate.\nRender these term rows verbatim:\n- TLS: encryption and peer authentication support for network transport.\n\nPanel 3 heading: Keep input out of SQL structure.\nDiagram brief: Show unsafe string concatenation blocked with a red cross and bound values passed safely through a prepared statement.\nRender these term rows verbatim:\n- SQL injection: untrusted input changes the structure of a SQL statement.\n\nPanel 4 heading: Constrain executable paths and access.\nDiagram brief: Show untrusted input blocked from an interpreter while an authenticated identity passes only through approved resource gates.\nRender these term rows verbatim:\n- Remote code execution: untrusted request causes code or commands to run remotely.\n- Resource: protected IRIS capability or asset in the security model."
+    },
+    {
+      "topic": "T4.3",
+      "title": "T4.3: Ensures Data Integrity",
+      "folder": "T4 - Code/T4.3 - Ensures Data Integrity",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Journals record database changes",
+          "terms": [
+            "Journal"
+          ],
+          "diagram": "Show database updates recorded as journal entries that support recovery, separate from a backup copy."
+        },
+        {
+          "title": "Group related work",
+          "terms": [
+            "Transaction",
+            "`$TLEVEL`"
+          ],
+          "diagram": "Show nested transaction depth around related database writes, with the outer scope deciding the final outcome."
+        },
+        {
+          "title": "Commit or reverse database changes",
+          "terms": [
+            "Commit",
+            "Rollback"
+          ],
+          "diagram": "Show a successful transaction committing changes and a failed one rolling back database updates."
+        },
+        {
+          "title": "External effects need compensation",
+          "terms": [
+            "Compensation"
+          ],
+          "diagram": "Show a database rollback beside an external email or payment that cannot be undone by that rollback, followed by a compensating action."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T4.3: Ensures Data Integrity.\n\nPanel 1 heading: Journals record database changes.\nDiagram brief: Show database updates recorded as journal entries that support recovery, separate from a backup copy.\nRender these term rows verbatim:\n- Journal: record of database changes used by IRIS recovery and operational workflows.\n\nPanel 2 heading: Group related work.\nDiagram brief: Show nested transaction depth around related database writes, with the outer scope deciding the final outcome.\nRender these term rows verbatim:\n- Transaction: grouped database work that reaches a commit or rollback outcome.\n- `$TLEVEL`: current ObjectScript transaction nesting level.\n\nPanel 3 heading: Commit or reverse database changes.\nDiagram brief: Show a successful transaction committing changes and a failed one rolling back database updates.\nRender these term rows verbatim:\n- Commit: successful completion of the outermost transaction.\n- Rollback: reversal of database changes in the active transaction scope.\n\nPanel 4 heading: External effects need compensation.\nDiagram brief: Show a database rollback beside an external email or payment that cannot be undone by that rollback, followed by a compensating action.\nRender these term rows verbatim:\n- Compensation: follow-up action used to address an external effect that a database rollback cannot undo."
+    },
+    {
+      "topic": "T4.4",
+      "title": "T4.4: Implements Concurrency Controls",
+      "folder": "T4 - Code/T4.4 - Implements Concurrency Controls",
+      "filename": "visual-guide-glossary-01.png",
+      "source": "The definitions and exact term labels are taken from this chapter’s Glossary & Cheat Sheet.",
+      "panels": [
+        {
+          "title": "Coordinate cooperating processes",
+          "terms": [
+            "Application lock"
+          ],
+          "diagram": "Show two workers requesting the same named application lock, one waiting until the holder releases it."
+        },
+        {
+          "title": "Lock scope changes contention",
+          "terms": [
+            "Row lock",
+            "Table lock"
+          ],
+          "diagram": "Contrast a lock on one row with a broader table lock that affects more concurrent work."
+        },
+        {
+          "title": "Escalation widens the protected scope",
+          "terms": [
+            "Lock escalation"
+          ],
+          "diagram": "Show several fine-grained locks becoming a broader lock, without showing a universal threshold."
+        },
+        {
+          "title": "Detect waits and avoid cycles",
+          "terms": [
+            "Deadlock",
+            "`$TEST`"
+          ],
+          "diagram": "Show two processes waiting in a cycle and a timed lock attempt whose success indicator is checked before work proceeds."
+        }
+      ],
+      "prompt": "Create one English technical glossary visual card for an InterSystems IRIS developer certification study pack. Use the SECOND attached reference image as the mandatory graphic style reference; ignore the first attached draft because it is rejected. Match the reference closely: landscape 3:2 canvas at 1536×1024, pale-blue graph-paper background, a large dark-navy rounded title capsule, a light-cyan rounded subtitle bar, exactly four large rounded teaching panels in a two-by-two grid, dark-navy outlined borders, turquoise numbered circles, bold rounded headings, and rich but readable technical illustrations. Use navy, cyan/sky blue, violet, mint green and amber; use red only for a failure or unsafe path. Draw functional diagrams with thick clean outlines, directional arrows, database cylinders, documents, nodes, locks, shields, cubes, people, checkmarks and warning symbols where they explain the concept. Keep the high text density and illustration-to-text balance of the reference. Each panel should combine a substantial diagram with compact term-and-definition rows; do not make a uniform grid of identical glossary tiles. Use precise English spelling for every technical term below and preserve every supplied definition exactly. Do not invent extra definitions, API names, version tags, performance percentages, default values, thresholds, or guarantees. Use qualitative diagram labels unless the prompt supplies a literal value. Do not add product logos or brand marks. Do not render executable code or syntax examples. Include every listed term once. Keep the graphics subordinate to the supplied meanings. Use the chapter code and title as the main title and “Glossary & Cheat Sheet | Core concepts” as the subtitle. Do not add a generic overall-flow strip or unrelated content.\n\nChapter title: T4.4: Implements Concurrency Controls.\n\nPanel 1 heading: Coordinate cooperating processes.\nDiagram brief: Show two workers requesting the same named application lock, one waiting until the holder releases it.\nRender these term rows verbatim:\n- Application lock: named lock used by cooperating application processes.\n\nPanel 2 heading: Lock scope changes contention.\nDiagram brief: Contrast a lock on one row with a broader table lock that affects more concurrent work.\nRender these term rows verbatim:\n- Row lock: SQL lock scoped to an affected record.\n- Table lock: SQL lock with broader table-level scope.\n\nPanel 3 heading: Escalation widens the protected scope.\nDiagram brief: Show several fine-grained locks becoming a broader lock, without showing a universal threshold.\nRender these term rows verbatim:\n- Lock escalation: transition from multiple fine-grained locks to a broader lock.\n\nPanel 4 heading: Detect waits and avoid cycles.\nDiagram brief: Show two processes waiting in a cycle and a timed lock attempt whose success indicator is checked before work proceeds.\nRender these term rows verbatim:\n- Deadlock: processes wait on locks held by one another in a cycle.\n- `$TEST`: ObjectScript status indicator used after timed lock operations."
+    }
+  ]
+}
