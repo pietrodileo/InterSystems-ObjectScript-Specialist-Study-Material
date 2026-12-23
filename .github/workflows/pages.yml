@@ -30,7 +30,7 @@ jobs:
           const fs = require('node:fs');
           const page = '_site/tutor/index.html';
           const html = fs.readFileSync(page, 'utf8');
-          const placeholder = '<span id="build-timestamp">Available after deployment</span>';
+          const placeholder = '<time id="build-timestamp">Available after deployment</time>';
           if (html.split(placeholder).length !== 2) {
             throw new Error('Expected exactly one build timestamp placeholder');
           }
