@@ -71,6 +71,12 @@ IRIS development can integrate with source control through server-side source-co
 
 Review changes as text, build and test from versioned source, and retain a reproducible release artifact. Do not mistake a compiled class in a namespace for a complete source-control strategy. Protect secrets and generated files, and document the expected branch, namespace and deployment target.
 
+#### Choose a workflow with a clear source of truth
+
+In a client-side workflow, ObjectScript source lives in a repository workspace and is imported or compiled to the server. In a server-side workflow, source is edited on IRIS and then exported or committed through an approved process. Server-side hooks can enforce repository actions but do not by themselves guarantee that every developer has the same local build. A pipeline that imports versioned source into a clean instance can provide a repeatable deployment check.
+
+For a team, choose one authoritative direction and make it visible: edit in the workspace, review a diff, commit source, and deploy from that commit. Do not let an untracked server edit silently become the production source. Keep generated or environment-specific files out of the repository unless they are deliberate inputs. Review class, routine, configuration, test, and migration changes together. A merge conflict in source should be resolved and compiled in a clean test namespace before deployment. Document how a developer refreshes from the repository and how an emergency server-side fix is exported back so the next deployment does not erase it.
+
 ### Documentation References
 - [Source control in InterSystems IRIS](https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=ASC)
 - [VS Code workspaces and server connections](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO)
@@ -244,6 +250,12 @@ Use $SYSTEM.OBJ methods like Compile(), Load(), and CompileList() with these fla
 Class definitions can create or change SQL tables, properties, indexes, methods and storage behavior. Before importing a change, inspect its dependencies and generated effects. A successful source transfer does not prove that compilation succeeded or that existing data remains usable.
 
 For schema changes, test against a copy with representative data and validate both old and new application paths when the rollout is staged. Prepare a backup and recovery plan for operations that alter stored data. Treat conflict resolution as a code review: do not overwrite a newer definition merely because it exists in the target namespace.
+
+#### Import classes as schema changes
+
+A persistent class definition may create or alter SQL tables, properties, indexes, storage layout, and methods. Before import, inspect the diff and dependencies, check whether the change is additive or destructive, and decide how existing rows will be populated or transformed. Compile in a disposable namespace with representative data and inspect the resulting SQL projection and indexes. A successful class compile does not prove that old data satisfies a new constraint or that a query still performs acceptably.
+
+Use a migration plan for data transformations and keep a tested backup/restore point before irreversible changes. Import related classes in dependency order and stop if a compilation or migration status is an error. For a destructive column change, first verify all application versions no longer read it, then migrate and remove it in a later controlled step. Do not modify generated storage globals directly to “make the schema fit”; use supported class and SQL APIs. Record schema version and deployment order so an operator can tell which data shape is installed. Test both a fresh namespace and an upgrade from the previous release, because they exercise different paths.
 
 ### Documentation References
 - [Compiling classes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_compile)

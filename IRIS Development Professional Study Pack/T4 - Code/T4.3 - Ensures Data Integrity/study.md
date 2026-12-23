@@ -66,6 +66,19 @@ IRIS journals record database changes for recovery and other operational uses. A
 
 Journaling does not make every application action transactional. A remote message or filesystem change may need its own coordination and compensation design. Protect journal files and ensure the recovery procedure has the necessary configuration and keys. A mirror is not a replacement for tested backups.
 
+#### A transaction, journal, and local value are different things
+
+An explicit transaction groups supported database updates into a unit whose incomplete work can be rolled back. Journaling records covered global changes and transaction markers for recovery and other operational uses. It is not a second application-level undo log, and `TROLLBACK` does not erase historical journal records.
+
+| Write target | In explicit transaction? | Journal behavior to remember |
+| --- | --- | --- |
+| global in a journaled database | yes | global changes are journaled; commit/rollback markers support recovery |
+| global in a database with journaling disabled | yes | transaction updates can still be journaled; this can increase journal volume |
+| global mapped to `IRISTEMP` | yes | `IRISTEMP` Set/Kill operations are not journaled, even in a journal transaction |
+| local variable or process-private state | either | not a durable database write and not restored by database rollback |
+
+At crash recovery, IRIS uses journal/database state to recover committed work and deal with incomplete transactions. A runtime `TROLLBACK` changes database transaction state; it does not rewrite the past journal file into a record of no attempt. `TCOMMIT` requests journal data to be written, but waiting for that flush depends on synchronous-commit configuration. Therefore distinguish transaction boundary, journal write, and durable completion. Verify the database’s journaling configuration and the official release documentation before making an operational promise.
+
 ### Documentation References
 - [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 - [TSTART](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctstart)
@@ -109,6 +122,18 @@ Additional optimization strategies include managing journal file retention polic
 Journal volume can grow with the number and size of database changes. Avoid duplicate updates, unnecessary intermediate writes and overly chatty persistence when the business contract permits a more efficient operation. For large changes, plan batch size, transaction duration, downstream effects and recovery requirements together.
 
 Monitor journal generation and disk capacity under representative load. Confirm which databases and facilities are journaled in the deployed configuration. Any change to journaling or retention must preserve the recovery and audit requirements of the application; a faster write path is not a safe optimization if it removes needed recovery evidence.
+
+#### Reduce writes without weakening recovery guarantees
+
+Suppose a batch updates the same order’s progress field 1,000 times but only the final state is useful. If intermediate values are not required for audit or recovery, buffer the progress in process memory and persist a checkpoint at meaningful boundaries. This can reduce global updates and journal volume. If each update is independently meaningful, preserve them in the appropriate durable record instead of collapsing history.
+
+| Strategy | Illustrative effect | Tradeoff |
+| --- | --- | --- |
+| 1,000 tiny commits | many transaction/journal boundaries | short lock duration, high overhead |
+| one large transaction | fewer commits | longer locks and larger rollback/recovery scope |
+| bounded batches of 100 | moderate commit count | checkpoint and retry logic needed |
+
+Measure bytes written to journal, commit latency, lock wait, and recovery implications under representative load. Batch size is a design variable, not a universal constant. Do not disable journaling for critical application data merely to reduce volume. Keep remote calls outside the database transaction and avoid repeated writes that do not change the stored value. A volume reduction is acceptable only if the resulting failure and recovery behavior still meets the data-integrity requirement.
 
 ### Documentation References
 - [Journaling and journal files](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJOURNAL)
@@ -154,6 +179,19 @@ Lock management within transactions requires special attention. By default, lock
 Start a transaction before the changes that form one business operation. Check each API status or SQL result, then commit only when the required work succeeded. If an operation fails, roll back and return a clear outcome. A transaction can protect database state from partial completion, but it does not automatically undo local variable changes or external system actions.
 
 Nested ObjectScript transactions use `$TLEVEL`; changes are not irreversibly committed until the outermost transaction completes. Coordinate transaction ownership across methods so a callee does not unexpectedly commit work owned by its caller. Avoid long network waits while holding database locks or an open transaction.
+
+#### Make transaction ownership explicit
+
+A helper may be called inside a transaction started by its caller. Record the entry level, then ensure the helper closes only the level it opened. Nested `TSTART`/`TCOMMIT` affects `$TLEVEL`; a nested commit does not make its changes durable while an outer transaction remains open. `TROLLBACK 1` rolls back one nested level, while `TROLLBACK` rolls back the full transaction and resets `$TLEVEL` to zero.
+
+| Step | `$TLEVEL` | Outcome |
+| --- | ---: | --- |
+| caller starts transaction | 1 | outer business operation is open |
+| helper starts its level | 2 | helper owns a nested scope |
+| helper commits its level | 1 | caller still controls final commit |
+| caller rolls back | 0 | both levels’ transactional changes are undone |
+
+Check every returned `%Status` and SQL result; failure does not always throw. On an exception, unwind only the scope your method owns and preserve the original error. Keep user input, network calls, and long waits outside the transaction where possible. If a helper blindly issues full `TROLLBACK`, it can cancel unrelated caller work. If it commits without ownership, it can leave an expected outer rollback impossible. Document transaction ownership in the method contract and test nested call behavior.
 
 ### Documentation References
 - [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
@@ -250,10 +288,26 @@ An explicit `TROLLBACK` reverses transactional database changes. Errors and exce
 
 After a rollback, local variables may still contain values calculated before the failure, while persistent changes have been undone. External calls or file writes may also remain. Use clear exception boundaries and compensating actions when a business workflow crosses transactional systems.
 
+#### Rollback has a boundary
+
+A database rollback reverses journaled transactional database changes in its scope. It does not undo an email already sent, an HTTP request already accepted, a file written outside the database, or changes to local variables. `TROLLBACK` at `$TLEVEL=0` does nothing; an unmatched `TCOMMIT` at level 0 is an error. If the operation is “update the account and send a payment request,” define what happens when the remote call succeeds but the database commit fails. An idempotency key, outbox record, or compensating workflow may be needed; a local `TROLLBACK` alone cannot provide distributed atomicity.
+
+| Event | Database transaction | Other state |
+| --- | --- | --- |
+| explicit `TROLLBACK` | current transaction scope is rolled back | locals and external side effects remain |
+| exception caught by application | depends on handler and explicit cleanup | process continues if handled |
+| network disconnect | depends on process and transaction cleanup behavior | remote service may already have acted |
+| background-job `HALT` | incomplete transaction is rolled back | external systems/files need their own recovery |
+| IRIS restart after a crash | startup recovery processes incomplete transactions | external side effects remain uncertain |
+| interactive `HALT` | Terminal prompts for commit or rollback | external side effects remain |
+
+A `TSTART` does not give direct global reads SQL-style read-committed isolation; coordinate global readers and writers with a shared lock protocol when the invariant requires it. Halting a background job with an open transaction rolls it back, while halting an interactive Terminal process prompts for commit or rollback. Exception handling and logging routines can have their own rules, so use explicit rollback in application code. Do not treat “logged” as “recovered,” or “request failed” as proof that no remote change occurred. Check the HTTP response and local status, record an idempotent operation state, and reconcile uncertain outcomes. Keep transactions short and make the recovery path explicit for timeout, exception, client disconnect, and process termination.
+
 ### Documentation References
 - [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback)
 - [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 - [Exception handling](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_errors)
+- [HALT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_chalt)
 
 
 ![T4.3 — sections 1–4: Relates journaling to transactions; Controls journal volume; Manages transactions; Recognizes rollback behavior](visual-guide.png)

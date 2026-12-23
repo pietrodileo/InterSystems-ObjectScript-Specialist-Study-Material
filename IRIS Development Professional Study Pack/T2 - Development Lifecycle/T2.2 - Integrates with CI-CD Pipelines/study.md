@@ -73,6 +73,12 @@ An installer can deploy an IRIS instance onto a managed host; a container image 
 
 Separate immutable application artifacts from environment-specific secrets and settings. Record the IRIS release, extension or package versions, and any required schema migration. A successful image build alone does not demonstrate that the application starts, connects to dependencies or can recover data.
 
+#### Promote one build through environments
+
+An installer on a managed host and a container image are different deployment models. A container is useful when the application runtime and dependencies must be packaged consistently; it still needs persistent storage, external configuration, monitoring, and an upgrade plan. A traditional installation may fit an organization that already manages hosts, service accounts, and instance lifecycle centrally. In either model, build a versioned application artifact once and promote the same artifact through test and production rather than rebuilding from an unpinned branch at each stage.
+
+A pipeline can check out an immutable commit, import sources into a clean build instance, compile, run the project’s approved checks, package the result, and record its digest. At deployment, environment-specific settings are applied separately and the artifact identity is recorded. Kubernetes is one possible orchestration environment, not a prerequisite for container deployment. Add health checks and a rollback path that restore compatible code, schema, and configuration together. Treat an image tag as a label unless the deployment pins the corresponding digest; verify the image actually pulled by each environment.
+
 ### Documentation References
 - [Running InterSystems products in containers](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK)
 - [InterSystems IRIS deployment documentation](https://docs.intersystems.com/irislatest/)
@@ -143,6 +149,12 @@ The Configuration Parameter File (iris.cpf) is the central configuration artifac
 Configuration merge files can update CPF settings during container deployment or on an existing instance. They can support repeatable environment setup, but their actions may alter services, namespaces, databases, security and other runtime behavior. Validate the merge in a representative environment and check the resulting configuration.
 
 Do not treat a merge file as a secret store or as a substitute for application data migration. Keep sensitive values in the deployment platform's secret mechanism and document which configuration is shared versus environment-specific. Rehearse how the deployment will recover if a merge action or later application start fails.
+
+#### Use CPF merge as a reviewed configuration change
+
+A CPF merge file expresses selected configuration changes for an instance; it is not a license to copy an entire development CPF into production. Keep environment differences in small, reviewed merge files, and keep passwords or private keys in the supported secret/credential mechanism. For a development instance, a merge may set a database location and a deliberately small resource profile. Production values need their own capacity and security review.
+
+The deployment sequence should identify when the merge is applied, which service restart or configuration action it requires, and how the resulting settings are verified in the target instance. A container image may support a documented merge-file environment variable or startup location, but names and behavior are image-version specific. Verify the current official image guidance before using `ISC_CPF_MERGE_FILE` or any other variable; do not infer support from a sample for another tag. Compare effective configuration after startup, because the merge input is not proof that each line took effect. Exclude secrets, document the expected CPF changes, and keep a rollback merge or prior configuration snapshot for operational recovery.
 
 ### Documentation References
 - [Configuration merge in deployment](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy)
@@ -229,6 +241,12 @@ Include positive cases, negative cases, boundary conditions, and error handling 
 The `%UnitTest` framework uses classes that extend `%UnitTest.TestCase`. Test methods assert expected behavior; setup and cleanup methods prepare and restore state. `%UnitTest.Manager` provides the execution path, and the VS Code extension can integrate running and debugging tests with the editor.
 
 Run tests in an appropriate test namespace, not production. Avoid test cases that leave transactions, locks, global data or configuration changed for the next test. In CI, retain clear reports and fail the pipeline when required tests fail.
+
+#### Test behavior, not only compilation
+
+A `%UnitTest.TestCase` class groups focused tests for methods and classes. Give each test a clear input and expected result, and use setup/teardown to create and remove test data without depending on production state. A useful data-service test checks normal save, invalid input, not-found behavior, and a failure status from a dependency. Tests should be repeatable and isolated so one run does not pass only because an earlier run left data behind.
+
+Separate a unit test from an integration test. A unit test can replace or control a dependency and verify one method’s contract. A database integration test should use a known test namespace and verify the SQL/object outcome. A green compilation says syntax and dependency checks passed; it does not prove business correctness. Capture the test runner’s final status and failure output in CI, and fail the pipeline on a failed test rather than merely uploading a report. Avoid using a shared user namespace or a test identity with broad administrative privileges. When a behavior is nondeterministic, control time, generated IDs, and external responses rather than weakening the assertion until it always passes.
 
 ### Documentation References
 - [About the %UnitTest framework](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about)
@@ -321,6 +339,12 @@ Integration tests exercise boundaries such as REST endpoints, JDBC or ODBC clien
 
 When a dependency cannot be used in every pipeline run, use a controlled substitute for fast feedback and reserve tests against the real service for an appropriate stage. Keep the limitations visible: a mock can confirm the caller's behavior but cannot validate the remote service's current configuration.
 
+#### Test the boundary that can fail
+
+For an order service that writes to IRIS and publishes a message, integration coverage should include the HTTP request, authentication, the database write, and the message boundary. Use a disposable namespace or isolated test environment, deterministic fixtures, and a stub or controlled endpoint for external systems. Check both the returned HTTP status and the persisted state. A `201` response with no durable row, or a row with no required downstream event, is a failed contract.
+
+Test timeouts, malformed input, duplicate submissions, unavailable dependencies, and cleanup. Verify that retries are idempotent and that a remote side effect is not reported as rolled back just because a local transaction failed. Keep credentials outside source control and use identities scoped to the test. Avoid running destructive integration tests against production or shared environments. Record which system boundaries are simulated and which are real; an integration test with a mock is still useful, but it does not prove the real driver, TLS, or external server configuration.
+
 ### Documentation References
 - [Creating REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)
 - [JDBC, ODBC and Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
@@ -407,6 +431,12 @@ Non-functional requirements testing validates that applications meet performance
 Functional testing asks whether the application produces correct outcomes. Non-functional testing examines properties such as throughput, latency, resource usage, recovery and behavior under dependency failure. A small test dataset may not expose query-plan, lock, storage or memory behavior seen at production volume.
 
 Define the workload and acceptance thresholds from product needs, then observe application and IRIS metrics during the run. Use a safe isolated environment and synthetic or approved test data. Review changes in data volume, background processing, indexes and configuration before concluding that a result applies to production.
+
+#### Design a representative load test
+
+A production-scale test should answer a capacity question with a stated workload model. Define request mix, data size and skew, concurrency, arrival rate, think time, transaction size, retention, and duration. For example, “200 concurrent clients” is not equivalent to “200 transactions per second”; record both offered load and achieved throughput. Use a staging system with production-like storage and network behavior, but isolated data and credentials.
+
+Measure latency percentiles, errors, queue depth, CPU, memory, I/O, lock waits, connection pool behavior, and database growth. Warm-up, cache state, data distribution, and background tasks can change the result, so record them. A short test can expose a bottleneck but may miss memory growth, journal capacity, or backlog accumulation. Define an acceptance threshold before the run and stop safely if the environment becomes unhealthy. Do not claim a capacity from a test that uses a tiny dataset, one client, or a fake downstream service without labeling that limitation. Repeat a changed configuration under the same workload so the comparison is meaningful.
 
 ### Documentation References
 - [SQL performance analysis](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOB)
@@ -522,6 +552,12 @@ Change promotion across environments requires careful planning to ensure consist
 A release may change class definitions, SQL schema, REST contracts, indexes, configuration or external dependencies. Determine whether old and new application versions can operate on the same data during a rolling deployment. Test migration ordering and estimate the effect on locks, journals, storage and request availability.
 
 Use staged promotion with explicit health checks and an owner for each decision. A rollback of executable files may not reverse a data migration or an irreversible external action. Keep compatible recovery steps and backups available, and verify that logs and monitoring can distinguish deployment problems from existing workload issues.
+
+#### Promote changes with an explicit compatibility window
+
+A release may change class definitions, SQL tables, indexes, REST contracts, configuration, and external dependencies. Review them as a set. A new column or endpoint may be backward compatible; removing or renaming one can break older clients that are still deployed. For a rolling deployment, keep old and new application versions compatible with the database schema during the overlap, or use a staged expand-and-contract migration.
+
+A practical release record identifies artifact digest, database changes, configuration changes, migration order, health checks, and rollback criteria. First deploy additive schema where supported, then deploy code that can use both shapes, migrate data, and remove old fields only after clients have moved. Test rollback before relying on it: reverting code does not automatically undo a data migration. Coordinate changes to multiple mirrored databases and external systems. Confirm the target database backup and restore plan, compile results, critical queries, and operational dashboards after promotion. Make success observable, so the release can be paused on a real failure instead of continuing because a deployment command returned zero.
 
 ### Documentation References
 - [Class compilation and deployment](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_compile)

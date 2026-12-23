@@ -66,6 +66,12 @@ The InterSystems ObjectScript extension for Visual Studio Code supports server a
 
 Confirm the selected server and namespace before editing or compiling. Keep credentials out of committed workspace settings and grant only the development resources needed by the user. Changes in a development namespace do not automatically constitute a reviewed production deployment.
 
+#### Worked workflow: identify the source of truth
+
+A client-side VS Code workspace stores source files locally, then uses the InterSystems ObjectScript extension to compile or publish them to a selected server and namespace. A server-side workflow edits source that lives on the IRIS server. The two modes have different save and synchronization behavior, so establish which copy is authoritative before opening two workspaces. A safe team setup records the server profile and namespace in workspace settings while credentials remain in the user’s secure credential store.
+
+For a feature change, edit the class in the intended workspace, review the diff, compile the changed class and dependent classes, then inspect the compiler result and run the relevant checks. Avoid embedding passwords in a checked-in settings file. Do not confuse the language extension with Server Manager: one provides ObjectScript development actions and the other manages server connections. Before switching namespace, verify the active server and namespace in the status bar; an apparently successful compile in the wrong namespace is still a deployment mistake. Keep import/export and source-control workflow consistent so teammates can reproduce the same compile from versioned source.
+
 ### Documentation References
 - [Use Visual Studio Code as a development environment](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO)
 - [Connect a VS Code workspace to a server](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_connect)
@@ -141,6 +147,12 @@ The VS Code extension can run or attach a debugging session for supported Object
 
 Debugging can change timing and is not a substitute for measuring a production-like workload. Protect debug access and avoid exposing sensitive values in screenshots, logs or shared traces. Debugger features depend on the IRIS and extension versions in use.
 
+#### Debug a reproducible request
+
+Use a small failing example such as an order method that accepts a customer ID and returns a status. Reproduce the failure with the same input, set a breakpoint before the validation branch, and inspect the call stack and local variables. Step over a pure calculation, step into the method that loads the customer, then step out to see the caller’s status handling. A watch expression is useful only while the variable and process context exist; write down the observed value and call path rather than relying on a screenshot alone.
+
+A local method can often be launched directly. For a method called by an HTTP request, attach the debugger to the supported server process according to the extension’s current instructions and trigger one controlled request. Debugging affects timing and should not be used as evidence of production performance. Confirm the correct server, namespace, process type, and source mapping first. If a breakpoint is not hit, check that the deployed routine matches the workspace source and that the request is reaching the expected process. Remove temporary breakpoints and sensitive test data when the investigation is finished.
+
 ### Documentation References
 - [Run and debug ObjectScript in VS Code](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_debug)
 - [VS Code development environment](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO)
@@ -214,6 +226,20 @@ Docker Compose simplifies the orchestration of containerized IRIS development en
 Use a container image to make application/runtime dependencies repeatable. A container's writable filesystem should not be treated as the only copy of durable database data. Plan persistent storage, credentials, licenses, backups, networking and shutdown behavior. Compose helps define multi-service development environments in a reproducible file.
 
 Configuration merge files update CPF settings during deployment or on an existing instance. Keep environment-specific configuration explicit and review changes for security and operational impact. Container deployment does not remove the need for release testing, data migration and recovery planning.
+
+#### Container design: separate code, configuration, and durable data
+
+A minimal local environment may contain an IRIS container, an application container, and a database volume. The containers share an internal network; the application connects using the IRIS service name and internal port. Only ports needed by a developer or external client should be published to the host. Mount source for an edit-and-compile development workflow, but keep durable database files on a named volume or supported persistent storage. Replacing a container should not delete the data volume.
+
+| Item | Development choice | Production question |
+| --- | --- | --- |
+| image | pinned product tag and application build | immutable, approved digest and support matrix |
+| source | bind mount if editing live | built/imported artifact with known version |
+| database | persistent volume | backup, restore, capacity, and failure domain |
+| configuration | CPF merge or environment-specific mount | supported settings, reviewed diffs, no secret in image |
+| startup | wait for service readiness | health and dependency checks, not just process start |
+
+A container running does not prove that IRIS is ready to accept SQL or that the application can authenticate. Use the documented readiness mechanism for the chosen image and check each dependency before integration tests begin. Never store database passwords in the Dockerfile or commit a secrets file. Container behavior and environment variables are image-version specific; verify them against that image’s documentation.
 
 ### Documentation References
 - [Running InterSystems products in containers](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK)
@@ -294,6 +320,20 @@ InterSystems provides a comprehensive suite of development tools to support vari
 `%SYS.MONLBL` can collect labeled routine-level monitoring information. `^PROFILE` provides profiling support for investigating where execution time is spent. `^TRACE` helps trace code execution and selected runtime behavior. These tools complement system monitoring, SQL runtime statistics and application-level timings; they are not interchangeable views of the same evidence.
 
 Choose a tool from the question. A slow SQL statement calls for its plan and SQL runtime statistics; a high CPU path may need profiling; a rarely reproduced branch may need a targeted trace. Keep the measurement interval and workload clear, and remove temporary diagnostics when the investigation is finished.
+
+#### Select the tool from the question
+
+Start with a symptom and use the smallest tool that can answer it. A slow SQL statement calls for its plan and statement-level measurements. A CPU-heavy ObjectScript routine calls for a profile that attributes execution to routine locations. A message-flow problem calls for interoperability tracing. Process count, memory pressure, and service state are system questions visible in administrative tools. The VS Code debugger is for stepping through one controlled execution, not for estimating throughput.
+
+| Question | Tool or evidence | What it cannot prove alone |
+| --- | --- | --- |
+| which SQL access path is used? | query plan and SQL statement statistics | that the plan is bad for every parameter |
+| where does routine CPU time go? | MONLBL/profile data | that I/O or lock wait is CPU time |
+| what happened to a message? | message viewer/trace and production state | that all downstream effects were rolled back |
+| which processes are active? | Portal process/system views | why each process is slow |
+| where is a branch decision wrong? | debugger and reproducible input | real-world latency under load |
+
+Capture the time window, namespace, statement or process identity, parameter distribution, and workload before interpreting results. Use the documented `^%SYS.MONLBL` workflow for labeled routine measurement and preserve the original trace settings when finished. Do not compare snapshots collected under different data volume or load as if they were a controlled experiment.
 
 ### Documentation References
 - [%SYS.MONLBL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl)
@@ -381,6 +421,19 @@ InterSystems IRIS provides a built-in documentation system that generates Class 
 IRIS class documentation can be authored with documentation comments associated with classes and members. The class reference exposes API descriptions for developers working in the platform. Keep descriptions near the declaration they explain, and update them when names, behavior, errors or constraints change.
 
 External documentation generators may produce a broader project reference, but their output depends on the source format and tool configuration. A generated page cannot infer undocumented business rules or operational requirements. Review the rendered result as part of the development workflow.
+
+#### Write comments that produce a useful contract
+
+Class documentation comments should help a caller decide whether and how to use a member. For each public method, describe its purpose, required inputs, output, important `%Status` or exception behavior, and side effects such as persistence or network access. Document constraints that callers cannot infer from the signature, such as whether an ID is tenant-scoped or whether a stream must be rewound before reuse.
+
+```objectscript
+/// Returns the display label for a validated order identifier.
+/// The method does not modify persistent data.
+/// Returns an error status when the order is not found.
+ClassMethod GetLabel(orderId As %String) As %Status
+```
+
+The reference documentation can then expose the member and its comment to developers, while a README explains setup and a REST/OpenAPI contract describes the wire format. These are complementary artifacts. Verify the supported documentation-comment syntax and generated reference view in the target release; do not invent tags or assume every Markdown construct renders. Keep examples consistent with real signatures and add a concrete example for tricky parameters. When behavior changes, update the comment in the same source change so generated reference text does not promise the old contract.
 
 ### Documentation References
 - [Class documentation comments](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classdoc)
@@ -506,6 +559,12 @@ Background execution in InterSystems IRIS enables applications to perform long-r
 An ObjectScript `JOB` process can run work independently of the foreground process. Scheduled tasks and interoperability components offer other managed execution models. The right choice depends on whether the work is one-off or recurring, whether it needs durable queueing, and how operators should monitor or retry it.
 
 Pass the minimum required input, record useful progress and failure information, and define idempotency before enabling retries. A detached process is not automatically a durable job queue. Avoid holding a request open for work whose duration or dependency response is unbounded.
+
+#### A background job needs a durable handoff
+
+`JOB` starts a separate process; it does not guarantee that the work finished. The child does not inherit the parent’s local variables as shared state, so pass a small job ID and store durable state in a database-backed record or global. A useful job record has states such as `Queued`, `Running`, `Completed`, and `Failed`, plus timestamps, a checkpoint, and a safe error summary. The worker should claim work, process an idempotent unit, and update the checkpoint so a retry does not duplicate completed effects.
+
+A timed `JOB` timeout only tells the caller whether the child process started before the deadline. Check `$TEST` immediately after the timed command; it says nothing about later completion. A supervisor or status endpoint must observe completion separately. For recurring schedules, prefer the Task Manager or an interoperability component when it provides the lifecycle, monitoring, and retry behavior the application needs. Do not kill a worker as the normal cancellation method: request cooperative cancellation, let it stop at a safe checkpoint, and release locks and streams. Keep transaction scope short, and avoid using process-local globals or parent locals as a cross-process queue.
 
 ### Documentation References
 - [JOB command](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob)

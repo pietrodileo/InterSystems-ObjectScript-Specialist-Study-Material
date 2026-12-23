@@ -221,6 +221,12 @@ The JDBC driver and ODBC driver let external applications access InterSystems SQ
 
 Keep passwords and private keys in protected runtime configuration, not source code or connection logs. Test both successful negotiation and rejected/untrusted certificate cases. TLS protects data in transit; SQL privileges decide what an authenticated identity can do. Driver options and certificate setup are version- and platform-dependent, so follow the current driver documentation for the deployed version.
 
+#### A secure connection has transport and identity settings
+
+For a JDBC or ODBC client, identify host, port, namespace/database, driver version, authentication method, and TLS configuration as separate settings. TLS protects the connection when negotiated and configured correctly; it does not grant SQL privileges or authorize a business operation. Require the client to trust the intended certificate chain and verify the server name where supported. If mutual TLS is required, configure and test client certificate validation on the server as well.
+
+A connection test should include both success and expected failures: an expired or untrusted certificate, a name mismatch, an invalid password, and a valid login with insufficient table privilege. Do not infer certificate verification from the fact that the connection is encrypted. JDBC and ODBC expose different, release-specific connection properties; options such as connection security level and authentication method are driver-specific. Use the driver’s official parameter reference for the exact values. Keep passwords in a protected secret store or deployment credential mechanism, use least-privilege users, and avoid logging connection strings containing credentials. Verify the connection reaches the intended namespace, since connecting securely to the wrong database can still produce a dangerous result.
+
 ### Documentation References
 - [JDBC, ODBC and Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
 - [InterSystems IRIS security](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_intro)
