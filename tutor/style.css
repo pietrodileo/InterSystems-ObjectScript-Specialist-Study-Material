@@ -2342,3 +2342,24 @@ summary::after { color: var(--color-accent); }
 @media (prefers-reduced-motion: reduce) {
   #lesson { transition: none; }
 }
+
+/* Keep each header control to one icon for its current open state. */
+.sidebar-toggle .sidebar-state-icon,
+.mobile-navigation-trigger .settings-state-icon { display: none !important; }
+.sidebar-toggle[aria-expanded="true"] .icon-course-close,
+.sidebar-toggle[aria-expanded="false"] .icon-course-list,
+.mobile-navigation-trigger[aria-expanded="true"] .icon-settings-close,
+.mobile-navigation-trigger[aria-expanded="false"] .icon-settings-menu { display: block !important; }
+
+@media (max-width: 899px) {
+  .topbar .brand > .sidebar-toggle,
+  .mobile-navigation-trigger { color: var(--on-topbar); }
+  .layout > .sidebar { background: var(--color-header); color: var(--on-topbar); }
+  .layout > .sidebar .course-menu a,
+  .layout > .sidebar .area-nav-button,
+  .layout > .sidebar .current-chapter-link { color: var(--on-topbar); }
+  .layout > .sidebar .course-menu a:hover,
+  .layout > .sidebar .area-nav-button:hover { color: var(--on-topbar); }
+  .layout > .sidebar .muted,
+  .layout > .sidebar .area-nav-copy small { color: var(--topbar-muted); }
+}
