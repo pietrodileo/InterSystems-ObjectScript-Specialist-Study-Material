@@ -12,15 +12,15 @@ The official KSA chart defines 14 chapters and 62 skill statements. Those skill 
 
 - T1.1 has 10 official skills. The supplementary page's contents list has nine sections and does not list secure REST API design.
 - T4.4 has three official skills. The supplementary page adds Work Queue Manager as a fourth section; it can be useful background but is not listed as a T4.4 KSA item.
-- The supplementary site advertises 311 practice questions. This pack uses newly written questions and explanations and does not reproduce that question bank.
+- The supplementary site advertises 311 practice questions. On 23 December 2026, its 14 downloaded quiz files contained 326 questions. These are now included alongside the 56 original questions, with permission confirmed by the tutor maintainer. Source JSON snapshots and per-question attribution preserve provenance. Imported answer keys and explanations have not received a complete independent technical audit.
 
 ## Verification rules
 
 1. Keep the official KSA skill statements traceable from each chapter's numbered Study sections.
 2. Link technical explanations to current InterSystems documentation, preferring documentation that applies to IRIS 2024.1 and later.
 3. Avoid presenting tuning figures, connection options, API behavior, or deployment defaults as universal unless official documentation supports the exact claim and version.
-4. Treat the independent site's practice questions and detailed notes as unverified. Use them only to notice candidate subtopics, then research the concept independently in InterSystems documentation.
-5. Write original quiz prompts, distractors, explanations, examples, and diagrams.
+4. Treat the imported site's answer keys and detailed notes as unverified third-party material. Distinguish source explanations from independently checked course explanations; verify disputed claims in InterSystems documentation.
+5. Keep original questions and their saved-progress IDs. Preserve imported quiz prompts, option order, answer indices and explanations with source attribution; do not invent missing per-option rationales.
 
 ## Technical checks already completed
 

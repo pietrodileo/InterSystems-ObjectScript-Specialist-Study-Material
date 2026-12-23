@@ -1,6 +1,6 @@
 # InterSystems IRIS Development Professional Study Pack
 
-An independent study companion for the InterSystems IRIS Development Professional certification. It follows the official KSA outline and uses original explanations, examples, practice questions, review scenarios, and illustrations.
+An independent study companion for the InterSystems IRIS Development Professional certification. It follows the official KSA outline and uses original lessons, examples, review scenarios, and illustrations alongside original and imported practice questions.
 
 ## Course structure
 
@@ -8,7 +8,9 @@ The tutor groups the 14 official chapters into four areas: Architecture, Develop
 
 The 22 visual guides are generated from the original prompts in [image-generation-prompts.json](image-generation-prompts.json). The same guide images are embedded in their chapter Study pages and catalogued in [visual-index.md](visual-index.md).
 
-The explanations and exercises are written for this pack. The third-party exam-prep site linked below is used as a supplementary topic map; its question bank and prose are not reproduced here.
+The practice bank contains 382 questions: 56 original scenarios and 326 questions from [exam-prep.es](https://exam-prep.es/exams/iris-dev/index.html), reproduced with permission confirmed by the tutor maintainer on 23 December 2026. Imported questions retain their wording, option order, correct-answer indices and explanations, and display a source link. Original question IDs 1–4 remain unchanged to preserve saved progress. Imported questions use IDs 5 onward within each chapter.
+
+The downloaded source JSON files are archived in `sources/exam-prep/`, including source version and publication date where supplied. The site's index advertises 311 questions; the 14 downloaded files actually contain 326. Imported answer keys and technical explanations are third-party material and have not received a complete independent technical audit. The original source provides a general explanation rather than a separate rationale for every incorrect option.
 
 ## Sources and version scope
 

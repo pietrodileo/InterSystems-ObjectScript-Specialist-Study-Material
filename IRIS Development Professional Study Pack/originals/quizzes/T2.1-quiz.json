@@ -1,47 +1,1113 @@
 {
   "quiz": {
     "title": "T2.1: Uses Recommended Development Tools and Workflows",
-    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
     "version": "1.0",
     "questions": [
       {
         "id": 1,
         "type": "single",
         "question": "A developer edits source files locally in VS Code and compiles them to a connected IRIS namespace. Which workflow is being used?",
-        "options": ["A client-side workspace connected to a server", "A server-side workspace with no remote connection", "A database mirror", "A CPF merge"],
-        "correct": [0],
-        "feedback": {"explanation": "A client-side workspace stores source in the local workspace and connects to an IRIS server for development actions such as transfer and compilation. Verify the target namespace before changing code.", "alternatives": {"B": "The source is described as local and connected to a server, which is not an unconnected server-side workspace.", "C": "Mirroring is a database availability/recovery configuration, not an editor workflow.", "D": "CPF merge changes instance configuration, not source workspace behavior."}}
+        "options": [
+          "A client-side workspace connected to a server",
+          "A server-side workspace with no remote connection",
+          "A database mirror",
+          "A CPF merge"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "A client-side workspace stores source in the local workspace and connects to an IRIS server for development actions such as transfer and compilation. Verify the target namespace before changing code.",
+          "alternatives": {
+            "B": "The source is described as local and connected to a server, which is not an unconnected server-side workspace.",
+            "C": "Mirroring is a database availability/recovery configuration, not an editor workflow.",
+            "D": "CPF merge changes instance configuration, not source workspace behavior."
+          }
+        }
       },
       {
         "id": 2,
         "type": "single",
         "question": "A developer needs to determine which routines consume the most execution time in a reproducible workload. Which approach is the best first fit?",
-        "options": ["Use profiling evidence such as ^PROFILE, then confirm with the workload and other measurements", "Use a query plan even when no SQL is involved", "Use a database mirror and compare member count", "Use a source-control diff as a runtime measurement"],
-        "correct": [0],
-        "feedback": {"explanation": "Profiling helps identify time-consuming code paths. Use it with a controlled workload and distinguish it from SQL plan analysis or source review.", "alternatives": {"B": "A SQL plan applies to SQL execution and does not profile arbitrary routine time.", "C": "Mirroring does not identify which routines consume CPU time.", "D": "A code diff describes source changes, not runtime cost."}}
+        "options": [
+          "Use profiling evidence such as ^PROFILE, then confirm with the workload and other measurements",
+          "Use a query plan even when no SQL is involved",
+          "Use a database mirror and compare member count",
+          "Use a source-control diff as a runtime measurement"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "Profiling helps identify time-consuming code paths. Use it with a controlled workload and distinguish it from SQL plan analysis or source review.",
+          "alternatives": {
+            "B": "A SQL plan applies to SQL execution and does not profile arbitrary routine time.",
+            "C": "Mirroring does not identify which routines consume CPU time.",
+            "D": "A code diff describes source changes, not runtime cost."
+          }
+        }
       },
       {
         "id": 3,
         "type": "single",
         "question": "A development team wants one repeatable local environment with IRIS and a dependent service. Which artifact most directly defines both containers and their shared setup?",
-        "options": ["A Docker Compose file", "A SQL query plan", "A `%UnitTest.TestCase` class", "A database journal"],
-        "correct": [0],
-        "feedback": {"explanation": "Compose describes services and their runtime configuration together, making it a suitable way to define a multi-container development environment. Persistent data, credentials and recovery still require planning.", "alternatives": {"B": "A query plan describes SQL execution, not service orchestration.", "C": "A unit test class checks application behavior; it does not define containers.", "D": "A journal records database changes and is not an environment definition."}}
+        "options": [
+          "A Docker Compose file",
+          "A SQL query plan",
+          "A `%UnitTest.TestCase` class",
+          "A database journal"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "Compose describes services and their runtime configuration together, making it a suitable way to define a multi-container development environment. Persistent data, credentials and recovery still require planning.",
+          "alternatives": {
+            "B": "A query plan describes SQL execution, not service orchestration.",
+            "C": "A unit test class checks application behavior; it does not define containers.",
+            "D": "A journal records database changes and is not an environment definition."
+          }
+        }
       },
       {
         "id": 4,
         "type": "single",
         "question": "A request handler must return quickly while an uncertain-duration report runs. The operator needs to see failures and retry safely. What is the key design choice?",
-        "options": ["Use an explicitly monitored background-work pattern with durable status and idempotent retry behavior", "Run the report in the foreground and hold the client connection open indefinitely", "Start a detached process with no status because the JOB command guarantees exactly-once completion", "Increase the HTTP timeout and omit process monitoring"],
-        "correct": [0],
-        "feedback": {"explanation": "Background work fits long-running tasks, but it needs status, monitoring and safe retry semantics. A detached process alone is not a durable queue or exactly-once guarantee.", "alternatives": {"B": "An unbounded foreground operation ties up the request and caller.", "C": "A process start does not guarantee durable or exactly-once completion.", "D": "A longer request timeout does not provide monitoring or retry safety."}}
+        "options": [
+          "Use an explicitly monitored background-work pattern with durable status and idempotent retry behavior",
+          "Run the report in the foreground and hold the client connection open indefinitely",
+          "Start a detached process with no status because the JOB command guarantees exactly-once completion",
+          "Increase the HTTP timeout and omit process monitoring"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "Background work fits long-running tasks, but it needs status, monitoring and safe retry semantics. A detached process alone is not a durable queue or exactly-once guarantee.",
+          "alternatives": {
+            "B": "An unbounded foreground operation ties up the request and caller.",
+            "C": "A process start does not guarantee durable or exactly-once completion.",
+            "D": "A longer request timeout does not provide monitoring or retry safety."
+          }
+        }
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "question": "Which of the following should be considered when deciding whether to use client-side or server-side editing for InterSystems IRIS code development in Visual Studio (VS) Code?",
+        "options": [
+          "The use of the InterSystems Server Manager extension to authenticate connections to the IRIS server",
+          "Whether developers need to work with source files stored locally on their workstations or directly on the IRIS server",
+          "The programming language being used (ObjectScript vs. Python)",
+          "The size of the IRIS database"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Client-side editing involves working with source files stored locally on the developer's workstation and pushing them to the IRIS server, while server-side editing works directly with code stored on the IRIS server. This choice impacts source control integration, collaboration workflows, and development environment setup. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_INTRO",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 1,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Client-side editing involves working with source files stored locally on the developer's workstation and pushing them to the IRIS server, while server-side editing works directly with code stored on the IRIS server. This choice impacts source control integration, collaboration workflows, and development environment setup. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_INTRO",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_INTRO"
+            }
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "type": "multiple",
+        "question": "Which VS Code extensions are essential for InterSystems IRIS development?",
+        "options": [
+          "InterSystems ObjectScript",
+          "InterSystems Server Manager",
+          "Docker",
+          "Python",
+          "JavaScript Debugger"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "The InterSystems ObjectScript extension provides language support, debugging, and code editing features for ObjectScript. The InterSystems Server Manager extension manages connections to IRIS servers and authentication. While Docker and Python extensions may be useful for containerized or Python development, they are not essential for basic IRIS ObjectScript development. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_INTRO",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 2,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The InterSystems ObjectScript extension provides language support, debugging, and code editing features for ObjectScript. The InterSystems Server Manager extension manages connections to IRIS servers and authentication. While Docker and Python extensions may be useful for containerized or Python development, they are not essential for basic IRIS ObjectScript development. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_INTRO",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_INTRO"
+            }
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "question": "You are configuring a VS Code workspace for server-side editing. Which setting in the objectscript.conn configuration enables direct editing of code on the IRIS server?",
+        "options": [
+          "\"server\": true",
+          "\"active\": true",
+          "\"serverSideEditing\": true",
+          "\"ns\": \"USER\""
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The 'active' setting in objectscript.conn determines which server connection is currently active. For server-side editing, you configure the connection with host, port, username, password, and namespace, then set 'active': true to enable editing code directly on the IRIS server without local files. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 3,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The 'active' setting in objectscript.conn determines which server connection is currently active. For server-side editing, you configure the connection with host, port, username, password, and namespace, then set 'active': true to enable editing code directly on the IRIS server without local files. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+            }
+          ]
+        }
+      },
+      {
+        "id": 8,
+        "type": "single",
+        "question": "A developer wants to configure VS Code to connect to an IRIS instance running on a remote server at 192.168.1.100 on port 52773 in the MYAPP namespace. Which configuration is correct?",
+        "options": [
+          "{\"host\": \"192.168.1.100\", \"port\": 52773, \"username\": \"_SYSTEM\", \"password\": \"SYS\", \"ns\": \"MYAPP\", \"active\": true}",
+          "{\"server\": \"192.168.1.100:52773\", \"namespace\": \"MYAPP\", \"active\": true}",
+          "{\"host\": \"http://192.168.1.100:52773\", \"ns\": \"MYAPP\"}",
+          "{\"endpoint\": \"192.168.1.100\", \"port\": \"52773\", \"database\": \"MYAPP\"}"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "The correct configuration requires host (IP or hostname), port (web server port, typically 52773), username, password, ns (namespace), and active (true to make this connection active). The host should be just the IP/hostname without protocol or port. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 4,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The correct configuration requires host (IP or hostname), port (web server port, typically 52773), username, password, ns (namespace), and active (true to make this connection active). The host should be just the IP/hostname without protocol or port. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+            }
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "type": "single",
+        "question": "When using the VS Code debugger with InterSystems IRIS, what is the purpose of setting a breakpoint in your ObjectScript code?",
+        "options": [
+          "To permanently stop execution at that line until the code is recompiled",
+          "To pause execution at that line, allowing you to inspect variable values and step through code",
+          "To log a message to the console when that line is reached",
+          "To mark the line for code coverage analysis"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Breakpoints pause code execution at a specific line, allowing developers to inspect the current state of variables, evaluate expressions, and step through code line-by-line. This is essential for debugging complex logic and understanding program flow. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 5,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Breakpoints pause code execution at a specific line, allowing developers to inspect the current state of variables, evaluate expressions, and step through code line-by-line. This is essential for debugging complex logic and understanding program flow. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG"
+            }
+          ]
+        }
+      },
+      {
+        "id": 10,
+        "type": "multiple",
+        "question": "Which debugging features are available when using the VS Code debugger with InterSystems IRIS?",
+        "options": [
+          "Setting breakpoints on ObjectScript code lines",
+          "Viewing and modifying local variable values during execution",
+          "Stepping over, into, and out of method calls",
+          "Time-travel debugging to rewind execution",
+          "Watch expressions to monitor specific variables or expressions"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "VS Code debugging with IRIS supports breakpoints, variable inspection and modification, step controls (over/into/out), and watch expressions. Time-travel debugging (rewinding execution) is not currently supported. These features enable effective troubleshooting of ObjectScript applications. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 6,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "VS Code debugging with IRIS supports breakpoints, variable inspection and modification, step controls (over/into/out), and watch expressions. Time-travel debugging (rewinding execution) is not currently supported. These features enable effective troubleshooting of ObjectScript applications. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG"
+            }
+          ]
+        }
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "question": "What is the primary purpose of the launch.json file in a VS Code workspace for IRIS development?",
+        "options": [
+          "To define the IRIS server connection parameters",
+          "To configure debugging launch configurations and attach settings",
+          "To specify which files should be synchronized with the IRIS server",
+          "To list all ObjectScript classes in the project"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The launch.json file in .vscode/ directory defines debugging configurations, including how to launch or attach the debugger to IRIS processes. It specifies the program to debug, request type (launch/attach), and other debugging parameters. Server connections are configured separately in settings.json. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 7,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The launch.json file in .vscode/ directory defines debugging configurations, including how to launch or attach the debugger to IRIS processes. It specifies the program to debug, request type (launch/attach), and other debugging parameters. Server connections are configured separately in settings.json. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG"
+            }
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "question": "A Docker Compose file for IRIS development includes the following service definition:\n\n```yaml\nservices:\n  iris:\n    image: intersystemsdc/iris-community:latest\n    ports:\n      - \"52773:52773\"\n      - \"1972:1972\"\n```\n\nWhat do the port mappings \"52773:52773\" and \"1972:1972\" represent?",
+        "options": [
+          "The first number is the container port, the second is the host port",
+          "The first number is the host port, the second is the container port",
+          "Both numbers must always be identical for IRIS to function",
+          "The first is the HTTP port, the second is the HTTPS port"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "In Docker Compose port mappings, the format is 'host:container'. Port 52773 is the IRIS web server/management portal (HTTP), and 1972 is the superserver port for client connections. The host and container ports don't need to match, but using the same values simplifies configuration. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 8,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "In Docker Compose port mappings, the format is 'host:container'. Port 52773 is the IRIS web server/management portal (HTTP), and 1972 is the superserver port for client connections. The host and container ports don't need to match, but using the same values simplifies configuration. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        }
+      },
+      {
+        "id": 13,
+        "type": "multiple",
+        "question": "Which Docker Compose file components are commonly used for InterSystems IRIS development environments?",
+        "options": [
+          "volumes: to persist database files and share source code",
+          "environment: to set IRIS configuration variables like passwords",
+          "networks: to enable communication between IRIS and other services",
+          "build: to compile IRIS from source code",
+          "command: to customize IRIS startup parameters"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Docker Compose for IRIS development typically uses volumes (for persistence and code sharing), environment variables (for configuration like ISC_DATA_DIRECTORY and passwords), networks (for multi-container communication), and command overrides (for startup customization). IRIS is not compiled from source; pre-built images are used. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 9,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Docker Compose for IRIS development typically uses volumes (for persistence and code sharing), environment variables (for configuration like ISC_DATA_DIRECTORY and passwords), networks (for multi-container communication), and command overrides (for startup customization). IRIS is not compiled from source; pre-built images are used. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "type": "single",
+        "question": "In a Docker Compose file for IRIS, you want to mount a local directory containing ObjectScript source code into the container. Which configuration accomplishes this?",
+        "options": [
+          "volumes:\n  - ./src:/home/irisowner/src",
+          "mount:\n  - type=bind,source=./src,target=/home/irisowner/src",
+          "copy:\n  - ./src:/home/irisowner/src",
+          "shared:\n  - ./src:/home/irisowner/src"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "The 'volumes' section in Docker Compose uses the format 'host_path:container_path' to mount local directories into containers. This enables sharing source code between your workstation and the IRIS container for development workflows. The 'mount' syntax shown is Docker CLI format, not Compose. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 10,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The 'volumes' section in Docker Compose uses the format 'host_path:container_path' to mount local directories into containers. This enables sharing source code between your workstation and the IRIS container for development workflows. The 'mount' syntax shown is Docker CLI format, not Compose. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        }
+      },
+      {
+        "id": 15,
+        "type": "single",
+        "question": "You need to set the initial IRIS _SYSTEM account password in a Docker Compose file. Which environment variable should be used?",
+        "options": [
+          "IRIS_SYSTEM_PASSWORD",
+          "ISC_SYSTEM_PASSWORD",
+          "SYSTEM_PASSWORD",
+          "ISC_CPF_MERGE_FILE"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "ISC_SYSTEM_PASSWORD environment variable sets the _SYSTEM account password during IRIS container initialization. Other common variables include ISC_DATA_DIRECTORY for data location. ISC_CPF_MERGE_FILE is for configuration file merging, not password setting. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 11,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "ISC_SYSTEM_PASSWORD environment variable sets the _SYSTEM account password during IRIS container initialization. Other common variables include ISC_DATA_DIRECTORY for data location. ISC_CPF_MERGE_FILE is for configuration file merging, not password setting. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        }
+      },
+      {
+        "id": 16,
+        "type": "single",
+        "question": "Which InterSystems tool provides a web-based interface for developing and managing InterSystems IRIS applications?",
+        "options": [
+          "Studio",
+          "Management Portal",
+          "Atelier",
+          "System Console"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The Management Portal is the primary web-based interface for IRIS administration and development. It provides access to system configuration, class editing, SQL query tools, monitoring, and more. Studio is a legacy Windows IDE (deprecated), Atelier was an Eclipse-based IDE (also deprecated), and VS Code is now the recommended development environment. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 12,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The Management Portal is the primary web-based interface for IRIS administration and development. It provides access to system configuration, class editing, SQL query tools, monitoring, and more. Studio is a legacy Windows IDE (deprecated), Atelier was an Eclipse-based IDE (also deprecated), and VS Code is now the recommended development environment. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA"
+            }
+          ]
+        }
+      },
+      {
+        "id": 17,
+        "type": "multiple",
+        "question": "Which development tools and features are available in the InterSystems IRIS Management Portal?",
+        "options": [
+          "SQL query execution and routine viewer",
+          "SQL query execution and schema browser",
+          "System configuration and monitoring",
+          "Server-side source control hooks",
+          "REST API testing interface"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "The Management Portal includes SQL query tools, routine viewing capabilities, comprehensive system management, and configuration for server-side source control hooks. Note that the Portal does NOT include a full class editor for ObjectScript development - that functionality is provided by IDE tools like VS Code or the legacy Studio. REST API testing is typically done with external tools like Postman or curl. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA",
+        "revised": true,
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 13,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The Management Portal includes SQL query tools, routine viewing capabilities, comprehensive system management, and configuration for server-side source control hooks. Note that the Portal does NOT include a full class editor for ObjectScript development - that functionality is provided by IDE tools like VS Code or the legacy Studio. REST API testing is typically done with external tools like Postman or curl. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA"
+            }
+          ]
+        }
+      },
+      {
+        "id": 18,
+        "revised": true,
+        "type": "single",
+        "question": "You need an interactive ObjectScript command line on an InterSystems IRIS instance. How do you get one?",
+        "options": [
+          "Start the Terminal from the InterSystems launcher, or run \"iris session <instance>\" from the host shell",
+          "Open System Explorer > Terminal in the Management Portal",
+          "Use the Management Portal SQL Shell, which also accepts ObjectScript commands",
+          "Enable the Web Gateway terminal endpoint and browse to /csp/sys/terminal"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "The Terminal is a separate way of connecting to an instance, not a page inside the Management Portal - the documentation consistently lists the two side by side (\"connect to the instance by opening the Management Portal or the Terminal\", and the launcher's Remote System Access submenu offers both). You start it from the InterSystems launcher, or from the host shell with iris session <instance>. The Management Portal ships no terminal of its own and has no System Explorer > Terminal page; browser-based terminals such as the community WebTerminal package are installed separately (for example with ZPM) and are served from their own path. The portal's SQL Shell executes SQL, not ObjectScript. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_portal)",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 14,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The Terminal is a separate way of connecting to an instance, not a page inside the Management Portal - the documentation consistently lists the two side by side (\"connect to the instance by opening the Management Portal or the Terminal\", and the launcher's Remote System Access submenu offers both). You start it from the InterSystems launcher, or from the host shell with iris session <instance>. The Management Portal ships no terminal of its own and has no System Explorer > Terminal page; browser-based terminals such as the community WebTerminal package are installed separately (for example with ZPM) and are served from their own path. The portal's SQL Shell executes SQL, not ObjectScript. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_portal)",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_portal"
+            }
+          ]
+        }
+      },
+      {
+        "id": 19,
+        "revised": true,
+        "type": "single",
+        "question": "Which InterSystems IRIS class serves the generated class reference documentation built from the /// comments in your ObjectScript classes?",
+        "options": [
+          "%CSP.Documatic",
+          "%Dictionary.ClassDefinition",
+          "%SYSTEM.OBJ",
+          "%Library.RoutineMgr"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Class reference documentation is generated from the /// comments in your class definitions and served by %CSP.Documatic - the \"Documatic\" class reference, reachable from the Management Portal or directly at /csp/documatic/%25CSP.Documatic.cls. Inside /// comments you can use <CLASS>, <METHOD>, <PROPERTY> and <EXAMPLE> tags to cross-link and format the output. The distractors are all real classes with different jobs: %Dictionary.ClassDefinition gives programmatic access to class metadata but renders nothing; %SYSTEM.OBJ compiles, exports and loads classes; %Library.RoutineMgr manages routines. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classdoc)",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 15,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Class reference documentation is generated from the /// comments in your class definitions and served by %CSP.Documatic - the \"Documatic\" class reference, reachable from the Management Portal or directly at /csp/documatic/%25CSP.Documatic.cls. Inside /// comments you can use <CLASS>, <METHOD>, <PROPERTY> and <EXAMPLE> tags to cross-link and format the output. The distractors are all real classes with different jobs: %Dictionary.ClassDefinition gives programmatic access to class metadata but renders nothing; %SYSTEM.OBJ compiles, exports and loads classes; %Library.RoutineMgr manages routines. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classdoc)",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classdoc"
+            }
+          ]
+        }
+      },
+      {
+        "id": 20,
+        "type": "multiple",
+        "question": "Which documentation approaches are recommended for InterSystems IRIS applications?",
+        "options": [
+          "Inline comments in ObjectScript code using //",
+          "Class descriptions using the Description parameter",
+          "Method documentation using /// comments",
+          "Separate README files in the repository",
+          "Documenting parameter purposes and default values",
+          "Marking methods [ Internal ] so that they appear in the generated class reference"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "Good documentation combines inline // comments for implementation notes, a class Description, /// comments on methods (which is what actually reaches the generated class reference), a README for project-level orientation, and documented parameter purposes and defaults. The [ Internal ] keyword does the OPPOSITE of what this option claims: it marks a member as internal and EXCLUDES it from the generated class reference, which is how you hide implementation detail from consumers of the class. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_method_internal)",
+        "revised": true,
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 16,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Good documentation combines inline // comments for implementation notes, a class Description, /// comments on methods (which is what actually reaches the generated class reference), a README for project-level orientation, and documented parameter purposes and defaults. The [ Internal ] keyword does the OPPOSITE of what this option claims: it marks a member as internal and EXCLUDES it from the generated class reference, which is how you hide implementation detail from consumers of the class. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_method_internal)",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROBJ_method_internal"
+            }
+          ]
+        }
+      },
+      {
+        "id": 21,
+        "type": "single",
+        "question": "What is the correct syntax for adding documentation comments to a class method that will be included in generated documentation?",
+        "options": [
+          "// This method calculates the total\nClassMethod CalculateTotal() As %Numeric",
+          "/* This method calculates the total */\nClassMethod CalculateTotal() As %Numeric",
+          "/// This method calculates the total\nClassMethod CalculateTotal() As %Numeric",
+          "# This method calculates the total\nClassMethod CalculateTotal() As %Numeric"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Triple-slash comments (///) are special documentation comments that are extracted by documentation generation tools like %Compiler.DocGen. Regular comments (//) are not included in generated documentation. This syntax is similar to XML documentation comments in C# or JavaDoc in Java. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 17,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Triple-slash comments (///) are special documentation comments that are extracted by documentation generation tools like %Compiler.DocGen. Regular comments (//) are not included in generated documentation. This syntax is similar to XML documentation comments in C# or JavaDoc in Java. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes"
+            }
+          ]
+        }
+      },
+      {
+        "id": 22,
+        "type": "single",
+        "question": "Which ObjectScript command is used to execute code in a background process?",
+        "options": [
+          "SPAWN",
+          "JOB",
+          "FORK",
+          "BACKGROUND"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The JOB command spawns a new background process that runs independently of the calling process. This is essential for long-running tasks, parallel processing, or operations that should not block the user interface. The syntax is: JOB routine^package(parameters). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 18,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The JOB command spawns a new background process that runs independently of the calling process. This is essential for long-running tasks, parallel processing, or operations that should not block the user interface. The syntax is: JOB routine^package(parameters). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            }
+          ]
+        }
+      },
+      {
+        "id": 23,
+        "type": "single",
+        "question": "You need to run a long-running data import process in the background. Which code correctly implements this using the JOB command?",
+        "options": [
+          "JOB ImportData^DataLoader(filename)",
+          "SET job = ##class(DataLoader).ImportData(filename)\nDO job.Start()",
+          "DO &JOB ImportData^DataLoader(filename)",
+          "SPAWN ImportData^DataLoader(filename"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "The JOB command syntax is: JOB entrypoint^routine(parameters). This starts a new process that executes the specified routine or method independently. The job runs asynchronously, and control returns immediately to the calling code. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 19,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The JOB command syntax is: JOB entrypoint^routine(parameters). This starts a new process that executes the specified routine or method independently. The job runs asynchronously, and control returns immediately to the calling code. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            }
+          ]
+        }
+      },
+      {
+        "id": 24,
+        "type": "multiple",
+        "question": "What considerations should be taken into account when using the JOB command for background execution?",
+        "options": [
+          "The background job runs in a separate process with its own memory space",
+          "You must use globals or other persistent storage for inter-process communication",
+          "The background job automatically shares all local variables with the parent process",
+          "You can specify job parameters like namespace and process priority",
+          "Error handling in the background job should be implemented within the job itself"
+        ],
+        "correct": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "explanation": "Background jobs run in separate processes with isolated memory, so local variables are NOT shared. Communication requires globals, files, or other persistent mechanisms. Job parameters can control namespace, timeout, and other settings. Each job must implement its own error handling as exceptions don't propagate to the parent. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 20,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Background jobs run in separate processes with isolated memory, so local variables are NOT shared. Communication requires globals, files, or other persistent mechanisms. Job parameters can control namespace, timeout, and other settings. Each job must implement its own error handling as exceptions don't propagate to the parent. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            }
+          ]
+        }
+      },
+      {
+        "id": 25,
+        "type": "single",
+        "question": "Which special variable is used to check if a JOB command successfully started a background process?",
+        "options": [
+          "$JOB",
+          "$TEST",
+          "$SYSTEM",
+          "$ZJOB"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "After a JOB command, the $TEST special variable is set to 1 (true) if the job was successfully started, or 0 (false) if it failed. This allows proper error handling: JOB routine^package IF '$TEST WRITE \"Job failed to start\". Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 21,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "After a JOB command, the $TEST special variable is set to 1 (true) if the job was successfully started, or 0 (false) if it failed. This allows proper error handling: JOB routine^package IF '$TEST WRITE \"Job failed to start\". Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            }
+          ]
+        }
+      },
+      {
+        "id": 26,
+        "type": "single",
+        "question": "A background job needs to update a global to report its progress. Which code pattern correctly implements this?",
+        "options": [
+          "In the job: SET ^JobStatus($JOB) = \"Processing record \" _ recordNum",
+          "In the job: RETURN \"Processing record \" _ recordNum",
+          "In the job: WRITE \"Processing record \" _ recordNum (output automatically shared)",
+          "In the job: SET $JOB.Status = \"Processing record \" _ recordNum"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Background jobs must use persistent storage like globals to communicate state back to the parent process or other processes. Setting a global (^JobStatus) with $JOB as the subscript is the correct approach - $JOB contains the current process ID. RETURN only returns to the local job context, WRITE output is not shared, and $JOB.Status is not a valid syntax. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+        "revised": true,
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 22,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Background jobs must use persistent storage like globals to communicate state back to the parent process or other processes. Setting a global (^JobStatus) with $JOB as the subscript is the correct approach - $JOB contains the current process ID. RETURN only returns to the local job context, WRITE output is not shared, and $JOB.Status is not a valid syntax. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            }
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "type": "single",
+        "question": "You want to run a background job in a namespace other than the current one. Which JOB command syntax does this?",
+        "options": [
+          "JOB routine^package(params):(\"MYAPP\")",
+          "JOB routine^package(params):(:NAMESPACE=\"MYAPP\")",
+          "JOB routine^package(params):NAMESPACE=\"MYAPP\"",
+          "JOB routine^package(params):(::\"MYAPP\")"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "The JOB synopsis for a local job is routine(routine-params):(process-params):timeout. The process-params are a colon-separated list of POSITIONAL parameters, enclosed in parentheses and preceded by a colon - there is no NAMESPACE= or NS= keyword in the JOB command. The first positional parameter is nspace, the default namespace of the new process and the one the routine is drawn from, so running in MYAPP is :(\"MYAPP\"). Position matters: a missing parameter still needs its colon, so :(::\"MYAPP\") puts MYAPP third, where the principal-input device belongs, not the namespace. (The later positional parameters are switch, principal-input, principal-output and priority.) Note also that a job specifying a joblocation - the [dir] or |dir| form - cannot set nspace as well; the placeholder colon must be retained. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob)",
+        "revised": true,
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 23,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "The JOB synopsis for a local job is routine(routine-params):(process-params):timeout. The process-params are a colon-separated list of POSITIONAL parameters, enclosed in parentheses and preceded by a colon - there is no NAMESPACE= or NS= keyword in the JOB command. The first positional parameter is nspace, the default namespace of the new process and the one the routine is drawn from, so running in MYAPP is :(\"MYAPP\"). Position matters: a missing parameter still needs its colon, so :(::\"MYAPP\") puts MYAPP third, where the principal-input device belongs, not the namespace. (The later positional parameters are switch, principal-input, principal-output and priority.) Note also that a job specifying a joblocation - the [dir] or |dir| form - cannot set nspace as well; the placeholder colon must be retained. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob)",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            }
+          ]
+        }
+      },
+      {
+        "id": 28,
+        "type": "single",
+        "question": "Scenario: Your team is developing a multi-container IRIS application with a web frontend, IRIS database, and Mosquitto MQTT broker for messaging. How should the Docker Compose file be structured?",
+        "options": [
+          "Use a single service with IRIS and install Mosquitto inside the IRIS container",
+          "Define separate services for each component and use networks to connect them",
+          "Use only IRIS since external message brokers are not recommended with IRIS",
+          "Create separate docker-compose.yml files for each service"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Docker Compose best practices recommend defining separate services for each component (iris, web, mosquitto) in a single docker-compose.yml file. Use the 'networks' section to enable inter-container communication. This follows microservices principles and makes each component independently scalable and maintainable. Note: Redis is not recommended with IRIS as IRIS has its own built-in caching mechanisms. External services like MQTT brokers (Mosquitto), Kafka, or other messaging systems are appropriate integration targets. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+        "revised": true,
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 24,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Docker Compose best practices recommend defining separate services for each component (iris, web, mosquitto) in a single docker-compose.yml file. Use the 'networks' section to enable inter-container communication. This follows microservices principles and makes each component independently scalable and maintainable. Note: Redis is not recommended with IRIS as IRIS has its own built-in caching mechanisms. External services like MQTT brokers (Mosquitto), Kafka, or other messaging systems are appropriate integration targets. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        }
+      },
+      {
+        "id": 29,
+        "type": "multiple",
+        "question": "Which VS Code workspace settings are specific to InterSystems IRIS development?",
+        "options": [
+          "objectscript.conn - defines server connections",
+          "objectscript.export - configures code export settings",
+          "objectscript.format - controls code formatting preferences",
+          "intersystems.language.diagnostics - enables real-time syntax checking",
+          "git.enableSmartCommit - enables Git integration"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "IRIS-specific settings include objectscript.conn (server connections), objectscript.export (export configuration), and objectscript.format (formatting). The diagnostics setting mentioned is not a standard IRIS extension setting, and git.enableSmartCommit is a general VS Code Git setting, not IRIS-specific. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 25,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "IRIS-specific settings include objectscript.conn (server connections), objectscript.export (export configuration), and objectscript.format (formatting). The diagnostics setting mentioned is not a standard IRIS extension setting, and git.enableSmartCommit is a general VS Code Git setting, not IRIS-specific. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+            }
+          ]
+        }
+      },
+      {
+        "id": 30,
+        "type": "single",
+        "question": "When debugging a web service request in VS Code, which launch configuration type should be used to attach the debugger to an already-running IRIS process?",
+        "options": [
+          "{\"type\": \"objectscript\", \"request\": \"launch\"}",
+          "{\"type\": \"objectscript\", \"request\": \"attach\"}",
+          "{\"type\": \"iris\", \"request\": \"debug\"}",
+          "{\"type\": \"web\", \"request\": \"attach\"}"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "For debugging already-running processes like web service requests, use 'request': 'attach' in the launch.json configuration. This attaches the debugger to an active IRIS process when it hits a breakpoint. 'launch' is for starting a new debug session from the beginning. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 26,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "For debugging already-running processes like web service requests, use 'request': 'attach' in the launch.json configuration. This attaches the debugger to an active IRIS process when it hits a breakpoint. 'launch' is for starting a new debug session from the beginning. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG"
+            }
+          ]
+        }
+      },
+      {
+        "id": 31,
+        "type": "single",
+        "question": "You need to pass parameters to a background job for processing. Which syntax correctly passes multiple parameters?",
+        "options": [
+          "JOB ProcessData^DataHandler(param1, param2, param3)",
+          "JOB ProcessData^DataHandler:PARAMS(param1, param2, param3)",
+          "JOB ProcessData^DataHandler WITH param1, param2, param3",
+          "JOB ProcessData^DataHandler[param1, param2, param3]"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Parameters are passed to background jobs using standard parameter syntax in parentheses after the routine name: JOB routine(param1, param2, param3). These parameters are passed by value to the background process. The parameters must match the routine's parameter list. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 27,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Parameters are passed to background jobs using standard parameter syntax in parentheses after the routine name: JOB routine(param1, param2, param3). These parameters are passed by value to the background process. The parameters must match the routine's parameter list. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            }
+          ]
+        }
+      },
+      {
+        "id": 32,
+        "type": "multiple",
+        "question": "Scenario: You're setting up a development environment for a team using VS Code with both client-side and server-side editing workflows. What configuration considerations are important?",
+        "options": [
+          "Configure .vscode/settings.json with separate connection profiles for different servers",
+          "Use workspace-level settings to share team configurations while keeping credentials in user settings",
+          "Set up .gitignore to exclude sensitive connection information",
+          "All developers must use identical VS Code versions",
+          "Configure isfs:// URI scheme for server-side file browsing"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Best practices include: multiple connection profiles for different environments, workspace settings for shared configuration (with credentials in user settings), .gitignore for sensitive data, and isfs:// scheme for server-side browsing. Identical VS Code versions are not required, though using compatible extension versions is recommended. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 28,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Best practices include: multiple connection profiles for different environments, workspace settings for shared configuration (with credentials in user settings), .gitignore for sensitive data, and isfs:// scheme for server-side browsing. Identical VS Code versions are not required, though using compatible extension versions is recommended. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+            }
+          ]
+        }
+      },
+      {
+        "id": 33,
+        "type": "single",
+        "question": "What is the purpose of the ISC_CPF_MERGE_FILE environment variable in a Docker Compose configuration for IRIS?",
+        "options": [
+          "To specify a custom iris.cpf file that will completely replace the default configuration",
+          "To specify a CPF file containing configuration changes that will be merged with the default configuration",
+          "To enable automatic backup of the iris.cpf file",
+          "To specify the location where IRIS should write configuration changes"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "ISC_CPF_MERGE_FILE specifies a CPF file containing configuration settings that will be merged into the default iris.cpf during container startup. This allows customizing specific settings (like memory, security, or namespaces) without maintaining a complete CPF file. The merge preserves default settings while applying your customizations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 29,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "ISC_CPF_MERGE_FILE specifies a CPF file containing configuration settings that will be merged into the default iris.cpf during container startup. This allows customizing specific settings (like memory, security, or namespaces) without maintaining a complete CPF file. The merge preserves default settings while applying your customizations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        }
+      },
+      {
+        "id": 34,
+        "type": "single",
+        "question": "Which approach is recommended for monitoring the status and results of long-running background jobs started with the JOB command?",
+        "options": [
+          "Use WAIT command to pause execution until the job completes",
+          "Implement a polling mechanism that checks a global or file for job status updates",
+          "Use RETURN values from the JOB command",
+          "Background jobs automatically send completion messages to the parent process"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Since background jobs run independently in separate processes, monitoring requires implementing a polling mechanism that checks persistent storage (globals, files, or database tables) for status updates. The background job writes status/progress to these locations, and monitoring code periodically checks them. There's no automatic notification mechanism. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.1-quiz.json",
+          "id": 30,
+          "version": "1.5",
+          "publishedDate": "2026-09-17"
+        },
+        "feedback": {
+          "explanation": "Since background jobs run independently in separate processes, monitoring requires implementing a polling mechanism that checks persistent storage (globals, files, or database tables) for status updates. The background job writes status/progress to these locations, and monitoring code periodically checks them. There's no automatic notification mechanism. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            }
+          ]
+        }
       }
     ]
   },
   "references": [
-    {"label": "VS Code development environment", "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"},
-    {"label": "Run and debug in VS Code", "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_debug"},
-    {"label": "Running IRIS in containers", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"},
-    {"label": "JOB command", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"}
+    {
+      "label": "VS Code development environment",
+      "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+    },
+    {
+      "label": "Run and debug in VS Code",
+      "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_debug"
+    },
+    {
+      "label": "Running IRIS in containers",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+    },
+    {
+      "label": "JOB command",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+    }
   ]
 }

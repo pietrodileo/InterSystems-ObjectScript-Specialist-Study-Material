@@ -1,5 +1,5 @@
 import { createAttempt, elapsedMs, finishAttempt, formatDuration, remainingMs, simulationItems, simulationLimitsFor, simulationStats, togglePause } from './simulation.mjs';
-import { simulationPdf } from './pdf-content.mjs?v=iris-course-2';
+import { simulationPdf } from './pdf-content.mjs?v=iris-source-quizzes-1';
 
 const labels = { correct: 'Correct', incorrect: 'Incorrect', unanswered: 'Unanswered' };
 const symbols = { correct: '✓', incorrect: '✕', unanswered: '○' };

@@ -1,46 +1,1091 @@
 {
   "quiz": {
     "title": "T4.4: Implements Concurrency Controls",
-    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
     "version": "1.0",
     "questions": [
       {
         "id": 1,
         "type": "single",
         "question": "Process A acquires an application lock before changing a shared global. Process B changes the same global without requesting that lock. What does the lock guarantee?",
-        "options": ["It coordinates only code that follows the same locking convention", "It prevents every process from reading or writing any global", "It automatically adds a SQL row constraint", "It encrypts the global while the lock is held"],
-        "correct": [0],
-        "feedback": {"explanation": "An application lock coordinates cooperating processes that use the same lock name. It cannot stop code that bypasses the convention from accessing the global.", "alternatives": {"B": "The lock does not block all IRIS access to all globals.", "C": "Application locks do not create SQL constraints.", "D": "Locks provide coordination, not encryption at rest."}}
+        "options": [
+          "It coordinates only code that follows the same locking convention",
+          "It prevents every process from reading or writing any global",
+          "It automatically adds a SQL row constraint",
+          "It encrypts the global while the lock is held"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "An application lock coordinates cooperating processes that use the same lock name. It cannot stop code that bypasses the convention from accessing the global.",
+          "alternatives": {
+            "B": "The lock does not block all IRIS access to all globals.",
+            "C": "Application locks do not create SQL constraints.",
+            "D": "Locks provide coordination, not encryption at rest."
+          }
+        }
       },
       {
         "id": 2,
         "type": "single",
         "question": "Two code paths can acquire locks A and B in different orders, creating a deadlock risk. Which practice helps reduce the risk?",
-        "options": ["Define a consistent global acquisition order and keep lock duration short", "Hold each lock while waiting indefinitely for network responses", "Ignore timed acquisition results", "Retry every operation immediately without checking whether it already took effect"],
-        "correct": [0],
-        "feedback": {"explanation": "A consistent lock order reduces cycles in which processes wait for one another. Keep critical sections short and check timeout results before proceeding.", "alternatives": {"B": "Long waits while holding locks increase contention and deadlock exposure.", "C": "Ignoring timeout status can run unprotected code or misreport completion.", "D": "Blind retries can duplicate effects and do not resolve lock-order problems."}}
+        "options": [
+          "Define a consistent global acquisition order and keep lock duration short",
+          "Hold each lock while waiting indefinitely for network responses",
+          "Ignore timed acquisition results",
+          "Retry every operation immediately without checking whether it already took effect"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "A consistent lock order reduces cycles in which processes wait for one another. Keep critical sections short and check timeout results before proceeding.",
+          "alternatives": {
+            "B": "Long waits while holding locks increase contention and deadlock exposure.",
+            "C": "Ignoring timeout status can run unprotected code or misreport completion.",
+            "D": "Blind retries can duplicate effects and do not resolve lock-order problems."
+          }
+        }
       },
       {
         "id": 3,
         "type": "single",
         "question": "A SQL update changes many rows in one transaction. What may happen when the configured lock escalation threshold is reached?",
-        "options": ["IRIS may attempt a broader table-level lock instead of continuing with individual row locks", "The transaction automatically becomes read-only", "Every row is copied to an external filesystem", "All application locks are deleted"],
-        "correct": [0],
-        "feedback": {"explanation": "IRIS can escalate SQL row locking to a table-level scope according to the configured threshold and applicable table behavior. The wider scope can reduce lock-table entries but increase contention.", "alternatives": {"B": "Lock escalation changes lock scope, not the transaction's read/write intent.", "C": "SQL lock management does not copy rows to the filesystem.", "D": "SQL table-lock escalation does not delete unrelated application locks."}}
+        "options": [
+          "IRIS may attempt a broader table-level lock instead of continuing with individual row locks",
+          "The transaction automatically becomes read-only",
+          "Every row is copied to an external filesystem",
+          "All application locks are deleted"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "IRIS can escalate SQL row locking to a table-level scope according to the configured threshold and applicable table behavior. The wider scope can reduce lock-table entries but increase contention.",
+          "alternatives": {
+            "B": "Lock escalation changes lock scope, not the transaction's read/write intent.",
+            "C": "SQL lock management does not copy rows to the filesystem.",
+            "D": "SQL table-lock escalation does not delete unrelated application locks."
+          }
+        }
       },
       {
         "id": 4,
         "type": "single",
         "question": "A transaction updates a small subset of rows while unrelated rows are frequently updated by other sessions. Which choice is generally the more targeted starting point?",
-        "options": ["Row-level locking, then verify actual contention and transaction behavior", "A table lock for every statement", "`%NOLOCK` for all writes regardless of consistency needs", "An application lock on the entire database"],
-        "correct": [0],
-        "feedback": {"explanation": "Row-level locking scopes protection to affected records and can permit unrelated row work. Validate the actual workload and lock behavior; a broad table lock may reduce concurrency.", "alternatives": {"B": "A table lock can block work on rows outside the update's target subset.", "C": "%NOLOCK is not a general consistency strategy and changes locking protection.", "D": "A database-wide application lock is broader than the stated record-level operation and only coordinates participants that use it."}}
+        "options": [
+          "Row-level locking, then verify actual contention and transaction behavior",
+          "A table lock for every statement",
+          "`%NOLOCK` for all writes regardless of consistency needs",
+          "An application lock on the entire database"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "Row-level locking scopes protection to affected records and can permit unrelated row work. Validate the actual workload and lock behavior; a broad table lock may reduce concurrency.",
+          "alternatives": {
+            "B": "A table lock can block work on rows outside the update's target subset.",
+            "C": "%NOLOCK is not a general consistency strategy and changes locking protection.",
+            "D": "A database-wide application lock is broader than the stated record-level operation and only coordinates participants that use it."
+          }
+        }
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "question": "What is the purpose of the LOCK command in InterSystems IRIS?",
+        "options": [
+          "To prevent all database access during critical operations",
+          "To create an exclusive reference to a specific global node for synchronization",
+          "To automatically commit pending transactions",
+          "To disable concurrent SQL queries on a table"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The LOCK command creates an exclusive reference to a specific global node, allowing processes to synchronize access to shared resources. When a process executes LOCK ^GlobalName(subscript), it attempts to acquire an exclusive lock on that reference. Other processes attempting to lock the same reference will wait until the lock is released. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 1,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The LOCK command creates an exclusive reference to a specific global node, allowing processes to synchronize access to shared resources. When a process executes LOCK ^GlobalName(subscript), it attempts to acquire an exclusive lock on that reference. Other processes attempting to lock the same reference will wait until the lock is released. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "type": "single",
+        "question": "After executing a LOCK command, which special variable should you check to determine if the lock was successfully acquired?",
+        "options": [
+          "$HOROLOG",
+          "$TEST",
+          "$LOCK",
+          "$STATUS"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The $TEST special variable is set to 1 (true) if the LOCK command successfully acquired the lock, or 0 (false) if it failed (when using a timeout). After executing LOCK with a timeout, you should check IF $TEST to determine whether the lock was acquired before proceeding with critical operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 2,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The $TEST special variable is set to 1 (true) if the LOCK command successfully acquired the lock, or 0 (false) if it failed (when using a timeout). After executing LOCK with a timeout, you should check IF $TEST to determine whether the lock was acquired before proceeding with critical operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "question": "What happens when you execute a LOCK command without any arguments?",
+        "options": [
+          "It throws an error",
+          "It releases all locks held by the current process",
+          "It acquires a global database lock",
+          "It displays currently held locks"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Executing LOCK with no arguments releases all locks currently held by the process. This is a common pattern at the end of a critical section or before process termination to ensure locks are not inadvertently held. LOCK without arguments is equivalent to 'unlock all'. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 3,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Executing LOCK with no arguments releases all locks currently held by the process. This is a common pattern at the end of a critical section or before process termination to ensure locks are not inadvertently held. LOCK without arguments is equivalent to 'unlock all'. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 8,
+        "type": "single",
+        "question": "Which LOCK syntax adds a new lock while preserving existing locks held by the process?",
+        "options": [
+          "LOCK ^NewLock",
+          "LOCK +^NewLock",
+          "LOCK &^NewLock",
+          "LOCK *^NewLock"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The LOCK + (incremental lock) syntax adds a new lock while preserving existing locks. LOCK +^NewLock acquires a lock on ^NewLock without releasing previously held locks. In contrast, LOCK ^NewLock releases all existing locks before acquiring the new one. The + operator is essential for acquiring multiple locks simultaneously. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 4,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The LOCK + (incremental lock) syntax adds a new lock while preserving existing locks. LOCK +^NewLock acquires a lock on ^NewLock without releasing previously held locks. In contrast, LOCK ^NewLock releases all existing locks before acquiring the new one. The + operator is essential for acquiring multiple locks simultaneously. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "type": "multiple",
+        "question": "Which of the following are best practices for using LOCK commands in InterSystems IRIS?",
+        "options": [
+          "Always specify a timeout value to prevent indefinite waits",
+          "Use the same lock reference names consistently across all processes",
+          "Hold locks for the minimum time necessary to complete the critical operation",
+          "Lock entire globals rather than specific subscripted nodes for better performance",
+          "Check $TEST after LOCK with timeout to verify acquisition"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Best practices include: (1) Always use timeout values to prevent processes from waiting indefinitely; (2) Use consistent lock naming conventions across the application; (3) Hold locks for the shortest time possible to minimize contention; (4) Check $TEST after timeout-based locks. Locking entire globals is NOT recommended as it creates unnecessary contention - lock only the specific nodes needed. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 5,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Best practices include: (1) Always use timeout values to prevent processes from waiting indefinitely; (2) Use consistent lock naming conventions across the application; (3) Hold locks for the shortest time possible to minimize contention; (4) Check $TEST after timeout-based locks. Locking entire globals is NOT recommended as it creates unnecessary contention - lock only the specific nodes needed. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 10,
+        "type": "single",
+        "question": "Scenario: Two users access the same record in a stateless web application. Both users edit the data independently and attempt to save their changes. The application must ensure that changes made by one user are not overwritten by the other without detection.\n\nQuestion: Which approach is most appropriate for managing concurrency in this scenario?",
+        "options": [
+          "Use optimistic concurrency with a version counter to detect and reject conflicting updates",
+          "Use pessimistic concurrency to lock the record for the first user, preventing the second user from editing",
+          "Allow both users to make updates, and the last save overwrites any earlier changes",
+          "Use a SQL table to implement pessimistic concurrency with long-duration locks"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Optimistic concurrency with a version counter is the most appropriate approach for stateless web applications. Each record includes a version field that is incremented with each update. When saving, the application checks if the version matches the original; if not, another user has modified the record. This approach works well in stateless environments where holding locks across HTTP requests is impractical. Pessimistic locking is unsuitable for stateless applications as locks cannot be maintained between requests. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 6,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Optimistic concurrency with a version counter is the most appropriate approach for stateless web applications. Each record includes a version field that is incremented with each update. When saving, the application checks if the version matches the original; if not, another user has modified the record. This approach works well in stateless environments where holding locks across HTTP requests is impractical. Pessimistic locking is unsuitable for stateless applications as locks cannot be maintained between requests. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
+            }
+          ]
+        }
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "question": "What is the primary difference between row-level locks and table-level locks in SQL?",
+        "options": [
+          "Row-level locks are faster but use more memory",
+          "Row-level locks allow concurrent access to different rows, while table-level locks prevent all concurrent access to the table",
+          "Table-level locks are only available in embedded SQL",
+          "Row-level locks require manual LOCK commands, while table-level locks are automatic"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Row-level locks allow multiple processes to access different rows in the same table concurrently, maximizing concurrency. Table-level locks prevent all concurrent access to the entire table during the lock duration, which can significantly reduce concurrency but may be appropriate for operations affecting many rows. The choice depends on the operation scope and concurrency requirements. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 7,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Row-level locks allow multiple processes to access different rows in the same table concurrently, maximizing concurrency. Table-level locks prevent all concurrent access to the entire table during the lock duration, which can significantly reduce concurrency but may be appropriate for operations affecting many rows. The choice depends on the operation scope and concurrency requirements. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable"
+            }
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "question": "Which SQL isolation level provides the highest degree of concurrency by allowing dirty reads?",
+        "options": [
+          "READ UNCOMMITTED",
+          "READ COMMITTED",
+          "REPEATABLE READ",
+          "SERIALIZABLE"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "READ UNCOMMITTED provides the highest concurrency by allowing dirty reads (reading uncommitted changes from other transactions). This isolation level sacrifices data consistency for performance and concurrency. It's appropriate for reporting or analytics where approximate data is acceptable. Higher isolation levels (READ COMMITTED, REPEATABLE READ, SERIALIZABLE) provide stronger consistency guarantees but reduce concurrency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_set#RSQL_set_transaction",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 8,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "READ UNCOMMITTED provides the highest concurrency by allowing dirty reads (reading uncommitted changes from other transactions). This isolation level sacrifices data consistency for performance and concurrency. It's appropriate for reporting or analytics where approximate data is acceptable. Higher isolation levels (READ COMMITTED, REPEATABLE READ, SERIALIZABLE) provide stronger consistency guarantees but reduce concurrency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_set#RSQL_set_transaction",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_set#RSQL_set_transaction"
+            }
+          ]
+        }
+      },
+      {
+        "id": 13,
+        "type": "single",
+        "revised": true,
+        "question": "In ObjectScript, what is the correct syntax to acquire an incremental lock with a 5-second timeout, preserving existing locks?",
+        "options": [
+          "LOCK ^MyLock TIMEOUT 5",
+          "LOCK +^MyLock:5",
+          "LOCK ^MyLock(5)",
+          "LOCK ^MyLock WAIT 5"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The correct syntax for an incremental lock with timeout is LOCK +lockref:timeout. LOCK +^MyLock:5 attempts to acquire the lock while preserving any existing locks, waiting up to 5 seconds. The + is important: without it (LOCK ^MyLock:5), all existing locks would be released first. If the lock cannot be acquired within 5 seconds, $TEST is set to 0 and execution continues. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 9,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The correct syntax for an incremental lock with timeout is LOCK +lockref:timeout. LOCK +^MyLock:5 attempts to acquire the lock while preserving any existing locks, waiting up to 5 seconds. The + is important: without it (LOCK ^MyLock:5), all existing locks would be released first. If the lock cannot be acquired within 5 seconds, $TEST is set to 0 and execution continues. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "type": "multiple",
+        "question": "When should you consider using table-level locks instead of row-level locks?",
+        "options": [
+          "When performing bulk operations affecting most or all rows in a table",
+          "When you need to prevent all concurrent modifications during a complex transaction",
+          "When performing a single-row SELECT query",
+          "When you need to maintain referential integrity across multiple tables",
+          "When rebuilding indexes or performing table maintenance"
+        ],
+        "correct": [
+          0,
+          1,
+          4
+        ],
+        "explanation": "Table-level locks are appropriate for: (1) Bulk operations affecting many/all rows where row-level locks would be inefficient; (2) Complex transactions requiring table-wide consistency; (3) Maintenance operations like index rebuilds. Single-row queries should use row-level locks for better concurrency. Referential integrity is typically managed through constraints, not table locks. Table-level locks reduce concurrency significantly, so use them only when necessary. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 10,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Table-level locks are appropriate for: (1) Bulk operations affecting many/all rows where row-level locks would be inefficient; (2) Complex transactions requiring table-wide consistency; (3) Maintenance operations like index rebuilds. Single-row queries should use row-level locks for better concurrency. Referential integrity is typically managed through constraints, not table locks. Table-level locks reduce concurrency significantly, so use them only when necessary. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable"
+            }
+          ]
+        }
+      },
+      {
+        "id": 15,
+        "type": "single",
+        "question": "What happens if a process terminates abnormally while holding locks?",
+        "options": [
+          "The locks remain indefinitely, requiring manual intervention",
+          "Other processes waiting for those locks will receive an error",
+          "InterSystems IRIS automatically releases all locks held by the terminated process",
+          "The database becomes corrupted and must be restored"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "InterSystems IRIS automatically releases all locks held by a process when that process terminates, whether normally or abnormally. This prevents deadlock situations where locks would be held indefinitely. Processes waiting for those locks will then be able to acquire them. This automatic cleanup is a critical safety feature of the locking mechanism. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 11,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "InterSystems IRIS automatically releases all locks held by a process when that process terminates, whether normally or abnormally. This prevents deadlock situations where locks would be held indefinitely. Processes waiting for those locks will then be able to acquire them. This automatic cleanup is a critical safety feature of the locking mechanism. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 16,
+        "type": "single",
+        "question": "Which SQL command explicitly acquires a table-level lock?",
+        "options": [
+          "LOCK TABLE table_name",
+          "SET LOCK TABLE table_name",
+          "ACQUIRE LOCK ON table_name",
+          "BEGIN TRANSACTION WITH LOCK"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "The LOCK TABLE statement explicitly acquires a table-level lock in SQL. Syntax: LOCK TABLE table_name IN {SHARE|EXCLUSIVE} MODE. SHARE mode allows concurrent reads but prevents writes. EXCLUSIVE mode prevents all concurrent access. Table locks are held until the transaction ends (COMMIT or ROLLBACK). Use table locks sparingly as they significantly reduce concurrency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 12,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The LOCK TABLE statement explicitly acquires a table-level lock in SQL. Syntax: LOCK TABLE table_name IN {SHARE|EXCLUSIVE} MODE. SHARE mode allows concurrent reads but prevents writes. EXCLUSIVE mode prevents all concurrent access. Table locks are held until the transaction ends (COMMIT or ROLLBACK). Use table locks sparingly as they significantly reduce concurrency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable"
+            }
+          ]
+        }
+      },
+      {
+        "id": 17,
+        "type": "single",
+        "question": "What is the effect of executing LOCK -^MyLock in ObjectScript?",
+        "options": [
+          "It acquires an exclusive lock on ^MyLock",
+          "It releases the lock on ^MyLock while maintaining other locks",
+          "It acquires a shared (read-only) lock on ^MyLock",
+          "It throws a syntax error"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The LOCK - (decremental unlock) syntax releases a specific lock while preserving other locks held by the process. LOCK -^MyLock releases only the lock on ^MyLock; any other locks remain active. This is useful when you need to release locks selectively. In contrast, LOCK without arguments releases all locks. The + and - operators allow fine-grained lock management. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 13,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The LOCK - (decremental unlock) syntax releases a specific lock while preserving other locks held by the process. LOCK -^MyLock releases only the lock on ^MyLock; any other locks remain active. This is useful when you need to release locks selectively. In contrast, LOCK without arguments releases all locks. The + and - operators allow fine-grained lock management. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 18,
+        "type": "multiple",
+        "question": "Which statements about optimistic concurrency control are TRUE?",
+        "options": [
+          "It assumes conflicts are rare and detects them at save time",
+          "It requires holding locks throughout the edit session",
+          "It typically uses version numbers or timestamps to detect conflicts",
+          "It is well-suited for stateless web applications",
+          "It prevents conflicts by blocking concurrent access"
+        ],
+        "correct": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "Optimistic concurrency: (1) Assumes conflicts are rare and checks for them only when saving; (2) Does NOT hold locks during editing - data is read without locks; (3) Uses version counters, timestamps, or checksums to detect if data changed since it was read; (4) Works well in stateless environments like web apps where maintaining locks across requests is impractical. Pessimistic concurrency, not optimistic, prevents conflicts by blocking concurrent access with locks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 14,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Optimistic concurrency: (1) Assumes conflicts are rare and checks for them only when saving; (2) Does NOT hold locks during editing - data is read without locks; (3) Uses version counters, timestamps, or checksums to detect if data changed since it was read; (4) Works well in stateless environments like web apps where maintaining locks across requests is impractical. Pessimistic concurrency, not optimistic, prevents conflicts by blocking concurrent access with locks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
+            }
+          ]
+        }
+      },
+      {
+        "id": 19,
+        "type": "single",
+        "question": "In a high-concurrency OLTP system, you need to update individual customer records. Which approach provides the best balance of data integrity and concurrency?",
+        "options": [
+          "Use table-level exclusive locks for all customer updates",
+          "Use row-level locks with appropriate isolation levels",
+          "Disable all locking for maximum performance",
+          "Use optimistic concurrency without any locks"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Row-level locks with appropriate isolation levels provide the best balance for high-concurrency OLTP systems updating individual records. They ensure data integrity while allowing maximum concurrency - multiple processes can update different customer records simultaneously. Table-level locks would serialize all updates, severely limiting throughput. Disabling locks risks data corruption. Optimistic concurrency works for stateless apps but may not be suitable for all OLTP scenarios, especially where conflicts are common. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 15,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Row-level locks with appropriate isolation levels provide the best balance for high-concurrency OLTP systems updating individual records. They ensure data integrity while allowing maximum concurrency - multiple processes can update different customer records simultaneously. Table-level locks would serialize all updates, severely limiting throughput. Disabling locks risks data corruption. Optimistic concurrency works for stateless apps but may not be suitable for all OLTP scenarios, especially where conflicts are common. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_locktable"
+            }
+          ]
+        }
+      },
+      {
+        "id": 20,
+        "type": "single",
+        "question": "What is the correct syntax to acquire a shared lock on a global node in ObjectScript?",
+        "options": [
+          "LOCK +^Data(id) SHARED",
+          "LOCK +^Data(id)#\"S\"",
+          "LOCK +^Data(id):\"shared\"",
+          "LOCK SHARED +^Data(id)"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "To acquire a shared lock, use the #\"S\" lock type modifier. The syntax LOCK +^Data(id)#\"S\" acquires a shared lock on the specified node. Multiple processes can hold the same shared lock simultaneously, but a shared lock prevents exclusive locks and vice versa. Shared locks are useful when multiple processes need to read data while preventing other processes from modifying it. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 16,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "To acquire a shared lock, use the #\"S\" lock type modifier. The syntax LOCK +^Data(id)#\"S\" acquires a shared lock on the specified node. Multiple processes can hold the same shared lock simultaneously, but a shared lock prevents exclusive locks and vice versa. Shared locks are useful when multiple processes need to read data while preventing other processes from modifying it. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 21,
+        "type": "single",
+        "question": "Within a transaction, you execute LOCK -^Data(1) to release a lock. When is the lock actually released by default?",
+        "options": [
+          "Immediately when LOCK -^Data(1) executes",
+          "At the end of the transaction (TCOMMIT or TROLLBACK)",
+          "When the process terminates",
+          "After a 30-second delay"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "By default, when you unlock a non-incremented lock within a transaction, InterSystems IRIS maintains that lock in a 'delock state' until the end of the transaction. This ensures transactional integrity - if the transaction rolls back, the lock protection was maintained throughout. To immediately release a lock within a transaction, use the #\"I\" (immediate) modifier: LOCK -^Data(1)#\"I\". Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 17,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "By default, when you unlock a non-incremented lock within a transaction, InterSystems IRIS maintains that lock in a 'delock state' until the end of the transaction. This ensures transactional integrity - if the transaction rolls back, the lock protection was maintained throughout. To immediately release a lock within a transaction, use the #\"I\" (immediate) modifier: LOCK -^Data(1)#\"I\". Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 22,
+        "type": "single",
+        "revised": true,
+        "question": "Within a transaction, what does the #\"I\" lock type modifier do when releasing a lock?",
+        "options": [
+          "It acquires an incremental lock",
+          "It immediately releases the lock, bypassing the default deferred-until-TCOMMIT behavior",
+          "It converts the lock to an implicit lock",
+          "It makes the lock invisible to other processes"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The #\"I\" (immediate) modifier forces immediate release of a lock within a transaction. By default, when you unlock within a transaction, the lock enters a 'delock state' and is not actually released until TCOMMIT or TROLLBACK. Using LOCK -^Data(id)#\"I\" immediately releases the lock regardless of transaction state. Use this when you need to release a lock before transaction completion, but be aware this may affect transactional integrity. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 18,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The #\"I\" (immediate) modifier forces immediate release of a lock within a transaction. By default, when you unlock within a transaction, the lock enters a 'delock state' and is not actually released until TCOMMIT or TROLLBACK. Using LOCK -^Data(id)#\"I\" immediately releases the lock regardless of transaction state. Use this when you need to release a lock before transaction completion, but be aware this may affect transactional integrity. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 23,
+        "type": "multiple",
+        "question": "Which statements about shared locks (#\"S\") in InterSystems IRIS are TRUE?",
+        "options": [
+          "Multiple processes can hold the same shared lock simultaneously",
+          "A shared lock prevents exclusive locks on the same resource",
+          "An exclusive lock prevents shared locks on the same resource",
+          "Shared locks are automatically upgraded to exclusive locks when needed",
+          "Shared locks are useful for read-only access while preventing writes"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Shared locks allow multiple readers while preventing writers: (1) Multiple processes can hold the same shared lock; (2) A shared lock blocks exclusive locks; (3) An exclusive lock blocks shared locks; (4) They're ideal for viewing data while preventing edits. Shared locks are NOT automatically upgraded - you must explicitly release the shared lock and acquire an exclusive one. This is a common pattern: acquire shared lock to read, release it, acquire exclusive lock to write. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 19,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Shared locks allow multiple readers while preventing writers: (1) Multiple processes can hold the same shared lock; (2) A shared lock blocks exclusive locks; (3) An exclusive lock blocks shared locks; (4) They're ideal for viewing data while preventing edits. Shared locks are NOT automatically upgraded - you must explicitly release the shared lock and acquire an exclusive one. This is a common pattern: acquire shared lock to read, release it, acquire exclusive lock to write. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 24,
+        "type": "single",
+        "question": "Consider this code:\n\n```\nTSTART\nLOCK +^Customer(id):5\nIF '$TEST { TROLLBACK  QUIT 0 }\nSET ^Customer(id,\"Balance\")=newBalance\nLOCK -^Customer(id)\nDO AuditLog(id, newBalance)\nTCOMMIT\nQUIT 1\n```\n\nWhat is the problem with this lock management?",
+        "options": [
+          "The lock timeout is too short",
+          "The lock is released before TCOMMIT but remains in delock state, which is correct",
+          "The lock should use #\"S\" for shared access",
+          "LOCK -^Customer(id) should come after TCOMMIT"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The code is actually correct! When LOCK -^Customer(id) executes within the transaction, the lock enters a 'delock state' and is not actually released until TCOMMIT. This is the default behavior that ensures transactional integrity - the lock protection is maintained throughout the transaction. If the AuditLog call fails and causes TROLLBACK, the lock was still held during the entire critical section. This is intentional design, not a problem. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 20,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The code is actually correct! When LOCK -^Customer(id) executes within the transaction, the lock enters a 'delock state' and is not actually released until TCOMMIT. This is the default behavior that ensures transactional integrity - the lock protection is maintained throughout the transaction. If the AuditLog call fails and causes TROLLBACK, the lock was still held during the entire critical section. This is intentional design, not a problem. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 25,
+        "type": "single",
+        "question": "Two processes are experiencing deadlock. Process A holds lock ^Data(1) and waits for ^Data(2). Process B holds lock ^Data(2) and waits for ^Data(1). What is the best practice to prevent this?",
+        "options": [
+          "Use shorter timeout values on all locks",
+          "Always acquire multiple locks in a consistent, predetermined order",
+          "Use shared locks instead of exclusive locks",
+          "Disable locking for one of the processes"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The best practice for deadlock prevention is to acquire locks in a consistent order across all processes. If both processes always lock ^Data(1) before ^Data(2), deadlock cannot occur. This is a fundamental principle of concurrent programming. Shorter timeouts don't prevent deadlock (they just make detection faster). Shared locks don't help if both need exclusive access. Disabling locking risks data corruption. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 21,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The best practice for deadlock prevention is to acquire locks in a consistent order across all processes. If both processes always lock ^Data(1) before ^Data(2), deadlock cannot occur. This is a fundamental principle of concurrent programming. Shorter timeouts don't prevent deadlock (they just make detection faster). Shared locks don't help if both need exclusive access. Disabling locking risks data corruption. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 26,
+        "type": "single",
+        "question": "What is the purpose of the ^$LOCK structured system variable?",
+        "options": [
+          "To acquire locks on multiple globals simultaneously",
+          "To query information about locks currently held by processes",
+          "To configure global lock timeout settings",
+          "To release all locks in the system"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The ^$LOCK structured system variable allows you to query information about locks currently held by processes in the system. You can iterate through ^$LOCK to see which locks exist, which process holds each lock, the lock type (shared/exclusive), and the lock count. This is invaluable for debugging concurrency issues and monitoring lock contention. Syntax examples: $DATA(^$LOCK(lockref)) checks if a lock exists; $ORDER(^$LOCK(prev)) iterates through locks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_slock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 22,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The ^$LOCK structured system variable allows you to query information about locks currently held by processes in the system. You can iterate through ^$LOCK to see which locks exist, which process holds each lock, the lock type (shared/exclusive), and the lock count. This is invaluable for debugging concurrency issues and monitoring lock contention. Syntax examples: $DATA(^$LOCK(lockref)) checks if a lock exists; $ORDER(^$LOCK(prev)) iterates through locks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_slock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_slock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "type": "single",
+        "question": "What does the CONCURRENCY class parameter control in a persistent class?",
+        "options": [
+          "The maximum number of concurrent users who can access the class",
+          "The default locking behavior when objects of the class are accessed",
+          "Whether the class supports multi-threading",
+          "The transaction isolation level for SQL queries"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The CONCURRENCY class parameter (also known as DEFAULTCONCURRENCY) specifies the default locking behavior for persistent objects. Values include: 0 (no locking), 1 (atomic - lock during save only), 2 (shared lock while object is open), 3 (shared lock retained after close), 4 (exclusive lock while open). This setting applies when methods like %Open() or %Save() don't specify a concurrency argument. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 23,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The CONCURRENCY class parameter (also known as DEFAULTCONCURRENCY) specifies the default locking behavior for persistent objects. Values include: 0 (no locking), 1 (atomic - lock during save only), 2 (shared lock while object is open), 3 (shared lock retained after close), 4 (exclusive lock while open). This setting applies when methods like %Open() or %Save() don't specify a concurrency argument. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
+            }
+          ]
+        }
+      },
+      {
+        "id": 28,
+        "type": "single",
+        "question": "What is the purpose of the #\"E\" (escalating) lock type?",
+        "options": [
+          "To automatically elevate user privileges when acquiring locks",
+          "To allow the lock to be automatically promoted from row-level to table-level based on lock count",
+          "To enable emergency lock acquisition bypassing normal wait times",
+          "To create an encrypted lock reference"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The #\"E\" escalating lock type enables automatic lock escalation. When many individual row-level locks are acquired (exceeding a threshold), they can be automatically promoted to a single table-level lock. This reduces lock table overhead when a transaction affects many rows. Use LOCK +^Table(row)#\"E\" for escalating locks. The escalation threshold is configurable. This is useful for operations that may touch many rows but shouldn't hold thousands of individual locks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 24,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The #\"E\" escalating lock type enables automatic lock escalation. When many individual row-level locks are acquired (exceeding a threshold), they can be automatically promoted to a single table-level lock. This reduces lock table overhead when a transaction affects many rows. Use LOCK +^Table(row)#\"E\" for escalating locks. The escalation threshold is configurable. This is useful for operations that may touch many rows but shouldn't hold thousands of individual locks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": 29,
+        "type": "single",
+        "question": "Consider this pattern for implementing read-then-update with proper locking:\n\n```\n; Step 1: Read with shared lock\nLOCK +^Data(id)#\"S\":5\nIF '$TEST QUIT \"Lock failed\"\nSET value = ^Data(id)\nLOCK -^Data(id)#\"S\"\n\n; Step 2: Modify value...\nSET newValue = value + 100\n\n; Step 3: Write with exclusive lock\nLOCK +^Data(id):5\nIF '$TEST QUIT \"Lock failed\"\n; Verify value unchanged\nIF ^Data(id)'=value {\n    LOCK -^Data(id)\n    QUIT \"Concurrency conflict\"\n}\nSET ^Data(id) = newValue\nLOCK -^Data(id)\nQUIT \"Success\"\n```\n\nWhat concurrency pattern does this implement?",
+        "options": [
+          "Pessimistic locking with shared-to-exclusive upgrade",
+          "Optimistic concurrency control with version verification",
+          "Two-phase locking protocol",
+          "Lock-free concurrent programming"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "This implements optimistic concurrency control. The pattern: (1) Read with shared lock to get current value, (2) Release lock and do processing, (3) Acquire exclusive lock and verify value hasn't changed before updating. If the value changed (another process modified it), the update is rejected. This allows high concurrency during the read/process phase while still detecting conflicts at write time. The verification step (IF ^Data(id)'=value) is the optimistic check. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 25,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "This implements optimistic concurrency control. The pattern: (1) Read with shared lock to get current value, (2) Release lock and do processing, (3) Acquire exclusive lock and verify value hasn't changed before updating. If the value changed (another process modified it), the update is rejected. This allows high concurrency during the read/process phase while still detecting conflicts at write time. The verification step (IF ^Data(id)'=value) is the optimistic check. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
+            }
+          ]
+        }
+      },
+      {
+        "id": 30,
+        "type": "single",
+        "question": "What is the primary purpose of the InterSystems IRIS Work Queue Manager?",
+        "options": [
+          "To acquire exclusive locks on database globals for concurrent safety",
+          "To distribute independent work units across multiple background worker jobs for parallel execution",
+          "To serialize all write operations through a single background job",
+          "To replace the use of LOCK commands in multi-process applications"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The Work Queue Manager (%SYSTEM.WorkMgr) is designed to parallelize work by distributing independent units across a pool of worker jobs. It is not a locking or serialization mechanism — those are provided by the LOCK command and transactions. WQM is intended for CPU-bound or I/O-bound batch work that can be decomposed into independent units. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 26,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The Work Queue Manager (%SYSTEM.WorkMgr) is designed to parallelize work by distributing independent units across a pool of worker jobs. It is not a locking or serialization mechanism — those are provided by the LOCK command and transactions. WQM is intended for CPU-bound or I/O-bound batch work that can be decomposed into independent units. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro"
+            }
+          ]
+        }
+      },
+      {
+        "id": 31,
+        "type": "single",
+        "question": "What is the correct basic workflow for using the Work Queue Manager?",
+        "options": [
+          "Call Queue() multiple times, then call Initialize() once at the end",
+          "Call Initialize() to get a queue handle, call Queue() for each work unit, then call Sync() to wait for completion",
+          "Call Sync() first to reserve workers, then call Queue() for each work item",
+          "Call $SYSTEM.WorkMgr.Run() with an array of work items as the single argument"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The standard workflow is: (1) obtain a queue handle with Set queue = $SYSTEM.WorkMgr.Initialize(,.sc); (2) submit work items repeatedly with queue.Queue(\"ClassName.Method\", args...); (3) wait for all work to complete with queue.Sync() or queue.WaitForComplete(timeout). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 27,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "The standard workflow is: (1) obtain a queue handle with Set queue = $SYSTEM.WorkMgr.Initialize(,.sc); (2) submit work items repeatedly with queue.Queue(\"ClassName.Method\", args...); (3) wait for all work to complete with queue.Sync() or queue.WaitForComplete(timeout). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro"
+            }
+          ]
+        }
+      },
+      {
+        "id": 32,
+        "type": "single",
+        "question": "What is the difference between Sync() and WaitForComplete() on a Work Queue Manager queue?",
+        "options": [
+          "Sync() waits for all queued work to complete; WaitForComplete() does the same but accepts a timeout parameter",
+          "Sync() runs work serially; WaitForComplete() runs work in parallel",
+          "Sync() commits a transaction; WaitForComplete() does not touch transactions",
+          "They are identical — WaitForComplete() is an alias for Sync()"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Both methods block until all queued work items complete and return the overall status. The key difference is that WaitForComplete(timeout) accepts a timeout parameter, whereas Sync() waits indefinitely. Use WaitForComplete when you need to bound the total wait time. A related method, WaitOne(timeout), returns as soon as any single item finishes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 28,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Both methods block until all queued work items complete and return the overall status. The key difference is that WaitForComplete(timeout) accepts a timeout parameter, whereas Sync() waits indefinitely. Use WaitForComplete when you need to bound the total wait time. A related method, WaitOne(timeout), returns as soon as any single item finishes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro"
+            }
+          ]
+        }
+      },
+      {
+        "id": 33,
+        "type": "single",
+        "question": "When do Setup and Teardown callbacks run on a Work Queue Manager queue?",
+        "options": [
+          "Before and after each individual work item, inside the same worker job",
+          "Once per worker job — Setup runs before the first item, Teardown after the last item that worker processes",
+          "Only on the calling process, never on the worker jobs",
+          "Setup runs on the master, Teardown runs when Sync() returns"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Setup and Teardown callbacks are per-worker, not per-work-item. A worker runs Setup once before processing its first item, then processes all items assigned to it, then runs Teardown once after the last item. This lets you amortize expensive per-worker initialization such as opening database connections or loading configuration. Running them per item would defeat the performance purpose. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_setup_teardown",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 29,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Setup and Teardown callbacks are per-worker, not per-work-item. A worker runs Setup once before processing its first item, then processes all items assigned to it, then runs Teardown once after the last item. This lets you amortize expensive per-worker initialization such as opening database connections or loading configuration. Running them per item would defeat the performance purpose. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_setup_teardown",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_setup_teardown"
+            }
+          ]
+        }
+      },
+      {
+        "id": 34,
+        "type": "multiple",
+        "question": "Which of the following are best practices when using the Work Queue Manager? (Select all that apply)",
+        "options": [
+          "Make each work unit fully self-contained with no shared mutable state between units",
+          "Pass all needed data as arguments to Queue() rather than relying on variables from the calling process",
+          "Always check the status returned by Sync() to detect errors in work items",
+          "Use Work Queue Manager for every request, including interactive sub-second operations, to maximize parallelism",
+          "Keep work unit size large enough to amortize the per-job startup overhead"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Valid best practices: work units must be independent (no shared mutable state); data must be passed as Queue() arguments since worker jobs don't inherit caller variables; always check the Sync() return status for work-item errors; unit work should be large enough that the cost of starting a worker job is amortized. WQM is NOT appropriate for sub-second interactive requests — the job-creation overhead outweighs any parallelism gain. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.4-quiz.json",
+          "id": 30,
+          "version": "1.2",
+          "publishedDate": "2026-01-24"
+        },
+        "feedback": {
+          "explanation": "Valid best practices: work units must be independent (no shared mutable state); data must be passed as Queue() arguments since worker jobs don't inherit caller variables; always check the Sync() return status for work-item errors; unit work should be large enough that the cost of starting a worker job is amortized. WQM is NOT appropriate for sub-second interactive requests — the job-creation overhead outweighs any parallelism gain. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro"
+            }
+          ]
+        }
       }
     ]
   },
   "references": [
-    {"label": "Locking and concurrency control", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics"},
-    {"label": "SQL row locking and escalation", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_update"},
-    {"label": "Lock escalation threshold", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_LockThreshold"}
+    {
+      "label": "Locking and concurrency control",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics"
+    },
+    {
+      "label": "SQL row locking and escalation",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_update"
+    },
+    {
+      "label": "Lock escalation threshold",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_LockThreshold"
+    }
   ]
 }

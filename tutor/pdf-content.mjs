@@ -57,6 +57,7 @@ function practiceBlocks({ quiz }) {
     const { correct, explanation, feedback } = item;
     return [
       ...questionBlocks(item),
+      ...(item.source ? [{ type: 'links', links: [{ label: `Source: ${item.source.provider} · Question ${item.source.id}`, url: item.source.url }] }] : []),
       { ...text(`Correct ${correct.length > 1 ? 'answers' : 'answer'}: ${correct.map(i => String.fromCharCode(65 + i)).join(', ')}`), bold: true },
       markdown(feedback.explanation),
       ...(feedback.example ? examples([[feedback.example.title, feedback.example.code, feedback.example.note]]) : []),
@@ -196,8 +197,9 @@ export function simulationPdf(chapters, attempt, errorsOnly = false, courseInfo 
           ]),
           { ...text(`Your answer: ${letters(selected)}`), bold: true },
           { ...text(`Correct answer: ${letters(question.correct)}`), bold: true },
+          ...(question.source ? [{ type: 'links', links: [{ label: `Source: ${question.source.provider} · Question ${question.source.id}`, url: question.source.url }] }] : []),
           heading('Answer explanation'), markdown(question.feedback.explanation),
-          heading('Why the other answers are incorrect'),
+          ...(Object.keys(question.feedback.alternatives).length ? [heading('Why the other answers are incorrect')] : []),
           ...Object.entries(question.feedback.alternatives).map(([letter, reason]) => text(`${letter}: ${reason}`)),
           ...(question.feedback.example ? examples([[question.feedback.example.title, question.feedback.example.code, question.feedback.example.note]]) : []),
           ...(question.explanation && question.explanation.trim() !== question.feedback.explanation.trim() ? [

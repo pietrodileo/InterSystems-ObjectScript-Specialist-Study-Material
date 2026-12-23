@@ -302,7 +302,9 @@ export async function loadCourse(read) {
         throw new Error(`Incomplete feedback for ${chapter.topic} question ${question.id}`);
       }
       const alternatives = entry?.alternatives ?? distractors[chapter.topic]?.[question.id - 1];
-      if (!alternatives || question.options.some((_, index) => !question.correct.includes(index) && !alternatives[String.fromCharCode(65 + index)]?.trim())) {
+      const importedSource = question.source?.provider === 'exam-prep.es' &&
+        question.source.url === `https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/${chapter.topic}-quiz.json`;
+      if (!alternatives || (!importedSource && question.options.some((_, index) => !question.correct.includes(index) && !alternatives[String.fromCharCode(65 + index)]?.trim()))) {
         throw new Error(`Missing alternative explanations for ${chapter.topic} question ${question.id}`);
       }
       return { ...question, feedback: { explanation: entry.explanation, alternatives, example: entry.example, references, diagram } };

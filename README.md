@@ -48,7 +48,7 @@ Use the Markdown files for offline reading or to look up a specific topic. The p
 
 ## IRIS Development Professional Study Pack
 
-The second course contains 14 chapters mapped to the official KSA, with 56 original practice questions, stepwise Review scenarios, glossary cards, and 22 illustrated study guides. The tutor uses the same Study, Practice, Review, Glossary, Gallery, Simulation, and PDF sections as the ObjectScript course.
+The second course contains 14 chapters mapped to the official KSA, with 382 practice questions (56 original and 326 reproduced from exam-prep.es with permission confirmed by the maintainer), stepwise Review scenarios, glossary cards, and 22 illustrated study guides. The tutor uses the same Study, Practice, Review, Glossary, Gallery, Simulation, and PDF sections as the ObjectScript course.
 
 - [Topic index](IRIS%20Development%20Professional%20Study%20Pack/index.md) for the full chapter list.
 - [Visual study index](IRIS%20Development%20Professional%20Study%20Pack/visual-index.md) for the illustrated guides.

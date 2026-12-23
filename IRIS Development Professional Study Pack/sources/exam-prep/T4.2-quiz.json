@@ -1,0 +1,417 @@
+{
+  "quiz": {
+    "title": "T4.2: Writes Secure Code",
+    "description": "Test your knowledge of secure coding practices in InterSystems IRIS, including encryption, secure connections, SQL injection prevention, and security models",
+    "version": "1.2",
+    "publishedDate": "2026-07-27",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "Which method should be used to encrypt a data element value at the application level in InterSystems IRIS?",
+        "options": [
+          "$SYSTEM.Encryption.Base64Encode()",
+          "$SYSTEM.Encryption.AESCBCManagedKeyEncrypt()",
+          "$SYSTEM.Security.Encrypt()",
+          "$SYSTEM.Util.Crypt("
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "$SYSTEM.Encryption.AESCBCManagedKeyEncrypt(plaintext, keyID) is the correct method for encrypting data elements. It uses AES in CBC mode with a managed key, and embeds the key ID in the ciphertext for automatic key selection during decryption. Base64Encode() is encoding, not encryption. $SYSTEM.Security.Encrypt() does not exist. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee"
+      },
+      {
+        "id": 2,
+        "type": "multiple",
+        "question": "Which of the following are required steps to enable database encryption in InterSystems IRIS?",
+        "options": [
+          "Create an encryption key file via Management Portal or externally",
+          "Activate the encryption key through the Database Encryption page",
+          "Restart the IRIS instance for encryption to take effect",
+          "Create a new database with 'Encrypt database' set to Yes",
+          "Enable FIPS mode in the CPF configuration"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "To enable database encryption: (1) Create an encryption key file via Management Portal's 'Create New Encryption Key File' page (specifying key length, file location, and admin credentials), (2) Activate the key through the Database Encryption page, and (3) Create a new encrypted database (existing databases cannot be encrypted in place). IRIS restart is not required. FIPS mode is optional and separate from basic encryption. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt"
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "When implementing field-level encryption for a property storing credit card numbers, which approach is correct?",
+        "options": [
+          "Parameter SECURE = 1;",
+          "Parameter ENCRYPTED = \"AES256\";",
+          "Use $SYSTEM.Encryption.AESCBCManagedKeyEncrypt() in a method that stores the encrypted value",
+          "Property CreditCard As %Library.Encrypted(MAXLEN=20);"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Field-level (data-element) encryption is implemented by calling $SYSTEM.Encryption.AESCBCManagedKeyEncrypt(plaintext, keyID) to encrypt the value before storing, and $SYSTEM.Encryption.AESCBCManagedKeyDecrypt(ciphertext) to decrypt when retrieving. There is no built-in SECURE parameter, ENCRYPTED parameter, or %Library.Encrypted datatype. The developer must implement the encryption logic explicitly using the %SYSTEM.Encryption class methods. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee"
+      },
+      {
+        "id": 4,
+        "type": "single",
+        "question": "What is stored in the encryption key file created via the Management Portal?",
+        "options": [
+          "Only the administrator password for key access",
+          "An encrypted copy of the encryption key with a unique key ID",
+          "Plain text encryption keys for easy access",
+          "Configuration settings for FIPS 140-2 mode"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The encryption key file (e.g., testkeys.key) stores an encrypted copy of the encryption key along with a unique key ID (approximately 30 characters). The key is protected using multiple layers of the AES key wrap algorithm with PBKDF2-derived keys from the administrator credentials. The key file must be activated through the Database Encryption page before use. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt"
+      },
+      {
+        "id": 5,
+        "type": "multiple",
+        "revised": true,
+        "question": "Which elements can be encrypted using InterSystems IRIS database encryption features (managed encryption keys)?",
+        "options": [
+          "Database files (IRIS.DAT)",
+          "Journal files",
+          "Network traffic between client and server",
+          "Backup files",
+          "Audit log files"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "IRIS database encryption (using managed encryption keys) can encrypt database files (IRIS.DAT), journal files, and backup files using AES encryption. Network traffic encryption uses SSL/TLS, which is a separate feature from database encryption. Audit logs stored in an encrypted database are encrypted at the database level, but the audit subsystem itself doesn't have a separate encryption option. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt"
+      },
+      {
+        "id": 6,
+        "type": "single",
+        "question": "To establish a secure TLS connection to an external REST service, which class method should be used to configure the SSL/TLS configuration?",
+        "options": [
+          "Set the SSLConfiguration property of the HTTP request object",
+          "Call ##class(%Net.SSL).EnableTLS()",
+          "Use the SECURE protocol in the URL (https://)",
+          "Configure the CPF file with SSL parameters"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "To use TLS with external REST services, set the SSLConfiguration property of the %Net.HttpRequest object to reference a configured SSL/TLS configuration name. Simply using https:// is not sufficient; the SSL configuration must be explicitly specified. There is no EnableTLS() method. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST#GREST_client_send_https"
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "revised": true,
+        "question": "When creating an SSL/TLS configuration for outbound connections to external systems, following security best practices, which certificate must be imported?",
+        "options": [
+          "The external server's private key",
+          "A self-signed certificate generated by IRIS",
+          "The Certificate Authority (CA) certificate that signed the external server's certificate",
+          "The IRIS instance's X.509 certificate"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "For secure outbound TLS connections following best practices, you must import the CA certificate (or certificate chain) that signed the external server's certificate into the SSL/TLS configuration's Trusted Certificate Authority list. This enables certificate validation. While IRIS allows disabling certificate verification, doing so is insecure and not recommended for production. The server's private key is never shared. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_tls"
+      },
+      {
+        "id": 8,
+        "type": "multiple",
+        "question": "Which of the following are best practices for establishing secure database connections to external SQL databases?",
+        "options": [
+          "Use encrypted connection strings with embedded credentials",
+          "Store connection credentials in code files for easy access",
+          "Use SSL/TLS for the database connection when supported",
+          "Leverage IRIS Credential Manager to store database passwords",
+          "Use parameterized queries for all dynamic SQL operations"
+        ],
+        "correct": [
+          2,
+          3,
+          4
+        ],
+        "explanation": "Best practices include: using SSL/TLS for connections, storing credentials in IRIS Credential Manager (not in code), and using parameterized queries. Embedding credentials in connection strings or code files creates security vulnerabilities. Credential Manager provides centralized, encrypted credential storage. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+      },
+      {
+        "id": 9,
+        "type": "single",
+        "question": "Which of the following code examples is VULNERABLE to SQL injection attacks?",
+        "options": [
+          "Set sql = \"SELECT Name FROM Person WHERE ID = ?\"\nSet rs = ##class(%SQL.Statement).%ExecDirect(,sql,patientId)",
+          "Set sql = \"SELECT Name FROM Person WHERE ID = \" _ patientId\nSet rs = ##class(%SQL.Statement).%ExecDirect(,sql)",
+          "Set stmt = ##class(%SQL.Statement).%New()\nSet stmt.%SelectMode = 2\nSet sql = \"SELECT Name FROM Person WHERE ID = :id\"\nSet rs = stmt.%Execute(patientId)",
+          "Set query = ##class(%DynamicQuery).%New()\nSet rs = query.%Execute(\"SELECT Name FROM Person WHERE ID = ?\", patientId"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Option B is vulnerable because it uses string concatenation (_) to build the SQL statement, allowing malicious input in patientId to modify the query. Options A and C use parameterized queries (? and :id) which safely escape inputs. The key vulnerability is direct string concatenation rather than parameter binding. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_parameterized"
+      },
+      {
+        "id": 10,
+        "type": "single",
+        "question": "A web application accepts a search term from users and queries the database. Which approach prevents SQL injection?",
+        "options": [
+          "Set sql = \"SELECT * FROM Products WHERE Name LIKE '%\" _ %request.Get(\"search\") _ \"%'\"\nSet rs = ##class(%SQL.Statement).%ExecDirect(,sql)",
+          "Set searchTerm = %request.Get(\"search\")\nSet sql = \"SELECT * FROM Products WHERE Name LIKE ?\"\nSet pattern = \"%\" _ searchTerm _ \"%\"\nSet rs = ##class(%SQL.Statement).%ExecDirect(,sql,pattern)",
+          "Set searchTerm = $REPLACE(%request.Get(\"search\"),\"'\",\"''\")\nSet sql = \"SELECT * FROM Products WHERE Name LIKE '%\" _ searchTerm _ \"%'\"\nSet rs = ##class(%SQL.Statement).%ExecDirect(,sql)",
+          "Set sql = \"SELECT * FROM Products WHERE Name LIKE '%?%'\"\nSet rs = ##class(%SQL.Statement).%ExecDirect(,sql,%request.Get(\"search\")"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Option B correctly uses a parameterized query where the placeholder (?) is bound to the user input. The pattern construction with % wildcards is done in code, not in SQL string concatenation. Option A concatenates user input directly. Option C attempts escaping but is still vulnerable. Option D places the ? inside quotes, making it literal, not a parameter. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_parameterized"
+      },
+      {
+        "id": 11,
+        "type": "multiple",
+        "question": "Which of the following practices help prevent SQL injection vulnerabilities in InterSystems IRIS applications?",
+        "options": [
+          "Always use parameterized queries with placeholders (? or :name)",
+          "Validate and sanitize all user inputs before use",
+          "Use $ZSTRIP() to remove special characters from inputs",
+          "Grant only necessary SQL privileges to application database users",
+          "Disable dynamic SQL and use only embedded SQL"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Best practices include: using parameterized queries (essential), validating/sanitizing inputs, and following least-privilege principles for database access. $ZSTRIP() alone is insufficient defense. Disabling dynamic SQL is impractical and doesn't address the root issue - string concatenation is the vulnerability, not dynamic SQL itself. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_parameterized"
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "question": "Which ObjectScript code pattern is VULNERABLE to remote code execution via the $XECUTE command?",
+        "options": [
+          "Set cmd = \"Write !,\\\"Hello, \\\" _ userName\"\nXECUTE cmd",
+          "Set action = %request.Get(\"action\")\nIf action=\"display\" { Do Display() } ElseIf action=\"update\" { Do Update() }",
+          "Set code = \"Set x = \" _ %request.Get(\"value\")\nXECUTE code",
+          "Set methodName = \"Display\" _ %request.Get(\"type\")\nDo $METHOD($THIS,methodName"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Option C is vulnerable because it uses XECUTE with a string that includes unsanitized user input (%request.Get), allowing arbitrary code execution. Option A uses a static string. Option B uses conditional logic with fixed methods. Option D uses $METHOD which validates method names and is safer than XECUTE, though still requires validation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS"
+      },
+      {
+        "id": 13,
+        "type": "single",
+        "question": "To safely execute dynamic method calls based on user input, which approach should be used?",
+        "options": [
+          "XECUTE \"Do \" _ methodName _ \"()\"",
+          "Validate methodName against a whitelist, then use Do $METHOD($THIS,methodName)",
+          "Use ##class(%Library.DynamicAbstractObject).%FromJSON(methodName) to sanitize input",
+          "Replace special characters in methodName using $TRANSLATE(), then execute"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The safest approach is to validate the method name against a whitelist of allowed values, then use $METHOD() for invocation. $METHOD() provides some validation but whitelist checking is essential. XECUTE with concatenation is always dangerous. JSON parsing doesn't help with method validation. Character replacement is insufficient protection. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fmethod"
+      },
+      {
+        "id": 14,
+        "type": "multiple",
+        "question": "Which commands in ObjectScript can potentially execute arbitrary code and should be used with extreme caution when handling user input?",
+        "options": [
+          "XECUTE",
+          "$XECUTE()",
+          "WRITE",
+          "##class(%Library.RoutineMgr).StdOut()",
+          "$CLASSMETHOD("
+        ],
+        "correct": [
+          0,
+          1,
+          4
+        ],
+        "explanation": "XECUTE, $XECUTE(), and $CLASSMETHOD() can all execute arbitrary code and are dangerous with unsanitized user input. WRITE and StdOut() only output data and cannot execute code (though WRITE could enable XSS in web contexts). Any command that evaluates strings as code requires strict input validation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS"
+      },
+      {
+        "id": 15,
+        "type": "single",
+        "question": "When developing a CSP page that displays user-generated content, which approach prevents Cross-Site Scripting (XSS) attacks?",
+        "options": [
+          "Write #(%request.Get(\"comment\"))#",
+          "Write $ZCVT(%request.Get(\"comment\"),\"O\",\"HTML\")",
+          "&html<<p>#(%request.Get(\"comment\"))#</p>>",
+          "Write \"<p>\" _ %request.Get(\"comment\") _ \"</p>\""
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "$ZCVT(string,\"O\",\"HTML\") converts special HTML characters to entities, preventing script injection. Option A and C use #()# which evaluates expressions without escaping. Option D directly writes user input without sanitization. For CSP, #($ZCVT(...))# or server-side objects with HTML escaping should be used. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCSP_security#GCSP_security_xss"
+      },
+      {
+        "id": 16,
+        "type": "single",
+        "question": "In the InterSystems IRIS security model, which resource type controls access to specific database files?",
+        "options": [
+          "%DB resources",
+          "%Service resources",
+          "%Admin resources",
+          "%Development resources"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "%DB resources control access to specific databases. Each database has a corresponding %DB resource (e.g., %DB_USER for the USER database). Users must have READ and/or WRITE privileges on the %DB resource to access that database. %Service controls service access, %Admin controls administrative functions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql#GSECURE_resource_db"
+      },
+      {
+        "id": 17,
+        "type": "multiple",
+        "question": "Which of the following are valid resource types in the InterSystems IRIS security model?",
+        "options": [
+          "%DB (Database resources)",
+          "%Service (Service access resources)",
+          "%Admin (Administrative resources)",
+          "%Development (Development tool resources)",
+          "%SQL (SQL query resources)",
+          "%Application (Application-defined resources"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "explanation": "Valid resource types include: %DB (databases), %Service (services like %Service_CallIn), %Admin (administrative functions), %Development (development tools), and %Application (custom application resources). There is no built-in %SQL resource type - SQL access is controlled via %DB resources and SQL privileges. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql"
+      },
+      {
+        "id": 18,
+        "type": "single",
+        "question": "To programmatically check if the current user has WRITE permission on the USER database, which code should be used?",
+        "options": [
+          "If $SYSTEM.Security.Check(\"%DB_USER\",\"WRITE\") { ... }",
+          "If $SYSTEM.Security.HasPermission(\"%DB_USER:WRITE\") { ... }",
+          "If ##class(%SYSTEM.Security).Authorize(\"%DB_USER\",\"W\") { ... }",
+          "If $ROLES[\"%DB_USER:WRITE\" { ... }"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "$SYSTEM.Security.Check(resource,permission) is the correct method to check permissions programmatically. The resource is \"%DB_USER\" and permission is \"WRITE\" (or \"READ\", \"USE\"). HasPermission() and Authorize() are not the correct methods. $ROLES contains role names, not resource permissions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql#GSECURE_resource_check"
+      },
+      {
+        "id": 19,
+        "type": "single",
+        "question": "What is the purpose of application-defined resources (resources starting with %Application)?",
+        "options": [
+          "They are predefined system resources for all applications",
+          "They allow developers to create custom resources for application-specific authorization",
+          "They automatically grant access to all application code",
+          "They replace database resources for web applications"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Application-defined resources (e.g., %Application_MyApp) allow developers to create custom resources for fine-grained authorization within applications. They are not predefined - developers create them as needed. They complement, not replace, database and service resources. They enable business-logic-level access control. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql#GSECURE_resource_application"
+      },
+      {
+        "id": 20,
+        "type": "multiple",
+        "question": "When implementing role-based access control (RBAC) in an IRIS application, which best practices should be followed?",
+        "options": [
+          "Assign resources to roles, then assign roles to users",
+          "Grant users direct access to resources without using roles",
+          "Create roles that match business functions (e.g., Physician, Nurse, Billing)",
+          "Use the %All role for all administrative tasks",
+          "Regularly audit role assignments and resource permissions"
+        ],
+        "correct": [
+          0,
+          2,
+          4
+        ],
+        "explanation": "RBAC best practices: assign resources to roles, assign roles to users (not direct resource assignment); create roles matching business functions; regularly audit permissions. The %All role should be used sparingly and only for true administrators - it grants all permissions and represents a security risk if overused. Reference: https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=GSA_config_roles#GSA_config_roles_predefined"
+      },
+      {
+        "id": 21,
+        "type": "single",
+        "question": "Which method should be called at the beginning of a secured method to enforce that only users with specific privileges can execute it?",
+        "options": [
+          "If '$SYSTEM.Security.Login() { Return 0 }",
+          "If '$SYSTEM.Security.Check(\"%Application_MyApp\",\"USE\") { Throw ##class(%Exception.Security).%New() }",
+          "Do ##class(%SYSTEM.Security).EnforcePermission(\"%Application_MyApp\")",
+          "Set authorized = $ROLES[\"%Application_MyApp\""
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The pattern is to check permissions using $SYSTEM.Security.Check() and throw a %Exception.Security exception if unauthorized. Login() is for authentication, not authorization. There is no EnforcePermission() method. Checking $ROLES directly is not recommended - use Check() which evaluates all user roles properly. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql#GSECURE_resource_check"
+      },
+      {
+        "id": 22,
+        "type": "single",
+        "question": "In a healthcare application, patient records should only be accessible to users with appropriate credentials. Which security layer provides the MOST fine-grained control?",
+        "options": [
+          "Database-level encryption",
+          "Row-level security using SQL GRANT statements",
+          "Application-level authorization checking specific patient-provider relationships",
+          "Namespace-level access control"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Application-level authorization provides the finest control, allowing checks like \"Does this provider have a relationship with this patient?\" Database encryption protects at rest but doesn't control access. SQL GRANT provides table/view level control. Row-level security helps but application logic can implement complex business rules beyond SQL capabilities. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql#GSECURE_resource_application"
+      },
+      {
+        "id": 23,
+        "type": "multiple",
+        "question": "Which of the following are components of a defense-in-depth security strategy for InterSystems IRIS applications?",
+        "options": [
+          "Database encryption for data at rest",
+          "TLS/SSL for data in transit",
+          "Input validation and parameterized queries",
+          "Role-based access control (RBAC)",
+          "Audit logging of security events",
+          "Disabling all authentication to improve performance"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "Defense-in-depth includes multiple security layers: encryption (at rest and in transit), input validation, RBAC, and audit logging. Each layer provides protection if another is breached. Disabling authentication is never acceptable - it eliminates a critical security layer. Security and performance must be balanced appropriately. Reference: https://docs.intersystems.com/iris20253/csp/docbook/DocBook.UI.Page.cls?KEY=ASECURING"
+      },
+      {
+        "id": 24,
+        "type": "single",
+        "question": "When storing sensitive data like Social Security Numbers, which approach provides the BEST security?",
+        "options": [
+          "Store in plain text but in an encrypted database",
+          "Hash the values using $SYSTEM.Encryption.SHA256()",
+          "Use data-element encryption with $SYSTEM.Encryption.AESCBCManagedKeyEncrypt()",
+          "Store as base64-encoded strings"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Data-element encryption with $SYSTEM.Encryption.AESCBCManagedKeyEncrypt() provides the best security for retrievable sensitive data - it encrypts specific fields using AES in CBC mode with managed keys. Database encryption alone leaves data accessible in memory. Hashing is irreversible (good for passwords, bad for SSNs that must be retrieved). Base64 is encoding, not encryption. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee"
+      },
+      {
+        "id": 25,
+        "type": "single",
+        "question": "An application needs to call an external API that requires API key authentication. Where should the API key be stored?",
+        "options": [
+          "As a parameter in the class definition",
+          "In a global variable ^APIConfig",
+          "Using the InterSystems IRIS Credential Manager",
+          "In a CSP session variable"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Credential Manager ($SYSTEM.Security.Credentials) provides secure, encrypted storage for credentials like API keys, passwords, and tokens. Storing in class parameters or globals exposes credentials in code/exports. Session variables are temporary and less secure. Credential Manager is the recommended approach for all external credentials. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_reusable#ECONFIG_reusable_credentials"
+      }
+    ]
+  }
+}

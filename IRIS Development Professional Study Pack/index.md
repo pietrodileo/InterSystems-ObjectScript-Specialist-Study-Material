@@ -1,6 +1,6 @@
 # InterSystems IRIS Development Professional
 
-Independent study material organized around the official exam outline. Choose a chapter to open its Study guide and original Practice questions.
+Independent study material organized around the official exam outline. Choose a chapter to open its Study guide and Practice questions (56 original scenarios plus 326 questions reproduced from exam-prep.es with permission).
 
 ## T1 — Architecture
 

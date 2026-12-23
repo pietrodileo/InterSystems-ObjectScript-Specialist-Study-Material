@@ -1,6 +1,6 @@
 import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
-import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-course-foundation-1';
-import { createSimulationView } from './simulation-view.mjs?v=iris-course-2';
+import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-source-quizzes-1';
+import { createSimulationView } from './simulation-view.mjs?v=iris-source-quizzes-1';
 import { simulationLimitsFor } from './simulation.mjs?v=iris-course-1';
 import * as objectScriptCourse from './lesson-guides.mjs?v=practice-feedback-1';
 import * as irisCourse from './iris-course-content.mjs?v=iris-course-2';
@@ -8,7 +8,7 @@ import { reviewScenarios } from './review-scenarios.mjs?v=1';
 import * as objectScriptExamples from './code-examples.mjs';
 import './sidebar-controls.mjs?v=mobile-native-nav-4';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
-import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-course-2';
+import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-source-quizzes-1';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=pdf-navigation-1';
 import { courseConfigs, courseContentFor } from './course-config.mjs';
 
@@ -1155,7 +1155,7 @@ function renderPracticeReferences() {
       '<summary>Q' + question.id + ' · ' + escape(questionPrompt(question)) + '</summary>' +
       '<div class="disclosure-body">' +
         '<h4>Practice question</h4><div class="prompt quiz-text">' + quizText(question.question, true) + '</div>' +
-        '<h4>Expected answer</h4>' + answerOptions(question, question.correct) + '<h4>Why the answer is correct</h4>' + text + renderOptionReasons(question) + (code ? '<details class="reading inset"><summary>Worked code example</summary>' + code + '</details>' : '') +
+        questionSource(question) + '<h4>Expected answer</h4>' + answerOptions(question, question.correct) + '<h4>Why the answer is correct</h4>' + text + renderOptionReasons(question) + (code ? '<details class="reading inset"><summary>Worked code example</summary>' + code + '</details>' : '') +
         '<h4>Official documentation</h4><ul>' + docs + '</ul>' + image +
       '</div></details>';
   }).join('');
@@ -1173,6 +1173,7 @@ function renderPracticeReferences() {
 function questionExplanation(question) {
   const { explanation, example, references, diagram } = question.feedback;
   return `
+    ${questionSource(question)}
     <h3>Answer explanation</h3>
     ${explanation.split('\n\n').map(paragraph => `<p>${quizInline(paragraph)}</p>`).join('')}
     ${renderOptionReasons(question)}
@@ -1185,7 +1186,13 @@ function questionExplanation(question) {
     </details>` : ''}`;
 }
 
+function questionSource(question) {
+  return question.source ? `<p class="muted">Source: ${link(question.source.url, `${question.source.provider} · Question ${question.source.id}`)}. Answer and explanation reproduced from the source.</p>` : '';
+}
+
 function renderOptionReasons(question) {
+  if (!Object.keys(question.feedback.alternatives).length) return '';
+
   const rows = Object.entries(question.feedback.alternatives).map(([letter, reason]) =>
     `<div><dt>${letter}:</dt><dd>${escape(reason)}</dd></div>`).join('');
   return `<section class="reason-section"><h4>Why are the other answers incorrect?</h4><dl class="option-reasons">${rows}</dl></section>`;

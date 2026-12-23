@@ -1,0 +1,524 @@
+{
+  "quiz": {
+    "title": "T2.2: Integrates InterSystems IRIS with CI/CD Pipelines",
+    "description": "Test your knowledge of CI/CD integration with InterSystems IRIS including deployment options, CPF management, unit testing, integration testing, non-functional testing, and change promotion strategies",
+    "version": "1.4",
+    "publishedDate": "2026-07-27",
+    "questions": [
+      {
+        "id": 1,
+        "type": "single",
+        "question": "Your team is deploying an InterSystems IRIS application to multiple cloud environments. Which deployment option allows you to package the application code and dependencies as a single, portable artifact?",
+        "options": [
+          "Export application code to XML and load via ^%SYS.OBJ.Load()",
+          "Use InterSystems Package Manager (IPM) to create a distributable module",
+          "Manually copy .CLS files to each environment's source directory",
+          "Deploy via Atelier workspace synchronization"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "InterSystems Package Manager (IPM) is the recommended approach for packaging applications as distributable modules with versioning, dependency management, and automated deployment capabilities. While XML export works, IPM provides better dependency resolution and version control. Manual file copying doesn't handle compiled code properly, and Atelier is for development, not production deployment. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+      },
+      {
+        "id": 2,
+        "type": "multiple",
+        "question": "When implementing a containerized deployment strategy for InterSystems IRIS applications, which of the following are recommended practices?",
+        "options": [
+          "Build application code into the container image during the Docker build process",
+          "Mount the iris.cpf file from the host system into the container",
+          "Use CPF merge files to apply environment-specific configurations at runtime",
+          "Store database files directly in the container image layer",
+          "Use environment variables to override configuration parameters",
+          "Include production data in the container image for faster startup"
+        ],
+        "correct": [
+          0,
+          2,
+          4
+        ],
+        "explanation": "Best practices for containerized IRIS deployments include: building application code into the image for immutability, using CPF merge files for environment-specific configuration, and using environment variables for runtime customization. The iris.cpf should not be mounted from the host (creates coupling), database files should use volumes (not image layers), and production data should never be in the image (violates immutability and security principles). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+      },
+      {
+        "id": 3,
+        "type": "single",
+        "question": "Your CI/CD pipeline needs to deploy an IRIS application to Kubernetes with different resource allocations per environment. Which deployment approach provides the most flexibility for managing environment-specific settings?",
+        "options": [
+          "Hard-code all settings in the iris.cpf file included in the container image",
+          "Use Kubernetes ConfigMaps and CPF merge files to apply environment-specific settings",
+          "Create separate container images for each environment with different configurations",
+          "Manually update the iris.cpf after container deployment using kubectl exec"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Using Kubernetes ConfigMaps with CPF merge files provides the ideal separation of code and configuration. This allows the same container image to be deployed across environments with different configurations applied at deployment time. Hard-coding settings violates the twelve-factor app principle, creating separate images per environment creates maintenance overhead, and manual updates are not suitable for automated CI/CD. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge"
+      },
+      {
+        "id": 4,
+        "revised": true,
+        "type": "multiple",
+        "question": "In a continuous deployment pipeline, you are using the CPF merge feature to apply configuration changes to a containerized InterSystems IRIS instance. Which TWO categories would be appropriate to include in your merge files to ensure proper environment-specific configuration? (Select all that apply)",
+        "options": [
+          "Collation/National language settings",
+          "Database encryption keys",
+          "Memory settings such as gmheap and global buffers",
+          "Application-specific namespace and database architecture",
+          "User settings such as username and password"
+        ],
+        "correct": [
+          2,
+          3
+        ],
+        "explanation": "CPF merge files should include environment-specific settings like memory allocation (which varies by environment size) and namespace/database architecture (which may differ between dev/test/prod). Collation settings are typically static across environments. Encryption keys should never be in version control or merge files (use secrets management). User credentials should be managed through secure deployment mechanisms, not CPF files. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge"
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "question": "What is the correct syntax to merge a CPF configuration file during IRIS container startup?",
+        "options": [
+          "iris start IRIS --merge /config/merge.cpf",
+          "iris merge /config/merge.cpf quietly",
+          "iris session iris -U%SYS '##class(Config.CPF).Merge(\"/config/merge.cpf\")'",
+          "cpfmerge --file=/config/merge.cpf --instance=IRIS"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The correct syntax is 'iris merge <filepath> quietly' which merges the specified CPF file into the current configuration without interactive prompts. The 'quietly' parameter is important for automation in CI/CD pipelines. Option A uses incorrect syntax, option C is valid ObjectScript but more complex than needed for startup scripts, and option D uses a non-existent command. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge"
+      },
+      {
+        "id": 6,
+        "type": "multiple",
+        "question": "Which CPF sections should typically be included in merge files for production deployments? Select all that apply.",
+        "options": [
+          "[config] section for system-wide settings",
+          "[Databases] section for database file locations",
+          "[Namespaces] section for application namespace configuration",
+          "[Startup] section for system startup routines",
+          "[ECPServers] section for distributed cache configuration",
+          "[Users] section for user account definitions"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Production CPF merge files should include: [config] for system settings (memory, etc.), [Databases] for database paths (which vary by environment), [Namespaces] for namespace mappings, and [ECPServers] for distributed configurations. The [Startup] section is typically static and part of the base configuration. The [Users] section should not be in merge files - users should be managed through security APIs or external authentication to avoid credential exposure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf"
+      },
+      {
+        "id": 7,
+        "type": "single",
+        "question": "Consider the following %UnitTest test class:\n\nClass MyApp.Tests.CustomerTest Extends %UnitTest.TestCase\n{\n    Method TestCreateCustomer()\n    {\n        Set customer = ##class(MyApp.Customer).%New()\n        Set customer.Name = \"John Doe\"\n        Set customer.Email = \"john@example.com\"\n        Set sc = customer.%Save()\n        Do $$$AssertStatusOK(sc, \"Customer save failed\")\n    }\n}\n\nWhat is wrong with this test implementation?",
+        "options": [
+          "The test class should extend %RegisteredObject, not %UnitTest.TestCase",
+          "The test does not clean up created data, potentially affecting other tests",
+          "The AssertSuccess method does not exist in %UnitTest.TestCase",
+          "Test methods must be declared as ClassMethod, not Method"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The test creates a persistent object but does not clean it up, which can cause test pollution and failures in subsequent test runs. Best practice is to use OnBeforeAllTests/OnAfterAllTests or OnBeforeOneTest/OnAfterOneTest methods to set up and tear down test data. The test class correctly extends %UnitTest.TestCase, $$$AssertStatusOK is a valid assertion macro for checking status values, and test methods should be instance methods, not class methods. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Part2",
+        "revised": true
+      },
+      {
+        "id": 8,
+        "type": "multiple",
+        "question": "Which methods in the %UnitTest.TestCase class are used for test fixture setup and teardown?",
+        "options": [
+          "OnBeforeAllTests() - runs once before all tests in the class",
+          "OnAfterAllTests() - runs once after all tests in the class",
+          "OnBeforeOneTest() - runs before each individual test method",
+          "OnAfterOneTest() - runs after each individual test method",
+          "setUp() - runs before each test",
+          "tearDown() - runs after each test"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "The %UnitTest framework provides four fixture methods: OnBeforeAllTests() runs once before all tests in the class, OnAfterAllTests() runs once after all tests complete, OnBeforeOneTest() runs before each individual test, and OnAfterOneTest() runs after each test. These are the InterSystems IRIS naming conventions; setUp() and tearDown() are from other testing frameworks (like JUnit/Python unittest) and are not used in %UnitTest. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Part2#TUNT_writing_fixture"
+      },
+      {
+        "id": 9,
+        "type": "single",
+        "question": "Your CI/CD pipeline needs to run unit tests and fail the build if any tests fail. Which command should be used to execute unit tests from a script?",
+        "options": [
+          "iris session IRIS -U%SYS '^%UnitTest.Manager.RunTest()'",
+          "iris session IRIS '##class(%UnitTest.Manager).RunTest(\"/tests\",,,1)'",
+          "unittest run --suite=/tests --fail-on-error",
+          "iris test --path=/tests --exit-code"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The correct command is 'iris session IRIS' followed by ObjectScript that calls %UnitTest.Manager.RunTest() with appropriate parameters. The fourth parameter (1) enables the return of a non-zero exit code on test failure, which is critical for CI/CD pipeline integration. Options A uses incorrect syntax, and options C and D reference non-existent commands. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Examples"
+      },
+      {
+        "id": 10,
+        "type": "multiple",
+        "question": "Which assertion macros does the %UnitTest framework provide for use in a %UnitTest.TestCase subclass? (Select all that apply)",
+        "options": [
+          "$$$AssertEquals(arg1, arg2, test_description)",
+          "$$$AssertSuccess(test_description)",
+          "$$$AssertStatusOK(arg1, test_description)",
+          "$$$AssertTrue(arg1, test_description)",
+          "$$$AssertNotNull(object, test_description)",
+          "$$$AssertFileExists(filename, test_description)"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "The framework provides these as $$$AssertX macros, and the argument lists differ. $$$AssertEquals(arg1, arg2, test_description) compares two values; $$$AssertStatusOK(arg1, test_description) and $$$AssertTrue(arg1, test_description) each take the thing under test plus a description; and $$$AssertSuccess(test_description) takes ONLY a description - it unconditionally logs success, and exists to replace the older convention of passing 1 to $$$AssertTrue. Its counterparts $$$AssertFailure and $$$AssertSkipped are likewise description-only. $$$AssertNotNull does not exist, and there is no file-existence assertion: the framework compares file CONTENT instead, with $$$AssertFilesSame(arg1, arg2, test_description). (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_userguide#TUNT_assertion_macros)",
+        "revised": true
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "question": "What is the purpose of the Debug parameter in %UnitTest.Manager.RunTest()?",
+        "options": [
+          "Enables verbose logging of all test execution steps",
+          "Allows you to set breakpoints in test methods",
+          "Loads test classes without executing them for debugging",
+          "Prevents the deletion of test data after test completion for inspection"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "The Debug parameter in RunTest() causes test classes to be loaded and compiled but not executed. This allows developers to set breakpoints in the test code and step through it using the debugger. It does not control logging verbosity, breakpoint functionality (which is IDE-dependent), or test data cleanup (which is controlled by test fixture methods). Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Examples"
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "question": "In an integration testing strategy for a REST API built on InterSystems IRIS, you need to verify that the complete workflow from HTTP request to database persistence works correctly. Which approach best represents an integration test?",
+        "options": [
+          "Testing individual business logic methods in isolation using mocked dependencies",
+          "Sending HTTP requests to the REST service and verifying the database state changes",
+          "Unit testing the data model classes to ensure validation rules work correctly",
+          "Performance testing the API under high concurrent load"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Integration testing verifies that multiple components work together correctly. Sending HTTP requests and verifying database changes tests the integration of the web service layer, business logic, and data persistence layer. Option A describes unit testing, option C is also unit testing (at the model layer), and option D describes performance testing, not integration testing. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about"
+      },
+      {
+        "id": 13,
+        "type": "multiple",
+        "question": "Your team is implementing integration tests for an InterSystems IRIS application that integrates with external systems. Which strategies would improve test reliability and speed?",
+        "options": [
+          "Use test doubles (mocks/stubs) for external service dependencies",
+          "Always test against production external systems to ensure accuracy",
+          "Create dedicated test databases that are reset before each test run",
+          "Use WireMock or similar tools to simulate external HTTP services",
+          "Share database state across test runs to improve execution speed",
+          "Implement test data builders to create consistent test scenarios"
+        ],
+        "correct": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "explanation": "Effective integration testing strategies include: using test doubles for external dependencies (reliability and speed), dedicated test databases with clean state (isolation), tools like WireMock for HTTP service simulation (control and determinism), and test data builders for consistent setup. Testing against production systems risks data corruption and creates dependencies on system availability. Sharing database state between tests creates coupling and non-deterministic failures. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about"
+      },
+      {
+        "id": 14,
+        "type": "single",
+        "question": "When implementing integration tests for an Interoperability production, which %UnitTest feature should you use to test message routing and transformation?",
+        "options": [
+          "%UnitTest.TestCase with manual message creation and routing",
+          "%UnitTest.TestProduction for production testing with trace analysis",
+          "%UnitTest.Portal for web-based testing",
+          "Standard %UnitTest.TestCase is sufficient; no special features needed"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "%UnitTest.TestProduction is specifically designed for testing Interoperability productions. It provides methods for starting productions, sending messages, verifying message routing, and analyzing production traces. Using standard TestCase (options A and D) requires manual setup and lacks production-specific assertions. %UnitTest.Portal (option C) is for testing CSP pages, not productions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_testing"
+      },
+      {
+        "id": 15,
+        "type": "multiple",
+        "question": "Which of the following are valid approaches for implementing integration tests in a CI/CD pipeline?",
+        "options": [
+          "Run integration tests against a temporary IRIS instance created per build",
+          "Use Docker Compose to spin up IRIS and dependent services for testing",
+          "Skip integration tests in CI and run them manually before releases",
+          "Execute integration tests in parallel to reduce pipeline duration",
+          "Use the same test data for every integration test run",
+          "Implement integration tests as part of the deployment verification process"
+        ],
+        "correct": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "explanation": "Best practices for integration testing in CI/CD include: using ephemeral IRIS instances per build (isolation), Docker Compose for multi-service scenarios (reproducibility), parallel execution (speed), and deployment verification (production confidence). Skipping automated integration tests defeats the purpose of CI/CD. Using the same test data can be acceptable if tests are idempotent and properly isolated, but fresh data is generally preferred to avoid state coupling. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+      },
+      {
+        "id": 16,
+        "type": "single",
+        "question": "Your application has a requirement that the user registration API must respond within 500ms for 95% of requests. Which testing approach should you implement in your CI/CD pipeline?",
+        "options": [
+          "Unit tests with timing assertions using $ZUtil for each method",
+          "Integration tests that verify the complete workflow works correctly",
+          "Performance tests using tools like Apache JMeter or Gatling with percentile assertions",
+          "Manual testing in production to gather real-world performance metrics"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Performance requirements (like 95th percentile response time) require dedicated performance testing tools that can generate load, measure response times, and calculate percentile distributions. JMeter and Gatling are industry-standard tools for this. Unit tests (option A) can't measure realistic end-to-end performance. Integration tests (option B) verify functionality, not performance. Manual production testing (option D) is too late and risky for performance validation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT"
+      },
+      {
+        "id": 17,
+        "type": "multiple",
+        "question": "Which non-functional requirements can be validated through automated testing in a CI/CD pipeline for an InterSystems IRIS application?",
+        "options": [
+          "Security - SQL injection vulnerability scanning using static analysis",
+          "Performance - database query response time under concurrent load",
+          "Availability - system uptime monitoring in production",
+          "Maintainability - code complexity metrics and technical debt analysis",
+          "Scalability - testing horizontal scaling with load balancers",
+          "Usability - user interface design aesthetics"
+        ],
+        "correct": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "explanation": "Automated testing can validate: security (static analysis tools, OWASP ZAP scans), performance (load testing tools), maintainability (SonarQube, code metrics), and scalability (load testing across instances). Availability (option C) is monitored in production, not in a pipeline. Usability aesthetics (option F) require human evaluation, though accessibility can be automated. Reference: https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql"
+      },
+      {
+        "id": 18,
+        "type": "single",
+        "question": "You need to implement security testing for your IRIS application to detect SQL injection vulnerabilities. Which approach should be integrated into your CI/CD pipeline?",
+        "options": [
+          "Manual penetration testing by security experts before each release",
+          "Static code analysis to detect unsafe dynamic SQL construction patterns",
+          "Relying on InterSystems IRIS built-in security features without additional testing",
+          "Testing only in production to avoid security tool false positives"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Static code analysis can automatically detect security anti-patterns like unsafe SQL construction, XSS vulnerabilities, and other code-level security issues in the CI pipeline. Manual penetration testing (option A) is valuable but not suitable for every build. Relying solely on platform security (option C) ignores application-level vulnerabilities. Production-only testing (option D) is far too late and risky. Reference: https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql"
+      },
+      {
+        "id": 19,
+        "type": "single",
+        "question": "Your organization requires that all database queries complete within 2 seconds under a load of 100 concurrent users. How should you validate this non-functional requirement?",
+        "options": [
+          "Add AssertTrue($ZUtil timing checks) in unit tests",
+          "Implement load testing with 100 concurrent users and assert query response times",
+          "Review query execution plans manually in the Management Portal",
+          "Monitor query performance in production and rollback if requirements are not met"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Performance requirements under load require dedicated load testing with the specified concurrency level and assertions on response times. This can be implemented using tools like JMeter or custom test harness. Unit test timing checks (option A) don't simulate concurrent load. Manual query plan review (option C) provides insights but doesn't validate the requirement. Production monitoring (option D) is reactive and risks user impact. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT"
+      },
+      {
+        "id": 20,
+        "type": "multiple",
+        "question": "Which of the following are important considerations when testing application security as part of CI/CD?",
+        "options": [
+          "Validate that Role-Based Access Control (RBAC) is enforced correctly",
+          "Test that audit logging captures security-relevant events",
+          "Verify that encryption is properly configured for sensitive data at rest",
+          "Store production encryption keys in the CI/CD configuration for testing",
+          "Test authentication mechanisms against common attack vectors",
+          "Disable security features during testing to improve test execution speed"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Security testing should validate: RBAC enforcement (authorization), audit logging (compliance), encryption configuration (data protection), and authentication resilience (security). Production encryption keys should NEVER be in CI/CD configurations (option D) - use test keys or key management services. Disabling security during testing (option F) defeats the purpose and can allow security bugs to reach production. Reference: https://docs.intersystems.com/iris20253/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_security"
+      },
+      {
+        "id": 21,
+        "type": "single",
+        "question": "In a multi-environment deployment strategy (Dev → QA → Staging → Production), your team discovers a critical bug in Production. What is the recommended change promotion strategy?",
+        "options": [
+          "Apply the hotfix directly to Production, then backport to lower environments later",
+          "Apply the fix to Dev, then promote through QA and Staging to Production",
+          "Apply the fix to all environments simultaneously to maintain consistency",
+          "Create a hotfix branch, test in Staging, deploy to Production, then merge back to main branch"
+        ],
+        "correct": [
+          3
+        ],
+        "explanation": "For production hotfixes, the recommended strategy is to create a hotfix branch, test in a production-like environment (Staging), deploy to Production with proper validation, then merge back to the main development branch. This balances urgency with risk management. Skipping testing environments (option A) is too risky. Following the full pipeline (option B) may be too slow for critical issues. Simultaneous deployment (option C) bypasses testing and validation. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+      },
+      {
+        "id": 22,
+        "type": "multiple",
+        "question": "Which factors should influence your change promotion strategy across environments?",
+        "options": [
+          "The criticality and risk level of the change being deployed",
+          "The time of day and business operating hours",
+          "The availability of rollback mechanisms (backups, blue-green deployment)",
+          "The number of developers on the team",
+          "The testing coverage and pass rate in lower environments",
+          "The personal preference of the deployment manager"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Change promotion should consider: change risk (determines testing rigor), deployment timing (minimize business impact), rollback capability (risk mitigation), and test coverage (quality assurance). Team size (option D) affects development velocity but not promotion strategy. Personal preference (option F) should not drive technical decisions - promotion should follow documented processes based on risk and quality metrics. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+      },
+      {
+        "id": 23,
+        "type": "single",
+        "question": "Your team uses separate CPF merge files for each environment. During promotion from QA to Staging, you notice that database paths in the merge file are environment-specific. What is the best practice?",
+        "options": [
+          "Hard-code all database paths in the application code for consistency",
+          "Use environment variables in CPF merge files to parameterize database paths",
+          "Manually edit the CPF file in each environment after deployment",
+          "Store all databases in the same path across all environments"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Using environment variables in CPF merge files allows the same deployment artifact to work across environments while adapting to environment-specific paths, resource allocations, etc. Hard-coding paths (option A) creates environment coupling. Manual editing (option C) is error-prone and not suitable for automation. Forcing the same paths (option D) may not be feasible or optimal for different environments. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge"
+      },
+      {
+        "id": 24,
+        "type": "single",
+        "question": "When promoting changes that include database schema modifications (new properties, indices), what is a critical consideration?",
+        "options": [
+          "Schema changes can be deployed without any special consideration",
+          "Data migration scripts must be tested and may require downtime or blue-green deployment",
+          "Schema changes should always be applied directly in production first",
+          "Indices should be created after data migration for better performance"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Database schema changes often require data migration, which must be carefully tested and may require deployment strategies like maintenance windows or blue-green deployments to avoid downtime. Schema changes are not trivial (option A) and can cause significant issues if not properly managed. Applying schema changes in production first (option C) bypasses testing and is extremely risky. While creating indices after large data loads can be a performance optimization, option D oversimplifies the complex topic of schema migration. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+      },
+      {
+        "id": 25,
+        "type": "multiple",
+        "question": "Which deployment strategies help minimize risk when promoting changes to production?",
+        "options": [
+          "Blue-green deployment - switch traffic between two identical environments",
+          "Canary deployment - gradually roll out to a subset of users first",
+          "Feature flags - enable/disable features without redeployment",
+          "Big bang deployment - deploy all changes at once during maintenance window",
+          "Rolling deployment - gradually update instances one at a time",
+          "Cowboy deployment - deploy changes directly to production without testing"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Risk-minimizing strategies include: blue-green deployment (instant rollback), canary deployment (limited blast radius), feature flags (runtime control), and rolling deployment (gradual rollout). Big bang deployment (option D) is high-risk though sometimes necessary. Cowboy deployment (option F) bypasses all safety mechanisms and should never be used. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+      },
+      {
+        "id": 26,
+        "type": "single",
+        "question": "Your application uses InterSystems IRIS Interoperability productions. When promoting production configuration changes across environments, what is a key consideration?",
+        "options": [
+          "Production configurations are stored in globals and automatically promoted with code",
+          "Production configurations should be exported as XML and version-controlled separately",
+          "Production configurations cannot be automated and must be manually recreated in each environment",
+          "Production configurations are stored in CPF files and merged during deployment"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Interoperability production configurations should be exported as XML (using the Export feature or ##class(Ens.Util.ProductionModifier)) and version-controlled separately from code. This allows configurations to be promoted across environments systematically. While production settings are stored in globals, they don't automatically promote (option A). Production configurations can and should be automated (option C is incorrect). Production configurations are not in CPF files (option D) - they have their own XML format. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_deploying"
+      },
+      {
+        "id": 27,
+        "type": "multiple",
+        "question": "Which of the following should be version-controlled as part of your CI/CD pipeline for InterSystems IRIS applications?",
+        "options": [
+          "Application source code (.cls, .mac, .int files)",
+          "CPF merge files for environment-specific configuration",
+          "Database files (.DAT)",
+          "Unit and integration test code",
+          "Deployment automation scripts and Dockerfiles",
+          "Production iris.cpf with all passwords and keys"
+        ],
+        "correct": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "explanation": "Version control should include: application source code (the application itself), CPF merge files (infrastructure as code), test code (quality assurance), and deployment scripts (reproducibility). Database files (option C) contain runtime data and should not be in version control. The production iris.cpf with passwords (option F) should never be in version control due to security concerns - use merge files and secrets management instead. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+      },
+      {
+        "id": 28,
+        "type": "single",
+        "question": "After promoting a change to production, you need to verify the deployment was successful. Which approach provides the most comprehensive validation?",
+        "options": [
+          "Check that the IRIS instance is running with 'iris qlist'",
+          "Run a suite of smoke tests that verify critical functionality",
+          "Review the deployment logs for error messages",
+          "Compare the deployed code version number with the expected version"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Smoke tests provide functional validation that critical application features work correctly after deployment. This catches not just deployment failures but also configuration issues, integration problems, and environment-specific bugs. Checking if IRIS is running (option A) only validates the service is up. Log review (option C) is important but may miss issues not logged. Version comparison (option D) validates the correct code was deployed but not that it works correctly in the environment. Best practice is to combine all these approaches, but smoke tests provide the most value. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about"
+      },
+      {
+        "id": 29,
+        "type": "single",
+        "question": "You are implementing a CI/CD pipeline that builds a Docker container with embedded IRIS application code. Which approach ensures that the application code is properly compiled and available when the container starts?",
+        "options": [
+          "Copy source code to /opt/irisapp and rely on dynamic compilation at runtime",
+          "Load and compile code during the Docker build using iris session commands",
+          "Mount application source code as a volume and compile on first request",
+          "Include pre-compiled .OBJ files in the container image"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Application code should be loaded and compiled during the Docker build process using 'iris session' commands in the Dockerfile. This creates an immutable container image with compiled code ready to run. Runtime compilation (option A) introduces startup delays and potential failures. Volume mounting (option C) couples the container to the host. Pre-compiled .OBJ files (option D) are platform-specific and can have compatibility issues across IRIS versions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+      },
+      {
+        "id": 30,
+        "type": "multiple",
+        "question": "When implementing continuous deployment for an InterSystems IRIS application, which practices improve deployment reliability and enable rapid rollback?",
+        "options": [
+          "Implement database backup before each production deployment",
+          "Use immutable infrastructure (containers) rather than in-place updates",
+          "Deploy during business hours to enable immediate issue detection",
+          "Maintain detailed deployment runbooks and automation scripts",
+          "Test rollback procedures regularly in lower environments",
+          "Allow developers to deploy directly to production for faster iteration"
+        ],
+        "correct": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "explanation": "Deployment reliability requires: database backups (recovery capability), immutable infrastructure (consistent, rollback-friendly), runbooks/automation (repeatability), and tested rollback procedures (confidence). Deploying during business hours (option C) increases impact if issues occur - off-hours or gradual rollouts are preferred. Direct developer access to production (option F) bypasses quality controls and increases risk - deployments should be automated and controlled. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+      }
+    ]
+  }
+}

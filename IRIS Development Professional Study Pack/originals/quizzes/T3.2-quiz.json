@@ -1,46 +1,446 @@
 {
   "quiz": {
     "title": "T3.2: Connects to InterSystems IRIS",
-    "description": "Original scenario-based questions aligned to the official IRIS Development Professional skills outline.",
+    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
     "version": "1.0",
     "questions": [
       {
         "id": 1,
         "type": "multiple",
         "question": "A service connects to IRIS through JDBC across a network. Which controls address the distinct transport and access concerns? Select all that apply.",
-        "options": ["TLS with certificate validation", "Authentication with a dedicated least-privilege IRIS identity", "Logging the password to diagnose a handshake problem", "A SQL privilege and business-authorization review"],
-        "correct": [0, 1, 3],
-        "feedback": {"explanation": "TLS protects transport and validates the peer when configured correctly. Authentication identifies the caller, while SQL privileges and application authorization control access. Secrets should not be written to logs.", "alternatives": {"C": "Logging a password exposes a secret and does not resolve a handshake safely."}}
+        "options": [
+          "TLS with certificate validation",
+          "Authentication with a dedicated least-privilege IRIS identity",
+          "Logging the password to diagnose a handshake problem",
+          "A SQL privilege and business-authorization review"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "feedback": {
+          "explanation": "TLS protects transport and validates the peer when configured correctly. Authentication identifies the caller, while SQL privileges and application authorization control access. Secrets should not be written to logs.",
+          "alternatives": {
+            "C": "Logging a password exposes a secret and does not resolve a handshake safely."
+          }
+        }
       },
       {
         "id": 2,
         "type": "single",
         "question": "An ODBC client trusts any certificate presented by the server, including an unexpected one. Which connection property is missing?",
-        "options": ["Certificate and server-identity validation", "A larger SQL table", "A database journal", "A persistent class with a serial property"],
-        "correct": [0],
-        "feedback": {"explanation": "TLS should validate the server certificate and identity through the configured trust relationship. Encryption without peer validation can leave the client vulnerable to connecting to an impostor.", "alternatives": {"B": "Table size is unrelated to certificate trust.", "C": "Journaling records database changes and does not validate the remote endpoint.", "D": "Object data modeling is unrelated to TLS identity verification."}}
+        "options": [
+          "Certificate and server-identity validation",
+          "A larger SQL table",
+          "A database journal",
+          "A persistent class with a serial property"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "TLS should validate the server certificate and identity through the configured trust relationship. Encryption without peer validation can leave the client vulnerable to connecting to an impostor.",
+          "alternatives": {
+            "B": "Table size is unrelated to certificate trust.",
+            "C": "Journaling records database changes and does not validate the remote endpoint.",
+            "D": "Object data modeling is unrelated to TLS identity verification."
+          }
+        }
       },
       {
         "id": 3,
         "type": "single",
         "question": "A JDBC account needs to run one report query but not modify tables or administer IRIS. How should the identity be configured?",
-        "options": ["Grant only the required query permissions", "Use the built-in administrator account for simpler connection setup", "Use TLS as the permission grant", "Give the account every SQL privilege, then hide write methods in the client"],
-        "correct": [0],
-        "feedback": {"explanation": "Use a dedicated identity with least privilege for the report. Authentication and TLS do not replace authorization, and client-side UI restrictions do not constrain direct database access.", "alternatives": {"B": "An administrator identity has broader authority than the report requires.", "C": "TLS protects transport but does not grant or limit SQL permissions.", "D": "Broad privileges can be used through other paths and exceed the stated need."}}
+        "options": [
+          "Grant only the required query permissions",
+          "Use the built-in administrator account for simpler connection setup",
+          "Use TLS as the permission grant",
+          "Give the account every SQL privilege, then hide write methods in the client"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "Use a dedicated identity with least privilege for the report. Authentication and TLS do not replace authorization, and client-side UI restrictions do not constrain direct database access.",
+          "alternatives": {
+            "B": "An administrator identity has broader authority than the report requires.",
+            "C": "TLS protects transport but does not grant or limit SQL permissions.",
+            "D": "Broad privileges can be used through other paths and exceed the stated need."
+          }
+        }
       },
       {
         "id": 4,
         "type": "single",
         "question": "A driver cannot establish a TLS connection after the server certificate was rotated. Which items should be checked together?",
-        "options": ["Client trust material, certificate chain/identity, server TLS configuration and driver settings", "Only the SQL index definitions", "The row-lock threshold and process memory", "The application's JSON serializer"],
-        "correct": [0],
-        "feedback": {"explanation": "A certificate rotation affects both server presentation and client trust/identity checks; driver configuration is part of the end-to-end TLS path.", "alternatives": {"B": "SQL indexes do not participate in TLS negotiation.", "C": "Lock and memory settings do not repair a certificate trust problem.", "D": "JSON serialization occurs after a connection is established."}}
+        "options": [
+          "Client trust material, certificate chain/identity, server TLS configuration and driver settings",
+          "Only the SQL index definitions",
+          "The row-lock threshold and process memory",
+          "The application's JSON serializer"
+        ],
+        "correct": [
+          0
+        ],
+        "feedback": {
+          "explanation": "A certificate rotation affects both server presentation and client trust/identity checks; driver configuration is part of the end-to-end TLS path.",
+          "alternatives": {
+            "B": "SQL indexes do not participate in TLS negotiation.",
+            "C": "Lock and memory settings do not repair a certificate trust problem.",
+            "D": "JSON serialization occurs after a connection is established."
+          }
+        }
+      },
+      {
+        "id": 5,
+        "type": "single",
+        "question": "You are attempting to connect to an InterSystems IRIS instance using the following JDBC connection string:\n\njdbc:IRIS://db.example.com:1972/MYAPP?connectionSecurityLevel=10&sslServerName=iris-prod\n\nUpon executing the connection, you receive the following error:\n\n\"Error: SSLHandshakeException: Could not verify the server's certificate.\"\n\nWhich of the following is the most likely cause of this error?",
+        "options": [
+          "The connectionSecurityLevel should be set to 1 for SSL/TLS connections",
+          "The certificate in the client's trust store does not match the server's identity",
+          "The MYAPP namespace does not exist on the InterSystems IRIS instance",
+          "The connection string is missing the encryption=true parameter"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "When connectionSecurityLevel=10 (TLS/SSL), the client validates the server's certificate against the certificates in the client's trust store. An SSLHandshakeException with \"Could not verify the server's certificate\" indicates a certificate validation failure - either the server's certificate is not in the trust store, has expired, is self-signed without being trusted, or the certificate's subject name doesn't match the server identity. Security level 10 is correct for TLS, and encryption=true is not a valid JDBC parameter. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 1,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "When connectionSecurityLevel=10 (TLS/SSL), the client validates the server's certificate against the certificates in the client's trust store. An SSLHandshakeException with \"Could not verify the server's certificate\" indicates a certificate validation failure - either the server's certificate is not in the trust store, has expired, is self-signed without being trusted, or the certificate's subject name doesn't match the server identity. Security level 10 is correct for TLS, and encryption=true is not a valid JDBC parameter. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA"
+            }
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "type": "single",
+        "question": "Which connection security level value should be used in a JDBC connection to enable TLS/SSL encryption for the entire connection to InterSystems IRIS?",
+        "options": [
+          "0",
+          "3",
+          "5",
+          "10"
+        ],
+        "correct": [
+          3
+        ],
+        "explanation": "Connection security level 10 enables TLS/SSL encryption for the entire JDBC connection. The security levels are: 0 = Password authentication only, 1 = Kerberos authentication, 2 = Kerberos with packet integrity, 3 = Kerberos with encryption, and 10 = TLS/SSL encryption. Level 10 is the only option that provides full TLS/SSL encryption for the connection. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 2,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "Connection security level 10 enables TLS/SSL encryption for the entire JDBC connection. The security levels are: 0 = Password authentication only, 1 = Kerberos authentication, 2 = Kerberos with packet integrity, 3 = Kerberos with encryption, and 10 = TLS/SSL encryption. Level 10 is the only option that provides full TLS/SSL encryption for the connection. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA"
+            }
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "type": "multiple",
+        "question": "When configuring a secure JDBC connection using com.intersystems.jdbc.IRISDataSource, which of the following methods must be called to establish a TLS-encrypted connection to an InterSystems IRIS instance?",
+        "options": [
+          "setServerName(String host)",
+          "setConnectionSecurityLevel(10)",
+          "setPortNumber(int port)",
+          "setSSL(true)",
+          "setDatabaseName(String namespace)",
+          "setEncryption(\"TLS\""
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "To establish a TLS-encrypted JDBC connection using IRISDataSource, you must call setServerName() to specify the host, setPortNumber() to specify the SuperServer port, setDatabaseName() to specify the namespace, and setConnectionSecurityLevel(10) to enable TLS/SSL encryption. The methods setSSL() and setEncryption() are not valid IRISDataSource methods. The connectionSecurityLevel property is the correct way to enable TLS. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 3,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "To establish a TLS-encrypted JDBC connection using IRISDataSource, you must call setServerName() to specify the host, setPortNumber() to specify the SuperServer port, setDatabaseName() to specify the namespace, and setConnectionSecurityLevel(10) to enable TLS/SSL encryption. The methods setSSL() and setEncryption() are not valid IRISDataSource methods. The connectionSecurityLevel property is the correct way to enable TLS. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA"
+            }
+          ]
+        }
+      },
+      {
+        "id": 8,
+        "type": "single",
+        "question": "On a Windows system, where are ODBC Data Source Names (DSNs) for InterSystems IRIS typically stored?",
+        "options": [
+          "In the %PROGRAMFILES%\\InterSystems\\IRIS\\odbc.ini file",
+          "In the Windows Registry under HKLM\\SOFTWARE\\ODBC",
+          "In the user's home directory as .odbc.ini",
+          "In the C:\\ProgramData\\InterSystems\\ODBC directory"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "On Windows systems, ODBC DSNs are stored in the Windows Registry under HKLM\\SOFTWARE\\ODBC\\ODBC.INI for system DSNs and HKCU\\SOFTWARE\\ODBC\\ODBC.INI for user DSNs. They are created and managed using the ODBC Data Source Administrator utility. UNIX systems use odbc.ini files, but Windows uses the Registry. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 4,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "On Windows systems, ODBC DSNs are stored in the Windows Registry under HKLM\\SOFTWARE\\ODBC\\ODBC.INI for system DSNs and HKCU\\SOFTWARE\\ODBC\\ODBC.INI for user DSNs. They are created and managed using the ODBC Data Source Administrator utility. UNIX systems use odbc.ini files, but Windows uses the Registry. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC"
+            }
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "type": "multiple",
+        "question": "An administrator is configuring a TLS-enabled ODBC connection on a UNIX system. Which of the following parameters are REQUIRED in the odbc.ini file for the DSN to establish a secure connection?",
+        "options": [
+          "Authentication Method = 2",
+          "Security Level = 10",
+          "SSL Server Name = <configuration-name>",
+          "Protocol = TCP",
+          "Encrypt = Yes",
+          "Certificate File = /path/to/cert.pem"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "For TLS-enabled ODBC connections on UNIX, three critical parameters must be configured in the odbc.ini DSN entry: Authentication Method must be set to 2 (Password with SSL/TLS), Security Level must be set to 10 (TLS/SSL), and SSL Server Name must reference a named TLS configuration in the odbcssl.ini file. The parameters Protocol, Encrypt, and Certificate File are not valid ODBC DSN parameters - certificate configuration is done in the odbcssl.ini file referenced by SSL Server Name. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 5,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "For TLS-enabled ODBC connections on UNIX, three critical parameters must be configured in the odbc.ini DSN entry: Authentication Method must be set to 2 (Password with SSL/TLS), Security Level must be set to 10 (TLS/SSL), and SSL Server Name must reference a named TLS configuration in the odbcssl.ini file. The parameters Protocol, Encrypt, and Certificate File are not valid ODBC DSN parameters - certificate configuration is done in the odbcssl.ini file referenced by SSL Server Name. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC"
+            }
+          ]
+        }
+      },
+      {
+        "id": 10,
+        "type": "single",
+        "question": "Which UNIX command-line utility is used to register an ODBC DSN from an initialization file for InterSystems IRIS?",
+        "options": [
+          "odbcadmin",
+          "odbcinst",
+          "irisodbc",
+          "isql"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The odbcinst utility is the command-line tool used on UNIX systems to register ODBC DSNs from initialization files. It can install and uninstall drivers and data sources. The isql utility is used for testing ODBC connections, not for registering DSNs. The other options (odbcadmin and irisodbc) are not valid ODBC utilities. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 6,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "The odbcinst utility is the command-line tool used on UNIX systems to register ODBC DSNs from initialization files. It can install and uninstall drivers and data sources. The isql utility is used for testing ODBC connections, not for registering DSNs. The other options (odbcadmin and irisodbc) are not valid ODBC utilities. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC"
+            }
+          ]
+        }
+      },
+      {
+        "id": 11,
+        "type": "single",
+        "question": "A Java application needs to use Kerberos authentication with packet integrity protection when connecting to InterSystems IRIS via JDBC. Which connectionSecurityLevel value should be specified?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "10"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Connection security level 2 enables Kerberos authentication with packet integrity protection. The security levels are: 0 = Password authentication only, 1 = Kerberos authentication only, 2 = Kerberos with packet integrity, 3 = Kerberos with full encryption, and 10 = TLS/SSL encryption. For Kerberos with integrity protection, level 2 is the correct choice. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 7,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "Connection security level 2 enables Kerberos authentication with packet integrity protection. The security levels are: 0 = Password authentication only, 1 = Kerberos authentication only, 2 = Kerberos with packet integrity, 3 = Kerberos with full encryption, and 10 = TLS/SSL encryption. For Kerberos with integrity protection, level 2 is the correct choice. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA"
+            }
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "type": "single",
+        "question": "On a UNIX system with TLS-enabled ODBC connections, which environment variable must be set to specify the path to the TLS configuration file?",
+        "options": [
+          "ISC_ODBCSSL_CONFIG",
+          "ISC_SSLconfigurations",
+          "ODBC_TLS_CONFIG",
+          "ISC_TLSCONFIG"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The ISC_SSLconfigurations environment variable must be set to specify the path to the odbcssl.ini file, which contains TLS configuration details including certificate files, private keys, protocols, and cipher suites. This environment variable tells the ODBC driver where to find the TLS configuration referenced by the SSL Server Name parameter in the DSN. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 8,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "The ISC_SSLconfigurations environment variable must be set to specify the path to the odbcssl.ini file, which contains TLS configuration details including certificate files, private keys, protocols, and cipher suites. This environment variable tells the ODBC driver where to find the TLS configuration referenced by the SSL Server Name parameter in the DSN. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC"
+            }
+          ]
+        }
+      },
+      {
+        "id": 13,
+        "type": "multiple",
+        "question": "Which of the following statements about ODBC connection methods for InterSystems IRIS are TRUE?",
+        "options": [
+          "Registry DSNs are stored in the Windows Registry or UNIX initialization files",
+          "File DSNs are stored as text files with a .dsn extension",
+          "DSN-less connections embed all parameters in the SQLDriverConnect call",
+          "File DSNs can only be created on Windows systems",
+          "DSN-less connections require the ODBC Data Source Administrator",
+          "Registry DSNs can be shared across multiple users on Windows"
+        ],
+        "correct": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "explanation": "Registry DSNs are stored in the Windows Registry (Windows) or initialization files like odbc.ini (UNIX). File DSNs are stored as separate text files with .dsn extension and can be created on both Windows and UNIX. DSN-less connections provide all connection parameters directly in the SQLDriverConnect call without requiring a pre-configured DSN. System DSNs (registry-based) can be shared across users on Windows, while user DSNs are user-specific. DSN-less connections specifically avoid the need for the ODBC Administrator. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 9,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "Registry DSNs are stored in the Windows Registry (Windows) or initialization files like odbc.ini (UNIX). File DSNs are stored as separate text files with .dsn extension and can be created on both Windows and UNIX. DSN-less connections provide all connection parameters directly in the SQLDriverConnect call without requiring a pre-configured DSN. System DSNs (registry-based) can be shared across users on Windows, while user DSNs are user-specific. DSN-less connections specifically avoid the need for the ODBC Administrator. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC"
+            }
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "type": "single",
+        "question": "A developer wants to use OAuth access tokens for authentication in an ODBC connection string instead of username and password. Which connection string parameter should be used?",
+        "options": [
+          "OAUTHTOKEN=<token>",
+          "ACCESSTOKEN=<token>",
+          "BEARER=<token>",
+          "AUTHTOKEN=<token>"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "The ACCESSTOKEN parameter is used in ODBC connection strings to provide OAuth access tokens for authentication as an alternative to username and password. This allows applications to authenticate using OAuth 2.0 tokens obtained from an authorization server. The parameter format in a connection string is ACCESSTOKEN=<token>. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+        "source": {
+          "provider": "exam-prep.es",
+          "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.2-quiz.json",
+          "id": 10,
+          "version": "1.0",
+          "publishedDate": "2025-12-29"
+        },
+        "feedback": {
+          "explanation": "The ACCESSTOKEN parameter is used in ODBC connection strings to provide OAuth access tokens for authentication as an alternative to username and password. This allows applications to authenticate using OAuth 2.0 tokens obtained from an authorization server. The parameter format in a connection string is ACCESSTOKEN=<token>. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC",
+          "alternatives": {},
+          "references": [
+            {
+              "label": "InterSystems documentation linked by the source",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC"
+            }
+          ]
+        }
       }
     ]
   },
   "references": [
-    {"label": "JDBC and ODBC drivers", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro"},
-    {"label": "TLS configuration", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GTLS"},
-    {"label": "IRIS SQL security", "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_sql"}
+    {
+      "label": "JDBC and ODBC drivers",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro"
+    },
+    {
+      "label": "TLS configuration",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GTLS"
+    },
+    {
+      "label": "IRIS SQL security",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_sql"
+    }
   ]
 }
