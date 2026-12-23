@@ -1625,19 +1625,33 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   .topbar .header-tools { display: flex; align-items: center; gap: 1rem; width: auto; }
   .course-switch-label { display: grid; gap: .12rem; color: var(--topbar-muted); font-size: .68rem; font-weight: 650; letter-spacing: .03em; }
   .course-switch-label > span:first-child { position: static; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; clip: auto; white-space: normal; border: 0; }
-  .course-switch-control { display: block; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
-  .course-switch-value, .course-switch-chevron { display: none; }
+  .course-switch-control { position: relative; display: block; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .course-switch-value { display: none; }
+  .course-switch-chevron {
+    position: absolute;
+    inset-inline-end: 16px;
+    top: 50%;
+    display: block;
+    width: 18px;
+    height: 18px;
+    color: var(--topbar-muted);
+    stroke-width: 2;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
   .course-switch-label .course-switch-control > select {
     position: static;
     width: auto;
     max-width: min(24rem, 55vw);
     height: auto;
     min-height: 2.4rem;
-    padding: .35rem 2rem .35rem .65rem;
+    padding: .35rem 52px .35rem .65rem;
     border: 1px solid var(--topbar-outline);
     border-radius: .4rem;
     background: var(--topbar);
     color: var(--on-topbar);
+    appearance: none;
+    -webkit-appearance: none;
     opacity: 1;
     font: inherit;
     font-size: .85rem;
