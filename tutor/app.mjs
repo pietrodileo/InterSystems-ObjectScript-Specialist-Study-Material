@@ -12,7 +12,7 @@ import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-reviewed-quizzes-1';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=iris-reviewed-quizzes-1';
 import { courseConfigs, courseContentFor } from './course-config.mjs';
-import { clearTutorLocalData, clearSignalKey, isTutorStorageKey, signalTutorDataCleared, tutorStorage } from './tutor-storage.mjs';
+import { clearTutorLocalData, clearSignalKey, signalTutorDataCleared, tutorStorage } from './tutor-storage.mjs';
 import { legalLinks } from './legal-content.mjs';
 
 const courseUrl = new URL(window.location.href);
@@ -20,7 +20,10 @@ let savedCourse = '';
 try { savedCourse = tutorStorage.getItem('intersystems-tutor-course') ?? ''; } catch {}
 const requestedCourse = courseUrl.searchParams.get('course') ?? savedCourse;
 let courseId = requestedCourse === 'iris-dev' ? 'iris-dev' : 'objectscript';
-try { tutorStorage.setItem('intersystems-tutor-course', courseId); } catch {}
+const openedAfterClear = courseUrl.searchParams.has('data-cleared');
+if (!openedAfterClear) {
+  try { tutorStorage.setItem('intersystems-tutor-course', courseId); } catch {}
+}
 const courseModules = { objectScriptCourse, objectScriptExamples, irisCourse, reviewScenarios, objectScriptTopics };
 let courseContent = courseContentFor(courseId, courseModules);
 let {
@@ -77,6 +80,10 @@ function syncBrandLabel() {
 }
 
 updateCourseChrome(courseId);
+document.querySelectorAll('[data-legal-link]').forEach(anchor => {
+  const url = legalLinks[anchor.dataset.legalLink];
+  if (url) anchor.href = url;
+});
 
 function loadCourseState(id) {
   const config = courseConfigs[id];
@@ -2153,4 +2160,82 @@ progressFile.addEventListener('change', async () => {
 if (chapters) {
   exportProgress.disabled = false;
   importProgress.disabled = false;
+}
+
+const clearDataDialog = document.querySelector('#clear-data-dialog');
+const clearDataError = document.querySelector('#clear-data-error');
+const clearDataConfirm = document.querySelector('#confirm-clear-data');
+const tutorNotice = document.querySelector('#tutor-notice');
+let clearDialogOpener = null;
+let clearSignalHandled = false;
+
+function showTutorNotice(message) {
+  if (!tutorNotice) return;
+  tutorNotice.textContent = message;
+  tutorNotice.hidden = false;
+  window.setTimeout(() => { tutorNotice.hidden = true; }, 5000);
+}
+
+function navigateToClearedTutor() {
+  if (clearSignalHandled) return;
+  clearSignalHandled = true;
+  const url = new URL(window.location.href);
+  url.searchParams.delete('course');
+  url.searchParams.set('data-cleared', '1');
+  url.hash = routeHref({ page: 'roadmap' });
+  window.location.replace(url);
+}
+
+document.querySelectorAll('[data-clear-local-data]').forEach(button => button.addEventListener('click', () => {
+  clearDialogOpener = button;
+  clearDataError.hidden = true;
+  clearDataError.textContent = '';
+  if (mobileNavigation.open) closeMobileNavigation();
+  clearDataDialog.showModal();
+}));
+
+document.querySelectorAll('[data-clear-cancel]').forEach(button => button.addEventListener('click', () => clearDataDialog.close('cancel')));
+clearDataDialog.addEventListener('close', () => {
+  if (clearDialogOpener?.closest('#mobile-navigation-drawer')) mobileNavigationToggle.focus({ preventScroll: true });
+  else if (clearDialogOpener?.isConnected) clearDialogOpener.focus({ preventScroll: true });
+  clearDialogOpener = null;
+});
+
+document.querySelector('[data-clear-export]').addEventListener('click', () => {
+  clearDataDialog.close('export');
+  exportProgress.click();
+});
+
+clearDataConfirm.addEventListener('click', () => {
+  clearDataConfirm.disabled = true;
+  clearDataError.hidden = true;
+  try {
+    clearTutorLocalData();
+    signalTutorDataCleared();
+    navigateToClearedTutor();
+  } catch (error) {
+    clearDataError.textContent = 'The browser could not remove all tutor data. Some information may remain in this browser. You can try again or clear this website’s data in your browser settings.';
+    clearDataError.hidden = false;
+    clearDataConfirm.disabled = false;
+    console.error(error);
+  }
+});
+
+window.addEventListener('storage', event => {
+  if (event.key === clearSignalKey && event.newValue) navigateToClearedTutor();
+});
+if (typeof BroadcastChannel === 'function') {
+  try {
+    const clearChannel = new BroadcastChannel('intersystems-certification-tutor');
+    clearChannel.addEventListener('message', event => {
+      if (event.data?.type === 'local-data-cleared') navigateToClearedTutor();
+    });
+  } catch {}
+}
+
+if (openedAfterClear) {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('data-cleared');
+  window.history.replaceState(null, '', url);
+  showTutorNotice('All tutor data has been cleared from this browser.');
 }
