@@ -79,6 +79,12 @@ Embedded SQL offers source-integrated SQL and is useful when statement structure
 
 Parameter binding protects values, but SQL identifiers such as table or column names generally need a separate allow-list because they are part of statement structure. Consider compile-time versus runtime statement construction, execution frequency, error handling and security context when choosing an approach.
 
+#### Know when each SQL statement is prepared and checked
+
+Embedded SQL places a known statement in ObjectScript source. The routine compiler checks Embedded SQL syntax, while the statement is generally prepared into a cached query at first execution; some entity-resolution errors therefore appear at runtime. Dynamic SQL accepts a statement at runtime and explicitly prepares it through the SQL statement API. Bind values rather than concatenating input into either path. When SQL security is enabled, Dynamic SQL and JDBC/ODBC enforce SQL privileges at runtime; Embedded SQL does not automatically perform those privilege checks, so applications using it must check privileges where required.
+
+For example, an embedded query can suit a fixed `SELECT ... WHERE ID = :id`; dynamic SQL can suit a query whose values change per request while its structure remains controlled. If a table name or sort direction must vary, choose from a fixed allow-list and construct only that trusted structural fragment. A successful ObjectScript compile is not proof that the referenced SQL table exists or that the first execution will succeed. Test the first-use path and inspect its generated plan. Keep SQL errors, `%Status` results, and ObjectScript exceptions distinct in the caller’s error handling.
+
 ### Documentation References
 - [Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
 - [Dynamic SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql)
@@ -156,6 +162,14 @@ InterSystems IRIS integrates SQL tightly with its object technology, allowing re
 InterSystems SQL provides relational access to persistent classes and includes extensions for working with IRIS data. JSON functions and projections can be useful when data has a JSON representation. IRIS also supports relationship-aware query forms that can simplify selected joins. The available feature and exact syntax depend on the IRIS release and object/schema definitions.
 
 Use a feature when it makes the query contract clearer and the target environment supports it. Avoid hiding join structure or access rules in a way that makes the query difficult to review. Check the generated plan and the result semantics, particularly for missing values and relationships.
+
+#### Use SQL features where relational work is clear
+
+Persistent classes are projected as SQL tables, so SQL can query the same durable data that object methods use. Use joins and projections to retrieve related fields in a bounded result rather than repeatedly opening objects in a loop. Use an aggregate for a report only after checking whether its scan and grouping cost fit the workload. IRIS also offers release-specific JSON and analytic features; confirm their syntax and data-type behavior in the SQL reference before depending on them.
+
+A useful example is an order list filtered by customer and date, returning only `OrderID`, `CreatedAt`, and `Total`. That query states the required columns and can be compared with its actual plan. Avoid `SELECT *` in a high-volume external API when the caller needs three fields, because wider rows increase transfer and coupling. SQL is not a bypass for application authorization: the identity’s SQL privileges and the business rule for which records that caller may see are separate checks. Test nulls, collation, date boundaries, and JSON shape when those affect the contract. Do not mix class-storage assumptions into SQL code; let the supported projection define the relational view.
+
+Two common IRIS-specific forms illustrate the trade-offs. Arrow syntax can follow a supported object reference in a select item, for example `SELECT Name, Company->Name AS CompanyName FROM Sample.Employee`; it acts as an implicit left outer join in supported cases and requires SELECT privilege on the referenced data, including the relevant ID when column-level privileges are used. `TOP 20 ... ORDER BY ...` returns a bounded ordered set; with both `TOP` and `ORDER BY`, the optimizer targets fastest time to first row. For stable pagination, include a deterministic tie-breaker in the ordering. Do not assume every relationship shape supports arrow syntax, or that `TOP` alone changes the optimizer’s objective.
 
 ### Documentation References
 - [InterSystems SQL features](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
@@ -236,6 +250,12 @@ The %SYSTEM.SQL.Shell() interface provides the SHOW STATEMENT command to display
 Inspect a plan when a query is slow or behaves differently after data or schema changes. Look at whether an index is used, how selective the predicates are, the join strategy and whether a broad scan is expected. A query can have more than one suitable plan as parameter values and data distributions differ.
 
 Do not judge a plan only by its length or by the presence of an index. Confirm actual time, rows, global references and repeated executions. A frozen plan can constrain optimizer choice, so use it only after evidence supports that decision and the workload remains understood.
+
+#### Read the plan as a hypothesis about work
+
+For a query filtering `Order` by `CustomerID` and a date range, inspect the access path, predicates, estimated rows, join order, and any sort or temporary work. The plan describes the optimizer’s chosen strategy and estimates; it is not a timing report. An index scan is useful when it avoids enough work. A full table scan can be the right choice when a predicate matches a large fraction of a small table.
+
+Compare two controlled cases: one customer with 10 rows and one with 20,000. The same plan may have very different runtime and row counts. Use representative parameters and data distributions, then compare actual statement measurements with the estimates. Statistics may be stale or may not represent skew. Do not add an index solely because a plan says “scan,” and do not call a query bad just because the plan is unfamiliar. Capture the statement, plan, parameter class, row count, execution count, and relevant I/O before proposing a change. Recheck after schema or statistics changes because the optimizer can choose a different plan.
 
 ### Documentation References
 - [How InterSystems IRIS processes SQL statements](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOS)
@@ -320,6 +340,18 @@ Use the Statement Index to locate statements and inspect their plans and runtime
 
 Statement statistics are evidence, not a complete explanation. Inspect SQL Activity for active execution and use plan analysis to understand access paths. Confirm that a candidate change improves representative cases without harming other parameter values or write costs.
 
+#### Prioritize statements by total impact
+
+Statement Index and SQL statement statistics help find which statements run, how often, and what work they consume. A query taking 200 ms once a day may matter less than one taking 8 ms thousands of times per minute. Compare frequency, total elapsed time, rows, reads, prepares, and peak behavior; then inspect the plan for the high-impact statements. A cached plan, a sampled interval, or one execution is evidence with limits, not a complete workload history.
+
+| Statement | Example frequency | Example time | First question |
+| --- | ---: | ---: | --- |
+| A | 1/day | 200 ms | is it user-visible or blocking a batch? |
+| B | 10,000/min | 8 ms | does aggregate cost dominate CPU/I/O? |
+| C | 20/hour | 50 ms | are rare parameter values much slower? |
+
+Before removing an index, check all statements and access patterns that may use it, including writes, constraints, and uncommon predicates. Compare representative parameter values over a meaningful interval. A lack of observed use during a narrow capture window does not prove that an index is unnecessary. After a tuning change, recapture the same evidence and verify correctness as well as runtime.
+
 ### Documentation References
 - [Analyze SQL statements and statistics](https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GSQLOPT_sqlstmts)
 - [How InterSystems IRIS processes SQL statements](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOS)
@@ -363,6 +395,12 @@ TUNE TABLE offers several options for fine-tuning the gathering process. The %SA
 Table statistics help the SQL optimizer estimate cardinalities and selectivity. Statistics collected before representative data is loaded may not describe the deployed data. Large loads, changed distributions and new indexes can justify reviewing statistics and the resulting plans.
 
 Use the supported statistics utility and scheduling guidance for the installed release. Do not run expensive collection reflexively during peak activity. After collection, compare the affected plans and query behavior; changed statistics may improve one query while changing plan selection for another.
+
+#### Refresh statistics after the data shape changes
+
+The optimizer uses table statistics to estimate row counts and selectivity. Statistics collected before a large or skewed load may describe the old distribution. Suppose `Status='Complete'` is common for one tenant but rare for another; a single average estimate can hide parameter skew. Load representative data, collect statistics using the supported `TUNE TABLE` workflow, and compare the plan and observed execution for both common and rare values.
+
+Statistics are inputs to optimization, not guarantees of a particular index choice. An unchanged plan does not prove that refresh failed, and a changed plan does not prove that runtime improved. Record the data volume, distribution, statistics action, plan, and execution measurements together. The documented form is `TUNE TABLE schema.table`; it requires `%ALTER_TABLE` privilege, and the optional sample/recompile behavior is release-specific. When SQL security is enabled, verify the identity has the needed privileges. Use the exact syntax and options documented for the target release; avoid copying an old command that may behave differently. Refresh after material data changes or when evidence shows estimates are inaccurate, not on an arbitrary fixed schedule without measuring the cost.
 
 ### Documentation References
 - [SQL statistics and query performance](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOS)
@@ -453,6 +491,12 @@ SQL privileges operate at multiple levels of granularity. Table-level privileges
 When SQL security is enabled, Dynamic SQL, JDBC and ODBC use the privileges of the relevant IRIS identity and security configuration. Embedded SQL is compiled into ObjectScript and does not automatically apply SQL privilege checking in the same way. An application using Embedded SQL must explicitly protect operations, for example with `%CHECKPRIV` where appropriate, and should also enforce business authorization.
 
 Authentication answers who is connected; SQL privileges determine permitted database actions; business rules can impose additional restrictions. Use parameter binding to prevent SQL injection through values, and allow-list identifiers that cannot be bound. Never treat a successful login or a prepared statement as complete authorization.
+
+#### Separate SQL privilege checks from application policy
+
+With SQL security enabled, Dynamic SQL and JDBC/ODBC enforce the privileges of the executing identity. A role might receive `SELECT` on `Billing.Invoice` but no access to `Billing.Invoice.Salary` or another sensitive column. Use roles to grant only required object privileges and test both allowed and denied statements under the actual application identity.
+
+Embedded SQL is different: it does not automatically enforce SQL privileges. Where an Embedded SQL routine must respect a user’s privilege, use the documented `%CHECKPRIV` approach and handle `SQLCODE=0` (allowed), `SQLCODE=100` (not held), and actual SQL errors distinctly. `%CHECKPRIV` checks the current user; it is not itself an enforcement mechanism for Dynamic SQL. SQL table privileges also do not replace business checks such as “this physician may read this patient.” Test the identity, namespace, SQL security configuration, and application policy together. Never solve a privilege failure by giving the service user a broad administrative role without reviewing the operation and its caller context.
 
 ### Documentation References
 - [%CHECKPRIV](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv)

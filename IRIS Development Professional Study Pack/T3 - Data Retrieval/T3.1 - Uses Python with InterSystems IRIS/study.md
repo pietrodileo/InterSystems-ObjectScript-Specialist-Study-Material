@@ -72,6 +72,12 @@ Embedded Python lets an IRIS application include Python logic in server-side wor
 
 The Embedded Python `iris` module is distinct from the Python SDK module used by external client applications; similar names do not make their APIs interchangeable. Check the supported Python/runtime matrix for the target operating system and IRIS release. Do not assume that a package installed in a developer's virtual environment is available to the server runtime.
 
+#### Embedded Python has an in-process boundary
+
+Embedded Python runs as part of an IRIS server-side method. It can be useful when Python logic needs to participate closely in a class or stored routine, but it shares the server process’s operational and resource boundary. Python runtime compatibility, server configuration, package installation, permissions, and deployment must match the target IRIS release. The built-in Embedded Python `iris` module is not the same module as the external Python DB-API client package.
+
+A sound use case is a method that receives a validated object ID, performs a focused Python calculation, and returns a simple result to the ObjectScript caller. Keep the data contract explicit and avoid passing a huge object graph when a few scalar fields suffice. Test the method in the server’s configured runtime, not only in a developer virtual environment. A package import that works locally may be unavailable to the IRIS process. Likewise, a local Python exception and an ObjectScript `%Status` are different error channels; define how failures are translated at the boundary. Methods such as `iris.ref` and `.value` belong to the Embedded Python integration and must not be copied as if they were DB-API calls. Short class-reference syntax is release-sensitive (the source review qualifies it for IRIS 2024.2 and later); verify the exact runtime and namespace behavior before using it. At this boundary, test `str` versus `bytes`, reference handles, and namespace context explicitly because conversions and access forms depend on the Embedded Python API and release. Do not promise lower end-to-end latency solely because execution is in process: CPU, data volume, conversion cost, and concurrency still matter.
+
 ### Documentation References
 - [Introduction to Embedded Python](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython)
 - [Configure Embedded Python](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs)
@@ -229,6 +235,18 @@ InterSystems IRIS offers five distinct Python integration strategies, each optim
 For server-side logic closely coupled to IRIS data and ObjectScript classes, Embedded Python may fit. For an external Python service or analytics job, a client interface such as DB-API, ODBC or the Native API keeps Python outside the IRIS process. A Python Gateway can support external-language integration patterns such as production components.
 
 Embedded execution introduces runtime/package configuration into the IRIS deployment. External clients require a connection, network security and a compatible client driver, but can use an independent Python environment. Select based on ownership, operational boundaries and required IRIS capabilities rather than assuming that the lowest-latency option is always the simplest to operate.
+
+#### Choose Python integration by direction and data shape
+
+| Strategy | Where code runs | Useful when | Boundary to account for |
+| --- | --- | --- | --- |
+| Embedded Python | inside IRIS | server-side Python methods and close class integration | runtime/package and server resource management |
+| DB-API | external Python process | SQL-oriented client, analytics, or framework | network, SQL privileges, connection pooling |
+| pyODBC | external ODBC client | an existing ODBC toolchain requires it | driver/DSN/TLS configuration |
+| Native SDK | external Python process | client needs IRIS-specific object/global APIs | SDK version and network/security setup |
+| Python Gateway / PEX | external Python service called by IRIS | interoperability production delegates to Python | service lifecycle, message/error contract |
+
+If Python initiates ordinary relational queries, DB-API is often the simplest start. If IRIS must orchestrate a Python service, a gateway or supported production component matches that direction. If code must become a method on an IRIS class, consider Embedded Python. These choices do not have interchangeable APIs: `iris.ref`, `.value`, `iris.gref()`, SQL cursors, and object calls belong to specific runtimes/SDKs and release versions. Verify each call in the matching official reference. Compare deployment, authentication, failure handling, package support, and data volume before comparing speed.
 
 ### Documentation References
 - [Deciding how to use InterSystems IRIS with Python](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes)

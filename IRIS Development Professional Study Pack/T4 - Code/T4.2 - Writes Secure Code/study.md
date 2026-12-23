@@ -66,6 +66,19 @@ Include key custody, rotation, backup, startup and disaster recovery in the desi
 
 InterSystems IRIS online backup files are not encrypted, even when their source database is encrypted. Protect the backup destination separately. A documented external filesystem backup can preserve encrypted database files when the required quiesce and recovery conditions are met.
 
+#### Encrypt the value and preserve key recoverability
+
+Database encryption protects covered database blocks at rest. Data-element encryption is different: the application encrypts selected values and must manage when they are decrypted. A release-documented managed-key API such as `%SYSTEM.Encryption.AESCBCManagedKeyEncrypt(plaintext, keyID)` uses an activated IRIS-managed key; its matching decrypt operation is needed to read the value. Treat this as an API integration example, not a complete key-management policy. Check the key’s activation, access, backup, rotation, and recovery procedures against the release documentation.
+
+| Data location | Design question |
+| --- | --- |
+| database blocks | is this database encrypted and are keys available at startup/restore? |
+| selected field | which code may decrypt it, and how is the encrypted form stored? |
+| journal/backup | are these artifacts protected in the backup and storage workflow? |
+| file stream/export | what separate file or export encryption applies? |
+
+A backup that contains encrypted database files is useful only if authorized recovery can obtain the required keys. A plain export or attached file may have a different protection path. Avoid hard-coded key material, printing plaintext in logs, or inventing a second cipher wrapper around managed APIs. Test encrypt/decrypt round-trip, denied access, rotation compatibility, and a restore in a controlled environment. Do not treat confidentiality as proof of tamper detection; follow the documented cryptographic design for any integrity requirement. Do not equate encryption with authorization: users who can run decryption code still need least-privilege access.
+
 ### Documentation References
 - [Encryption in InterSystems IRIS](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt)
 - [Data-element encryption](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee)
@@ -127,6 +140,12 @@ When IRIS connects to a remote API, database or service, configure the client an
 
 Treat the remote response as untrusted input. Set useful timeouts, define retry behavior and make retries safe for operations that may have already succeeded remotely. Transport encryption protects the channel; it does not guarantee that the remote system is trustworthy or that the caller is authorized to perform a business action.
 
+#### Configure the outbound client and verify the peer
+
+For an outbound HTTPS call using `%Net.HttpRequest`, configure the documented HTTPS/TLS settings and a named SSL/TLS configuration that trusts the intended certificate chain. The HTTP utility’s default behavior includes checking that the certificate server name matches the DNS name used for the connection; verify the exact behavior and configuration for the target release instead of disabling checks to make a connection pass. Mutual TLS adds client-certificate validation on the remote server and requires a separate identity/certificate setup.
+
+A call has at least two outcomes: transport status and HTTP response status. Check the request method’s `%Status`, then inspect the HTTP status code and response body according to the API contract. A successful TLS handshake does not mean the business request succeeded. For production adapters, place secrets in the supported credentials mechanism and reference them through deployment configuration, never in source or logs. Test an untrusted CA, hostname mismatch, expired credential, timeout, and valid response. Keep retries bounded and idempotent for non-idempotent methods. TLS provides transport protection; it does not grant IRIS SQL privileges or prove that the external service is authorized to receive a particular patient or account record.
+
 ### Documentation References
 - [TLS configuration](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GTLS)
 - [InterSystems IRIS security](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_intro)
@@ -185,6 +204,19 @@ Input validation provides defense-in-depth. Validate data types (ensure numeric 
 SQL injection occurs when untrusted input changes the structure or meaning of a statement. Use prepared statements and bound values in Dynamic SQL and external client APIs. In Embedded SQL, use host variables following the documented syntax. Validate and allow-list choices such as a column name or sort direction because they are SQL structure rather than ordinary data values.
 
 Escaping input manually is fragile and depends on context. Keep the database identity least-privileged so a defect has less reach. Test inputs containing quotes, separators and unexpected types, and verify that the application returns a controlled validation error.
+
+#### Bind values; allow-list SQL structure
+
+Unsafe string concatenation mixes user data with SQL syntax. A value such as `x' OR 1=1 --` can change the meaning of a concatenated statement. Use placeholders and bind the user-provided pattern and category as values. For `LIKE`, wildcard characters belong in the bound pattern, for example a trusted program can add `%` around the validated search term while still binding the completed pattern.
+
+```objectscript
+set stmt = ##class(%SQL.Statement).%New()
+set sc = stmt.%Prepare("SELECT ID, Name FROM App.Product WHERE Name LIKE ? AND CategoryID = ?")
+if sc '= 1 quit sc
+set rs = stmt.%Execute(pattern, categoryId)
+```
+
+This illustrates value binding; the caller must also handle execution errors and result-set lifecycle using the documented API. A placeholder cannot represent a table name, column name, or `ORDER BY` direction. For those, map a small user choice to a fixed code-owned allow-list, then insert only the selected literal SQL fragment. Validate business rules and authorize the operation separately. Prepared statements prevent values from becoming SQL structure; they do not prove the user is allowed to query every row or column.
 
 ### Documentation References
 - [Dynamic SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql)
@@ -248,6 +280,12 @@ ClassMethod security is critical when methods are exposed through web services, 
 Remote code execution can occur when a remote request reaches an interpreter, command runner or dynamic dispatch path that treats input as executable instructions. Avoid passing request content to evaluation, shell execution or unrestricted dynamic class/method selection. Prefer a fixed mapping from an external action name to known operations and validate each argument against a specific schema.
 
 Review file paths, template expansion, deserialization hooks and extension mechanisms as possible execution boundaries. Separate authentication from the question of which actions may run, and run services with the minimum OS and IRIS privileges. Logging an unsafe operation does not make it safe.
+
+#### Keep request data away from executable behavior
+
+A REST request should select from fixed application actions and pass validated values to them. Do not let a parameter name an ObjectScript command, routine body, arbitrary class, or method. A request value passed to `XECUTE` or an unsafe indirection path can become code, and dynamically dispatching to any class or method named by the caller can expose unintended behavior.
+
+Use a small server-owned mapping such as `GET-ORDER` → `OrderService.Get`, `CANCEL-ORDER` → `OrderService.Cancel`, and reject any other action. Validate the order ID and caller authorization before invoking the chosen method. For output, encode untrusted text for the actual context: HTML text, HTML attribute, JavaScript string, URL, and SQL each need different treatment. HTML encoding is not SQL escaping, and `$ZCONVERT` is not a universal contextual encoder. Keep executable templates and commands static, limit the service identity’s privileges, and test malformed action names, extra parameters, and unauthorized records. Review both the direct endpoint and any gateway or job path that can reach the same operation.
 
 ### Documentation References
 - [InterSystems security](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_intro)
@@ -382,6 +420,12 @@ Auditing provides comprehensive logging of security-relevant events. Enable audi
 InterSystems IRIS security uses users, roles and resources to control access to system operations and application assets. Assign permissions through roles that reflect job responsibilities. A service identity should have only the resources, namespaces and SQL privileges needed for its work, and development tools should not receive production-level access by default.
 
 Review the effective permissions rather than relying on a role name that merely sounds appropriate. Separate authentication, SQL authorization, object or application checks and operating-system access. Audit changes to security configuration and remove unused accounts, credentials and grants.
+
+#### Follow the authorization path from identity to record
+
+An IRIS user receives roles; roles grant permissions on resources such as database, service, or application-specific resources. Keep system resources such as `%Admin` or `%DB_*` separate from a custom resource used by the application, and grant only the needed operation. The percent prefix is reserved for system resource names; use an application-owned name without it for custom resources. A service identity that can connect to a namespace is not automatically allowed to read every table or record.
+
+For example, a `Physician` role may be granted an application permission to call a patient-read operation, but the handler must still check that the authenticated physician has a current care relationship with the requested patient. `Nurse` and `Billing` can have different allowed operations. This is record-level business authorization, beyond a broad role or SQL table grant. Verify the effective user/roles at the boundary, enforce the resource permission through the supported security API or web-application setting, and deny by default when identity or context is missing. Audit high-risk outcomes with the required actor and action while avoiding sensitive payloads. Test a valid role with the wrong patient relationship, a role with no endpoint permission, and an unauthenticated request.
 
 ### Documentation References
 - [Security overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_intro)

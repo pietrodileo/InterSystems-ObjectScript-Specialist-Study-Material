@@ -94,6 +94,12 @@ An OpenAPI-based workflow can define an API contract and generate supporting IRI
 
 Use resource-oriented paths and methods that communicate the requested operation. Define what clients may send, which fields are required, how versioning works and how failures are represented. Review generated code as code: understand how dispatch, validation, authentication and response serialization are configured in the target release.
 
+#### Pick a REST implementation and make one contract end to end
+
+An OpenAPI-driven IRIS workflow can generate service classes from the OpenAPI 2.0 format supported by that workflow. A generated specification/dispatch layer can define routes while an implementation class contains the application logic. A manual REST service can fit an existing design, but the team then owns route parsing, response construction, and consistency with its published contract. Do not assume an OpenAPI 3 document works with a generator whose documentation specifies OpenAPI 2.0.
+
+For `GET /patients/{id}`, define the path parameter, success response, not-found response, and JSON representation. The handler parses the ID, authenticates/authorizes the caller, fetches allowed fields, and returns an explicit content type and status. For `POST /patients`, validate the body and return `201` only after persistence succeeds. Keep implementation edits in the designated class so regenerating the specification does not overwrite hand-written business logic. A mapping or class generator can create scaffold, not validation, authorization, error policy, or persistence correctness. Verify the exact generated files and extension points for the target IRIS release before designing a regeneration workflow.
+
 ### Documentation References
 - [Introduction to creating REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)
 - [REST service implementation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_create)
@@ -155,6 +161,18 @@ IAM can sit between API consumers and server-side services, providing a place to
 
 Do not treat gateway presence as proof that an endpoint is correctly secured. The service must still validate requests and enforce access to application data. Define how routing, certificates, authentication, rate or traffic policies, monitoring and failure behavior are divided between the gateway and the IRIS service.
 
+#### Keep gateway management separate from service implementation
+
+InterSystems API Manager (IAM) is an independent API gateway component that can govern HTTP traffic between consumers and backend APIs. Depending on the deployed version and enabled plugins, the gateway can provide traffic controls and observability such as routing, rate limits, and analytics. It does not replace the IRIS service’s business validation, authorization of a patient record, or database transaction handling.
+
+IRIS’s `/api/mgmnt/` service, `^%REST`, and `%REST.API` belong to REST service creation/management workflows in IRIS; they are not synonyms for IAM. Draw the boundary before configuring either product:
+
+```text
+client → IAM gateway (route / gateway policy) → IRIS web application → REST handler → data
+```
+
+The endpoint still validates the request and applies business access rules. The gateway may authenticate or enforce a consumer policy, but the backend should receive a trustworthy identity/context using the documented integration. Deploy IAM and IRIS as separate components with their own version, security, and availability plans. Avoid placing management endpoints on the public route simply because they share HTTP terminology with the API.
+
 ### Documentation References
 - [InterSystems API Manager](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_apimgr_help)
 - [REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)
@@ -212,6 +230,12 @@ The web application configuration in the Management Portal provides another secu
 Use TLS for network transport and a supported authentication mechanism for the deployment. Then decide which users or service identities can invoke each method and access each record. Validate content type, size, structure, field types, allowed values and resource identifiers before processing a request.
 
 Treat every request as untrusted. Bind values in SQL; allow-list dynamic identifiers; avoid evaluating or executing caller-controlled code. Return consistent errors without exposing stack traces, credentials, internal paths or database details. Logging should support investigation while minimizing sensitive data.
+
+#### Validate the token, then authorize the action
+
+For a request to read patient 482, a secure flow checks TLS at the transport boundary, validates the selected authentication credential, then authorizes the operation and record. For JWT/OAuth, verify the token using the supported configuration and expected issuer, audience, signature, and expiry; validate the scope/role needed by the endpoint. A valid token with the wrong audience or no read scope must fail. A caller with the right scope but no relationship to patient 482 must still fail the record-level check.
+
+CORS controls which browser origins may make or read cross-origin requests; it is not user authentication. TLS does not establish a business role. Avoid any “accept all tokens” or trust-any-certificate setup. Decide where authentication occurs (gateway, web application, or both), how the principal reaches IRIS, and how failures are logged without recording credentials or sensitive payloads. Test expired token, invalid signature, wrong audience, insufficient scope, unauthorized record, and allowed request. Keep the response policy deliberate so error details do not leak whether a protected record exists.
 
 ### Documentation References
 - [Securing REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_security)
@@ -337,6 +361,12 @@ Additional documentation best practices include maintaining a changelog in the i
 An API description should make it possible for a consumer to understand how to call the service without reading implementation code. Document request and response schemas, required headers, authorization, status codes, validation rules, pagination, idempotency and error shapes as applicable.
 
 Use an OpenAPI specification when it fits the team's workflow, and keep it versioned with the source. Generated documentation is useful only when the contract is accurate and current. Record examples that reflect real supported behavior, but never put production secrets or private data in them.
+
+#### Treat the API description as a versioned contract
+
+A consumer needs the method, path, required parameters, request schema, response schema, authentication requirements, and error responses. Document examples for success and validation failure; an endpoint with only a route name is not enough to build a client. Keep the OpenAPI version compatible with the IRIS generator or tooling in use, and verify that generated classes match the specification.
+
+A compatible change may add an optional response field. Removing a required field, changing its meaning, or narrowing an accepted value can break consumers. Version a breaking change or provide a migration window, then measure which clients still use the old contract before removal. Compare the deployed route and response with the published spec in an integration check; a document that says `201` while runtime returns `200` is drift. Document whether an error includes a stable application code and whether a retry is safe. Keep examples free of real personal data and secrets. The specification is a consumer contract, while class comments and internal documentation explain implementation and operations.
 
 ### Documentation References
 - [REST service documentation and OpenAPI](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)

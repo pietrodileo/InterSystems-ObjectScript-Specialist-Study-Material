@@ -56,6 +56,12 @@ IRIS operations can report failure through a returned status, an SQL error code 
 
 Log enough context to identify the operation and correlate it with a request, but do not expose credentials or unrestricted personal data. Ensure that open transactions, locks, streams and external resources are handled appropriately when execution exits early. Avoid swallowing an error and returning success-shaped output.
 
+#### Trace each failure channel separately
+
+A method can fail by returning a `%Status`, an embedded SQL statement can set `SQLCODE`, and ObjectScript can raise an exception. These channels need different checks. For example, `%Save()` can return an error status without throwing; a surrounding `TRY/CATCH` will not catch a status that was never raised. Check the status at the call site and convert it into the application’s chosen error flow when appropriate.
+
+`QUIT` inside a `TRY` block exits that block and continues after the structure; it does not necessarily return from the method. If an early return is needed, choose the documented control-flow form and test the value seen by the caller. A useful review traces: operation result → status/SQL code → cleanup → returned response. Logging a failure records evidence but does not make the write successful or roll back earlier work. In a batch, decide whether one bad record stops the batch, is quarantined, or is reported and skipped. Preserve the original error for diagnosis, avoid logging secrets or full sensitive payloads, and keep recovery policy separate from the log statement.
+
 ### Documentation References
 - [Status codes and errors](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_status)
 - [Exception handling](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_errors)
@@ -111,6 +117,12 @@ Performance bottlenecks commonly manifest in several areas: excessive lock conte
 Start with an observed symptom such as latency, throughput, CPU use, I/O, memory or lock waits. Narrow the scope to the request, process, SQL statement or code path. `%SYS.MONLBL`, `^PROFILE`, `^TRACE`, SQL Activity and the Statement Index can provide different evidence about execution.
 
 A candidate optimization should explain the measured bottleneck. A new index may speed reads but increase writes and storage; more parallelism may increase contention. Keep a reproducible baseline and compare the same data shape, parameters and concurrency after the change.
+
+#### Narrow performance from system to statement
+
+Start with a time window and a symptom: high p95 latency, low throughput, CPU saturation, storage wait, or lock wait. Check whether it affects all requests or one operation. Then move down the stack: system/process views, SQL statement statistics and plan, routine profile, and trace for a specific flow. A profile attributes measured work to locations; a trace shows event sequence. Neither replaces a representative load measurement.
+
+For an illustrative CPU-bound case, routine profiling may show one transformation loop consuming most process time. For an I/O-bound case, the same request may spend little CPU but wait for physical reads or remote access. Changing a buffer size in the second case is a hypothesis; first capture read and cache evidence. If timing across midnight with `$HOROLOG`, convert the difference correctly or use a documented monotonic timer available in the target release; do not subtract clock strings as if they were elapsed seconds. Record the workload, namespace, parameter values, and measurement window so a before/after comparison has meaning.
 
 ### Documentation References
 - [%SYS.MONLBL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl)
@@ -173,6 +185,12 @@ Process private memory serves multiple purposes including symbol table allocatio
 
 Reduce avoidable retention, process large data incrementally where suitable, and ensure long-running jobs release references and resources. Increasing a per-process limit can make a single request succeed while increasing total instance memory pressure when many processes run concurrently.
 
+#### Track process-private memory growth
+
+`$STORAGE` reports bytes currently available for local-variable storage in the process partition; `$ZSTORAGE` is the maximum process-private memory in KB. They do not measure every shared buffer or the system’s total memory. A loop that retains a large local array, object references, or assembled payloads can consume process memory even when database cache is healthy. Increasing a database buffer or gmheap is not a fix for a local-variable `<STORE>` error.
+
+A diagnostic experiment records `$STORAGE` before and after each batch, then compares a version that retains all rows with one that processes and releases bounded batches. Keep object references and local arrays only as long as needed, and stream large payloads instead of building one giant string. `$STORAGE` can become negative after a large allocation; the next request can fail, so observe it before the error. A larger `$ZSTORAGE` may only postpone the failure and can increase per-process memory pressure. Verify process limits and overall instance capacity together, and test with realistic data and concurrent workers.
+
 ### Documentation References
 - [Process memory in InterSystems products](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AVMEM)
 - [JOB command](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob)
@@ -227,6 +245,12 @@ Process management best practices include regular monitoring to identify perform
 Keep request work bounded when the caller must receive a response. Use `JOB`, the Task Manager or interoperability components for background and recurring work when their lifecycle fits the requirement. Decide how work is identified, how an operator sees failures and how a retry avoids duplicate effects.
 
 Background execution introduces separate security, startup, error-reporting and resource considerations. Make input explicit and persist durable work state when losing a process must not lose the task. Avoid treating an unmonitored detached process as a reliable job system.
+
+#### Model start, work, completion, and cancellation
+
+A request that must answer immediately should perform bounded work and return a clear outcome. A report build, file import, or retryable batch may belong in a background process or managed interoperability workflow. With `JOB`, the caller starts a separate process and can pass parameters, but must store progress somewhere durable because locals are not shared. A timeout on `JOB` concerns startup only: check `$TEST` immediately to learn whether the job started; use a job record or supervisor to learn whether it completed.
+
+Give each job an ID, input reference, current state, heartbeat, checkpoint, and sanitized error summary. Make each unit idempotent so a retry can safely resume. Cooperative cancellation should be checked between units, with cleanup of locks and streams. A forced process stop is a last-resort operational action, not the normal cancel path. For scheduled or message-driven work, use the Task Manager or interoperability framework when their lifecycle and monitoring fit the requirement. Keep transaction and lock duration bounded, and do not leave a job marked `Running` forever after a failure; provide a reconciliation path for stale status.
 
 ### Documentation References
 - [JOB command](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob)
@@ -349,10 +373,17 @@ IRIS types and APIs have defined constraints, and those constraints can differ a
 
 For large text or binary content, a stream may suit better than a scalar value. Confirm the current limits and runtime behavior in the version's class reference, and test at boundaries with representative data. Do not copy a limit from a different release or type without checking its scope.
 
+#### Design around limits, not around an assumed payload
+
+ObjectScript limits can affect values that arrive through SQL, JSON, or an API as well as values typed in code. The current IRIS General System Limits reference documents a maximum string length of 3,641,144 characters, up to 511 encoded bytes for a global subscript, up to 253 global subscript levels, and a 511 encoded-character global reference limit; the effective character count depends on encoding and collation. These numbers are release documentation, not a promise that a large string is a good payload design. Verify the target release’s table before setting an application contract.
+
+If an uploaded report may exceed the safe in-memory/string size, use a stream and process chunks. If an externally supplied identifier can create an oversized global reference, validate its length and store a stable surrogate key rather than building the entire value into a subscript. If a batch needs hundreds of workers, use a bounded pool and measure process capacity instead of starting one `JOB` per row. Include units—characters, encoded bytes, process memory KB, or workers—and say where each limit comes from. Test near the boundary and one value beyond it, then return a controlled validation error instead of relying on a runtime `<STORE>`, `<SUBSCRIPT>`, or truncation surprise.
+
 ### Documentation References
 - [Data types and string values](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_data_types)
 - [Stream classes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams)
 - [Process memory](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AVMEM)
+- [General system limits](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits)
 
 
 ![T4.1 — sections 1–2: Handles errors deliberately; Diagnoses performance](visual-guide-01.png)

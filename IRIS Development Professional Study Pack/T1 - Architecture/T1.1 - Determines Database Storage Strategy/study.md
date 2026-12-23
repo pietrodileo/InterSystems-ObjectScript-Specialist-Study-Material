@@ -53,6 +53,17 @@ A namespace is the logical environment in which code runs. It can use different 
 
 When a namespace maps a global or package to a database, that mapping affects resolution within the namespace. Existing content remains where it is until it is moved. Plan the data move and namespace mapping together, and keep mappings narrow enough to avoid hiding local content.
 
+#### Worked scenario: route an application through namespaces
+
+Assume `APP` serves writes to customer orders and `REPORT` serves read-only analytics. Give each namespace its own default data database when its lifecycle differs, and use a shared code database only when the deployment and access policy are intentionally shared. A narrow `^Country` global mapping can expose reference data from `LOOKUP` to both namespaces. The resolution path is then explicit: `APP` writes `^Order` to its default data database and reads `^Country` from `LOOKUP`; `REPORT` reads mapped order data only if that database is mounted or reachable through its configured topology.
+
+| Namespace | Globals default | Routines default | Mapping | Purpose |
+| --- | --- | --- | --- | --- |
+| APP | APPDATA | APPCODE | `^Country` → LOOKUP | transactional work |
+| REPORT | REPORTDATA | APPCODE | `^Country` → LOOKUP | reports and shared reference data |
+
+A mapping changes name resolution; it does not copy the existing nodes. Validate the destination and migrate data before switching the mapping, then test through each namespace. For tenant isolation, separate namespaces and data databases can provide a clearer security and restore boundary. A tenant subscript alone is not an authorization boundary: all callers still need the right resource permissions and record-level checks. Avoid putting application data in system databases, and document which databases, mappings, and resources each namespace depends on.
+
 ### Documentation References
 - [Namespaces and databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
 - [Adding mappings to a namespace](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap)
@@ -119,6 +130,19 @@ For applications with unpredictable growth patterns, cloud deployments with elas
 Storage planning starts with the shape of the workload: record size, index growth, transaction rate, retention, concurrent users, and recovery requirements. A larger database file alone does not address a CPU, memory, or I/O bottleneck.
 
 Vertical scaling adds resources to an instance. ECP separates application processing from data storage. Sharding distributes data across nodes when partitioning is appropriate. Multivolume databases address storage layout across volumes. Select an option from measured constraints and operational requirements; do not treat these approaches as interchangeable or assume that adding nodes always improves a workload.
+
+#### Worked estimate: capacity is a workload model
+
+Suppose the service currently stores 100 GB and product forecasts point toward 10 TB over three years. First separate live records, indexes, journal volume, backups, and retained messages; the database file size is not the whole storage requirement. For an illustrative 5% monthly growth rate, live data after 36 months is about `100 × 1.05^36 ≈ 580 GB`, before index overhead, replicas, backups, or safety margin. A 10 TB forecast therefore needs another explanation, such as a much higher ingest rate or long retention. Write assumptions beside each estimate so the team can revise them.
+
+| Observed constraint | Measure first | Candidate response |
+| --- | --- | --- |
+| CPU saturated, storage wait low | CPU by process and query | tune work or add compute after profiling |
+| application servers repeat remote reads | ECP latency and cache hit behavior | evaluate ECP with a data server |
+| one dataset exceeds a node’s practical capacity | partition key and cross-shard queries | evaluate sharding |
+| filesystem nearly full | physical free space and database growth | add capacity; a larger configured maximum alone does not add disk |
+
+Estimate peak concurrent transactions and retention, not just average rows per day. Test with representative distributions: an index can add substantial write and storage cost. Keep a capacity buffer sized to recovery and operational needs, and monitor actual growth against the forecast. Multivolume storage can span configured volumes; it does not remove filesystem, throughput, or failure-domain planning.
 
 ### Documentation References
 - [Namespaces and databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
@@ -202,6 +226,18 @@ The `*` wildcard applies to **global names**, such as `PAT*`; it does not select
 
 Finally, adding a mapping does not move existing nodes. It changes where the namespace looks for matching content. If the records still reside only in the old database, the new mapping can make them appear missing. Plan and verify a data move or copy, then test representative reads and writes through the target namespace before switching traffic.
 
+#### Check the routing boundary before moving data
+
+For a global shaped as `^Patient(facilityID, patientID, field)`, a first-subscript range is useful only if all writers use the same key shape. With lower-inclusive and upper-exclusive ranges, `(1):(101)` includes facility IDs 1 through 100 and `(101):(201)` includes 101 through 200.
+
+| Facility | Route | Reason |
+| ---: | --- | --- |
+| 1, 99, 100 | DB-A | `1 <= facilityID < 101` |
+| 101, 200 | DB-B | `101 <= facilityID < 201` |
+| 201 | neither range above | needs an explicit next range or default route |
+
+For date keys, `(1900):(2020)` places years before 2020 in the archive and `2020` onward in a second range such as `(2020):(10000)`. A careless `(1):(100)` ends before 100. Alphabetic and mixed-type keys also depend on subscript collation; inspect the actual keys and collation instead of assuming ordinary string order. A global-name wildcard such as `PAT*` selects names beginning with that prefix, not any subscript branch. A mapping can also shadow same-named local content. Before cutover, inventory the old and new locations, move or copy nodes deliberately, then read and write boundary values through the target namespace. Routing alone is not migration.
+
 ### Documentation References
 - [Adding mappings to a namespace](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap)
 - [Global mapping and subscript-level mapping](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_mapping)
@@ -264,6 +300,19 @@ Database architecture should minimize dependencies on non-mirrored components to
 Mirroring is a deployment and recovery design. The database set, member roles, failover resources, network, and recovery objectives determine whether an application can continue after a member failure. A design should include application connection behavior and how operators confirm that required databases are available after failover.
 
 Data stored outside IRIS databases, such as external filesystem content, is not replicated by database mirroring itself. Identify those dependencies explicitly. Do not equate mirroring with backups: a mirror does not replace a tested backup and restore plan.
+
+#### Worked recovery scenario: what is in the mirror?
+
+A primary holds `APPDATA` and `APPCODE` in a mirror set; uploaded PDFs are stored in a separate filesystem path, and audit records use the instance audit database. After primary failure, a backup member can take the configured failover role for databases actually added to that mirror. The mirror does not automatically reproduce the external PDF directory, and `IRISAUDIT` cannot be mirrored. Put each dependency in a recovery inventory and define how it is replicated or restored.
+
+| Dependency | Mirror outcome | Separate plan |
+| --- | --- | --- |
+| mirrored data and code databases | journal updates are transmitted to mirror members | test failover and database-set consistency |
+| external uploaded file | outside the database mirror | replicate or restore files and reconcile references |
+| audit records | depends on the audit configuration | protect and retain according to audit policy |
+| asynchronous reporting member | receives updates with possible lag | measure lag and accept a nonzero data-loss window |
+
+State the required RPO and RTO, then test whether the topology meets them under network interruption and member restart. An async reporting member is useful for offloading queries but is not a zero-loss promise. A mirror supports availability and recovery; it does not replace independent backups or a restore drill. Keep related databases that must fail over consistently in the same planned set, and verify supported membership and upgrade procedures for the exact release.
 
 ### Documentation References
 - [Configuring mirroring](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config)
@@ -342,6 +391,12 @@ Configuration affects how IRIS uses memory, handles concurrent work, and accesse
 
 Use monitoring and load tests to identify the resource under pressure. Change one relevant setting at a time, compare before-and-after measurements, and check application behavior. Numeric settings and defaults depend on the IRIS version and the deployment, so avoid memorizing a universal target without context.
 
+#### Diagnose before changing a setting
+
+Treat configuration as a hypothesis about a measured bottleneck. If a repeatable query workload has high physical reads and the working set is larger than cache, test a cache change against the same workload and compare I/O, latency, and memory pressure. If CPU is already saturated while physical reads are low, a larger global buffer cache may consume memory without fixing the limit. Measure process capacity, routine/global buffers, lock waits, storage latency, and network behavior in the environment where the issue occurs.
+
+A useful experiment changes one factor, records a baseline, defines a success measure, and has a rollback. For an ECP design, application servers can run request logic while a data server hosts databases; evaluate network latency, ECP cache behavior, failover, and process capacity. “Stateless” application servers still have process state during a request and still need correctly configured credentials and services. Licensing and connection limits depend on the product and deployment contract, so do not infer them from CPU count alone. Buffer percentages, expansion defaults, and flush intervals are not universal tuning rules. Revisit them after a release, hardware, or workload change.
+
 ### Documentation References
 - [Memory and startup settings](https://docs.intersystems.com/irislatest/)
 - [Monitoring and performance documentation](https://docs.intersystems.com/irislatest/)
@@ -413,6 +468,12 @@ An upgrade can change system components, supported APIs, compiler behavior, and 
 
 Test a restored production-like copy, then validate schema compilation, queries, jobs, security, interoperability, and recovery. Keep a documented rollback or restore plan. The exact upgrade procedure and compatibility constraints depend on the starting and target releases; follow the matching release documentation rather than assuming every release can be crossed in one step.
 
+#### A release runbook begins with dependencies
+
+An IRIS instance has one engine version. Placing two modules in different databases can separate their storage and restore needs, but it does not let them run on separate engine versions inside that instance. Before an upgrade, inventory databases, namespaces, mappings, compiled classes, client drivers, external libraries, services, and operational procedures. Test the application against the target release using a representative copy of data and the same relevant configuration.
+
+A practical sequence is: verify supported source-to-target paths; back up and test restore; review release notes and deprecated behavior; compile/import into a test instance; run compatibility, data-shape, security, and performance checks; rehearse rollback; then schedule the production change. For mirrored systems, follow the vendor procedure for the specific version pair and topology. Do not assume every mirror supports a rolling upgrade. After the change, verify database mounting, services, scheduled tasks, query plans, integration credentials, and application health. Keep code/data separation and mapping documentation because they make deployment and restore planning clearer, not because they isolate engine upgrades.
+
 ### Documentation References
 - [InterSystems IRIS upgrade documentation](https://docs.intersystems.com/irislatest/)
 - [InterSystems product release notes](https://www.intersystems.com/support/)
@@ -482,10 +543,25 @@ Storage security spans database resources and roles, encryption keys, operating-
 
 Include key availability and rotation in recovery plans. Check whether backups, journals, exported files, and filesystem-based stream content have the protection the application requires. Secure network access separately with the supported TLS and authentication configuration for each connection.
 
+#### Map controls to the artifact they protect
+
+Consider a service that stores medical notes, billing data, and attached documents. Database resources and role permissions control which IRIS identities can access database operations; application authorization must still decide whether a clinician may see a particular patient. TLS protects data in transit when configured and verified at both ends. Database encryption protects covered database files at rest, while data-element encryption is for selected values that need application-level handling. Audit policy records selected security events and is not the same as a complete record of every read.
+
+| Artifact or path | Question to answer |
+| --- | --- |
+| live database | which identities have read/write resources; is database encryption enabled? |
+| selected sensitive field | where are keys managed and how are values decrypted for authorized use? |
+| journal and backup | are these files protected by the relevant backup, storage, and key procedures? |
+| external stream/file | what filesystem ACL, encryption, replication, and retention apply? |
+| network connection | is TLS required, and are peer and host identity checked? |
+
+A protected database does not prove that exported files, backups, journals, or external streams are encrypted. IRIS online backup files are not encrypted merely because the source database is encrypted; protect the backup destination separately. Rehearse restore with the required keys and least-privilege operator access. Separate databases where security, lifecycle, or recovery requirements differ, and document the resource grants and key custody needed to recover them.
+
 ### Documentation References
 - [Encryption](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt)
 - [Using resources to protect assets](https://docs.intersystems.com/irislatest/)
 - [Namespaces and databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
+- [Backup and restore](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_backup)
 
 ## 8. Evaluates interoperability
 
@@ -562,6 +638,12 @@ Message purge management becomes a critical operational task:
 Interoperability can connect applications through services, processes, and operations. Its value depends on message routing, transformation, monitoring, retry, and operational support needs. Persistent messages can improve troubleshooting and replay, while increasing database, journal, and I/O demand.
 
 Estimate message volume and retention from the production's real workload. Define purge, error handling, sensitive-data protection, and recovery behavior. A separate namespace or database can help isolate operational needs, but it is a design option rather than a universal requirement.
+
+#### Worked message-retention estimate
+
+Suppose an interoperability production accepts 1,000,000 messages each day and must retain 30 days. At an illustrative average payload of 4 KB, raw payload alone is about 120 GB for the period (`1,000,000 × 30 × 4 KB`). This is not a capacity quote: message metadata, indexes, transformations, retries, journaling, growth, and backups add storage. Measure a representative production-like message and use observed size and backlog to refine the model. A failed downstream system can make the backlog, rather than normal daily volume, the dominant case.
+
+Separate three kinds of state in the design: production definitions and code, environment-specific settings/credentials, and runtime message data. The definitions can be versioned and promoted; secrets belong in the deployment’s credential mechanism; message records need capacity, retention, purge, and recovery policies. Keep production class data in supported configuration and avoid unsupported direct edits to internal production globals. A purge job should target the documented message lifecycle and record deletion outcome. Confirm that the oldest message remains available for the promised retention period, that failed items are handled according to policy, and that deleting a message does not remove required audit evidence. Performance work should be based on measured database and I/O activity rather than assuming a single cache setting cures queue latency.
 
 ### Documentation References
 - [Interoperability productions](https://docs.intersystems.com/irislatest/)
@@ -692,6 +774,19 @@ Business intelligence adds analytical structures and query patterns to an applic
 
 Compare direct SQL or object access with precomputed analytical data for the required questions. Consider build frequency, incremental updates, storage overhead, and workload isolation. Measure the impact with representative data before selecting a refresh schedule or deployment topology.
 
+#### Choose analytics from freshness and workload requirements
+
+A dashboard needs totals by month and must show data no more than five minutes old. A direct SQL aggregate is simplest when the query is selective and its measured CPU cost does not harm transactional requests. A separate reporting path or asynchronous mirror can isolate reads but introduces refresh or replication lag. A cube supports multidimensional analysis when the model, dimensions, measures, and build/refresh process fit the questions; it adds design and maintenance work. iKnow/NLP capabilities depend on the product release and support status, so use them only after checking the target environment’s documentation and availability.
+
+| Option | Data freshness | Main cost to measure | Good fit |
+| --- | --- | --- | --- |
+| direct SQL | current committed data | query CPU, reads, lock/transaction impact | a small number of bounded reports |
+| ETL/reporting copy | schedule or pipeline dependent | transfer, refresh, duplicate storage | independent reporting lifecycle |
+| async mirror | replication-lag dependent | member resources and lag | offloaded read workload |
+| cube/aggregate | build and refresh dependent | initial build, incremental update, query load | repeated multidimensional analysis |
+
+Set an explicit freshness target, test realistic concurrency, and measure both report latency and OLTP impact. Do not treat a fast single-user query as evidence that analytics are free. Design for lag and refresh failure, and document whether stale answers are acceptable.
+
 ### Documentation References
 - [InterSystems IRIS Business Intelligence documentation](https://docs.intersystems.com/irislatest/)
 - [InterSystems SQL features](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
@@ -707,6 +802,12 @@ Compare direct SQL or object access with precomputed analytical data for the req
 A REST endpoint is an application boundary. Design it around the data and operations each caller is allowed to use. Validate request parameters and bodies, bind values safely in database operations, and return errors without exposing credentials, internal paths, or sensitive implementation details.
 
 Use the authentication and authorization mechanisms supported by the deployment, protect connections with TLS, and store secrets outside source code. Review logging, rate or resource controls, and API documentation as part of the design. A generated service framework does not decide the application's business authorization policy for it.
+
+#### Walk through a record-level REST decision
+
+For `GET /patients/482`, first authenticate the service caller and establish which IRIS identity or application principal is in effect. Check the endpoint’s required resource permission, parse the identifier as data, and then apply business authorization: for example, a clinician may read only patients assigned to their care team. Only after both checks should the handler fetch and serialize permitted fields. Return a deliberate `404` or `403` according to the API’s information-disclosure policy, and avoid returning internal identifiers or unrelated clinical fields.
+
+TLS protects the connection when correctly configured; it does not answer whether the caller is allowed to see patient 482. A valid JWT likewise establishes claims only after signature, issuer, audience, and expiry validation; scopes and record-level policy still need enforcement. Keep database permissions narrow for the service identity and avoid granting broad administrative resources to make the endpoint work. Test an authenticated caller with no role, a role with no patient relationship, a malformed identifier, and an authorized request. The endpoint contract and its security checks belong in the REST implementation; the storage model should make the required checks and audit events possible.
 
 ### Documentation References
 - [Introduction to creating REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)

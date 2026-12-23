@@ -62,6 +62,12 @@ Choose a class category from the required lifecycle. A persistent object can be 
 
 These distinctions affect identity, storage, lifecycle and the available APIs. Review inheritance and the effective superclass chain when a class combines behavior. Do not infer persistence from a property declaration or from the fact that an object can be instantiated.
 
+#### Worked model: identity, value, and lifecycle
+
+Use `Person` as a persistent class because a person must be saved and reopened by ID. Use `Address` as a serial value when it belongs to one person and is stored as part of that person; use a separate persistent `Address` only when it needs independent identity, sharing, and lifecycle. A registered helper such as `Formatter` has methods but no persistent identity. In memory, an object reference (OREF) points to a live object; a persistent ID identifies the saved record that can be reopened later. Those are related concepts, not interchangeable identifiers.
+
+A safe creation walkthrough is: construct the `Person`, assign validated values, set the address value, call `%Save()`, inspect the returned `%Status`, and keep the generated ID only after success. A later request opens the record by ID and handles the not-found/status result before reading properties. Do not assume a failed `%Save()` throws an exception; status-returning APIs need explicit checks. A serialized embedded object does not usually have a separate ID to reopen, and keeping an OREF after a request does not make the object durable. Pick a class category from its identity, persistence, and relationship requirements, then check the class reference for exact method signatures and return values.
+
 ### Documentation References
 - [Object-oriented programming and classes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes)
 - [Persistent objects](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
@@ -131,6 +137,19 @@ Start from the predicates and ordering used by important queries. A standard ind
 
 Every maintained index adds storage and work when rows are inserted, updated or deleted. An index that exists is not proof that the optimizer will choose it: selectivity, statistics, query shape and runtime conditions matter. Inspect the plan and execution evidence with representative data.
 
+#### Derive indexes from queries and rows
+
+Suppose an order table has 100,000 rows, 5 statuses, 8,000 customers, and a creation date. A bitmap index can suit a low-cardinality field such as `Status`; a standard index can suit customer equality or ordered/range access. A compound index on `(CustomerID, CreatedAt)` can support a customer lookup followed by a date range because the leading key is useful to the access path. A compound order `(CreatedAt, CustomerID)` serves a different query shape. An index is not selected just because a column exists.
+
+| Query shape | Candidate to investigate | Cost to include |
+| --- | --- | --- |
+| `Status = 'Open'` across many rows | bitmap or another suitable index | status distribution and update churn |
+| `CustomerID = ?` | standard index | selectivity and write maintenance |
+| customer plus date range | compound index with customer first | storage and insert/update cost |
+| frequent insert, no filter | perhaps no extra index | avoid maintaining an unused structure |
+
+These are candidates, not promises about the optimizer’s chosen plan. Unique means duplicate key values are rejected under the index’s definition; it is a data constraint as well as an access structure. Bitmap size does not follow from row cardinality alone: segment representation, key count, and implementation details matter. Measure representative plans and update cost before adding or dropping an index.
+
 ### Documentation References
 - [InterSystems SQL index types](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices)
 - [How InterSystems IRIS processes SQL statements](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOS)
@@ -199,6 +218,18 @@ All three access methods maintain consistency because they operate on the same u
 An application can access persistent data through object methods or SQL. These interfaces support different operations and can be used together, but their semantics are not interchangeable. SQL queries project relational rows; object access works with object identity and behavior. Globals expose subscripted data and are important for low-level structures, but direct global manipulation can bypass class validation, callbacks, indexes and other invariants.
 
 Design the stable contract first. Use globals directly when the application is intentionally managing a global structure, and use the persistent-class or SQL interfaces when those lifecycle and relational behaviors are required. Follow actual class storage definitions rather than guessing global names.
+
+#### Follow one record through all three views
+
+A persistent class defines object properties and generated SQL projection. Its compiled storage definition maps those properties to physical global nodes. SQL and object APIs can therefore view the same persisted record through different contracts:
+
+| Layer | Example view of order `O-17` | Responsibility |
+| --- | --- | --- |
+| object API | `Order` instance with methods and status | application behavior and object lifecycle |
+| SQL | row in projected `Order` table | joins, filtering, reporting, bulk data work |
+| storage | generated global layout from compiled storage definition | physical persistence resolved by namespace/mapping |
+
+Save through the class API, then select the same ID through SQL to confirm the projection. Inspect the class storage definition or generated mapping when diagnosing layout; never teach a generated global name as universal because package, storage definition, and configuration can vary. A raw `SET` to an implementation global can bypass validation, callbacks, index maintenance, and SQL invariants. It may make one global node look correct while the row projection or indexes remain inconsistent. Use supported object/SQL APIs for normal changes; if a repair must touch storage directly, follow a documented and reviewed recovery procedure.
 
 ### Documentation References
 - [Globals](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_intro)
@@ -276,6 +307,12 @@ InterSystems IRIS provides six main stream classes, all inheriting from %Stream.
 Use a character stream for text whose character encoding must be interpreted, and a binary stream for byte-oriented content such as an image or PDF. A global stream participates in database storage and backup design. A file stream places the content in the operating system's filesystem, so permissions, path availability, backup and replication need separate planning.
 
 Streams are read through a cursor-like interface and can be written incrementally. A consumer that needs to read content again may need to rewind or create a new stream reference according to the API. Do not assume that global and file streams have the same operational recovery properties.
+
+#### Choose the stream by content and durability
+
+A PDF is bytes, so use a binary stream and preserve every byte; a UTF-8 note is text, so a character stream can interpret characters and encoding. A global stream stores its content in IRIS-managed database storage and participates in the corresponding database’s durability, backup, journaling, and mirror design. A file stream stores content outside that database, so filesystem ACLs, replication, and cleanup are separate responsibilities. Temporary streams suit short-lived intermediate work and should not be mistaken for durable records.
+
+When processing a large object, use a bounded buffer and a loop: read a chunk, write or transmit the chunk, check the operation result, and stop at end-of-stream. Rewind or reopen before a second pass because a stream has a current position. For a file upload, validate size and media type, create a destination with controlled access, and remove partial output if a later operation fails. Do not call a full-content conversion for a multi-gigabyte payload merely because the stream API permits reading it. Keep the stream reference in the persistent object, and state whether the stream’s physical location is covered by the same restore and failover plan as the record.
 
 ### Documentation References
 - [Stream classes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams)
@@ -408,6 +445,18 @@ This comprehensive JSON support makes InterSystems IRIS ideal for modern API-dri
 IRIS provides dynamic object and array APIs for working with JSON-shaped values without first defining a persistent class. They are useful for flexible request and response data, but the absence of a class schema does not make input trustworthy. Validate required fields, types, lengths, nested structure and allowed values before acting on a request.
 
 For durable business data, consider whether an explicit class model provides better validation, relationships, indexing and SQL access. Converting between JSON and class data should preserve the application's intended null, missing-field and numeric semantics rather than relying on an assumed automatic mapping.
+
+#### Parse shape first, then validate meaning
+
+For the JSON input `{"id":"O-104","lines":[{"sku":"A-7","qty":2}]}`, dynamic entities allow the application to inspect a flexible shape without first defining a class. Arrays are zero-based, so the first line is index `0`, not `1`. A representative ObjectScript walkthrough is:
+
+```objectscript
+set order = ##class(%DynamicObject).%FromJSON("{""id"":""O-104"",""lines"":[{""sku"":""A-7"",""qty"":2}]}")
+set line = order.%Get("lines").%Get(0)
+write line.%Get("sku")
+```
+
+The expected value is `A-7`. A parser can tell whether a value is present and decode its JSON type, but the application must still validate rules such as positive quantity, allowed SKU, and ownership. Missing, explicit `null`, empty string, and zero can have different meanings; do not silently collapse them in business logic. For stable public contracts, `%JSON.Adaptor` can map JSON to a typed class and back; a dynamic object is more flexible but gives less compile-time structure. Test a round trip, nested update, missing field, `null`, wrong type, and unknown field. Confirm exact adaptor behavior and property mappings for the target release.
 
 ### Documentation References
 - [Dynamic objects and arrays](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic)

@@ -41,6 +41,12 @@ Use an application lock to coordinate a critical section over a shared business 
 
 Release the lock when protected work is finished and ensure cleanup occurs on every exit path. Keep the critical section short. A lock establishes coordination among participants; it does not replace database constraints, transaction handling or authorization, and it cannot prevent unrelated direct access by non-cooperating code.
 
+#### Locks coordinate only cooperating code
+
+An application lock is an advisory convention: every writer and reader that needs the protected invariant must use the same lock name and protocol. A writer that ignores the lock can still change the data. Use a name that represents the business resource, such as `^OrderLock(orderID)`, and acquire it before reading values that must remain stable through a write.
+
+A timed exclusive attempt can be written as `LOCK +^OrderLock(id):5`; check `$TEST` immediately because later commands can change it. A leading `+` increments the process’s lock count, and `LOCK -^OrderLock(id)` decrements it. Repeated acquisition requires balanced release. `LOCK` without a name releases locks held by the process; a non-incremental lock command has different replacement behavior from `+`. A shared `#"S"` lock can permit multiple readers while excluding an exclusive holder. Keep the name and mode conventions documented and inspect the lock table or `^$LOCK` through supported diagnostic methods when investigating contention. Never assume a shared lock will protect code paths that do not participate, and never perform slow user or network work while holding a critical lock.
+
 ### Documentation References
 - [Locking and concurrency control](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics)
 - [LOCK command](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock)
@@ -85,9 +91,24 @@ Two processes can deadlock if each holds a lock the other needs. Reduce that ris
 
 Keep lock acquisition and release paths easy to inspect. Do not retry a non-idempotent operation blindly after a timeout because the earlier attempt may have produced an effect. Use transactions where database atomicity is required and distinguish an application lock from SQL's automatic row locking.
 
+#### Prevent deadlocks and recheck after lock promotion
+
+Two workers can deadlock if worker A holds `Account(1)` and waits for `Account(2)` while worker B holds `Account(2)` and waits for `Account(1)`. Establish one global acquisition order—such as ascending account ID—and use a bounded timeout. If acquisition fails, release what the routine owns and report a retryable conflict rather than waiting forever. Keep lock scope short and avoid holding a lock across user interaction or remote calls.
+
+| Time | Worker A | Worker B |
+| --- | --- | --- |
+| 1 | locks account 1 | locks account 2 |
+| 2 | requests account 2 | requests account 1 |
+| 3 | waits | waits |
+
+For optimistic updates, read a version, prepare the change, then atomically verify that version and write under a documented concurrency mechanism. If the version changed, reload and resolve the conflict; checking first and writing later without protection leaves a race window. A shared-to-exclusive lock transition must revalidate data after the transition. Object concurrency defaults can be set with the persistent-class `DEFAULTCONCURRENCY` parameter; verify the class and release behavior instead of assuming every `%OpenId` is locked. Deferred unlock can keep a lock until transaction end; immediate unlock releases it while the transaction continues. Choose deliberately.
+
 ### Documentation References
 - [Locking and concurrency control](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics)
 - [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
+- [Work Queue Manager](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro)
+- [LOCK (ObjectScript)](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock)
+- [LOCK (SQL)](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_lock)
 
 ## 3. Chooses row and table locking
 
@@ -209,6 +230,12 @@ Categories control which pool of workers processes a given queue. The DEFAULT ca
 Row-level locking permits unrelated rows to be updated concurrently when the transaction and schema allow it. A table-level lock has a wider effect and can block work on rows that are not part of the immediate update. IRIS can escalate SQL locking from rows to a broader scope when a configured threshold is reached; the exact setting and behavior depend on the release and table characteristics.
 
 Review isolation, transaction size and lock behavior with representative concurrent work. Do not use `%NOLOCK` as a general consistency strategy: it changes protection and can expose inconsistent reads or writes. Application locks and SQL row/table locks protect different coordination boundaries.
+
+#### Match lock scope to the operation, then use workers safely
+
+Row-level protection allows unrelated rows to proceed when the SQL statement, isolation level, schema, and application protocol permit it. A table-level exclusive lock affects more transactions and is appropriate only when the operation truly needs table-wide consistency. SQL expresses this as `LOCK table IN EXCLUSIVE MODE`. Test two sessions: one updates a target row while another reads it under the chosen isolation; then compare the effect of the exclusive lock. Lock escalation in SQL and escalating ObjectScript locks are separate mechanisms; `#"E"` can escalate subscripted ObjectScript lock references to a broader parent lock when the configured threshold is reached; it is not the same as a SQL row-to-table escalation rule.
+
+For independent batch units, the Work Queue Manager can schedule work across worker processes. Current documentation describes constructing `%SYSTEM.WorkMgr`, queuing independent units with `Queue()`, and waiting with `Sync()`; worker status failures are returned through the synchronization result/error information. `Setup()` and `TearDown()` can prepare and clean up each worker, and must be specified before queueing work. Do not invent a timeout argument for `Sync()` or assume workers share caller locals. Partition work so two workers do not update the same record without a concurrency strategy, make each unit retry-safe, and inspect the returned status before reporting the batch as complete. Use the exact class signatures for the target release.
 
 ### Documentation References
 - [SQL transaction locking](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_update)

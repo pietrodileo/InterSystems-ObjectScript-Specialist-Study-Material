@@ -71,6 +71,18 @@ Use SQL for relational filtering, joins, projections and aggregation. Use the ob
 
 For a decision, list the query patterns, freshness needs, caller language, result shape and transaction requirements. Then compare a correct implementation of each suitable approach. Avoid claims that one interface is universally faster: indexes, data distribution, cache state, network boundaries and the work requested affect results.
 
+#### Solve the same question with the model that fits it
+
+For an order detail page, use the object API when behavior belongs to a persistent order and related objects are convenient; lazy loading (swizzling) can fetch related objects as they are accessed, so an innocent loop may cause many round trips or reads. Use SQL when the task is relational filtering, joins, projections, or a monthly aggregate. Use MDX only when a cube or other supported analytic model has been defined with dimensions and measures; MDX is not a replacement syntax for an arbitrary operational SQL query.
+
+| Requirement | Natural starting point | Check before committing |
+| --- | --- | --- |
+| update one order with business rules | persistent object methods | object identity, save status, concurrency |
+| list matching orders with selected fields | SQL | plan, indexes, row count |
+| compare sales across month and region dimensions | MDX over an analytic model | cube design, build/refresh lag |
+
+A useful experiment is to render 500 orders and count related-object reads. If each row swizzles a customer separately, query count may rise; a joined SQL projection may suit the list better. Conversely, SQL aggregation is not automatically the best place for domain behavior. Compare equivalent results under realistic data and concurrency, and include model setup and refresh costs in the decision.
+
 ### Documentation References
 - [InterSystems SQL features](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
 - [Persistent objects](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
@@ -151,6 +163,12 @@ All CRUD operations integrate with TSTART/TCOMMIT transaction control for multi-
 Creation should validate incoming data and establish required relationships. Reads should apply authorization and return only the needed fields. Updates should check the current state and preserve invariants under concurrent changes. Deletes should account for referential behavior, callbacks, audit requirements and retention rules. The data access interface changes which checks and lifecycle methods are available.
 
 Treat a multi-record business action as one transaction when partial completion would violate integrity. Check status and SQL error results, define rollback behavior, and avoid sending an irreversible external message before the database outcome is known. Plan migrations separately from routine CRUD operations.
+
+#### Walk through a CRUD lifecycle and a business transaction
+
+For a customer record, validate input, create the object, save it, and check the returned status before reporting success. On read, distinguish “not found” from an open failure and authorize before exposing fields. On update, load the current object, apply a validated change, and save; if concurrent edits matter, use the class’s documented concurrency strategy or an explicit lock. On delete, confirm the business rule and handle the delete status. Exact object method signatures should come from the class documentation for the target release.
+
+A single object save and a multi-record business action are different boundaries. Suppose transferring 25 units must update an account balance and create a ledger entry. Those writes belong in one transaction so that a failure in either leaves neither partial result. Check every status and roll back only the transaction scope owned by the routine. Avoid making a network call while holding the database transaction open; a remote system cannot be undone by a local rollback. A useful walkthrough table records the expected state after each step: before save, persisted, modified, committed, or rolled back. Include failure cases for validation, missing ID, conflicting update, and ledger-write failure rather than demonstrating only the happy path.
 
 ### Documentation References
 - [Object lifecycle methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
@@ -286,6 +304,20 @@ The SQL Shell and %SYSTEM.SQL classes expose key metrics:
 A workload estimate should name the operation, data distribution, expected row count, concurrent users, transaction size and peak arrival rate. Indexes can reduce reads while increasing writes and storage; caching can reduce I/O while consuming memory. More parallel work can raise throughput but also increase lock contention and service pressure.
 
 Use query plans, runtime statistics, system monitoring and application timings to locate the constraint. Record a baseline and repeat the same workload after a change. Capacity planning should include recovery, retention and growth margins, not only the current data size.
+
+#### Estimate load from operations, then compare measurements
+
+Suppose a search handles 1,000 requests per minute, each returning up to 20 orders. Estimate rows examined, global references, bytes read, prepare versus execute cost, and the fraction of frequent and rare customer IDs. A query returning one common customer’s 10,000 rows can behave differently from a query returning 3 rows for a rare customer even with the same statement and plan. State the distribution rather than multiplying average row count into a false precision.
+
+| Measurement | What it helps answer |
+| --- | --- |
+| prepare/compile time | is first-use compilation part of the observed delay? |
+| execute time and rows | how much work does this execution do? |
+| global references and physical I/O | is the path reading from cache or storage? |
+| lock wait and active duration | is another process blocking useful work? |
+| statement frequency | does a moderate query dominate total workload? |
+
+Separate users signed in, active sessions, concurrent requests, and transactions per second; they are not the same number. Capture a baseline with representative data, then change one query/index/configuration factor and compare both common and rare parameters. An index that speeds a read can slow writes and increase storage. Report estimates as assumptions and observed measurements as measurements.
 
 ### Documentation References
 - [SQL performance analysis](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOB)
