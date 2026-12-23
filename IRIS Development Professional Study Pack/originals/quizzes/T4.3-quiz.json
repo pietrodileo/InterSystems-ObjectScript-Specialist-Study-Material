@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T4.3: Ensures Data Integrity",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,30 @@
           0
         ],
         "feedback": {
-          "explanation": "`TROLLBACK` reverses transactional database changes. It does not undo local variable assignments or unrelated external side effects such as HTTP calls and filesystem writes.",
+          "explanation": "TROLLBACK reverses rollback-capable database changes in the selected transaction scope. It does not restore ordinary locals or retract an external HTTP effect; some operations such as allocated counters have documented exceptions.",
           "alternatives": {
-            "B": "Local variables and external HTTP effects are outside database transaction rollback.",
-            "C": "A database rollback cannot reverse a separate filesystem write by another process.",
-            "D": "Database transaction commands do not change a source-control repository."
-          }
+            "B": "Local variables and external HTTP effects are not automatically undone by database rollback.",
+            "C": "Another process external file is outside this transaction scope.",
+            "D": "A Git commit is unrelated to IRIS database transaction recovery."
+          },
+          "references": [
+            {
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +58,26 @@
           0
         ],
         "feedback": {
-          "explanation": "Reducing unnecessary writes can lower journal work when the application contract allows it. Preserve required recovery behavior and use supported journal management procedures.",
+          "explanation": "Reduce redundant work at its source, then measure journal impact while preserving consistency and recovery. Journal retention and storage sizing remain necessary even when the write volume is improved.",
           "alternatives": {
-            "B": "Disabling required journaling can undermine recovery and is not a safe default optimization.",
-            "C": "Deleting active journal files can compromise recovery and operational integrity.",
-            "D": "Lock timeout does not reduce journal volume from redundant writes."
-          }
+            "B": "Disabling journaling can remove recovery and mirroring guarantees without fixing the logical design.",
+            "C": "Deleting active journal files can destroy recovery material and disrupt the instance.",
+            "D": "A longer lock wait does not remove redundant writes."
+          },
+          "references": [
+            {
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -62,12 +94,30 @@
           0
         ],
         "feedback": {
-          "explanation": "`TROLLBACK 1` rolls back the current nested transaction level. A plain `TROLLBACK` rolls back the whole active transaction scope.",
+          "explanation": "TROLLBACK 1 rolls back the most recently opened transaction level and decrements $TLEVEL by one. An unqualified TROLLBACK ends all levels, so a reusable helper must track the caller scope.",
           "alternatives": {
-            "B": "Committing does not roll back nested changes.",
-            "C": "Killing locals does not reverse database changes and may remove needed caller state.",
-            "D": "Restarting a process is not a controlled nested-transaction operation."
-          }
+            "B": "Committing every level would finalize caller work rather than undo the nested operation.",
+            "C": "KILL of local variables does not roll back database changes.",
+            "D": "Restarting the process is not a scoped nested rollback operation."
+          },
+          "references": [
+            {
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,28 +134,45 @@
           0
         ],
         "feedback": {
-          "explanation": "A zero transaction level and absent database update indicate that the transaction is no longer active and the expected write did not persist. Inspect the error path and status before concluding the operation succeeded.",
+          "explanation": "Inspect the status, exception and transaction handling before reporting success. Starting a transaction does not prove a later commit occurred, and local variables can retain values after database rollback.",
           "alternatives": {
-            "B": "Starting a transaction does not guarantee commit; a rollback or failure can remove its database changes.",
-            "C": "A local variable can retain a value after the corresponding global change is rolled back.",
-            "D": "Journaling records database changes and does not convert them to external files."
-          }
+            "B": "TSTART is a beginning, not evidence that the operation committed.",
+            "C": "A local value can survive independently of the database update.",
+            "D": "Journaling does not convert an ordinary global node into an external file."
+          },
+          "references": [
+            {
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 5,
         "type": "single",
-        "question": "When a global SET operation is executed outside of an explicit transaction, what is the default journaling behavior?",
+        "question": "For an ordinary global SET outside an explicit transaction, in a journaled database and without a journaling override, which statement is accurate?",
         "options": [
           "The change is not journaled until TCOMMIT is called",
-          "The change is immediately journaled and becomes durable",
+          "The update is journaled according to the journal write/flush policy; no enclosing TCOMMIT is needed to make it eligible for journaling",
           "The change is buffered in memory and journaled at process termination",
           "The change requires manual WRITE ^$JOURNAL to be journaled"
         ],
         "correct": [
           1
         ],
-        "explanation": "Outside of transactions, each global SET operation is immediately journaled (auto-commit behavior). This ensures data durability - the change becomes permanent even if the system crashes. In contrast, changes within transactions are journaled but not committed until TCOMMIT executes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -114,14 +181,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Outside of transactions, each global SET operation is immediately journaled (auto-commit behavior). This ensures data durability - the change becomes permanent even if the system crashes. In contrast, changes within transactions are journaled but not committed until TCOMMIT executes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
-          "alternatives": {},
+          "explanation": "An ordinary update to a journaled database can be journaled outside an explicit transaction. Distinguish recording into journal buffers from confirmed stable-storage persistence; durability follows the configured write and synchronization semantics.",
+          "alternatives": {
+            "A": "The update does not require an enclosing TCOMMIT to be journaled.",
+            "C": "Journaling is not generally postponed until process termination.",
+            "D": "The application does not manually write a ^$JOURNAL record for each SET."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -132,16 +211,16 @@
         "options": [
           "Individual operations are journaled as they execute",
           "Journal entries are marked as part of a transaction",
-          "Changes become durable immediately when journaled",
+          "Every update is guaranteed physically durable immediately when its journal record is first created",
           "All changes are committed atomically at TCOMMIT",
           "Large transactions can span multiple journal files"
         ],
         "correct": [
+          0,
           1,
           3,
           4
         ],
-        "explanation": "Within transactions, operations are journaled immediately but marked as part of a transaction. Changes do NOT become durable until TCOMMIT executes - they can be rolled back until then. The entire transaction commits atomically. Large transactions can span multiple journal files (individual journal entries stay within one file, but a transaction's entries may be distributed across files). Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -150,14 +229,24 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Within transactions, operations are journaled immediately but marked as part of a transaction. Changes do NOT become durable until TCOMMIT executes - they can be rolled back until then. The entire transaction commits atomically. Large transactions can span multiple journal files (individual journal entries stay within one file, but a transaction's entries may be distributed across files). Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
-          "alternatives": {},
+          "explanation": "Ordinary updates are recorded as they occur, with transaction context used for commit and rollback recovery. The outer commit establishes the logical transaction boundary, and a large transaction may span journal files; buffer recording is not itself a universal physical flush guarantee.",
+          "alternatives": {
+            "C": "A journal record can initially be buffered; stable-storage durability requires the applicable flush/synchronization behavior."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -173,7 +262,6 @@
         "correct": [
           2
         ],
-        "explanation": "If the system crashes before TCOMMIT, an automatic rollback occurs during database recovery. All operations within the incomplete transaction are rolled back, ensuring the database returns to its state before TSTART. This maintains atomicity - either all changes commit or none do. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -182,30 +270,41 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "If the system crashes before TCOMMIT, an automatic rollback occurs during database recovery. All operations within the incomplete transaction are rolled back, ensuring the database returns to its state before TSTART. This maintains atomicity - either all changes commit or none do. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
-          "alternatives": {},
+          "explanation": "For these rollback-capable updates, crash recovery removes the effects of the incomplete transaction. The absence of the outer commit matters; special nonrollback operations or suspended transactions would require separate analysis.",
+          "alternatives": {
+            "A": "Recovery does not arbitrarily preserve the first two updates of an incomplete transaction.",
+            "B": "Journaled updates in an incomplete transaction are not automatically treated as committed.",
+            "D": "The global names do not divide this transaction into independently committed halves."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 8,
         "type": "single",
-        "question": "Which technique most effectively minimizes journal volume when updating multiple related globals?",
+        "question": "Which optimization direction can reduce unnecessary journal work without removing required recovery guarantees?",
         "options": [
           "Disable journaling temporarily with SET ^$GLOBAL(...,\"NOJOURNAL\")",
-          "Use SET ^Global(key)=$INCREMENT(^Global(key)) instead of separate reads and writes",
+          "Compute the required final values and remove redundant database writes while preserving business and recovery semantics",
           "Wrap all updates in TSTART/TCOMMIT to batch journal entries",
           "Use KILL commands instead of SET to reduce journal entry size"
         ],
         "correct": [
           1
         ],
-        "explanation": "Using $INCREMENT avoids separate read and write operations, reducing journal entries. Transactions don't reduce journal volume (all operations are still journaled). Disabling journaling compromises data integrity and should never be done on production databases. KILL vs SET doesn't significantly affect journal volume. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -214,14 +313,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Using $INCREMENT avoids separate read and write operations, reducing journal entries. Transactions don't reduce journal volume (all operations are still journaled). Disabling journaling compromises data integrity and should never be done on production databases. KILL vs SET doesn't significantly affect journal volume. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
-          "alternatives": {},
+          "explanation": "Remove redundant database writes while preserving the required final state and atomic work boundary. $INCREMENT is not a generic replacement for transactional arithmetic and must not be used merely to avoid recovery logging.",
+          "alternatives": {
+            "A": "Removing required journaling changes recovery guarantees.",
+            "C": "A transaction adds grouping and markers; it does not automatically coalesce all repeated updates into one journal entry.",
+            "D": "KILL deletes data and cannot replace an update merely to reduce a record size."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -230,18 +341,16 @@
         "question": "Which practices help minimize the performance impact of journaling in a high-volume OLTP system?",
         "options": [
           "Place journal files on fast dedicated storage (SSD)",
-          "Increase journal file size to reduce file switching overhead",
-          "Disable journal encryption when not required by compliance",
+          "Evaluate journal file size and switching overhead using workload measurements",
+          "Disable journal encryption for speed without reviewing confidentiality requirements",
           "Use alternate journal files on the same spindle for redundancy",
           "Set journal buffer size appropriate to workload"
         ],
         "correct": [
           0,
           1,
-          2,
           4
         ],
-        "explanation": "Best practices include: fast dedicated storage for journals (SSDs recommended), larger journal files to reduce switching overhead, disabling encryption if not needed (it has CPU overhead), and properly sized journal buffers. Alternate journals should be on SEPARATE storage for true redundancy, not the same spindle. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -250,20 +359,31 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Best practices include: fast dedicated storage for journals (SSDs recommended), larger journal files to reduce switching overhead, disabling encryption if not needed (it has CPU overhead), and properly sized journal buffers. Alternate journals should be on SEPARATE storage for true redundancy, not the same spindle. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
-          "alternatives": {},
+          "explanation": "Evaluate journal storage latency, switching behavior and buffer configuration from measurements. Preserve durability and confidentiality requirements; a larger file or buffer is not universally faster.",
+          "alternatives": {
+            "C": "Encryption decisions must follow the threat model and policy, not be disabled reflexively as a performance shortcut.",
+            "D": "Two files on the same physical spindle are not independent storage redundancy."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
         "id": 10,
         "type": "single",
-        "question": "An application needs to update customer balance and create an audit record. Both operations must complete together or not at all. What is the correct approach?",
+        "question": "The balance change and audit record must share one commit boundary. Which option uses the simplest single, non-nested transaction to express that requirement?",
         "options": [
           "Use two separate transactions for independence\n```\nTSTART\nSET ^Customer(id,\"Balance\")=newBalance\nTCOMMIT\nTSTART\nSET ^AuditLog($INCREMENT(^AuditLog))=...\nTCOMMIT\n```",
           "Wrap both operations in a single transaction\n```\nTSTART\nSET ^Customer(id,\"Balance\")=newBalance\nSET ^AuditLog($INCREMENT(^AuditLog))=...\nTCOMMIT\n```",
@@ -273,7 +393,6 @@
         "correct": [
           1
         ],
-        "explanation": "A single transaction ensures both operations commit atomically. Option A creates a window where balance updates without audit. Option C provides no atomicity - operations could be interrupted. Option D appears to use nested transactions, but IRIS transactions don't nest by default - the inner TSTART would be ignored unless transaction modes are explicitly set. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -282,30 +401,45 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "A single transaction ensures both operations commit atomically. Option A creates a window where balance updates without audit. Option C provides no atomicity - operations could be interrupted. Option D appears to use nested transactions, but IRIS transactions don't nest by default - the inner TSTART would be ignored unless transaction modes are explicitly set. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp",
-          "alternatives": {},
+          "explanation": "One non-nested transaction directly groups the balance and audit write under a single outer commit. Check failures and manage concurrency as needed; a same-database audit record is not an external audit system.",
+          "alternatives": {
+            "A": "The first transaction can commit even if the second later fails.",
+            "C": "Journaling alone does not group unrelated statements into one business transaction.",
+            "D": "Nested transactions can still share outer atomicity, but add an unnecessary level and do not match the requested minimal non-nested form."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Transaction Processing",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 11,
         "type": "single",
-        "question": "What is the maximum duration recommended for keeping a transaction open in a multi-user OLTP environment?",
+        "question": "What transaction-duration principle is appropriate for a multi-user OLTP workload?",
         "options": [
           "As long as needed - there is no practical limit",
-          "A few seconds - long transactions cause lock contention and delay journal purging",
+          "Keep the transaction as short as the required atomic work permits; there is no universal safe seconds limit",
           "Several minutes - IRIS can handle long transactions efficiently",
           "Until the user session ends - IRIS will auto-commit on disconnect"
         ],
         "correct": [
           1
         ],
-        "explanation": "Transactions should be kept as short as possible (a few seconds maximum) in OLTP systems. Long transactions hold locks causing contention, prevent journal purging (journals can't be deleted while transactions reference them), increase rollback cost if failures occur, and can cause TSTART/TCOMMIT nesting errors. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -314,35 +448,49 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Transactions should be kept as short as possible (a few seconds maximum) in OLTP systems. Long transactions hold locks causing contention, prevent journal purging (journals can't be deleted while transactions reference them), increase rollback cost if failures occur, and can cause TSTART/TCOMMIT nesting errors. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
-          "alternatives": {},
+          "explanation": "Minimize time and scope, and keep interactive or uncertain external waits outside the database transaction where practical. The acceptable duration depends on workload and consistency needs, rather than a universal few-second maximum.",
+          "alternatives": {
+            "A": "Practical lock, recovery and resource costs make unbounded transaction lifetime undesirable.",
+            "C": "Several minutes is not a universal recommended duration.",
+            "D": "Session end is not a policy for automatic successful commit."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 12,
         "type": "multiple",
         "revised": true,
-        "question": "Which of the following will cause an automatic transaction rollback in InterSystems IRIS?",
+        "question": "Which events can roll back database work through recovery, non-interactive process termination, or an explicit application command? (Select all that apply)",
         "options": [
           "System crash or power failure before TCOMMIT",
-          "Process termination (halt, crash, or kill) during a transaction",
+          "Termination of a non-interactive process while its transaction is incomplete",
           "Explicit TROLLBACK command",
           "READ command timeout within a transaction",
-          "A &lt;STORE&gt; error when process runs out of local variable memory"
+          "A caught STORE error always rolls back every open transaction before the handler runs"
         ],
         "correct": [
           0,
           1,
-          2,
-          4
+          2
         ],
-        "explanation": "Automatic rollback occurs on: system crash, process termination, explicit TROLLBACK, and certain errors like &lt;STORE&gt; (process out of memory). Note: &lt;STORE&gt; errors occur when a process exhausts its local variable memory allocation, not when a database is full (database full would cause a different error). READ timeout alone does NOT cause rollback - the transaction remains open. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_rollback",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -351,21 +499,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Automatic rollback occurs on: system crash, process termination, explicit TROLLBACK, and certain errors like &lt;STORE&gt; (process out of memory). Note: &lt;STORE&gt; errors occur when a process exhausts its local variable memory allocation, not when a database is full (database full would cause a different error). READ timeout alone does NOT cause rollback - the transaction remains open. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_rollback",
-          "alternatives": {},
+          "explanation": "Recovery rolls back incomplete transactions, non-interactive termination invokes cleanup, and TROLLBACK explicitly requests it. A timeout or caught error requires application policy; not every exception automatically ends the transaction.",
+          "alternatives": {
+            "D": "READ timeout changes its timeout result; it is not itself a universal rollback command.",
+            "E": "A caught STORE error does not establish that all transaction levels have already been rolled back."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_rollback"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
         "id": 13,
         "type": "single",
         "revised": true,
-        "question": "An application experiences frequent automatic rollbacks. Code review reveals:\n\n```\nTSTART\nSET ^TxnLog($I(^TxnLog))=\"Started: \"_$H\nREAD \"Enter customer ID: \",custID\nSET ^Customer(custID,\"LastAccess\")=$HOROLOG\nSET ^Customer(custID,\"AccessCount\")=$INCREMENT(^Customer(custID,\"AccessCount\"))\nTCOMMIT\n```\n\nWhat is the PRIMARY problem?",
+        "question": "A transaction remains open while the application waits for a user. Code review reveals:\n\n```\nTSTART\nSET ^TxnLog($I(^TxnLog))=\"Started: \"_$H\nREAD \"Enter customer ID: \",custID\nSET ^Customer(custID,\"LastAccess\")=$HOROLOG\nSET ^Customer(custID,\"AccessCount\")=$INCREMENT(^Customer(custID,\"AccessCount\"))\nTCOMMIT\n```\n\nWhich design issue directly explains the potentially long transaction lifetime?",
         "options": [
           "The transaction updates the same global node twice",
           "User input (READ) occurs within the transaction, keeping it open indefinitely while holding uncommitted changes",
@@ -375,7 +538,6 @@
         "correct": [
           1
         ],
-        "explanation": "The critical flaw is the READ command within the transaction. User input can take seconds, minutes, or indefinitely, keeping the transaction open with uncommitted changes. If the user never responds, the process may be killed, causing rollback. Best practice: gather all user input BEFORE TSTART, then perform database operations quickly. The other options are not problems. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -384,31 +546,46 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The critical flaw is the READ command within the transaction. User input can take seconds, minutes, or indefinitely, keeping the transaction open with uncommitted changes. If the user never responds, the process may be killed, causing rollback. Best practice: gather all user input BEFORE TSTART, then perform database operations quickly. The other options are not problems. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
-          "alternatives": {},
+          "explanation": "Collect the user decision before opening the transaction when possible. READ can wait unpredictably while earlier database changes remain uncommitted; that fact alone does not prove an automatic rollback occurred.",
+          "alternatives": {
+            "A": "The duplicate-style counter expression deserves review, but it does not explain waiting for user interaction.",
+            "C": "$INCREMENT has special nonrollback behavior; it is not universally prohibited inside transactional code.",
+            "D": "A missing commit handler is not the reason READ can prolong this transaction."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 14,
         "type": "single",
         "revised": true,
-        "question": "Which code pattern correctly handles errors and performs proper transaction cleanup?",
+        "question": "A reusable helper should undo only transaction levels it opened, then report the failure to its caller. Which option explicitly records and respects the caller entry transaction level?",
         "options": [
           "```\nTSTART\nTRY {\n  SET ^Data(key)=value\n  TCOMMIT\n} CATCH ex {\n  TROLLBACK\n  WRITE \"Error: Database full\"\n}\n```",
-          "```\nTRY {\n  TSTART\n  SET ^Data(key)=value\n  TCOMMIT\n} CATCH ex {\n  IF $TLEVEL TROLLBACK\n  WRITE \"Error: \",ex.DisplayString()\n}\n```",
+          "Set entryLevel = $TLEVEL\nTry {\n    TStart\n    Set ^Data(key)=value\n    TCommit\n} Catch ex {\n    While $TLEVEL>entryLevel { TRollback 1 }\n    Throw ex\n}",
           "```\nTSTART\nSET ^Data(key)=value\nIF $SYSTEM.Status.IsError($STATUS) TROLLBACK\nELSE  TCOMMIT\n```",
           "```\nLOCK +^Data(key):5\nIF $TEST {\n  TSTART\n  SET ^Data(key)=value\n  TCOMMIT\n}\n```"
         ],
         "correct": [
           1
         ],
-        "explanation": "The correct pattern has TRY/CATCH wrapping the entire transaction (TSTART through TCOMMIT), and the CATCH checks $TLEVEL before TROLLBACK. This handles errors at any point and ensures cleanup. The pattern with TSTART before TRY fails because if SET throws an error, TCOMMIT never executes, leaving an open transaction. The pattern using $STATUS doesn't catch runtime exceptions. The locking pattern addresses concurrency, not error handling. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -417,14 +594,35 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The correct pattern has TRY/CATCH wrapping the entire transaction (TSTART through TCOMMIT), and the CATCH checks $TLEVEL before TROLLBACK. This handles errors at any point and ensures cleanup. The pattern with TSTART before TRY fails because if SET throws an error, TCOMMIT never executes, leaving an open transaction. The pattern using $STATUS doesn't catch runtime exceptions. The locking pattern addresses concurrency, not error handling. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling",
-          "alternatives": {},
+          "explanation": "Record entryLevel, open only the intended scope, commit on success and roll back only outstanding levels above the entry on failure. Rethrow so the caller sees failure; if a callee already ended the caller transaction, the helper cannot recreate it.",
+          "alternatives": {
+            "A": "An unqualified rollback can undo unrelated outer work, and reporting every exception as Database full is misleading.",
+            "C": "$STATUS is not an automatic last-operation status for every statement.",
+            "D": "This has no exception cleanup and does not record transaction ownership or release the application lock."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
-          ]
+          ],
+          "example": {
+            "title": "Respect the caller transaction scope",
+            "code": "Set entryLevel = $TLEVEL\nTry {\n    TStart\n    Set ^Data(key)=value\n    TCommit\n} Catch ex {\n    While $TLEVEL>entryLevel { TRollback 1 }\n    Throw ex\n}",
+            "note": "This helper records the entry level. A callee that independently rolls back caller work cannot be repaired by recreating transaction levels; propagate that failure."
+          }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -440,7 +638,6 @@
         "correct": [
           1
         ],
-        "explanation": "When a transaction rolls back, the original journal entries remain in the journal file (they cannot be removed from an append-only log), and a ROLLBACK marker is written. During recovery, IRIS reads the journal and skips operations between TSTART and ROLLBACK. This maintains a complete audit trail. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -449,14 +646,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "When a transaction rolls back, the original journal entries remain in the journal file (they cannot be removed from an append-only log), and a ROLLBACK marker is written. During recovery, IRIS reads the journal and skips operations between TSTART and ROLLBACK. This maintains a complete audit trail. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
-          "alternatives": {},
+          "explanation": "Rollback leaves the historical update records and records rollback information. Recovery uses the transaction history; it does not erase individual operations from an append-only journal stream.",
+          "alternatives": {
+            "A": "Removing the individual records is not the rollback mechanism.",
+            "C": "Other process records may be interleaved, so truncating the journal is not a valid general rollback.",
+            "D": "The transaction history is not relocated to a separate rollback-only file."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -477,7 +686,6 @@
           2,
           3
         ],
-        "explanation": "Every global SET is journaled -- lines 1, 2, 4 and 5. Line 3 sets a local variable and is never journaled, because journaling tracks database changes only. Lines 2 and 4 are journaled WITH transaction markers, and TROLLBACK does not erase them: it appends compensating entries and a rollback marker, because the rollback itself is a database change that has to be recoverable. Journal files are append-only; nothing is ever removed from them by a rollback. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal)",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -486,14 +694,24 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Every global SET is journaled -- lines 1, 2, 4 and 5. Line 3 sets a local variable and is never journaled, because journaling tracks database changes only. Lines 2 and 4 are journaled WITH transaction markers, and TROLLBACK does not erase them: it appends compensating entries and a rollback marker, because the rollback itself is a database change that has to be recoverable. Journal files are append-only; nothing is ever removed from them by a rollback. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal)",
-          "alternatives": {},
+          "explanation": "The ordinary global SET operations are journaled both outside and inside the transaction under the stated configuration. Rollback reverses effects but does not erase the corresponding historical journal records.",
+          "alternatives": {
+            "E": "Rollback does not remove those SET records from the journal; locals are the unjournaled operation in the example."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Journaling Overview",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -509,7 +727,6 @@
         "correct": [
           2
         ],
-        "explanation": "During journal recovery, any transaction without a TCOMMIT is automatically rolled back. This ensures atomicity - incomplete transactions cannot be partially committed. There is no manual intervention or pending state. The database is restored to a consistent state containing only completed transactions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -518,31 +735,42 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "During journal recovery, any transaction without a TCOMMIT is automatically rolled back. This ensures atomicity - incomplete transactions cannot be partially committed. There is no manual intervention or pending state. The database is restored to a consistent state containing only completed transactions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
-          "alternatives": {},
+          "explanation": "Journal recovery rolls back the incomplete transaction to recover its logical consistency. This assumes ordinary rollback-capable operations and the relevant recovery material; a missing commit is not an instruction to commit.",
+          "alternatives": {
+            "A": "Recovery does not invent a successful commit for partial work.",
+            "B": "Normal recovery of an incomplete transaction does not require a discretionary commit choice.",
+            "D": "The documented recovery path does not leave ordinary incomplete work pending indefinitely."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 18,
         "type": "single",
         "revised": true,
-        "question": "A developer needs to update multiple database nodes but wants to continue processing if the transaction fails, logging the error. What is the correct pattern?",
+        "question": "A helper needs to undo its own failed database work, log the failure and report a failure result without deliberately rolling back an unrelated caller transaction. Which pattern explicitly tracks its transaction ownership?",
         "options": [
           "```\nTSTART\nSET ^Data(1)=\"A\"\nSET ^Data(2)=\"B\"\nTCOMMIT:$TLEVEL\nIF '$DATA(^Data(1)) WRITE \"Transaction failed\"\n```",
-          "```\nTRY {\n  TSTART\n  SET ^Data(1)=\"A\"\n  SET ^Data(2)=\"B\" \n  TCOMMIT\n} CATCH ex {\n  IF $TLEVEL TROLLBACK\n  DO LogError(ex.DisplayString())\n}\n```",
+          "Set entryLevel=$TLEVEL, ok=1\nTry {\n    TStart\n    Set ^Data(1)=\"A\"\n    Set ^Data(2)=\"B\"\n    TCommit\n} Catch ex {\n    While $TLEVEL>entryLevel { TRollback 1 }\n    Do LogError(ex.DisplayString())\n    Set ok=0\n}\nQuit ok",
           "```\nTSTART\nSET status=1\nTRY {\n  SET ^Data(1)=\"A\"\n  SET ^Data(2)=\"B\"\n} CATCH ex {\n  SET status=0\n}\nIF status TCOMMIT\nELSE  TROLLBACK\n```",
           "```\nTSTART:($TLEVEL=0)\nSET ^Data(1)=\"A\"\nSET ^Data(2)=\"B\"\nTCOMMIT\nWRITE:($SYSTEM.Status.IsError($STATUS)) \"Error occurred\"\n```"
         ],
         "correct": [
           1
         ],
-        "explanation": "Option B is the correct pattern: TRY/CATCH surrounds the entire transaction, the CATCH checks $TLEVEL before rolling back, logs the error, and execution continues after the CATCH block. Option A doesn't catch errors. Option C has TCOMMIT/TROLLBACK after the TRY block which can mask errors. Option D doesn't properly handle errors that occur during the transaction. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -551,14 +779,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Option B is the correct pattern: TRY/CATCH surrounds the entire transaction, the CATCH checks $TLEVEL before rolling back, logs the error, and execution continues after the CATCH block. Option A doesn't catch errors. Option C has TCOMMIT/TROLLBACK after the TRY block which can mask errors. Option D doesn't properly handle errors that occur during the transaction. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling",
-          "alternatives": {},
+          "explanation": "Track the entry transaction level and clean up only levels still owned by this work unit. Log and return failure after the CATCH; the caller must never mistake continued execution for a successful update.",
+          "alternatives": {
+            "A": "Checking one node existence does not establish that all intended operations committed.",
+            "C": "This lacks the explicit entry-scope tracking and required error log, and can affect caller transaction levels.",
+            "D": "Conditionally skipping TSTART while still committing can commit a caller scope; $STATUS is also not a universal implicit result."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -577,7 +821,6 @@
           1,
           3
         ],
-        "explanation": "Key differences: Rollback capability (option B) - changes outside transactions are immediately committed and cannot be undone; changes within transactions can be rolled back until TCOMMIT. Journal markers (option D) - transaction markers (TSTART/TCOMMIT) are added for transactional operations. Note: In both cases, changes are visible to other processes immediately (IRIS uses read-uncommitted by default) and journal entries are written to disk based on sync settings, not transaction boundaries. Option A is incorrect - locks follow LOCK commands. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -586,30 +829,41 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Key differences: Rollback capability (option B) - changes outside transactions are immediately committed and cannot be undone; changes within transactions can be rolled back until TCOMMIT. Journal markers (option D) - transaction markers (TSTART/TCOMMIT) are added for transactional operations. Note: In both cases, changes are visible to other processes immediately (IRIS uses read-uncommitted by default) and journal entries are written to disk based on sync settings, not transaction boundaries. Option A is incorrect - locks follow LOCK commands. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp",
-          "alternatives": {},
+          "explanation": "Explicit transactions provide rollback scope and recorded boundaries. They do not automatically impose SQL read-committed behavior on direct global access; cooperating locks and the actual access interface determine concurrency behavior.",
+          "alternatives": {
+            "A": "Application lock lifetime depends on how locks are acquired and released, not this simple outside/inside rule.",
+            "C": "Direct global reads are not automatically read-committed simply because another process used TSTART.",
+            "E": "Performance depends on the work, batching and durability configuration; no blanket comparison follows."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 20,
         "type": "single",
-        "question": "Consider this scenario: An application issues TSTART, updates 50 global nodes, then the network connection to the client is lost. What happens?",
+        "question": "A client connection is lost while server code has an incomplete transaction. Which statement avoids assuming a universal connection-loss lifecycle?",
         "options": [
           "The transaction remains open indefinitely waiting for the client to reconnect",
           "IRIS automatically commits the transaction after a timeout period",
-          "The server process is terminated and the transaction is automatically rolled back",
+          "If the owning non-interactive process terminates, its incomplete transaction is rolled back; a network failure alone does not establish when that process terminates",
           "The transaction is suspended and can be resumed if the client reconnects within 5 minutes"
         ],
         "correct": [
           2
         ],
-        "explanation": "When a client connection is lost, the server process is typically terminated (depending on the client protocol and timeout settings). Process termination causes automatic rollback of any open transaction. IRIS does not support suspended transactions or automatic commits of incomplete transactions - this would violate atomicity. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_rollback",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -618,30 +872,45 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "When a client connection is lost, the server process is typically terminated (depending on the client protocol and timeout settings). Process termination causes automatic rollback of any open transaction. IRIS does not support suspended transactions or automatic commits of incomplete transactions - this would violate atomicity. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_rollback",
-          "alternatives": {},
+          "explanation": "Connection loss and server-process termination are distinct events. If the non-interactive owner terminates, incomplete transactional work is rolled back; a pooled or continuing process needs explicit lifecycle and error handling.",
+          "alternatives": {
+            "A": "There is no universal indefinite wait-for-reconnect transaction contract.",
+            "B": "IRIS does not automatically declare the application changes successful after a network timeout.",
+            "D": "There is no generic five-minute resumable-transaction guarantee."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_rollback"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 21,
         "type": "single",
-        "question": "What is the effect of this code on journal volume and transaction management?\n\n```\nFOR i=1:1:1000 {\n  TSTART\n  SET ^Data(i)=\"Value\"_i\n  TCOMMIT\n}\n```",
+        "question": "Which tradeoff describes the effect of this code on journal volume and transaction management?\n\n```\nFOR i=1:1:1000 {\n  TSTART\n  SET ^Data(i)=\"Value\"_i\n  TCOMMIT\n}\n```",
         "options": [
           "Optimal - each update is atomic and journal volume is minimized",
-          "Suboptimal - creates 1000 small transactions increasing journal overhead with transaction markers",
+          "There are 1000 independent transaction boundaries and associated overhead; batching is appropriate only if it preserves the required atomicity and recovery behavior",
           "Incorrect - nested transactions will cause an error",
           "Optimal - prevents lock contention by committing frequently"
         ],
         "correct": [
           1
         ],
-        "explanation": "This creates 1000 tiny transactions, each adding TSTART/TCOMMIT journal markers and transaction overhead. Better approach: single transaction around the loop, or no transactions (since each SET is already atomic and journaled). This pattern increases journal volume, file switching frequency, and processing overhead. It doesn't cause nesting errors (each iteration is complete). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -650,24 +919,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "This creates 1000 tiny transactions, each adding TSTART/TCOMMIT journal markers and transaction overhead. Better approach: single transaction around the loop, or no transactions (since each SET is already atomic and journaled). This pattern increases journal volume, file switching frequency, and processing overhead. It doesn't cause nesting errors (each iteration is complete). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
-          "alternatives": {},
+          "explanation": "The loop creates one thousand independent commit boundaries. A batch can reduce boundary overhead only if business atomicity, locking, recovery and latency requirements permit it; small transactions may be intentional.",
+          "alternatives": {
+            "A": "The pattern does not prove minimum journal volume.",
+            "C": "Each transaction is closed before the next iteration, so these are not nested transactions.",
+            "D": "Frequent commit can reduce some lock lifetimes but does not universally prevent contention or prove optimality."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 22,
         "type": "multiple",
-        "question": "Which statements about preventing automatic rollback are TRUE?",
+        "question": "Which practices help manage transaction failure and cleanup correctly? They do not disable recovery rollback. (Select all that apply)",
         "options": [
-          "Keep transactions short (a few seconds maximum) to reduce rollback risk",
-          "Never perform user interaction (READ commands) within transactions",
-          "Always use TRY/CATCH to handle errors and explicitly TROLLBACK when needed",
+          "Keep transactions as short as the required atomic work permits",
+          "Collect user input before entering a database transaction where possible",
+          "Handle both exceptions and failure statuses and explicitly roll back the scope owned by the operation",
           "Disable automatic rollback with SET ^$SYSTEM.Transaction.AutoRollback=0",
           "Monitor $TLEVEL to ensure transactions are properly closed"
         ],
@@ -677,7 +958,6 @@
           2,
           4
         ],
-        "explanation": "Best practices include: short transactions (reduces risk of interruption), no user input within transactions (prevents indefinite open transactions), TRY/CATCH for error handling with explicit TROLLBACK, and monitoring $TLEVEL. There is NO setting to disable automatic rollback - this is a fundamental ACID property that ensures database consistency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -686,30 +966,43 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Best practices include: short transactions (reduces risk of interruption), no user input within transactions (prevents indefinite open transactions), TRY/CATCH for error handling with explicit TROLLBACK, and monitoring $TLEVEL. There is NO setting to disable automatic rollback - this is a fundamental ACID property that ensures database consistency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
-          "alternatives": {},
+          "explanation": "Bound the work, gather input first when possible, handle failures and track transaction ownership. These practices control application behavior; crash recovery must still roll back genuinely incomplete work.",
+          "alternatives": {
+            "D": "The invented AutoRollback global setting is not a supported way to remove transaction recovery obligations."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 23,
         "type": "single",
-        "question": "An application written in ObjectScript needs to coordinate with an external system via HTTP. If the HTTP call fails, the database changes must be rolled back. What is the correct approach?",
+        "question": "An HTTP-dependent operation must roll back its own pending database changes when the request fails. Which workflow addresses both IRIS status handling and the remote boundary?",
         "options": [
           "```\nTSTART\nSET ^Order(id)=\"Pending\"\nDO ##class(%Net.HttpRequest).Post(url)\nTCOMMIT\n```",
           "```\nSET ^Order(id)=\"Pending\"\nDO ##class(%Net.HttpRequest).Post(url)\nIF $SYSTEM.Status.IsOK($STATUS) {\n  SET ^Order(id)=\"Confirmed\"\n}\n```",
-          "```\nTRY {\n  TSTART\n  SET ^Order(id)=\"Pending\"\n  SET sc=##class(%Net.HttpRequest).Post(url)\n  IF $SYSTEM.Status.IsError(sc) $$$ThrowStatus(sc)\n  SET ^Order(id)=\"Confirmed\"\n  TCOMMIT\n} CATCH ex {\n  IF $TLEVEL TROLLBACK\n}\n```",
+          "Create and configure a %Net.HttpRequest instance, check its returned %Status and HTTP response status, roll back the owned database scope on failure, and plan idempotency/compensation for remote effects",
           "```\nTSTART\nSET ^Order(id)=\"Pending\"\nTCOMMIT\nDO ##class(%Net.HttpRequest).Post(url)\nIF $SYSTEM.Status.IsError($STATUS) TROLLBACK\n```"
         ],
         "correct": [
           2
         ],
-        "explanation": "Option C correctly wraps the transaction with TRY/CATCH, checks the HTTP result status, throws an error if it fails (triggering rollback), and only commits if everything succeeds. Option A doesn't check HTTP result. Option B has no transaction. Option D commits before the HTTP call (can't rollback after TCOMMIT). This demonstrates coordinating distributed operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -718,14 +1011,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Option C correctly wraps the transaction with TRY/CATCH, checks the HTTP result status, throws an error if it fails (triggering rollback), and only commits if everything succeeds. Option A doesn't check HTTP result. Option B has no transaction. Option D commits before the HTTP call (can't rollback after TCOMMIT). This demonstrates coordinating distributed operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling",
-          "alternatives": {},
+          "explanation": "Use a configured request instance, inspect both transport %Status and the HTTP result, and roll back only the owned database scope on failure. A remote request cannot be undone by TROLLBACK; plan idempotency or compensation and avoid long-held locks where possible.",
+          "alternatives": {
+            "A": "The example neither creates the request instance nor checks its returned failure status.",
+            "B": "The database write is already outside the intended atomic scope, and $STATUS is not an implicit result of Post.",
+            "D": "Once committed, a later rollback cannot undo the earlier database transaction."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_errorhandling"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -741,7 +1050,6 @@
         "correct": [
           2
         ],
-        "explanation": "All 500 operations are completely rolled back. IRIS uses strict ACID semantics - a transaction commits ONLY if a TCOMMIT marker exists in the journal. Without it, the entire transaction is rolled back during recovery, regardless of how many operations were performed or how close it was to completion. This ensures atomicity and consistency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -750,14 +1058,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "All 500 operations are completely rolled back. IRIS uses strict ACID semantics - a transaction commits ONLY if a TCOMMIT marker exists in the journal. Without it, the entire transaction is rolled back during recovery, regardless of how many operations were performed or how close it was to completion. This ensures atomicity and consistency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance",
-          "alternatives": {},
+          "explanation": "The incomplete transaction is rolled back during journal recovery, rather than partially committed by an arbitrary rule. Its update records can remain in the journal even though their database effects are undone.",
+          "alternatives": {
+            "A": "A crash is not a successful commit signal.",
+            "B": "There is no fifty-percent recovery rule.",
+            "D": "Ordinary incomplete transactions are resolved by recovery rather than left for manual acceptance."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GCDI_journal_special#GCDI_journal_performance"
+              "label": "Journaling Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -767,17 +1087,16 @@
         "question": "Which coding practices effectively manage transactions in a high-concurrency environment?",
         "options": [
           "Always acquire locks in a consistent order across all processes to prevent deadlocks",
-          "Use optimistic concurrency - read data, start transaction, verify data unchanged, update, commit",
+          "Use an atomic version-predicate update or a brief protected version recheck before saving an optimistic edit",
           "Keep transaction scope minimal - only include operations that must be atomic",
-          "Use TSTART with transaction modes to control isolation level and lock behavior",
+          "Assume TSTART automatically gives read-committed isolation to arbitrary direct global reads",
           "Always use nested transactions to isolate independent operations within a larger process"
         ],
         "correct": [
           0,
-          2,
-          3
+          1,
+          2
         ],
-        "explanation": "Best practices: acquire locks in a consistent order (prevents deadlocks by avoiding circular wait conditions), minimize transaction scope (only atomic operations), and use TSTART modes when needed. Option B (optimistic concurrency) can work but is risky in high-contention scenarios. Option E is incorrect - nested transactions add complexity and aren't generally recommended. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -786,14 +1105,29 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Best practices: acquire locks in a consistent order (prevents deadlocks by avoiding circular wait conditions), minimize transaction scope (only atomic operations), and use TSTART modes when needed. Option B (optimistic concurrency) can work but is risky in high-contention scenarios. Option E is incorrect - nested transactions add complexity and aren't generally recommended. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines",
-          "alternatives": {},
+          "explanation": "Consistent lock ordering, a truly atomic version check/update, and narrow transaction scope can reduce conflict risk. A read-then-verify sequence needs protection against a change between verification and write.",
+          "alternatives": {
+            "D": "TSTART is not a universal direct-global isolation-level selector.",
+            "E": "Nested levels do not create independent committed transactions or universally improve concurrency."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp#GCOS_transactions_guidelines"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -809,7 +1143,6 @@
         "correct": [
           1
         ],
-        "explanation": "$TLEVEL indicates the current transaction nesting level. $TLEVEL=0 means no transaction is active; >0 means inside a transaction. Error handlers should check 'IF $TLEVEL TROLLBACK' to avoid errors when TROLLBACK is called outside a transaction. The other variables don't exist or serve different purposes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_variables#RCOS_variables_tlevel",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.3-quiz.json",
@@ -818,17 +1151,34 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "$TLEVEL indicates the current transaction nesting level. $TLEVEL=0 means no transaction is active; >0 means inside a transaction. Error handlers should check 'IF $TLEVEL TROLLBACK' to avoid errors when TROLLBACK is called outside a transaction. The other variables don't exist or serve different purposes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_variables#RCOS_variables_tlevel",
-          "alternatives": {},
+          "explanation": "$TLEVEL reports the process transaction nesting level. Compare it with the level on entry to reusable code; testing only nonzero does not establish ownership of every active level.",
+          "alternatives": {
+            "A": "$TRANSACTION is not the documented nesting-level variable.",
+            "C": "$TNEST is not the documented variable.",
+            "D": "$INTR is not the transaction nesting counter."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_variables#RCOS_variables_tlevel"
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            },
+            {
+              "label": "TROLLBACK (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback"
+            },
+            {
+              "label": "TCOMMIT (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

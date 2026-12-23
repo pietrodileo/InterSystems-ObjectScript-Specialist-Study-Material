@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T3.1: Uses Python with InterSystems IRIS",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,22 @@
           0
         ],
         "feedback": {
-          "explanation": "Embedded Python runs in the IRIS process and supports interaction with Python from server-side IRIS code. It requires the runtime and security configuration supported by the deployment.",
+          "explanation": "Embedded Python runs Python within an IRIS process and can call IRIS classes and globals through the server iris module. Deploy its runtime and packages on the server, not just on a developer workstation.",
           "alternatives": {
-            "B": "ODBC is a relational client connection and normally crosses a client/server interface.",
-            "C": "A remote REST client calls a separate HTTP service, which is not the stated in-process requirement.",
-            "D": "CPF merge configures the instance and is not a Python execution model."
-          }
+            "B": "ODBC provides a client SQL interface rather than in-process Python execution in the class.",
+            "C": "A REST client creates the separate network boundary the scenario avoids.",
+            "D": "CPF merge configures the instance; it is not the Python execution capability."
+          },
+          "references": [
+            {
+              "label": "Deciding How to Use InterSystems IRIS with Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +50,22 @@
           0
         ],
         "feedback": {
-          "explanation": "The InterSystems Python DB-API driver is a client-side interface for external Python applications that need relational access to IRIS data.",
+          "explanation": "The Python DB-API driver is a standard relational client interface for an external Python application. It has a different API and connection model from the Embedded Python iris module.",
           "alternatives": {
-            "B": "A serial property models embedded object data; it is not a Python connection driver.",
-            "C": "%SYS.MONLBL is a monitoring tool rather than a database access interface.",
-            "D": "A file stream represents file content and is not a relational client API."
-          }
+            "B": "A serial property is a data model feature, not a Python database connection interface.",
+            "C": "MONLBL profiles routine execution; it does not provide external SQL connections.",
+            "D": "A file stream represents content and is not the client driver."
+          },
+          "references": [
+            {
+              "label": "Deciding How to Use InterSystems IRIS with Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -64,10 +84,20 @@
           2
         ],
         "feedback": {
-          "explanation": "The process boundary, deployment responsibilities, feature needs and security model differ among Python integration approaches. The Embedded Python module and external SDK module are distinct APIs.",
+          "explanation": "Compare process placement, runtime/package ownership, available APIs and authorization boundaries. Similarly named modules can expose different calls; verify which Python environment and driver were imported.",
           "alternatives": {
-            "D": "The modules have different APIs and are not interchangeable just because their names are similar."
-          }
+            "D": "The external SDK iris module and the Embedded Python module are not interchangeable merely because their names match."
+          },
+          "references": [
+            {
+              "label": "Deciding How to Use InterSystems IRIS with Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,12 +114,22 @@
           0
         ],
         "feedback": {
-          "explanation": "Embedded Python uses the Python runtime configured for IRIS; a developer's virtual environment is not automatically the server runtime. Check supported version and package installation/configuration for the target system.",
+          "explanation": "Inspect the runtime configured for Embedded Python and the package paths available to the IRIS process. A package installed in a local virtual environment is not automatically installed for the server runtime.",
           "alternatives": {
-            "B": "A database index does not control Python package availability.",
-            "C": "The Statement Index describes SQL statements, not Python module installation.",
-            "D": "The REST route's JSON representation does not configure the embedded runtime."
-          }
+            "B": "An IRIS index does not install a missing Python package.",
+            "C": "The SQL statement catalogue is unrelated to Python import resolution.",
+            "D": "A JSON route representation does not control the server Python search path."
+          },
+          "references": [
+            {
+              "label": "Introduction and Configuration",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -105,7 +145,6 @@
         "correct": [
           1
         ],
-        "explanation": "The Language = python keyword is used to declare that a method should execute Python code instead of ObjectScript. This enables Embedded Python execution within IRIS classes. The keyword must be added to the method declaration using the square bracket syntax. Methods can be either ClassMethod or instance Method, but the keyword is always 'Language = python' not 'Python', 'Embedded', or 'Runtime'. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_runpython",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -114,14 +153,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The Language = python keyword is used to declare that a method should execute Python code instead of ObjectScript. This enables Embedded Python execution within IRIS classes. The keyword must be added to the method declaration using the square bracket syntax. Methods can be either ClassMethod or instance Method, but the keyword is always 'Language = python' not 'Python', 'Embedded', or 'Runtime'. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_runpython",
-          "alternatives": {},
+          "explanation": "Language = python selects Python as the method implementation language. Install compatible packages for the configured Embedded Python runtime and handle the method return contract explicitly.",
+          "alternatives": {
+            "A": "[ Python ] is not the method language keyword syntax.",
+            "C": "Embedded is not the declaration keyword used to select Python.",
+            "D": "Runtime is not the documented method-language declaration."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_runpython"
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -139,7 +190,6 @@
           0,
           2
         ],
-        "explanation": "In Embedded Python the iris module reaches globals through iris.gref() and controls transactions with iris.tstart(), iris.tcommit() and iris.trollback(). It needs no connection string and no connect() call at all -- the code is already running inside the IRIS process, in the namespace the calling context established, which is precisely what makes it 'embedded'. The DB-API module is a different thing entirely: it is for external processes and does require a connection.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -149,22 +199,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "In Embedded Python the iris module reaches globals through iris.gref() and controls transactions with iris.tstart(), iris.tcommit() and iris.trollback(). It needs no connection string and no connect() call at all -- the code is already running inside the IRIS process, in the namespace the calling context established, which is precisely what makes it 'embedded'. The DB-API module is a different thing entirely: it is for external processes and does require a connection.",
-          "alternatives": {},
+          "explanation": "The server iris module operates in the current IRIS process and supports global references and transaction methods. It does not first establish a remote SQL connection; authorization still applies.",
+          "alternatives": {
+            "B": "Embedded execution already has a current IRIS process context; no external connection string is required for these calls.",
+            "D": "The DB-API client module has a separate connection-oriented API.",
+            "E": "Importing the module does not take this iris.connect namespace argument."
+          },
           "references": [
             {
-              "label": "Introduction to Embedded Python",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython"
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
             },
             {
-              "label": "Embedded Python configuration",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"
-            },
-            {
-              "label": "Python integration choices",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -180,7 +234,6 @@
         "correct": [
           3
         ],
-        "explanation": "When calling ObjectScript methods with ByRef parameters from Embedded Python, you must use iris.ref() to create a reference object that can be modified by the method. The iris.ref(None) creates a reference initialized to None, which is passed to the method. After the method executes, byref.value contains the result. Options a and c don't properly handle the ByRef parameter, and option b incorrectly tries to call the method as if it were a module-level function. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata#GEPYTHON_sharedata_passbyref",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -190,20 +243,37 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "When calling ObjectScript methods with ByRef parameters from Embedded Python, you must use iris.ref() to create a reference object that can be modified by the method. The iris.ref(None) creates a reference initialized to None, which is passed to the method. After the method executes, byref.value contains the result. Options a and c don't properly handle the ByRef parameter, and option b incorrectly tries to call the method as if it were a module-level function. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata#GEPYTHON_sharedata_passbyref",
-          "alternatives": {},
+          "explanation": "Create an iris.ref holder, pass it to the ObjectScript ByRef parameter, then read its value. This explicitly carries the output parameter across the language boundary.",
+          "alternatives": {
+            "A": "invokeMethod and iris.var are not the documented calling pattern used here.",
+            "B": "bar belongs to User.Test; it is not a top-level iris function and pResult is undefined.",
+            "C": "The call neither supplies the required reference holder nor retrieves its changed value."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata#GEPYTHON_sharedata_passbyref"
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
-          ]
+          ],
+          "example": {
+            "title": "Read an ObjectScript ByRef result",
+            "code": "import iris\noutput = iris.ref(None)\niris.cls(\"User.Test\").bar(output)\nprint(output.value)",
+            "note": "The reference holder supplies an explicit output parameter; an ordinary Python local variable is not passed by reference automatically."
+          }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 8,
         "type": "single",
-        "question": "A system administrator attempts to execute Embedded Python code in an IRIS instance but receives an IRIS_ACCESSDENIED error. What is the most likely cause?",
+        "question": "Embedded Python reports IRIS_ACCESSDENIED. Which listed service configuration should be checked, in addition to the documented Embedded Python service and user permissions?",
         "options": [
           "The Python runtime is not installed on the server",
           "The %Service_CallIn service is not enabled",
@@ -213,7 +283,6 @@
         "correct": [
           1
         ],
-        "explanation": "Embedded Python requires the %Service_CallIn service to be enabled in the Management Portal. If this service is disabled, attempts to execute Embedded Python code will fail with an IRIS_ACCESSDENIED error. While Python runtime installation and proper user permissions are important, the specific IRIS_ACCESSDENIED error in the context of Embedded Python typically indicates that %Service_CallIn is disabled. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -222,20 +291,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Embedded Python requires the %Service_CallIn service to be enabled in the Management Portal. If this service is disabled, attempts to execute Embedded Python code will fail with an IRIS_ACCESSDENIED error. While Python runtime installation and proper user permissions are important, the specific IRIS_ACCESSDENIED error in the context of Embedded Python typically indicates that %Service_CallIn is disabled. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs",
-          "alternatives": {},
+          "explanation": "The Embedded Python prerequisites specifically identify %Service_Callin when diagnosing IRIS_ACCESSDENIED. Also verify %Service_EmbeddedPython and the required user resource permissions; a single error message does not justify granting %All.",
+          "alternatives": {
+            "A": "A missing runtime normally requires runtime configuration diagnosis, not assuming this access error proves it is absent.",
+            "C": "%All is not required merely to use Embedded Python; grant the documented permissions.",
+            "D": "A missing Python import is a different failure from the documented service authorization issue."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Introduction and Configuration",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 9,
         "type": "multiple",
-        "question": "Which of the following capabilities are available ONLY with Embedded Python and NOT with DB-API or pyODBC?",
+        "question": "Which are direct server-side Embedded Python capabilities that are not supplied as direct Python-language execution APIs by SQL-only DB-API or pyODBC connections? (Select all that apply)",
         "options": [
           "Creating SQL stored procedures and functions in Python",
           "Connecting to IRIS from external Python applications",
@@ -245,9 +322,9 @@
         ],
         "correct": [
           0,
-          2
+          2,
+          4
         ],
-        "explanation": "Only Embedded Python can define SQL stored procedures and functions in Python, and only it can add Python methods to existing IRIS classes -- both require the code to live inside the IRIS process. Connecting from an external application and running SELECT statements are exactly what DB-API and pyODBC are for, so neither is exclusive. Direct global access is not exclusive either: the Native API for Python gives an external script the same global manipulation from outside the process.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -257,22 +334,21 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Only Embedded Python can define SQL stored procedures and functions in Python, and only it can add Python methods to existing IRIS classes -- both require the code to live inside the IRIS process. Connecting from an external application and running SELECT statements are exactly what DB-API and pyODBC are for, so neither is exclusive. Direct global access is not exclusive either: the Native API for Python gives an external script the same global manipulation from outside the process.",
-          "alternatives": {},
+          "explanation": "Embedded Python can implement server class methods and Python-backed SQL routines and can directly access globals. SQL client drivers can invoke server routines through SQL but do not themselves implement the in-process Python language or direct global API.",
+          "alternatives": {
+            "B": "External client connections are a capability of DB-API and pyODBC, not exclusive to Embedded Python.",
+            "D": "SQL SELECT is available through the SQL client interfaces as well."
+          },
           "references": [
             {
-              "label": "Introduction to Embedded Python",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython"
-            },
-            {
-              "label": "Embedded Python configuration",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"
-            },
-            {
-              "label": "Python integration choices",
+              "label": "Deciding How to Use InterSystems IRIS with Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -288,7 +364,6 @@
         "correct": [
           1
         ],
-        "explanation": "DB-API is the appropriate choice for external Python applications like Flask, Django, or Streamlit that need SQL access to IRIS. It provides PEP 249-compliant database connectivity over TCP/IP, making it suitable for client applications running on separate servers. Embedded Python only works in-process within IRIS (not external applications). Python Gateway is for IRIS calling external Python, not the reverse. While Native API could work, DB-API is recommended for SQL-focused external applications. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_intro_sql",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -297,14 +372,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "DB-API is the appropriate choice for external Python applications like Flask, Django, or Streamlit that need SQL access to IRIS. It provides PEP 249-compliant database connectivity over TCP/IP, making it suitable for client applications running on separate servers. Embedded Python only works in-process within IRIS (not external applications). Python Gateway is for IRIS calling external Python, not the reverse. While Native API could work, DB-API is recommended for SQL-focused external applications. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_intro_sql",
-          "alternatives": {},
+          "explanation": "An external Flask application querying relational data can use the Python DB-API driver. Parameterize queries, configure secure connectivity and use an appropriately privileged identity.",
+          "alternatives": {
+            "A": "Embedded Python runs inside an IRIS process rather than serving as this separate-server SQL client.",
+            "C": "The gateway is for IRIS-initiated external-language integration, not the requested standard SQL client.",
+            "D": "Native global access is not necessary for a relational dashboard query."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_intro_sql"
+              "label": "Deciding How to Use InterSystems IRIS with Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -314,13 +397,12 @@
         "options": [
           "Embedded Python - to run Python in the IRIS process",
           "DB-API - to connect to Python from IRIS",
-          "Python Gateway (PEX) - for IRIS to call external Python",
+          "Use the Python Gateway/external-server interface; use PEX when implementing supported production components",
           "Native API - for direct global manipulation"
         ],
         "correct": [
           2
         ],
-        "explanation": "Python Gateway (PEX framework) is designed specifically for scenarios where IRIS needs to call external Python code. It inverts the control flow compared to DB-API, allowing IRIS to initiate execution of Python business services, processes, and adapters running as separate external services. This is essential for interoperability productions where IRIS orchestrates Python components. Embedded Python runs in-process (not external), and DB-API is for Python calling IRIS, not the reverse. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BEXTSERV",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -329,20 +411,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Python Gateway (PEX framework) is designed specifically for scenarios where IRIS needs to call external Python code. It inverts the control flow compared to DB-API, allowing IRIS to initiate execution of Python business services, processes, and adapters running as separate external services. This is essential for interoperability productions where IRIS orchestrates Python components. Embedded Python runs in-process (not external), and DB-API is for Python calling IRIS, not the reverse. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BEXTSERV",
-          "alternatives": {},
+          "explanation": "The external-server/Python Gateway interface lets IRIS initiate calls into external Python. PEX is a related production-extension mechanism for supported component implementations, not a synonym for every external Python service; an HTTP service might instead use HTTP.",
+          "alternatives": {
+            "A": "Embedded Python does not invoke the existing separate-process runtime by itself.",
+            "B": "DB-API connects Python to IRIS SQL, which is the reverse direction from this call.",
+            "D": "The Native API is a client data-access interface rather than an IRIS-initiated external-code gateway."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BEXTSERV"
+              "label": "Deciding How to Use InterSystems IRIS with Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 12,
         "type": "single",
-        "question": "What is the primary performance advantage of Embedded Python compared to DB-API or Native API client-server approaches?",
+        "question": "For a comparable operation, what boundary overhead can Embedded Python avoid relative to an external TCP-connected Python client?",
         "options": [
           "Embedded Python uses multithreading for parallel execution",
           "Embedded Python eliminates network latency through in-process execution",
@@ -352,7 +442,6 @@
         "correct": [
           1
         ],
-        "explanation": "Embedded Python's primary performance advantage is that it runs within the IRIS kernel process, eliminating network latency and serialization overhead associated with client-server approaches like DB-API and Native API. This in-process execution provides the lowest latency and tightest integration, enabling direct memory access to globals and seamless mixing of Python and ObjectScript. The performance benefit comes from eliminating inter-process communication, not from multithreading, compilation, or caching. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -361,20 +450,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Embedded Python's primary performance advantage is that it runs within the IRIS kernel process, eliminating network latency and serialization overhead associated with client-server approaches like DB-API and Native API. This in-process execution provides the lowest latency and tightest integration, enabling direct memory access to globals and seamless mixing of Python and ObjectScript. The performance benefit comes from eliminating inter-process communication, not from multithreading, compilation, or caching. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON",
-          "alternatives": {},
+          "explanation": "In-process execution avoids the TCP client/server boundary for these calls. Actual end-to-end speed still depends on code, data movement and workload; same-host external drivers may also support shared-memory optimizations.",
+          "alternatives": {
+            "A": "Embedded Python does not automatically make Python CPU code run in parallel threads.",
+            "C": "It does not generally compile arbitrary Python into native machine code.",
+            "D": "A universal superior query-result cache is not the defining boundary advantage."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON"
+              "label": "Deciding How to Use InterSystems IRIS with Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 13,
-        "type": "multiple",
-        "question": "A developer needs to access IRIS hierarchical data structures from an external Python analytics script running on the same server as IRIS. The data is stored in globals, not SQL tables. Which of the following Python options support direct global manipulation?",
+        "type": "single",
+        "question": "An external Python client script must directly read and write IRIS globals through a client connection. It is not being run as an Embedded Python process. Which listed interface directly supports this?",
         "options": [
           "DB-API driver",
           "Native API for Python",
@@ -383,10 +480,8 @@
           "A JDBC connection through JayDeBeApi"
         ],
         "correct": [
-          1,
-          2
+          1
         ],
-        "explanation": "The Native API for Python and Embedded Python both manipulate globals directly -- the Native API from an external process, Embedded Python from inside IRIS. DB-API and pyODBC are relational interfaces and see only what SQL projects, so data held in globals with no table projection is invisible to them. JDBC through JayDeBeApi is in the same category, just with another layer: it is still SQL, and SQL still cannot reach an unprojected global.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -396,22 +491,23 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The Native API for Python and Embedded Python both manipulate globals directly -- the Native API from an external process, Embedded Python from inside IRIS. DB-API and pyODBC are relational interfaces and see only what SQL projects, so data held in globals with no table projection is invisible to them. JDBC through JayDeBeApi is in the same category, just with another layer: it is still SQL, and SQL still cannot reach an unprojected global.",
-          "alternatives": {},
+          "explanation": "The Native API/SDK provides direct global operations to an external Python client. Being on the same host does not automatically turn an external script into Embedded Python.",
+          "alternatives": {
+            "A": "DB-API exposes SQL operations, not the direct global interface asked for.",
+            "C": "Embedded Python accesses globals in an IRIS process, contrary to the specified external client execution model.",
+            "D": "pyODBC is a relational client interface.",
+            "E": "JDBC through a Python bridge remains a JDBC SQL interface rather than the Native global API."
+          },
           "references": [
             {
-              "label": "Introduction to Embedded Python",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython"
-            },
-            {
-              "label": "Embedded Python configuration",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"
-            },
-            {
-              "label": "Python integration choices",
+              "label": "Deciding How to Use InterSystems IRIS with Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -427,7 +523,6 @@
         "correct": [
           1
         ],
-        "explanation": "Only Embedded Python supports creating SQL stored procedures, functions, and triggers. This is done by writing Python methods in IRIS classes with the Language = python keyword and appropriate SQL declarations. The Python code executes in-process with access to the pandas library and other packages. DB-API, Python Gateway, and Native API cannot create SQL stored procedures - they are designed for different use cases (external client access or interoperability). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_createfunction",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -436,20 +531,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Only Embedded Python supports creating SQL stored procedures, functions, and triggers. This is done by writing Python methods in IRIS classes with the Language = python keyword and appropriate SQL declarations. The Python code executes in-process with access to the pandas library and other packages. DB-API, Python Gateway, and Native API cannot create SQL stored procedures - they are designed for different use cases (external client access or interoperability). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_createfunction",
-          "alternatives": {},
+          "explanation": "Implement the Python server method and expose it using the documented SQL function or procedure declaration. Embedded Python supplies the server execution language; a client driver alone does not register arbitrary local Python code as server logic.",
+          "alternatives": {
+            "A": "An external Python function is not automatically a stored SQL function.",
+            "C": "The gateway is not a blanket mechanism for registering arbitrary SQL function bodies in this way.",
+            "D": "A Native client connection does not by itself install Python as a server stored-function body."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_createfunction"
+              "label": "Deciding How to Use InterSystems IRIS with Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 15,
         "type": "multiple",
-        "question": "In Embedded Python, you need to access the %Regex.Matcher class. What are the correct syntax options to reference this class? (Select all that apply)",
+        "question": "On IRIS 2024.2 or later, which forms can reference %Regex.Matcher from Embedded Python? (Select all that apply)",
         "options": [
           "iris.Regex.Matcher",
           "iris._Regex.Matcher",
@@ -461,7 +564,6 @@
           1,
           2
         ],
-        "explanation": "A leading % is not legal in a Python identifier, so Embedded Python maps it to an underscore: %Regex.Matcher becomes iris._Regex.Matcher. The general escape hatch is iris.cls('%Regex.Matcher'), which takes the class name as a string and sidesteps identifier rules entirely. iris.Regex.Matcher drops the % rather than translating it, there is no iris.percent namespace, and 'from iris import Regex' fails for the same reason -- the attribute is _Regex, not Regex.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -471,22 +573,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "A leading % is not legal in a Python identifier, so Embedded Python maps it to an underscore: %Regex.Matcher becomes iris._Regex.Matcher. The general escape hatch is iris.cls('%Regex.Matcher'), which takes the class name as a string and sidesteps identifier rules entirely. iris.Regex.Matcher drops the % rather than translating it, there is no iris.percent namespace, and 'from iris import Regex' fails for the same reason -- the attribute is _Regex, not Regex.",
-          "alternatives": {},
+          "explanation": "Use iris.cls with the actual percent-prefixed class name, or the supported short syntax with underscore substitution on releases that provide it. IRIS 2024.1 requires the traditional iris.cls form.",
+          "alternatives": {
+            "A": "The short form must account for the leading percent sign in %Regex.",
+            "D": "percent is not the documented replacement namespace for the % character.",
+            "E": "Importing Regex without the required class-name mapping does not resolve %Regex.Matcher as shown."
+          },
           "references": [
             {
-              "label": "Introduction to Embedded Python",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython"
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
             },
             {
-              "label": "Embedded Python configuration",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"
-            },
-            {
-              "label": "Python integration choices",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -502,7 +608,6 @@
         "correct": [
           1
         ],
-        "explanation": "When Python booleans are passed to ObjectScript methods, they are automatically converted to integers: True becomes 1 and False becomes 0. Similarly, when ObjectScript returns boolean values to Python, they are converted to Python integers. If you need to explicitly pass Python boolean values, ObjectScript provides ##class(%SYS.Python).True() and ##class(%SYS.Python).False() methods. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -511,14 +616,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "When Python booleans are passed to ObjectScript methods, they are automatically converted to integers: True becomes 1 and False becomes 0. Similarly, when ObjectScript returns boolean values to Python, they are converted to Python integers. If you need to explicitly pass Python boolean values, ObjectScript provides ##class(%SYS.Python).True() and ##class(%SYS.Python).False() methods. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata",
-          "alternatives": {},
+          "explanation": "Python True maps to the ObjectScript boolean numeric value 1 across this boundary. Distinguish that conversion from returning a Python object wrapper for a value that has no scalar mapping.",
+          "alternatives": {
+            "A": "The boolean value is not passed as the literal string True.",
+            "C": "This does not create an instance of a %Boolean object class.",
+            "D": "The documented boolean conversion does not require an opaque reference wrapper."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -534,7 +651,6 @@
         "correct": [
           1
         ],
-        "explanation": "The iris.execute() function allows you to run arbitrary ObjectScript code from Python. Use 'return expr' syntax to get a value back, or just the command for side effects. For example, iris.execute('return $zversion') returns the IRIS version string, while iris.execute('write $zversion, !') would output to the terminal. This is useful for accessing ObjectScript special variables and functions that have no Python equivalent. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -543,14 +659,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The iris.execute() function allows you to run arbitrary ObjectScript code from Python. Use 'return expr' syntax to get a value back, or just the command for side effects. For example, iris.execute('return $zversion') returns the IRIS version string, while iris.execute('write $zversion, !') would output to the terminal. This is useful for accessing ObjectScript special variables and functions that have no Python equivalent. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris",
-          "alternatives": {},
+          "explanation": "iris.execute can evaluate the supplied ObjectScript command string, and return $zversion returns that value to Python. Never construct executable command strings from untrusted input; direct system methods are preferable when available.",
+          "alternatives": {
+            "A": "A dollar-prefixed ObjectScript special variable is not valid Python attribute syntax.",
+            "C": "iris.cmd is not the documented command-execution API.",
+            "D": "iris.objectscript.eval is not the documented Embedded Python API shown here."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -569,7 +697,6 @@
           1,
           2
         ],
-        "explanation": "Python exceptions cross into ObjectScript automatically and can be caught in TRY/CATCH, arriving wrapped as %Exception.PythonException, with the detail available through $ZERROR. You do not have to convert them to status codes by hand -- the wrapping is what removes that chore. And nothing aborts the process: an uncaught Python exception surfaces as an ObjectScript error like any other, which is the entire point of the interoperation.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -579,22 +706,25 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Python exceptions cross into ObjectScript automatically and can be caught in TRY/CATCH, arriving wrapped as %Exception.PythonException, with the detail available through $ZERROR. You do not have to convert them to status codes by hand -- the wrapping is what removes that chore. And nothing aborts the process: an uncaught Python exception surfaces as an ObjectScript error like any other, which is the entire point of the interoperation.",
-          "alternatives": {},
+          "explanation": "Python exceptions can cross into ObjectScript as %Exception.PythonException and be caught with TRY/CATCH; the documented error includes Python details in $ZERROR. Handle errors at the appropriate boundary and avoid exposing internal details to API callers.",
+          "alternatives": {
+            "D": "Manual conversion of every Python exception to %Status is not required for propagation.",
+            "E": "The documented ObjectScript exception handling can catch the failure; it is not necessarily a process abort."
+          },
           "references": [
             {
-              "label": "Introduction to Embedded Python",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython"
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
             },
             {
-              "label": "Embedded Python configuration",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"
-            },
-            {
-              "label": "Python integration choices",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -610,7 +740,6 @@
         "correct": [
           1
         ],
-        "explanation": "In Embedded Python, use iris.sql.prepare() to create a prepared statement and execute() to run it. The result set is iterable and you can loop through rows directly. This approach uses the in-process connection and doesn't require external drivers like pyODBC or the DB-API driver. The iris.execute() function is for ObjectScript commands, not SQL queries. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -620,14 +749,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "In Embedded Python, use iris.sql.prepare() to create a prepared statement and execute() to run it. The result set is iterable and you can loop through rows directly. This approach uses the in-process connection and doesn't require external drivers like pyODBC or the DB-API driver. The iris.execute() function is for ObjectScript commands, not SQL queries. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris",
-          "alternatives": {},
+          "explanation": "Use iris.sql.prepare and execute with bound values to run SQL through the Embedded Python interface. Inspect results and errors; a general ObjectScript command executor is a different API.",
+          "alternatives": {
+            "A": "An external ODBC connection can run SQL but is not the direct Embedded Python SQL interface requested.",
+            "C": "The stated intersystems_iris.query call is not this documented API.",
+            "D": "A bare SELECT is not an ObjectScript command string for iris.execute."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -643,7 +784,6 @@
         "correct": [
           1
         ],
-        "explanation": "InterSystems IRIS strings are automatically converted to UTF-8 when passed from ObjectScript to Python. For binary data that should not be converted (like image data or encrypted content), use ##class(%SYS.Python).Bytes(data) to wrap the data. This ensures the binary content is passed to Python as a bytes object without encoding conversion. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -652,14 +792,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "InterSystems IRIS strings are automatically converted to UTF-8 when passed from ObjectScript to Python. For binary data that should not be converted (like image data or encrypted content), use ##class(%SYS.Python).Bytes(data) to wrap the data. This ensures the binary content is passed to Python as a bytes object without encoding conversion. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata",
-          "alternatives": {},
+          "explanation": "%SYS.Python.Bytes wraps the ObjectScript byte string as Python bytes without UTF-8 conversion. This preserves binary content; choose a different conversion when the data is genuinely text.",
+          "alternatives": {
+            "A": "The normal string conversion applies text encoding semantics and may change byte values.",
+            "C": "Base64 is a separate representation requiring decoding and is not the direct bytes wrapper.",
+            "D": "A generic text translation does not provide the documented Python bytes wrapper."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -668,7 +820,7 @@
         "question": "In an Embedded Python method within an IRIS class, which statements about accessing the current object are TRUE?",
         "options": [
           "Use 'self' to access instance properties and methods",
-          "Use 'iris.cls(__name__)' or 'iris.ClassName' to access class methods",
+          "Use iris.cls(__name__) for current-class members; supported newer releases also provide short class-reference syntax",
           "Instance properties are accessed as self.PropertyName",
           "The 'this' keyword references the current object like in ObjectScript",
           "Properties must be read through self.%Get('PropertyName') rather than by attribute"
@@ -678,7 +830,6 @@
           1,
           2
         ],
-        "explanation": "Inside an Embedded Python method, self is the current instance, instance properties are ordinary attributes reached as self.PropertyName, and class methods come through iris.cls(__name__) or iris.ClassName. There is no 'this' keyword -- that belongs to other languages, and ObjectScript itself uses $this. Nor is a %Get() accessor needed: attribute access is the supported and idiomatic form.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -688,22 +839,25 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Inside an Embedded Python method, self is the current instance, instance properties are ordinary attributes reached as self.PropertyName, and class methods come through iris.cls(__name__) or iris.ClassName. There is no 'this' keyword -- that belongs to other languages, and ObjectScript itself uses $this. Nor is a %Get() accessor needed: attribute access is the supported and idiomatic form.",
-          "alternatives": {},
+          "explanation": "Use self for instance properties and methods. Access class members through a class reference such as iris.cls(__name__), with short aliases available on supported newer releases.",
+          "alternatives": {
+            "D": "this is not the Python instance parameter for the current object.",
+            "E": "Valid instance properties are available as attributes; the shown self.%Get expression is not Python syntax."
+          },
           "references": [
             {
-              "label": "Introduction to Embedded Python",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython"
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
             },
             {
-              "label": "Embedded Python configuration",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs"
-            },
-            {
-              "label": "Python integration choices",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes"
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -719,7 +873,6 @@
         "correct": [
           2
         ],
-        "explanation": "When running Embedded Python in an IRIS terminal session, Python's standard output (from print() statements) goes directly to the Terminal. However, standard error output goes to the messages.log file. This is an important distinction for debugging - print statements appear in the terminal, but error messages and stack traces may appear in the log file. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -728,14 +881,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "When running Embedded Python in an IRIS terminal session, Python's standard output (from print() statements) goes directly to the Terminal. However, standard error output goes to the messages.log file. This is an important distinction for debugging - print statements appear in the terminal, but error messages and stack traces may appear in the log file. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata",
-          "alternatives": {},
+          "explanation": "In the stated interactive IRIS Terminal context, Python print output goes to that session output. A web or background execution context may have different output handling; do not generalize the Terminal behavior to every process.",
+          "alternatives": {
+            "A": "print is not automatically an IRIS messages.log logging API.",
+            "B": "There is no mandatory separate Python log file for these statements.",
+            "D": "The interactive Terminal context does not discard all normal print output by default."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -744,14 +909,13 @@
         "question": "You need to create a persistent object in an IRIS class from Embedded Python and save it to the database. Given a class Sample.Person with Name property, what is the correct code?",
         "options": [
           "p = iris.Sample.Person(); p.Name = 'Smith'; p.save()",
-          "p = iris.Sample.Person._New(); p.Name = 'Smith'; p._Save()",
+          "p = iris.cls('Sample.Person')._New(); p.Name = 'Smith'; sc = p._Save()",
           "p = iris.cls('Sample.Person').new(); p.Name = 'Smith'; p.commit()",
           "p = iris.create('Sample.Person'); p.Name = 'Smith'; iris.save(p)"
         ],
         "correct": [
           1
         ],
-        "explanation": "To create and save a persistent object from Embedded Python: use _New() to create an instance (the underscore prefix is used for IRIS methods that conflict with Python reserved words), set properties directly as attributes, and call _Save() to persist. The _Save() method returns 1 if successful. Properties behave like Python attributes, and list properties support standard operations like Insert(). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -760,20 +924,32 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "To create and save a persistent object from Embedded Python: use _New() to create an instance (the underscore prefix is used for IRIS methods that conflict with Python reserved words), set properties directly as attributes, and call _Save() to persist. The _Save() method returns 1 if successful. Properties behave like Python attributes, and list properties support standard operations like Insert(). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris",
-          "alternatives": {},
+          "explanation": "Use the IRIS class reference, its mapped _New method and the returned object _Save method. The save returns a status that must be checked; property assignment alone only changes the in-memory instance.",
+          "alternatives": {
+            "A": "Calling the class and a lowercase save method is not the documented persistent-object construction pattern here.",
+            "C": "new and commit are not substitutes for the mapped %New and %Save methods.",
+            "D": "iris.create and iris.save are not the documented object persistence calls."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 24,
         "type": "single",
-        "question": "An Embedded Python method needs to switch to a different namespace to access data. Which code correctly changes the namespace?",
+        "question": "Which Embedded Python API call changes the current namespace without executing a string of ObjectScript commands? Restore the previous namespace when the operation is scoped.",
         "options": [
           "iris.namespace = 'SAMPLES'",
           "iris.system.Process.SetNamespace('SAMPLES')",
@@ -783,7 +959,6 @@
         "correct": [
           1
         ],
-        "explanation": "To switch namespaces in Embedded Python, use iris.system.Process.SetNamespace('namespacename'). This calls the %SYSTEM.Process class method to change the current namespace context. Alternatively, you could use iris.execute('znspace \"SAMPLES\"') to run the ObjectScript command, but the Process.SetNamespace() method is the recommended approach. The namespace property and direct SetNamespace() function don't exist at the iris module level. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.1-quiz.json",
@@ -792,17 +967,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "To switch namespaces in Embedded Python, use iris.system.Process.SetNamespace('namespacename'). This calls the %SYSTEM.Process class method to change the current namespace context. Alternatively, you could use iris.execute('znspace \"SAMPLES\"') to run the ObjectScript command, but the Process.SetNamespace() method is the recommended approach. The namespace property and direct SetNamespace() function don't exist at the iris module level. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata",
-          "alternatives": {},
+          "explanation": "The documented API is iris.system.Process.SetNamespace. Namespace changes alter data and code resolution; restore the prior namespace when the caller expects a scoped operation.",
+          "alternatives": {
+            "A": "Assigning an ordinary module attribute is not the documented namespace-switch API.",
+            "C": "This executes a string of ObjectScript commands, which the question explicitly excludes.",
+            "D": "A top-level iris.SetNamespace is not the documented class-method interface."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Bridge the Gap Between ObjectScript and Embedded Python",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata"
+            },
+            {
+              "label": "Call InterSystems IRIS from Embedded Python",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T2.2: Integrates with CI/CD Pipelines",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,30 @@
           0
         ],
         "feedback": {
-          "explanation": "Configuration merge supports declarative CPF changes for deployments that share an image. Keep configuration reviewed and environment-specific, while managing secrets through a protected secret mechanism.",
+          "explanation": "Apply reviewed merge inputs to a versioned image so configuration can vary without ad hoc source changes. Keep secrets in the supported secret-delivery mechanism and verify the resulting target settings.",
           "alternatives": {
-            "B": "Manual untracked edits are difficult to reproduce and review.",
-            "C": "An immutable image should not contain environment secrets.",
-            "D": "Secrets should not be embedded in application source."
-          }
+            "B": "Unrecorded edits make the deployed configuration difficult to reproduce or review.",
+            "C": "Secrets in an image are exposed to everyone who can retrieve its layers.",
+            "D": "Embedding environment passwords in source mixes secrets with application history."
+          },
+          "references": [
+            {
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +58,35 @@
           0
         ],
         "feedback": {
-          "explanation": "A `%UnitTest` test class extends `%UnitTest.TestCase`. `%UnitTest.Manager` executes test methods and reports results.",
+          "explanation": "Extend %UnitTest.TestCase and define methods with names beginning Test. Assertions record expected outcomes; fixtures prepare and clean up test state.",
           "alternatives": {
-            "B": "Compose can start a test environment, but it is not the `%UnitTest` class structure.",
-            "C": "A global does not define or execute `%UnitTest` test methods.",
-            "D": "A production endpoint is not a unit-test framework."
+            "B": "A container can host tests, but a Compose service is not the test-class structure.",
+            "C": "A global is not automatically discovered as a test class.",
+            "D": "A production endpoint is not a substitute for an isolated test class."
+          },
+          "references": [
+            {
+              "label": "Extending the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_testcase"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Macros of the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_macros"
+            }
+          ],
+          "example": {
+            "title": "A minimal framework test method",
+            "code": "Class MyApp.Tests.Arithmetic Extends %UnitTest.TestCase\n{\n    Method TestAddition()\n    {\n        Do $$$AssertEquals(2+3,5,\"Addition\")\n    }\n}",
+            "note": "Run through %UnitTest.Manager with an appropriate test root. Real application tests should exercise meaningful business behavior and use independent fixtures."
           }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -64,10 +105,28 @@
           2
         ],
         "feedback": {
-          "explanation": "Class/schema, API and configuration changes have distinct compatibility and operational effects. Test them together and define a recovery plan for data or external effects that code rollback cannot reverse.",
+          "explanation": "Check schema/data compatibility, client contracts and target permissions before promotion. Rollback must address data migrations and external effects as well as the application artifact.",
           "alternatives": {
-            "D": "Restoring an earlier executable does not automatically undo data migration or external side effects."
-          }
+            "D": "Restoring an old executable does not automatically undo changed data or actions sent to external systems."
+          },
+          "references": [
+            {
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,28 +143,45 @@
           0
         ],
         "feedback": {
-          "explanation": "A unit test can isolate local behavior but does not prove that the application handles real dependency boundaries. Add integration or contract coverage for timeout and malformed response paths.",
+          "explanation": "Add tests across the dependency boundary, including timeout handling and malformed payload validation. A passing isolated unit test cannot establish integration behavior it never exercised.",
           "alternatives": {
-            "B": "Repeating the same isolated test does not exercise the remote boundary.",
-            "C": "Database file capacity does not test dependency failure handling.",
-            "D": "A query plan cannot govern a remote HTTP service response."
-          }
+            "B": "Repeating the isolated happy path does not exercise the missing failure conditions.",
+            "C": "File capacity does not validate timeout or response-handling logic.",
+            "D": "An IRIS plan cannot freeze or validate a remote service response."
+          },
+          "references": [
+            {
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 5,
         "type": "single",
-        "question": "Your team is deploying an InterSystems IRIS application to multiple cloud environments. Which deployment option allows you to package the application code and dependencies as a single, portable artifact?",
+        "question": "Which deployment artifact packages an IRIS application runtime, its application code and operating-system dependencies for repeatable container deployment?",
         "options": [
           "Export application code to XML and load via ^%SYS.OBJ.Load()",
-          "Use InterSystems Package Manager (IPM) to create a distributable module",
+          "Build a derived IRIS container image with the application code and required dependencies",
           "Manually copy .CLS files to each environment's source directory",
           "Deploy via Atelier workspace synchronization"
         ],
         "correct": [
           1
         ],
-        "explanation": "InterSystems Package Manager (IPM) is the recommended approach for packaging applications as distributable modules with versioning, dependency management, and automated deployment capabilities. While XML export works, IPM provides better dependency resolution and version control. Manual file copying doesn't handle compiled code properly, and Atelier is for development, not production deployment. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -114,14 +190,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "InterSystems Package Manager (IPM) is the recommended approach for packaging applications as distributable modules with versioning, dependency management, and automated deployment capabilities. While XML export works, IPM provides better dependency resolution and version control. Manual file copying doesn't handle compiled code properly, and Atelier is for development, not production deployment. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
-          "alternatives": {},
+          "explanation": "A derived IRIS container image packages the application runtime and dependencies as a versioned deployable artifact. Durable business data and environment-specific configuration remain deployment concerns outside the disposable image layer.",
+          "alternatives": {
+            "A": "A source export does not package the full runtime and operating-system dependencies.",
+            "C": "Copying source files alone omits required runtime and dependency provisioning.",
+            "D": "Workspace synchronization is an editing workflow, not this portable runtime artifact."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -133,7 +225,7 @@
           "Mount the iris.cpf file from the host system into the container",
           "Use CPF merge files to apply environment-specific configurations at runtime",
           "Store database files directly in the container image layer",
-          "Use environment variables to override configuration parameters",
+          "Use supported environment settings to supply documented startup configuration inputs",
           "Include production data in the container image for faster startup"
         ],
         "correct": [
@@ -141,7 +233,6 @@
           2,
           4
         ],
-        "explanation": "Best practices for containerized IRIS deployments include: building application code into the image for immutability, using CPF merge files for environment-specific configuration, and using environment variables for runtime customization. The iris.cpf should not be mounted from the host (creates coupling), database files should use volumes (not image layers), and production data should never be in the image (violates immutability and security principles). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -150,14 +241,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Best practices for containerized IRIS deployments include: building application code into the image for immutability, using CPF merge files for environment-specific configuration, and using environment variables for runtime customization. The iris.cpf should not be mounted from the host (creates coupling), database files should use volumes (not image layers), and production data should never be in the image (violates immutability and security principles). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
-          "alternatives": {},
+          "explanation": "Build and compile application artifacts reproducibly, provide supported startup settings and use configuration merge for environment differences. Durable databases belong on planned persistent storage rather than in a disposable image layer.",
+          "alternatives": {
+            "B": "Mounting a whole host CPF is not the requested reviewed merge approach and can carry unsuitable instance-specific settings.",
+            "D": "Data in an image layer does not provide the required durable runtime storage lifecycle.",
+            "F": "Embedding production data in a distributable image creates persistence and confidentiality problems."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -173,7 +280,6 @@
         "correct": [
           1
         ],
-        "explanation": "Using Kubernetes ConfigMaps with CPF merge files provides the ideal separation of code and configuration. This allows the same container image to be deployed across environments with different configurations applied at deployment time. Hard-coding settings violates the twelve-factor app principle, creating separate images per environment creates maintenance overhead, and manual updates are not suitable for automated CI/CD. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -182,33 +288,48 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Using Kubernetes ConfigMaps with CPF merge files provides the ideal separation of code and configuration. This allows the same container image to be deployed across environments with different configurations applied at deployment time. Hard-coding settings violates the twelve-factor app principle, creating separate images per environment creates maintenance overhead, and manual updates are not suitable for automated CI/CD. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge",
-          "alternatives": {},
+          "explanation": "Use orchestrator configuration with the documented merge mechanism for instance settings. Kubernetes resource requests and limits are specified separately in workload configuration; a CPF cannot replace those orchestrator controls.",
+          "alternatives": {
+            "A": "Hard-coded per-environment values prevent reuse of the same reviewed artifact.",
+            "C": "Separate images can drift and are unnecessary merely to vary supported configuration.",
+            "D": "Manual changes inside a running pod are difficult to reproduce and may be lost on replacement."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge"
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 8,
         "revised": true,
         "type": "multiple",
-        "question": "In a continuous deployment pipeline, you are using the CPF merge feature to apply configuration changes to a containerized InterSystems IRIS instance. Which TWO categories would be appropriate to include in your merge files to ensure proper environment-specific configuration? (Select all that apply)",
+        "question": "Which TWO choices directly describe capacity or application-topology configuration suitable for reviewed CPF merge inputs, rather than secrets or an automatic data conversion? (Select both)",
         "options": [
-          "Collation/National language settings",
-          "Database encryption keys",
+          "Assume changing a collation setting automatically migrates every existing index",
+          "Commit raw database encryption key material to the merge file",
           "Memory settings such as gmheap and global buffers",
           "Application-specific namespace and database architecture",
-          "User settings such as username and password"
+          "Commit production plaintext passwords to a shared merge file"
         ],
         "correct": [
           2,
           3
         ],
-        "explanation": "CPF merge files should include environment-specific settings like memory allocation (which varies by environment size) and namespace/database architecture (which may differ between dev/test/prod). Collation settings are typically static across environments. Encryption keys should never be in version control or merge files (use secrets management). User credentials should be managed through secure deployment mechanisms, not CPF files. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -217,30 +338,45 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "CPF merge files should include environment-specific settings like memory allocation (which varies by environment size) and namespace/database architecture (which may differ between dev/test/prod). Collation settings are typically static across environments. Encryption keys should never be in version control or merge files (use secrets management). User credentials should be managed through secure deployment mechanisms, not CPF files. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge",
-          "alternatives": {},
+          "explanation": "Memory sizing and namespace/database topology are direct configuration inputs. Validate effective values for the target environment; a merge operation is not an implicit data or index migration.",
+          "alternatives": {
+            "A": "Changing a setting does not prove that existing stored data and index collation have been migrated.",
+            "B": "Raw encryption keys should be supplied through the documented secure key-management process, not committed to shared merge files.",
+            "E": "Shared plaintext production passwords are secrets, not suitable versioned configuration inputs."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge"
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 9,
         "type": "single",
-        "question": "What is the correct syntax to merge a CPF configuration file during IRIS container startup?",
+        "question": "Which documented pattern selects a CPF merge file when starting a newly deployed IRIS instance named IRIS on UNIX/Linux?",
         "options": [
           "iris start IRIS --merge /config/merge.cpf",
-          "iris merge /config/merge.cpf quietly",
+          "ISC_CPF_MERGE_FILE=/config/merge.cpf iris start IRIS",
           "iris session iris -U%SYS '##class(Config.CPF).Merge(\"/config/merge.cpf\")'",
           "cpfmerge --file=/config/merge.cpf --instance=IRIS"
         ],
         "correct": [
           1
         ],
-        "explanation": "The correct syntax is 'iris merge <filepath> quietly' which merges the specified CPF file into the current configuration without interactive prompts. The 'quietly' parameter is important for automation in CI/CD pipelines. Option A uses incorrect syntax, option C is valid ObjectScript but more complex than needed for startup scripts, and option D uses a non-existent command. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -249,25 +385,41 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The correct syntax is 'iris merge <filepath> quietly' which merges the specified CPF file into the current configuration without interactive prompts. The 'quietly' parameter is important for automation in CI/CD pipelines. Option A uses incorrect syntax, option C is valid ObjectScript but more complex than needed for startup scripts, and option D uses a non-existent command. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge",
-          "alternatives": {},
+          "explanation": "ISC_CPF_MERGE_FILE identifies the merge file before startup in the documented deployment pattern. For an existing instance, follow the separate iris merge procedure and its instance-name syntax.",
+          "alternatives": {
+            "A": "--merge is not the documented iris start syntax for this deployment pattern.",
+            "C": "The option invents a generic Config.CPF.Merge invocation instead of using the documented deployment mechanism.",
+            "D": "cpfmerge is not the documented standalone command in this workflow."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge"
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 10,
         "type": "multiple",
-        "question": "Which CPF sections should typically be included in merge files for production deployments? Select all that apply.",
+        "question": "Which CPF sections have the stated configuration roles when their settings are needed? A merge file should contain only applicable changes. (Select all that apply)",
         "options": [
           "[config] section for system-wide settings",
           "[Databases] section for database file locations",
           "[Namespaces] section for application namespace configuration",
-          "[Startup] section for system startup routines",
+          "[Startup] for documented startup settings such as PasswordHash",
           "[ECPServers] section for distributed cache configuration",
           "[Users] section for user account definitions"
         ],
@@ -275,9 +427,9 @@
           0,
           1,
           2,
+          3,
           4
         ],
-        "explanation": "Production CPF merge files should include: [config] for system settings (memory, etc.), [Databases] for database paths (which vary by environment), [Namespaces] for namespace mappings, and [ECPServers] for distributed configurations. The [Startup] section is typically static and part of the base configuration. The [Users] section should not be in merge files - users should be managed through security APIs or external authentication to avoid credential exposure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -286,14 +438,28 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Production CPF merge files should include: [config] for system settings (memory, etc.), [Databases] for database paths (which vary by environment), [Namespaces] for namespace mappings, and [ECPServers] for distributed configurations. The [Startup] section is typically static and part of the base configuration. The [Users] section should not be in merge files - users should be managed through security APIs or external authentication to avoid credential exposure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf",
-          "alternatives": {},
+          "explanation": "Use the CPF sections appropriate to the intended changes, including documented Startup settings. A production merge file does not need every section; user creation and security actions use their documented deployment mechanisms.",
+          "alternatives": {
+            "F": "A generic [Users] account-definition section is not the stated CPF mechanism; use the documented security or configuration-merge actions."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf"
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -303,13 +469,12 @@
         "options": [
           "The test class should extend %RegisteredObject, not %UnitTest.TestCase",
           "The test does not clean up created data, potentially affecting other tests",
-          "The AssertSuccess method does not exist in %UnitTest.TestCase",
+          "The $$$AssertStatusOK macro is not part of the framework",
           "Test methods must be declared as ClassMethod, not Method"
         ],
         "correct": [
           1
         ],
-        "explanation": "The test creates a persistent object but does not clean it up, which can cause test pollution and failures in subsequent test runs. Best practice is to use OnBeforeAllTests/OnAfterAllTests or OnBeforeOneTest/OnAfterOneTest methods to set up and tear down test data. The test class correctly extends %UnitTest.TestCase, $$$AssertStatusOK is a valid assertion macro for checking status values, and test methods should be instance methods, not class methods. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Part2",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -319,14 +484,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The test creates a persistent object but does not clean it up, which can cause test pollution and failures in subsequent test runs. Best practice is to use OnBeforeAllTests/OnAfterAllTests or OnBeforeOneTest/OnAfterOneTest methods to set up and tear down test data. The test class correctly extends %UnitTest.TestCase, $$$AssertStatusOK is a valid assertion macro for checking status values, and test methods should be instance methods, not class methods. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Part2",
-          "alternatives": {},
+          "explanation": "The test writes a real customer and must restore its fixture state, such as by scoped rollback or explicit deletion. Cleanup should run on failure as well as success so later tests remain independent.",
+          "alternatives": {
+            "A": "%UnitTest.TestCase is the appropriate base class.",
+            "C": "$$$AssertStatusOK is a documented assertion macro.",
+            "D": "Test methods in the framework can be instance methods; changing them all to ClassMethod is not the cleanup issue."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Part2"
+              "label": "Extending the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_testcase"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Macros of the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_macros"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -347,7 +528,6 @@
           2,
           3
         ],
-        "explanation": "The %UnitTest framework provides four fixture methods: OnBeforeAllTests() runs once before all tests in the class, OnAfterAllTests() runs once after all tests complete, OnBeforeOneTest() runs before each individual test, and OnAfterOneTest() runs after each test. These are the InterSystems IRIS naming conventions; setUp() and tearDown() are from other testing frameworks (like JUnit/Python unittest) and are not used in %UnitTest. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Part2#TUNT_writing_fixture",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -356,30 +536,44 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The %UnitTest framework provides four fixture methods: OnBeforeAllTests() runs once before all tests in the class, OnAfterAllTests() runs once after all tests complete, OnBeforeOneTest() runs before each individual test, and OnAfterOneTest() runs after each test. These are the InterSystems IRIS naming conventions; setUp() and tearDown() are from other testing frameworks (like JUnit/Python unittest) and are not used in %UnitTest. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Part2#TUNT_writing_fixture",
-          "alternatives": {},
+          "explanation": "Use the framework lifecycle callbacks for class-wide and per-test preparation and cleanup. Return and inspect statuses as documented, and ensure cleanup tolerates partially initialized fixtures.",
+          "alternatives": {
+            "E": "setUp is a convention in other frameworks, not this callback name.",
+            "F": "tearDown is not the documented %UnitTest.TestCase cleanup callback."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Part2#TUNT_writing_fixture"
+              "label": "Extending the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_testcase"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Macros of the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_macros"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 13,
         "type": "single",
-        "question": "Your CI/CD pipeline needs to run unit tests and fail the build if any tests fail. Which command should be used to execute unit tests from a script?",
+        "question": "Which workflow runs IRIS unit tests in CI and reliably propagates a failing test result to the build?",
         "options": [
           "iris session IRIS -U%SYS '^%UnitTest.Manager.RunTest()'",
-          "iris session IRIS '##class(%UnitTest.Manager).RunTest(\"/tests\",,,1)'",
+          "Configure ^UnitTestRoot, execute %UnitTest.Manager.RunTest() with documented arguments, inspect test results and explicitly set CI failure status",
           "unittest run --suite=/tests --fail-on-error",
           "iris test --path=/tests --exit-code"
         ],
         "correct": [
           1
         ],
-        "explanation": "The correct command is 'iris session IRIS' followed by ObjectScript that calls %UnitTest.Manager.RunTest() with appropriate parameters. The fourth parameter (1) enables the return of a non-zero exit code on test failure, which is critical for CI/CD pipeline integration. Options A uses incorrect syntax, and options C and D reference non-existent commands. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Examples",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -388,14 +582,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The correct command is 'iris session IRIS' followed by ObjectScript that calls %UnitTest.Manager.RunTest() with appropriate parameters. The fourth parameter (1) enables the return of a non-zero exit code on test failure, which is critical for CI/CD pipeline integration. Options A uses incorrect syntax, and options C and D reference non-existent commands. Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Examples",
-          "alternatives": {},
+          "explanation": "Configure the test root and invoke the documented manager interface, then explicitly make failed tests fail CI. Opening an iris session or printing a report is not, by itself, proof that the shell exit code represents test success.",
+          "alternatives": {
+            "A": "The suggested routine-style expression is not the documented manager call.",
+            "C": "This generic unittest command is not the documented IRIS %UnitTest runner.",
+            "D": "The proposed iris test subcommand is not the documented runner workflow."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Examples"
+              "label": "Extending the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_testcase"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Macros of the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_macros"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -416,7 +626,6 @@
           2,
           3
         ],
-        "explanation": "The framework provides these as $$$AssertX macros, and the argument lists differ. $$$AssertEquals(arg1, arg2, test_description) compares two values; $$$AssertStatusOK(arg1, test_description) and $$$AssertTrue(arg1, test_description) each take the thing under test plus a description; and $$$AssertSuccess(test_description) takes ONLY a description - it unconditionally logs success, and exists to replace the older convention of passing 1 to $$$AssertTrue. Its counterparts $$$AssertFailure and $$$AssertSkipped are likewise description-only. $$$AssertNotNull does not exist, and there is no file-existence assertion: the framework compares file CONTENT instead, with $$$AssertFilesSame(arg1, arg2, test_description). (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_userguide#TUNT_assertion_macros)",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -426,30 +635,44 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The framework provides these as $$$AssertX macros, and the argument lists differ. $$$AssertEquals(arg1, arg2, test_description) compares two values; $$$AssertStatusOK(arg1, test_description) and $$$AssertTrue(arg1, test_description) each take the thing under test plus a description; and $$$AssertSuccess(test_description) takes ONLY a description - it unconditionally logs success, and exists to replace the older convention of passing 1 to $$$AssertTrue. Its counterparts $$$AssertFailure and $$$AssertSkipped are likewise description-only. $$$AssertNotNull does not exist, and there is no file-existence assertion: the framework compares file CONTENT instead, with $$$AssertFilesSame(arg1, arg2, test_description). (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_userguide#TUNT_assertion_macros)",
-          "alternatives": {},
+          "explanation": "Use the documented assertion macros for equality, success, %Status and boolean conditions. Verify the macro name rather than assuming an xUnit helper from another language exists.",
+          "alternatives": {
+            "E": "$$$AssertNotNull is not one of the documented macros in this set; express the expected condition using a supported assertion.",
+            "F": "$$$AssertFileExists is not one of the documented macros in this set; perform the check and assert its result."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_userguide#TUNT_assertion_macros"
+              "label": "Extending the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_testcase"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Macros of the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_macros"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 15,
         "type": "single",
-        "question": "What is the purpose of the Debug parameter in %UnitTest.Manager.RunTest()?",
+        "question": "What does %UnitTest.Manager.DebugRunTestCase() do differently from the default RunTest() lifecycle?",
         "options": [
           "Enables verbose logging of all test execution steps",
           "Allows you to set breakpoints in test methods",
-          "Loads test classes without executing them for debugging",
+          "Executes already loaded test classes without loading or deleting them",
           "Prevents the deletion of test data after test completion for inspection"
         ],
         "correct": [
           2
         ],
-        "explanation": "The Debug parameter in RunTest() causes test classes to be loaded and compiled but not executed. This allows developers to set breakpoints in the test code and step through it using the debugger. It does not control logging verbosity, breakpoint functionality (which is IDE-dependent), or test data cleanup (which is controlled by test fixture methods). Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Examples",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -458,14 +681,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The Debug parameter in RunTest() causes test classes to be loaded and compiled but not executed. This allows developers to set breakpoints in the test code and step through it using the debugger. It does not control logging verbosity, breakpoint functionality (which is IDE-dependent), or test data cleanup (which is controlled by test fixture methods). Reference: https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Examples",
-          "alternatives": {},
+          "explanation": "DebugRunTestCase executes tests that are already loaded and does not load or delete their classes. Debug qualifiers control debugger behavior; this is not a RunTest parameter that merely loads classes without executing them.",
+          "alternatives": {
+            "A": "Verbose logging is not the defining difference between these lifecycle methods.",
+            "B": "Breakpoint support alone does not describe the loading/deletion distinction.",
+            "D": "Retaining arbitrary test data is a fixture design concern, not the method contract described here."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/iris20231/csp/docbook/DocBook.UI.Page.cls?KEY=TUNT_Examples"
+              "label": "Extending the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_testcase"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Macros of the %UnitTest.TestCase Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_macros"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -481,7 +720,6 @@
         "correct": [
           1
         ],
-        "explanation": "Integration testing verifies that multiple components work together correctly. Sending HTTP requests and verifying database changes tests the integration of the web service layer, business logic, and data persistence layer. Option A describes unit testing, option C is also unit testing (at the model layer), and option D describes performance testing, not integration testing. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -490,14 +728,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Integration testing verifies that multiple components work together correctly. Sending HTTP requests and verifying database changes tests the integration of the web service layer, business logic, and data persistence layer. Option A describes unit testing, option C is also unit testing (at the model layer), and option D describes performance testing, not integration testing. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about",
-          "alternatives": {},
+          "explanation": "Exercise the HTTP interface and verify the resulting stored state to test the integration boundary. Include failures, authentication and cleanup rather than relying only on a successful response code.",
+          "alternatives": {
+            "A": "Mocked isolated methods do not exercise the complete HTTP-to-database integration.",
+            "C": "A model unit test omits the HTTP routing, serialization and service wiring.",
+            "D": "A concurrent performance test targets a different requirement, although it can use the same endpoint."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -518,7 +772,6 @@
           3,
           5
         ],
-        "explanation": "Effective integration testing strategies include: using test doubles for external dependencies (reliability and speed), dedicated test databases with clean state (isolation), tools like WireMock for HTTP service simulation (control and determinism), and test data builders for consistent setup. Testing against production systems risks data corruption and creates dependencies on system availability. Sharing database state between tests creates coupling and non-deterministic failures. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -527,14 +780,29 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Effective integration testing strategies include: using test doubles for external dependencies (reliability and speed), dedicated test databases with clean state (isolation), tools like WireMock for HTTP service simulation (control and determinism), and test data builders for consistent setup. Testing against production systems risks data corruption and creates dependencies on system availability. Sharing database state between tests creates coupling and non-deterministic failures. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about",
-          "alternatives": {},
+          "explanation": "Use controlled dependencies, resettable data and repeatable fixtures. Test doubles improve determinism, but retain appropriate contract or staging tests against the real integration when needed.",
+          "alternatives": {
+            "B": "Production services are unsafe and unstable dependencies for routine automated tests.",
+            "E": "State left by previous runs makes outcomes order-dependent and harder to reproduce."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -550,7 +818,6 @@
         "correct": [
           1
         ],
-        "explanation": "%UnitTest.TestProduction is specifically designed for testing Interoperability productions. It provides methods for starting productions, sending messages, verifying message routing, and analyzing production traces. Using standard TestCase (options A and D) requires manual setup and lacks production-specific assertions. %UnitTest.Portal (option C) is for testing CSP pages, not productions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_testing",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -559,14 +826,26 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "%UnitTest.TestProduction is specifically designed for testing Interoperability productions. It provides methods for starting productions, sending messages, verifying message routing, and analyzing production traces. Using standard TestCase (options A and D) requires manual setup and lacks production-specific assertions. %UnitTest.Portal (option C) is for testing CSP pages, not productions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_testing",
-          "alternatives": {},
+          "explanation": "The documented %UnitTest.TestProduction framework supplies a production lifecycle and callbacks for preparing inputs and checking outputs and errors. It differs from ordinary TestX unit tests; implement the relevant callbacks.",
+          "alternatives": {
+            "A": "Manual testing can be constructed, but this option does not select the specialized production-testing framework asked for.",
+            "C": "A web report interface is not the production execution test framework.",
+            "D": "An ordinary unit test base alone does not provide the specialized lifecycle named by the question."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_testing"
+              "label": "Testing Productions",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TTEP_TestProd"
+            },
+            {
+              "label": "TestControl",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TTEP_TestProd_Overview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -577,8 +856,8 @@
           "Run integration tests against a temporary IRIS instance created per build",
           "Use Docker Compose to spin up IRIS and dependent services for testing",
           "Skip integration tests in CI and run them manually before releases",
-          "Execute integration tests in parallel to reduce pipeline duration",
-          "Use the same test data for every integration test run",
+          "Run independent integration tests in parallel with isolated state and adequate resources",
+          "Depend on mutable data left by previous runs",
           "Implement integration tests as part of the deployment verification process"
         ],
         "correct": [
@@ -587,7 +866,6 @@
           3,
           5
         ],
-        "explanation": "Best practices for integration testing in CI/CD include: using ephemeral IRIS instances per build (isolation), Docker Compose for multi-service scenarios (reproducibility), parallel execution (speed), and deployment verification (production confidence). Skipping automated integration tests defeats the purpose of CI/CD. Using the same test data can be acceptable if tests are idempotent and properly isolated, but fresh data is generally preferred to avoid state coupling. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -596,14 +874,29 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Best practices for integration testing in CI/CD include: using ephemeral IRIS instances per build (isolation), Docker Compose for multi-service scenarios (reproducibility), parallel execution (speed), and deployment verification (production confidence). Skipping automated integration tests defeats the purpose of CI/CD. Using the same test data can be acceptable if tests are idempotent and properly isolated, but fresh data is generally preferred to avoid state coupling. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
-          "alternatives": {},
+          "explanation": "Temporary environments, Compose-based dependencies, isolated parallel runs and post-deployment checks can all support integration testing. Ensure parallel tests do not share conflicting namespaces, records or external resources.",
+          "alternatives": {
+            "C": "Manual-only execution removes automated integration evidence from the CI gate.",
+            "E": "Depending on leftover mutable data makes repeated runs nonreproducible."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -619,7 +912,6 @@
         "correct": [
           2
         ],
-        "explanation": "Performance requirements (like 95th percentile response time) require dedicated performance testing tools that can generate load, measure response times, and calculate percentile distributions. JMeter and Gatling are industry-standard tools for this. Unit tests (option A) can't measure realistic end-to-end performance. Integration tests (option B) verify functionality, not performance. Manual production testing (option D) is too late and risky for performance validation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -628,14 +920,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Performance requirements (like 95th percentile response time) require dedicated performance testing tools that can generate load, measure response times, and calculate percentile distributions. JMeter and Gatling are industry-standard tools for this. Unit tests (option A) can't measure realistic end-to-end performance. Integration tests (option B) verify functionality, not performance. Manual production testing (option D) is too late and risky for performance validation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
-          "alternatives": {},
+          "explanation": "Run representative load and assert the 95th-percentile latency at the API boundary. Specify dataset, load shape, warmup and measurement period; a percentile requirement is not proven by a single timed method call.",
+          "alternatives": {
+            "A": "Micro-timing an isolated method does not measure the end-to-end response distribution under load.",
+            "B": "Functional integration success does not establish a percentile latency budget.",
+            "D": "Manual production observation is not the requested repeatable pipeline gate."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -643,7 +951,7 @@
         "type": "multiple",
         "question": "Which non-functional requirements can be validated through automated testing in a CI/CD pipeline for an InterSystems IRIS application?",
         "options": [
-          "Security - SQL injection vulnerability scanning using static analysis",
+          "Security: use static checks to identify potentially unsafe SQL construction for further investigation",
           "Performance - database query response time under concurrent load",
           "Availability - system uptime monitoring in production",
           "Maintainability - code complexity metrics and technical debt analysis",
@@ -656,7 +964,6 @@
           3,
           4
         ],
-        "explanation": "Automated testing can validate: security (static analysis tools, OWASP ZAP scans), performance (load testing tools), maintainability (SonarQube, code metrics), and scalability (load testing across instances). Availability (option C) is monitored in production, not in a pipeline. Usability aesthetics (option F) require human evaluation, though accessibility can be automated. Reference: https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -665,14 +972,29 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Automated testing can validate: security (static analysis tools, OWASP ZAP scans), performance (load testing tools), maintainability (SonarQube, code metrics), and scalability (load testing across instances). Availability (option C) is monitored in production, not in a pipeline. Usability aesthetics (option F) require human evaluation, though accessibility can be automated. Reference: https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql",
-          "alternatives": {},
+          "explanation": "Automated checks can provide evidence for security, concurrent performance, code complexity and scaling behavior. Static findings and complexity metrics are indicators requiring interpretation, not complete proofs of security or maintainability.",
+          "alternatives": {
+            "C": "Production uptime monitoring is an operational activity, rather than the stated CI test.",
+            "F": "Aesthetic quality is not fully validated by these automated technical checks."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -688,7 +1010,6 @@
         "correct": [
           1
         ],
-        "explanation": "Static code analysis can automatically detect security anti-patterns like unsafe SQL construction, XSS vulnerabilities, and other code-level security issues in the CI pipeline. Manual penetration testing (option A) is valuable but not suitable for every build. Relying solely on platform security (option C) ignores application-level vulnerabilities. Production-only testing (option D) is far too late and risky. Reference: https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -697,14 +1018,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Static code analysis can automatically detect security anti-patterns like unsafe SQL construction, XSS vulnerabilities, and other code-level security issues in the CI pipeline. Manual penetration testing (option A) is valuable but not suitable for every build. Relying solely on platform security (option C) ignores application-level vulnerabilities. Production-only testing (option D) is far too late and risky. Reference: https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql",
-          "alternatives": {},
+          "explanation": "Static analysis can flag unsafe dynamic SQL construction before deployment. Review findings and complement it with parameterized SQL, validation, authorization and appropriate dynamic tests; a clean scan is not proof of no vulnerabilities.",
+          "alternatives": {
+            "A": "Expert assessment can help but is not the automated pipeline check requested.",
+            "C": "Platform features do not prevent every unsafe SQL string created by application code.",
+            "D": "Production-only testing finds problems late and is not the requested CI safeguard."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/iris20253/csp/docbook/Doc.View.cls?KEY=PAGE_security_sql"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -720,7 +1057,6 @@
         "correct": [
           1
         ],
-        "explanation": "Performance requirements under load require dedicated load testing with the specified concurrency level and assertions on response times. This can be implemented using tools like JMeter or custom test harness. Unit test timing checks (option A) don't simulate concurrent load. Manual query plan review (option C) provides insights but doesn't validate the requirement. Production monitoring (option D) is reactive and risks user impact. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -729,14 +1065,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Performance requirements under load require dedicated load testing with the specified concurrency level and assertions on response times. This can be implemented using tools like JMeter or custom test harness. Unit test timing checks (option A) don't simulate concurrent load. Manual query plan review (option C) provides insights but doesn't validate the requirement. Production monitoring (option D) is reactive and risks user impact. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
-          "alternatives": {},
+          "explanation": "Use representative data and a defined 100-user workload, measuring the relevant query response times against the requirement. Define what counts as a query and how failures and outliers are handled.",
+          "alternatives": {
+            "A": "An isolated timing assertion does not reproduce the specified concurrent workload.",
+            "C": "A plan review helps diagnosis but does not measure the required response-time outcome.",
+            "D": "Production monitoring is valuable, but does not replace predeployment validation."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -757,7 +1109,6 @@
           2,
           4
         ],
-        "explanation": "Security testing should validate: RBAC enforcement (authorization), audit logging (compliance), encryption configuration (data protection), and authentication resilience (security). Production encryption keys should NEVER be in CI/CD configurations (option D) - use test keys or key management services. Disabling security during testing (option F) defeats the purpose and can allow security bugs to reach production. Reference: https://docs.intersystems.com/iris20253/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_security",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -766,20 +1117,35 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Security testing should validate: RBAC enforcement (authorization), audit logging (compliance), encryption configuration (data protection), and authentication resilience (security). Production encryption keys should NEVER be in CI/CD configurations (option D) - use test keys or key management services. Disabling security during testing (option F) defeats the purpose and can allow security bugs to reach production. Reference: https://docs.intersystems.com/iris20253/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_security",
-          "alternatives": {},
+          "explanation": "Test access control, relevant audit events, sensitive-data protection and authentication failure paths in a representative secured environment. Use test secrets and verify behavior, not merely the presence of configuration files.",
+          "alternatives": {
+            "D": "Production encryption keys should not be copied into routine CI configuration.",
+            "F": "Disabling security prevents the tests from validating the security behavior being shipped."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/iris20253/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_security"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 25,
         "type": "single",
-        "question": "In a multi-environment deployment strategy (Dev → QA → Staging → Production), your team discovers a critical bug in Production. What is the recommended change promotion strategy?",
+        "question": "An urgent production fix uses an approved expedited hotfix path instead of the normal promotion schedule. Which workflow preserves traceability, staging validation and reconciliation with ongoing development?",
         "options": [
           "Apply the hotfix directly to Production, then backport to lower environments later",
           "Apply the fix to Dev, then promote through QA and Staging to Production",
@@ -789,7 +1155,6 @@
         "correct": [
           3
         ],
-        "explanation": "For production hotfixes, the recommended strategy is to create a hotfix branch, test in a production-like environment (Staging), deploy to Production with proper validation, then merge back to the main development branch. This balances urgency with risk management. Skipping testing environments (option A) is too risky. Following the full pipeline (option B) may be too slow for critical issues. Simultaneous deployment (option C) bypasses testing and validation. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -798,14 +1163,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "For production hotfixes, the recommended strategy is to create a hotfix branch, test in a production-like environment (Staging), deploy to Production with proper validation, then merge back to the main development branch. This balances urgency with risk management. Skipping testing environments (option A) is too risky. Following the full pipeline (option B) may be too slow for critical issues. Simultaneous deployment (option C) bypasses testing and validation. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
-          "alternatives": {},
+          "explanation": "An approved hotfix branch can provide an expedited, traceable route through staging validation to production. Reconcile it with main and other active branches afterward, and retain the change-specific recovery plan.",
+          "alternatives": {
+            "A": "Unreviewed production-first edits can bypass the approved validation and reproducibility process.",
+            "B": "The full normal promotion schedule is a valid standard path, but the premise specifically selects an approved expedited hotfix route.",
+            "C": "Simultaneous deployment removes staged validation and can widen the impact of an error."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -816,7 +1197,7 @@
           "The criticality and risk level of the change being deployed",
           "The time of day and business operating hours",
           "The availability of rollback mechanisms (backups, blue-green deployment)",
-          "The number of developers on the team",
+          "Use developer head count as the sole criterion for whether a release is safe",
           "The testing coverage and pass rate in lower environments",
           "The personal preference of the deployment manager"
         ],
@@ -826,7 +1207,6 @@
           2,
           4
         ],
-        "explanation": "Change promotion should consider: change risk (determines testing rigor), deployment timing (minimize business impact), rollback capability (risk mitigation), and test coverage (quality assurance). Team size (option D) affects development velocity but not promotion strategy. Personal preference (option F) should not drive technical decisions - promotion should follow documented processes based on risk and quality metrics. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -835,14 +1215,29 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Change promotion should consider: change risk (determines testing rigor), deployment timing (minimize business impact), rollback capability (risk mitigation), and test coverage (quality assurance). Team size (option D) affects development velocity but not promotion strategy. Personal preference (option F) should not drive technical decisions - promotion should follow documented processes based on risk and quality metrics. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
-          "alternatives": {},
+          "explanation": "Promotion should reflect change risk, business constraints, recovery options and test evidence. Choose a policy that is explicit and reviewable rather than using a single proxy for safety.",
+          "alternatives": {
+            "D": "Developer count alone does not establish change compatibility, test quality or recoverability.",
+            "F": "Personal preference is not a substitute for documented risk and release criteria."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -851,14 +1246,13 @@
         "question": "Your team uses separate CPF merge files for each environment. During promotion from QA to Staging, you notice that database paths in the merge file are environment-specific. What is the best practice?",
         "options": [
           "Hard-code all database paths in the application code for consistency",
-          "Use environment variables in CPF merge files to parameterize database paths",
+          "Parameterize supported merge inputs using the documented environment-variable mechanism, then validate the resolved target paths",
           "Manually edit the CPF file in each environment after deployment",
           "Store all databases in the same path across all environments"
         ],
         "correct": [
           1
         ],
-        "explanation": "Using environment variables in CPF merge files allows the same deployment artifact to work across environments while adapting to environment-specific paths, resource allocations, etc. Hard-coding paths (option A) creates environment coupling. Manual editing (option C) is error-prone and not suitable for automation. Forcing the same paths (option D) may not be feasible or optimal for different environments. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -867,14 +1261,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Using environment variables in CPF merge files allows the same deployment artifact to work across environments while adapting to environment-specific paths, resource allocations, etc. Hard-coding paths (option A) creates environment coupling. Manual editing (option C) is error-prone and not suitable for automation. Forcing the same paths (option D) may not be feasible or optimal for different environments. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge",
-          "alternatives": {},
+          "explanation": "Use the supported merge-file parameterization mechanism and inspect the resolved paths in each environment. Parameterization must still preserve permissions, existing durable data and the intended namespace topology.",
+          "alternatives": {
+            "A": "Hard-coding deployment paths into application source couples business code to infrastructure.",
+            "C": "Manual edits after deployment create drift from the reviewed inputs.",
+            "D": "An identical path is neither always possible nor a substitute for correct environment configuration."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_cpf#RACS_cpf_edit_merge"
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -890,7 +1300,6 @@
         "correct": [
           1
         ],
-        "explanation": "Database schema changes often require data migration, which must be carefully tested and may require deployment strategies like maintenance windows or blue-green deployments to avoid downtime. Schema changes are not trivial (option A) and can cause significant issues if not properly managed. Applying schema changes in production first (option C) bypasses testing and is extremely risky. While creating indices after large data loads can be a performance optimization, option D oversimplifies the complex topic of schema migration. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -899,14 +1308,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Database schema changes often require data migration, which must be carefully tested and may require deployment strategies like maintenance windows or blue-green deployments to avoid downtime. Schema changes are not trivial (option A) and can cause significant issues if not properly managed. Applying schema changes in production first (option C) bypasses testing and is extremely risky. While creating indices after large data loads can be a performance optimization, option D oversimplifies the complex topic of schema migration. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
-          "alternatives": {},
+          "explanation": "Test schema and index changes on representative existing data and plan migrations, compatibility and recovery. Zero-downtime techniques require supported old/new coexistence; they cannot be assumed safe for every change.",
+          "alternatives": {
+            "A": "Schema changes can alter existing values, constraints and dependent code.",
+            "C": "Production-first schema experimentation bypasses migration validation.",
+            "D": "Index build timing depends on constraints and the migration; after data load is not universally correct."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -927,7 +1352,6 @@
           2,
           4
         ],
-        "explanation": "Risk-minimizing strategies include: blue-green deployment (instant rollback), canary deployment (limited blast radius), feature flags (runtime control), and rolling deployment (gradual rollout). Big bang deployment (option D) is high-risk though sometimes necessary. Cowboy deployment (option F) bypasses all safety mechanisms and should never be used. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -936,14 +1360,29 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Risk-minimizing strategies include: blue-green deployment (instant rollback), canary deployment (limited blast radius), feature flags (runtime control), and rolling deployment (gradual rollout). Big bang deployment (option D) is high-risk though sometimes necessary. Cowboy deployment (option F) bypasses all safety mechanisms and should never be used. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
-          "alternatives": {},
+          "explanation": "Blue-green, canary, feature flags and rolling replacement can limit exposure or provide controlled switching when application and data compatibility support them. None automatically reverses a database migration.",
+          "alternatives": {
+            "D": "Changing everything at once concentrates exposure rather than providing the staged risk control described here.",
+            "F": "Untested direct production edits remove the reproducibility and validation safeguards."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -952,14 +1391,13 @@
         "question": "Your application uses InterSystems IRIS Interoperability productions. When promoting production configuration changes across environments, what is a key consideration?",
         "options": [
           "Production configurations are stored in globals and automatically promoted with code",
-          "Production configurations should be exported as XML and version-controlled separately",
+          "Version the exported production source and deploy its required dependencies and environment-specific settings explicitly",
           "Production configurations cannot be automated and must be manually recreated in each environment",
           "Production configurations are stored in CPF files and merged during deployment"
         ],
         "correct": [
           1
         ],
-        "explanation": "Interoperability production configurations should be exported as XML (using the Export feature or ##class(Ens.Util.ProductionModifier)) and version-controlled separately from code. This allows configurations to be promoted across environments systematically. While production settings are stored in globals, they don't automatically promote (option A). Production configurations can and should be automated (option C is incorrect). Production configurations are not in CPF files (option D) - they have their own XML format. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_deploying",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -968,14 +1406,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Interoperability production configurations should be exported as XML (using the Export feature or ##class(Ens.Util.ProductionModifier)) and version-controlled separately from code. This allows configurations to be promoted across environments systematically. While production settings are stored in globals, they don't automatically promote (option A). Production configurations can and should be automated (option C is incorrect). Production configurations are not in CPF files (option D) - they have their own XML format. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_deploying",
-          "alternatives": {},
+          "explanation": "Version the production definition and its dependencies, then handle credentials, endpoints, settings and runtime state through explicit environment deployment steps. XML is one supported export format; code alone does not capture every runtime dependency.",
+          "alternatives": {
+            "A": "Not every runtime production setting is automatically promoted by copying source.",
+            "C": "Production deployment can be automated through documented mechanisms.",
+            "D": "The CPF is not the complete production definition and runtime configuration store."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGDV_deploying"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -996,7 +1450,6 @@
           3,
           4
         ],
-        "explanation": "Version control should include: application source code (the application itself), CPF merge files (infrastructure as code), test code (quality assurance), and deployment scripts (reproducibility). Database files (option C) contain runtime data and should not be in version control. The production iris.cpf with passwords (option F) should never be in version control due to security concerns - use merge files and secrets management instead. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -1005,14 +1458,29 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Version control should include: application source code (the application itself), CPF merge files (infrastructure as code), test code (quality assurance), and deployment scripts (reproducibility). Database files (option C) contain runtime data and should not be in version control. The production iris.cpf with passwords (option F) should never be in version control due to security concerns - use merge files and secrets management instead. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
-          "alternatives": {},
+          "explanation": "Version source, tests, nonsecret configuration and deployment automation. Treat live databases and production secrets as protected operational artifacts rather than ordinary Git source.",
+          "alternatives": {
+            "C": "Live DAT files are large mutable operational data, not a practical source-control substitute for backups.",
+            "F": "A production CPF containing secrets must not be committed indiscriminately."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -1028,7 +1496,6 @@
         "correct": [
           1
         ],
-        "explanation": "Smoke tests provide functional validation that critical application features work correctly after deployment. This catches not just deployment failures but also configuration issues, integration problems, and environment-specific bugs. Checking if IRIS is running (option A) only validates the service is up. Log review (option C) is important but may miss issues not logged. Version comparison (option D) validates the correct code was deployed but not that it works correctly in the environment. Best practice is to combine all these approaches, but smoke tests provide the most value. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -1037,14 +1504,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Smoke tests provide functional validation that critical application features work correctly after deployment. This catches not just deployment failures but also configuration issues, integration problems, and environment-specific bugs. Checking if IRIS is running (option A) only validates the service is up. Log review (option C) is important but may miss issues not logged. Version comparison (option D) validates the correct code was deployed but not that it works correctly in the environment. Best practice is to combine all these approaches, but smoke tests provide the most value. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about",
-          "alternatives": {},
+          "explanation": "Run smoke tests for the critical deployed workflows, including dependencies and permissions. Combine their results with version and log checks; a running process alone does not establish application readiness.",
+          "alternatives": {
+            "A": "Process status does not demonstrate that the application can perform its required operations.",
+            "C": "No logged error is not proof that the critical workflows were exercised successfully.",
+            "D": "The expected version can be present while configuration or dependencies are broken."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -1060,7 +1543,6 @@
         "correct": [
           1
         ],
-        "explanation": "Application code should be loaded and compiled during the Docker build process using 'iris session' commands in the Dockerfile. This creates an immutable container image with compiled code ready to run. Runtime compilation (option A) introduces startup delays and potential failures. Volume mounting (option C) couples the container to the host. Pre-compiled .OBJ files (option D) are platform-specific and can have compatibility issues across IRIS versions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -1069,14 +1551,30 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Application code should be loaded and compiled during the Docker build process using 'iris session' commands in the Dockerfile. This creates an immutable container image with compiled code ready to run. Runtime compilation (option A) introduces startup delays and potential failures. Volume mounting (option C) couples the container to the host. Pre-compiled .OBJ files (option D) are platform-specific and can have compatibility issues across IRIS versions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
-          "alternatives": {},
+          "explanation": "Load and compile the application during a controlled image build and fail the build on errors. Use a supported image-build startup/shutdown pattern and verify that durable storage at deployment does not hide the intended application artifacts.",
+          "alternatives": {
+            "A": "Copying source does not prove it has been imported and compiled.",
+            "C": "First-request compilation defers failures to runtime and weakens build reproducibility.",
+            "D": "Arbitrary executable files are not a substitute for a compatible, supported application build and deployment procedure."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Introduction to Configuration Merge",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro"
+            },
+            {
+              "label": "Configuration Merge in Deployment",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -1084,8 +1582,8 @@
         "type": "multiple",
         "question": "When implementing continuous deployment for an InterSystems IRIS application, which practices improve deployment reliability and enable rapid rollback?",
         "options": [
-          "Implement database backup before each production deployment",
-          "Use immutable infrastructure (containers) rather than in-place updates",
+          "Prepare a recoverable data backup or recovery point appropriate to the change before production deployment",
+          "Use versioned immutable application artifacts, with a separate durable-data and migration plan",
           "Deploy during business hours to enable immediate issue detection",
           "Maintain detailed deployment runbooks and automation scripts",
           "Test rollback procedures regularly in lower environments",
@@ -1097,7 +1595,6 @@
           3,
           4
         ],
-        "explanation": "Deployment reliability requires: database backups (recovery capability), immutable infrastructure (consistent, rollback-friendly), runbooks/automation (repeatability), and tested rollback procedures (confidence). Deploying during business hours (option C) increases impact if issues occur - off-hours or gradual rollouts are preferred. Direct developer access to production (option F) bypasses quality controls and increases risk - deployments should be automated and controlled. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.2-quiz.json",
@@ -1106,17 +1603,33 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Deployment reliability requires: database backups (recovery capability), immutable infrastructure (consistent, rollback-friendly), runbooks/automation (repeatability), and tested rollback procedures (confidence). Deploying during business hours (option C) increases impact if issues occur - off-hours or gradual rollouts are preferred. Direct developer access to production (option F) bypasses quality controls and increases risk - deployments should be automated and controlled. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK",
-          "alternatives": {},
+          "explanation": "Use versioned artifacts, an appropriate recovery point, documented automation and rehearsed recovery. Immutable application deployment does not make persistent data immutable or make every database change instantly reversible.",
+          "alternatives": {
+            "C": "Deployment timing depends on risk and support availability; business hours alone do not ensure reliability.",
+            "F": "Bypassing controlled release gates does not make rollback dependable."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute"
+            },
+            {
+              "label": "Running InterSystems Products in Containers",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

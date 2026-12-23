@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T3.3: Uses SQL with InterSystems IRIS",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,30 @@
           0
         ],
         "feedback": {
-          "explanation": "Embedded SQL is placed in ObjectScript source and compiled. By default, it is compiled on first execution, although it can also be compiled with the containing routine. Its execution result still needs to be checked using the documented SQL status convention.",
+          "explanation": "Embedded SQL places a known SQL statement in ObjectScript source using the embedded interface. A known shape does not guarantee a particular compilation moment; syntax checking and SQL plan compilation are distinct stages.",
           "alternatives": {
-            "B": "Dynamic SQL is prepared and executed through an API at runtime.",
-            "C": "MDX is intended for multidimensional analytic queries.",
-            "D": "Connection pooling is a client connection management technique, not SQL embedded in source."
-          }
+            "B": "Dynamic SQL prepares statement text through a runtime interface such as %SQL.Statement.",
+            "C": "MDX queries a multidimensional analytical model rather than this embedded relational statement.",
+            "D": "Connection pooling concerns reuse of client connections, not embedded statement syntax."
+          },
+          "references": [
+            {
+              "label": "Using Embedded SQL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql"
+            },
+            {
+              "label": "%CHECKPRIV (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +58,27 @@
           0
         ],
         "feedback": {
-          "explanation": "Values should be bound, while SQL identifiers such as table names are statement structure and should be chosen from a fixed allow-list. Authorization remains a separate concern.",
+          "explanation": "Map external choices to an explicit allow-list of SQL identifiers and bind the ordinary values. A value placeholder cannot replace a table identifier, and authorization must still restrict the permitted data.",
           "alternatives": {
-            "B": "A table identifier is not an ordinary value parameter in SQL statement structure.",
-            "C": "Manual escaping is context-sensitive and fragile; concatenation can still change statement meaning.",
-            "D": "Administrative privilege does not prevent injection and increases the impact of a defect."
+            "B": "A scalar bind parameter is not a table-name substitution mechanism.",
+            "C": "Quote replacement is not a complete parser or authorization boundary for SQL identifiers.",
+            "D": "Administrative privileges expand risk and do not make SQL construction safe."
+          },
+          "references": [
+            {
+              "label": "Using Dynamic SQL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql"
+            }
+          ],
+          "example": {
+            "title": "Keep statement structure and values separate",
+            "code": "Set stmt = ##class(%SQL.Statement).%New()\nSet sc = stmt.%Prepare(\"SELECT Name FROM Sample.Person WHERE ID = ?\")\nIf $$$ISERR(sc) Quit\nSet result = stmt.%Execute(personId)",
+            "note": "The value is bound. If a table choice is variable, select it from an explicit approved map before preparation; do not bind or concatenate untrusted identifiers."
           }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -62,12 +95,30 @@
           0
         ],
         "feedback": {
-          "explanation": "Parameter selectivity can lead to different suitable plans. Compare representative runtime evidence and plans before constraining the optimizer with a frozen plan.",
+          "explanation": "Compare the selected plan, data skew and runtime work for representative values before forcing a plan. Freezing a plan can preserve an inappropriate choice as data changes.",
           "alternatives": {
-            "B": "Mentioning an index in SQL text does not show the actual plan or runtime result.",
-            "C": "Repository user count does not explain query execution behavior.",
-            "D": "A database file name does not measure selectivity or plan quality."
-          }
+            "B": "An index name in SQL text does not establish the chosen access path or its cost.",
+            "C": "Repository membership is unrelated to predicate selectivity or runtime query work.",
+            "D": "A database filename does not diagnose parameter-dependent execution behavior."
+          },
+          "references": [
+            {
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,12 +135,30 @@
           0
         ],
         "feedback": {
-          "explanation": "Embedded SQL does not automatically apply SQL privilege checking in the same way as Dynamic SQL and external SQL clients. The application must enforce appropriate privilege and business checks, for example with supported privilege checks where suitable.",
+          "explanation": "Embedded SQL does not automatically enforce SQL privileges. The application must authorize operations and may use %CHECKPRIV where appropriate; database-resource and business rules remain relevant.",
           "alternatives": {
-            "B": "Compilation does not grant application callers SQL privileges.",
-            "C": "TLS protects the connection and does not decide table access rights.",
-            "D": "Parameterization protects statement values from injection but does not determine business authorization."
-          }
+            "B": "Compilation does not grant every caller permission to use the application operation.",
+            "C": "TLS validates and protects transport, not table privileges.",
+            "D": "A prepared statement does not decide record-level business entitlement by itself."
+          },
+          "references": [
+            {
+              "label": "Using Embedded SQL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql"
+            },
+            {
+              "label": "%CHECKPRIV (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -105,7 +174,6 @@
         "correct": [
           1
         ],
-        "explanation": "Dynamic SQL is the appropriate choice when queries need to be constructed at runtime based on dynamic conditions. Dynamic SQL uses the %SQL.Statement class and allows applications to build specialized queries based on user input or runtime conditions. Embedded SQL requires queries to be known at compile time. Note that Dynamic SQL DOES enforce privilege checking, unlike Embedded SQL. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -114,14 +182,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Dynamic SQL is the appropriate choice when queries need to be constructed at runtime based on dynamic conditions. Dynamic SQL uses the %SQL.Statement class and allows applications to build specialized queries based on user input or runtime conditions. Embedded SQL requires queries to be known at compile time. Note that Dynamic SQL DOES enforce privilege checking, unlike Embedded SQL. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql",
-          "alternatives": {},
+          "explanation": "Dynamic SQL can build the required statement shape at runtime. Restrict structural fragments to approved choices, bind values and retain ordinary privilege checking and application authorization.",
+          "alternatives": {
+            "A": "A performance assumption does not make a fixed source statement dynamically change structure.",
+            "C": "Preprocessor choices happen during source processing, not from arbitrary runtime filter selections.",
+            "D": "Ordinary Dynamic SQL performs privilege checks; bypassing them is not its purpose."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Using Dynamic SQL",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -129,9 +205,9 @@
         "type": "multiple",
         "question": "Which of the following statements about Embedded SQL are TRUE?",
         "options": [
-          "It is compiled at class compile time with in-line code generation",
+          "Its SQL is normally compiled on first execution; the containing routine receives syntax checking at routine compilation",
           "It enforces SQL privilege checking for all queries",
-          "It validates syntax and checks for table existence at compile time",
+          "SQL syntax is checked during routine compilation, while table/entity checks can be deferred until execution",
           "It uses the &sql() syntax in ObjectScript code",
           "It requires the %SQL.Statement class for execution"
         ],
@@ -140,7 +216,6 @@
           2,
           3
         ],
-        "explanation": "Embedded SQL uses the &sql() syntax and is compiled at class compilation time, generating in-line ObjectScript code. The compiler validates syntax and checks for table existence at compile time. However, Embedded SQL does NOT perform privilege checking, assuming applications will handle authorization. It does not require %SQL.Statement - that class is used for Dynamic SQL. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -149,14 +224,29 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Embedded SQL uses the &sql() syntax and is compiled at class compilation time, generating in-line ObjectScript code. The compiler validates syntax and checks for table existence at compile time. However, Embedded SQL does NOT perform privilege checking, assuming applications will handle authorization. It does not require %SQL.Statement - that class is used for Dynamic SQL. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql",
-          "alternatives": {},
+          "explanation": "Distinguish routine compilation from SQL compilation. Embedded syntax is checked with the routine, while normal SQL compilation and entity validation occur at first execution; supported validation options can request earlier checks.",
+          "alternatives": {
+            "B": "Embedded SQL does not automatically perform SQL privilege checking for every query.",
+            "E": "%SQL.Statement is the Dynamic SQL interface, not a prerequisite for &sql statements."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Using Embedded SQL",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql"
+            },
+            {
+              "label": "%CHECKPRIV (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -172,7 +262,6 @@
         "correct": [
           2
         ],
-        "explanation": "Dynamic SQL accepts literal input values through two mechanisms: input parameters specified with the ? character for positional parameters, and input host variables specified as :varname for named parameters. Both approaches are valid and can be used in Dynamic SQL queries. Embedded SQL uses only :var host variables. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -181,14 +270,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Dynamic SQL accepts literal input values through two mechanisms: input parameters specified with the ? character for positional parameters, and input host variables specified as :varname for named parameters. Both approaches are valid and can be used in Dynamic SQL queries. Embedded SQL uses only :var host variables. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql",
-          "alternatives": {},
+          "explanation": "Dynamic SQL supports positional value placeholders and documented host-variable use. Host variables have ObjectScript scope requirements; bound values cannot substitute arbitrary SQL identifiers or keywords.",
+          "alternatives": {
+            "A": "The API also documents input host-variable use; ? is not the only supported form in every case.",
+            "B": "Positional ? placeholders are also supported.",
+            "D": "%param() is not the universal parameter syntax for these SQL interfaces."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Using Dynamic SQL",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -204,7 +301,6 @@
         "correct": [
           1
         ],
-        "explanation": "This query demonstrates IRIS arrow syntax (->), which enables implicit joins by navigating object references directly in SQL queries. The arrow syntax retrieves the employee name and the company name by following the Company relationship without writing an explicit JOIN clause. This is a powerful IRIS-specific SQL extension that leverages the object-oriented architecture. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_implicitjoins",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -213,20 +309,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "This query demonstrates IRIS arrow syntax (->), which enables implicit joins by navigating object references directly in SQL queries. The arrow syntax retrieves the employee name and the company name by following the Company relationship without writing an explicit JOIN clause. This is a powerful IRIS-specific SQL extension that leverages the object-oriented architecture. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_implicitjoins",
-          "alternatives": {},
+          "explanation": "The arrow follows the referenced Company row and selects its Name without writing an explicit join clause. It is an implicit relational join with documented privilege and null-handling behavior.",
+          "alternatives": {
+            "A": "The query contains no explicit JOIN clause.",
+            "C": "The arrow is reference traversal, not a procedure call.",
+            "D": "This is documented IRIS SQL syntax when the reference is defined appropriately."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_implicitjoins"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 9,
         "type": "multiple",
-        "question": "When using arrow syntax in SQL queries, which privileges are required?",
+        "question": "With SQL privilege checking enabled, which SELECT privileges can be required when arrow syntax traverses a table reference? (Select all that apply)",
         "options": [
           "SELECT privilege on the source table",
           "SELECT privilege on the ID field of referenced tables",
@@ -239,7 +351,6 @@
           1,
           3
         ],
-        "explanation": "When using arrow syntax, you must have SELECT privileges on referenced data in both tables, including column-level privileges on the ID field of referenced tables, plus SELECT privilege on the specific columns being accessed. UPDATE and %ALTER_TABLE privileges are not required for reading data via arrow syntax. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -248,20 +359,31 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "When using arrow syntax, you must have SELECT privileges on referenced data in both tables, including column-level privileges on the ID field of referenced tables, plus SELECT privilege on the specific columns being accessed. UPDATE and %ALTER_TABLE privileges are not required for reading data via arrow syntax. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "Reference traversal can require privileges on the source, the target row identifier and the target columns read. Arrow syntax does not bypass SQL security simply because it omits an explicit JOIN clause.",
+          "alternatives": {
+            "C": "Reading the reference does not inherently require UPDATE permission.",
+            "E": "%ALTER_TABLE is a schema-administration privilege, not a requirement for ordinary SELECT traversal."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "GRANT (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 10,
         "type": "single",
-        "question": "What is the primary advantage of using the TOP clause with ORDER BY in InterSystems IRIS?",
+        "question": "For the documented default optimizer behavior, without %NOTOPOPT, what effect can adding both TOP int and ORDER BY have?",
         "options": [
           "It limits the number of rows returned to save storage space",
           "It changes optimization from 'fastest time to return all data' to 'fastest time to return first row'",
@@ -271,7 +393,6 @@
         "correct": [
           1
         ],
-        "explanation": "When TOP is combined with ORDER BY, it changes the query optimization strategy from 'fastest time to return all data' to 'fastest time to return first row'. This makes TOP ideal for paginated displays and applications that need to show results quickly without retrieving the entire dataset. This optimization benefit is a key feature of the IRIS TOP clause. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_top",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -280,30 +401,37 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "When TOP is combined with ORDER BY, it changes the query optimization strategy from 'fastest time to return all data' to 'fastest time to return first row'. This makes TOP ideal for paginated displays and applications that need to show results quickly without retrieving the entire dataset. This optimization benefit is a key feature of the IRIS TOP clause. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_top",
-          "alternatives": {},
+          "explanation": "The documented combination of TOP int and ORDER BY can favor fastest time to the first row rather than fastest time to all rows. It also limits output; actual access paths still depend on the query and optimizer.",
+          "alternatives": {
+            "A": "The row limit changes returned results, not the physical storage space of the table.",
+            "C": "A query clause does not automatically create indexes.",
+            "D": "A row limit is not an authorization control."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "TOP (SQL)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_top"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 11,
         "type": "single",
-        "question": "A developer wants to use TOP with a dynamic limit value that can change at runtime. Which of the following is valid syntax for Dynamic SQL?",
+        "question": "Which statement accurately summarizes a runtime TOP row-count argument in the documented Dynamic SQL and Embedded SQL interfaces?",
         "options": [
           "SELECT TOP 100 Name FROM Sample.Person (only literal values allowed)",
-          "SELECT TOP ? Name FROM Sample.Person (using input parameter)",
-          "SELECT TOP :limit Name FROM Sample.Person (using host variable)",
-          "Both input parameters (?) and host variables (:var) are valid for TOP"
+          "SELECT TOP ? Name FROM Sample.Person is valid only in Embedded SQL",
+          "A runtime TOP count is never allowed in SQL",
+          "Use a Dynamic SQL input parameter (?) or a supported input host variable (:var), according to the execution interface"
         ],
         "correct": [
           3
         ],
-        "explanation": "TOP accepts integer literals, Dynamic SQL input parameters (?), or Embedded SQL host variables (:var). This flexibility allows applications to specify row limits dynamically. Notably, TOP values without parentheses are cached as parameter variables, allowing query reuse with different limits without re-preparation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_top",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -312,14 +440,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "TOP accepts integer literals, Dynamic SQL input parameters (?), or Embedded SQL host variables (:var). This flexibility allows applications to specify row limits dynamically. Notably, TOP values without parentheses are cached as parameter variables, allowing query reuse with different limits without re-preparation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_top",
-          "alternatives": {},
+          "explanation": "The TOP count can be supplied at runtime through the supported value mechanisms. Use the parameter convention of the actual execution interface and validate the intended count; TOP ALL remains a keyword rather than a bound string.",
+          "alternatives": {
+            "A": "A literal is valid, but the assertion that only literals are allowed is false.",
+            "B": "A ? placeholder is the Dynamic SQL input-parameter form, not an Embedded-SQL-only rule.",
+            "C": "Runtime row-count arguments are documented."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "TOP (SQL)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_top"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -335,7 +471,6 @@
         "correct": [
           1
         ],
-        "explanation": "The Show Plan feature displays the query execution strategy without actually running the query, making it invaluable for performance analysis. It validates syntax, checks entity existence, and shows the planned execution strategy including table access methods, index usage, and join strategies. This allows optimization without consuming resources on actual execution. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -344,20 +479,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The Show Plan feature displays the query execution strategy without actually running the query, making it invaluable for performance analysis. It validates syntax, checks entity existence, and shows the planned execution strategy including table access methods, index usage, and join strategies. This allows optimization without consuming resources on actual execution. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
-          "alternatives": {},
+          "explanation": "Show Plan obtains the execution strategy without fetching the application query result. Use execution statistics separately to measure elapsed time and actual work.",
+          "alternatives": {
+            "A": "Displaying a plan is not the same as running and timing the data query.",
+            "C": "It is not a command to recompile every cached query for those tables.",
+            "D": "It does not automatically substitute for explicit table-statistics maintenance."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 13,
         "type": "multiple",
-        "question": "What information can you obtain from analyzing a query plan in InterSystems IRIS?",
+        "question": "Which kinds of estimated access-path information can IRIS plan and optimizer analysis provide, as distinct from an actual execution measurement? (Select all that apply)",
         "options": [
           "Table access methods (full table scan vs. index scan)",
           "Which indexes are being used by the query",
@@ -373,7 +524,6 @@
           3,
           5
         ],
-        "explanation": "Query plans reveal table access methods, index selection decisions, join strategies, selectivity values for predicates, and estimated row counts. However, Show Plan does not execute the query, so it does not provide actual execution time - that requires running the query. The plan shows the optimizer's strategy and estimates based on table statistics. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -382,14 +532,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Query plans reveal table access methods, index selection decisions, join strategies, selectivity values for predicates, and estimated row counts. However, Show Plan does not execute the query, so it does not provide actual execution time - that requires running the query. The plan shows the optimizer's strategy and estimates based on table statistics. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
-          "alternatives": {},
+          "explanation": "Plan and optimizer analysis can expose access paths, index choices, joins and estimated selectivity or row counts. The details vary by display and release; estimates are not actual measured execution times.",
+          "alternatives": {
+            "E": "Actual execution time requires running and measuring the statement, not merely displaying its plan."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -405,7 +569,6 @@
         "correct": [
           1
         ],
-        "explanation": "Selectivity values indicate the percentage of rows expected to satisfy each condition. Lower selectivity values indicate more selective conditions that filter more data, which is generally better for query performance. The optimizer uses these values (gathered by TUNE TABLE) to determine which indexes to use and which table to access first in joins. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -414,14 +577,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Selectivity values indicate the percentage of rows expected to satisfy each condition. Lower selectivity values indicate more selective conditions that filter more data, which is generally better for query performance. The optimizer uses these values (gathered by TUNE TABLE) to determine which indexes to use and which table to access first in joins. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
-          "alternatives": {},
+          "explanation": "When selectivity is expressed as the fraction of rows matching a predicate, a low value means few rows are expected to match. Data skew and estimation quality still matter.",
+          "alternatives": {
+            "A": "This reverses the meaning of the matching-row fraction.",
+            "C": "Selectivity alone does not force a full scan.",
+            "D": "A low matching fraction is not evidence that an index is being used poorly."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -437,7 +616,6 @@
         "correct": [
           1
         ],
-        "explanation": "For Dynamic SQL, you can set executemode=deferred, issue the query to prepare it, then use SHOW STATEMENT to display the prepared statement and execution plan without consuming resources on actual execution. This is the standard approach in the SQL Shell and Management Portal for examining query plans without running queries. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_metadata",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -446,14 +624,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "For Dynamic SQL, you can set executemode=deferred, issue the query to prepare it, then use SHOW STATEMENT to display the prepared statement and execution plan without consuming resources on actual execution. This is the standard approach in the SQL Shell and Management Portal for examining query plans without running queries. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_metadata",
-          "alternatives": {},
+          "explanation": "The SQL Shell deferred execution mode prepares the statement without running it, after which SHOW STATEMENT can display its information. Confirm exact shell commands for the target release.",
+          "alternatives": {
+            "A": "Do not assume another vendor EXPLAIN syntax is the documented IRIS shell workflow.",
+            "C": "%PrepareOnly is not the documented %SQL.Statement method; %Prepare performs preparation.",
+            "D": "NOEXEC is not the documented generic keyword for this workflow."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_metadata"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -469,7 +663,6 @@
         "correct": [
           1
         ],
-        "explanation": "SHOW STATEMENT displays information about prepared SQL statements, including the statement text, preparation status, execution metadata, and the query plan. This feature is valuable for identifying performance bottlenecks and understanding which queries consume the most resources without re-executing them. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_showstatement",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -478,20 +671,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "SHOW STATEMENT displays information about prepared SQL statements, including the statement text, preparation status, execution metadata, and the query plan. This feature is valuable for identifying performance bottlenecks and understanding which queries consume the most resources without re-executing them. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_showstatement",
-          "alternatives": {},
+          "explanation": "SHOW STATEMENT reports information about the shell prepared statement, including available execution metadata and plan information. It is not a command to run every previous statement.",
+          "alternatives": {
+            "A": "The output can include more than only the original SQL text.",
+            "C": "It is not a general list of every statement ever executed in the session.",
+            "D": "Table-statistics maintenance is a different operation."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell#GSQL_shell_showstatement"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 17,
         "type": "multiple",
-        "question": "SQL Statement Index statistics can help identify which of the following?",
+        "question": "Which tuning investigations can SQL statement statistics, together with execution plans and index-usage evidence, help prioritize? These are candidates for investigation rather than automatic proofs. (Select all that apply)",
         "options": [
           "Frequently-executed queries that might benefit from optimization",
           "Which indexes are being utilized during query execution",
@@ -507,7 +716,6 @@
           3,
           4
         ],
-        "explanation": "Statement Index statistics record execution frequency, total and average time, row counts and index usage, which together reveal frequently-run queries worth optimising, rarely-run ones worth retiring, indexes that are never touched, and indexes the plan shows as missing. Memory per cached plan is not among them -- the Statement Index measures how statements BEHAVE (time, rows, frequency, index use), not how much memory the cached plan occupies. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_sqlstmts)",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -517,14 +725,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Statement Index statistics record execution frequency, total and average time, row counts and index usage, which together reveal frequently-run queries worth optimising, rarely-run ones worth retiring, indexes that are never touched, and indexes the plan shows as missing. Memory per cached plan is not among them -- the Statement Index measures how statements BEHAVE (time, rows, frequency, index use), not how much memory the cached plan occupies. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_sqlstmts)",
-          "alternatives": {},
+          "explanation": "Use workload frequency and runtime statistics with plan and index-usage evidence to find tuning candidates. A rarely seen query or index is not automatically safe to remove; observation windows and important rare workloads matter.",
+          "alternatives": {
+            "F": "The listed statement statistics do not promise an exact memory accounting for every cached plan."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_sqlstmts"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -540,7 +762,6 @@
         "correct": [
           1
         ],
-        "explanation": "TUNE TABLE gathers critical statistics based on current table data, calculating map size, extent size, and selectivity for each field. These statistics enable the query optimizer to estimate costs and choose optimal execution plans. Unlike traditional databases, IRIS does not require periodic table compression, and TUNE TABLE does not create indexes automatically. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -549,20 +770,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "TUNE TABLE gathers critical statistics based on current table data, calculating map size, extent size, and selectivity for each field. These statistics enable the query optimizer to estimate costs and choose optimal execution plans. Unlike traditional databases, IRIS does not require periodic table compression, and TUNE TABLE does not create indexes automatically. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable",
-          "alternatives": {},
+          "explanation": "TUNE TABLE gathers optimizer information such as extent size, map size and field selectivity. Run it on representative data and assess dependent plan changes.",
+          "alternatives": {
+            "A": "It is a statistics operation, not a general index rebuild.",
+            "C": "It does not compress stored data or reclaim file space.",
+            "D": "It does not automatically create the indexes the workload may need."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "TUNE TABLE (SQL)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 19,
         "type": "multiple",
-        "question": "When should you run TUNE TABLE in a production environment?",
+        "question": "Which situations justify evaluating whether table statistics need refreshing, rather than automatically running TUNE TABLE before every query? (Select all that apply)",
         "options": [
           "After significant data loads that change data distribution",
           "Every night as part of routine maintenance",
@@ -575,7 +804,6 @@
           2,
           3
         ],
-        "explanation": "TUNE TABLE should be run after significant data loads, when query performance degrades unexpectedly, and after schema changes affecting data distribution. It does not need to be run routinely every night (only when data distribution changes meaningfully) and should definitely not be run before every query - that would be extremely inefficient. TUNE TABLE is a periodic maintenance task, not a per-query operation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -584,30 +812,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "TUNE TABLE should be run after significant data loads, when query performance degrades unexpectedly, and after schema changes affecting data distribution. It does not need to be run routinely every night (only when data distribution changes meaningfully) and should definitely not be run before every query - that would be extremely inefficient. TUNE TABLE is a periodic maintenance task, not a per-query operation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
-          "alternatives": {},
+          "explanation": "Large loads and distribution changes can justify refreshing statistics; unexplained regression justifies checking whether they are stale. A schema change matters when it changes the relevant statistics or access choices, not merely because any source file changed.",
+          "alternatives": {
+            "B": "A nightly schedule is not universally required regardless of data changes and workload.",
+            "E": "Running before every query adds work and is not the documented tuning model."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT"
+              "label": "TUNE TABLE (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 20,
         "type": "single",
-        "question": "What happens to cached queries when TUNE TABLE executes and updates table statistics?",
+        "question": "For the documented TUNE TABLE cached-query behavior, what happens when gathered tuning values actually change?",
         "options": [
           "All cached queries are always purged and must be re-prepared",
-          "Cached queries are automatically recompiled only if statistics values actually change",
+          "Dependent cached queries are recompiled to use changed tuning values; unchanged values do not require that recompilation",
           "Cached queries continue using old statistics until manually cleared",
           "TUNE TABLE does not affect cached queries"
         ],
         "correct": [
           1
         ],
-        "explanation": "If statistics change, TUNE TABLE automatically recompiles all cached queries that reference the table, ensuring they use updated values. However, if running TUNE TABLE does not change any values (for example, when data distribution is unchanged), cached queries are not purged and classes are not flagged for recompilation, avoiding unnecessary overhead. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -616,14 +850,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "If statistics change, TUNE TABLE automatically recompiles all cached queries that reference the table, ensuring they use updated values. However, if running TUNE TABLE does not change any values (for example, when data distribution is unchanged), cached queries are not purged and classes are not flagged for recompilation, avoiding unnecessary overhead. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable",
-          "alternatives": {},
+          "explanation": "The documented TUNE TABLE behavior recompiles dependent cached queries when tuning values change. If it calculates the same values, it does not purge them merely because the command ran.",
+          "alternatives": {
+            "A": "The documentation explicitly distinguishes changed from unchanged tuning values.",
+            "C": "Changed values can trigger dependent recompilation; a blanket manual-clear requirement is incorrect.",
+            "D": "TUNE TABLE can affect cached-query preparation and plans."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "TUNE TABLE (SQL)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -639,7 +881,6 @@
         "correct": [
           1
         ],
-        "explanation": "The %SAMPLE_PERCENT option specifies what percentage of table rows to sample during statistics gathering. This is useful when outlier values are not evenly distributed. For tables with fewer than 1000 rows, TUNE TABLE always samples the entire extent regardless of this setting. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -648,20 +889,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The %SAMPLE_PERCENT option specifies what percentage of table rows to sample during statistics gathering. This is useful when outlier values are not evenly distributed. For tables with fewer than 1000 rows, TUNE TABLE always samples the entire extent regardless of this setting. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable",
-          "alternatives": {},
+          "explanation": "%SAMPLE_PERCENT controls the row sample used to gather statistics. The documented behavior can use the full extent for small tables; sampling is not a promise of exact statistics for every skewed distribution.",
+          "alternatives": {
+            "A": "It does not select which application queries use statistics.",
+            "C": "It is not a statistical confidence-level parameter.",
+            "D": "It controls sampled rows rather than a percentage of index definitions."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "TUNE TABLE (SQL)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 22,
         "type": "multiple",
-        "question": "Which privileges are required to execute TUNE TABLE on a table?",
+        "question": "For a non-owner executing TUNE TABLE with SQL security enabled, which two privileges are required? (Select both)",
         "options": [
           "%ALTER_TABLE administrative privilege",
           "%ALTER privilege on the specific table",
@@ -673,7 +922,6 @@
           0,
           1
         ],
-        "explanation": "TUNE TABLE requires both %ALTER_TABLE administrative privilege and %ALTER privilege on the specific table. Table owners automatically have %ALTER privilege on their tables. SELECT and UPDATE privileges are not sufficient for running TUNE TABLE, as it modifies table metadata rather than data. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -682,20 +930,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "TUNE TABLE requires both %ALTER_TABLE administrative privilege and %ALTER privilege on the specific table. Table owners automatically have %ALTER privilege on their tables. SELECT and UPDATE privileges are not sufficient for running TUNE TABLE, as it modifies table metadata rather than data. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable",
-          "alternatives": {},
+          "explanation": "The documentation requires namespace %ALTER_TABLE and table %ALTER. A table owner implicitly has the table privilege, but that does not remove the administrative requirement.",
+          "alternatives": {
+            "C": "SELECT alone does not authorize altering tuning metadata.",
+            "D": "Ownership supplies table rights, not an exemption from the documented administrative privilege.",
+            "E": "UPDATE of table rows is not the required metadata-alter privilege."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "TUNE TABLE (SQL)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 23,
         "type": "single",
-        "question": "Which SQL execution paths enforce SQL privilege checking?",
+        "question": "With SQL security enabled and ordinary privilege-checking interfaces, which execution paths enforce SQL privileges by default?",
         "options": [
           "Embedded SQL, Dynamic SQL, and ODBC connections",
           "ODBC connections, JDBC connections, Dynamic SQL, and SQL Shell",
@@ -705,7 +961,6 @@
         "correct": [
           1
         ],
-        "explanation": "SQL privilege checking is enforced for ODBC connections, JDBC connections, Dynamic SQL execution, and SQL Shell operations. However, Embedded SQL statements do not perform privilege checking under the assumption that applications using Embedded SQL implement their own authorization logic. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -714,14 +969,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "SQL privilege checking is enforced for ODBC connections, JDBC connections, Dynamic SQL execution, and SQL Shell operations. However, Embedded SQL statements do not perform privilege checking under the assumption that applications using Embedded SQL implement their own authorization logic. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "Ordinary Dynamic SQL, SQL Shell and JDBC/ODBC perform SQL privilege checks when SQL security is enabled. Embedded SQL differs; explicitly privileged or no-privilege-check interfaces must be considered separately.",
+          "alternatives": {
+            "A": "This incorrectly includes Embedded SQL as automatically enforcing SQL privileges.",
+            "C": "Embedded SQL is the important exception, and configuration also matters.",
+            "D": "Server-side Dynamic SQL and SQL Shell also perform these checks."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "Using Embedded SQL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql"
+            },
+            {
+              "label": "%CHECKPRIV (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -737,7 +1008,6 @@
         "correct": [
           1
         ],
-        "explanation": "Embedded SQL does not perform privilege checking under the assumption that applications using Embedded SQL implement their own authorization logic before executing queries. This is by design, not a security flaw. Applications are responsible for implementing appropriate authorization when using Embedded SQL. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -746,14 +1016,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Embedded SQL does not perform privilege checking under the assumption that applications using Embedded SQL implement their own authorization logic before executing queries. This is by design, not a security flaw. Applications are responsible for implementing appropriate authorization when using Embedded SQL. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "Embedded SQL is part of trusted application code and leaves application authorization to that code. Use explicit checks where required and grant only the underlying resources the application design needs.",
+          "alternatives": {
+            "A": "It is a documented execution model, not inherently an unusable feature.",
+            "C": "It does not imply that every embedded statement runs as an unrestricted system administrator.",
+            "D": "The API contract, rather than an unsupported performance explanation, determines privilege behavior."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "Using Embedded SQL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql"
+            },
+            {
+              "label": "%CHECKPRIV (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -775,7 +1061,6 @@
           3,
           5
         ],
-        "explanation": "Table-level privileges in IRIS include SELECT, INSERT, UPDATE, DELETE, ALTER, and REFERENCES. These control operations on entire tables or views. EXECUTE is not a table-level privilege in IRIS SQL - it's used for stored procedures in some other database systems. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -784,14 +1069,24 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Table-level privileges in IRIS include SELECT, INSERT, UPDATE, DELETE, ALTER, and REFERENCES. These control operations on entire tables or views. EXECUTE is not a table-level privilege in IRIS SQL - it's used for stored procedures in some other database systems. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "SELECT, INSERT, UPDATE, DELETE and REFERENCES are table/object data privileges. Scope them to the intended tables or columns and use role grants appropriate to the application.",
+          "alternatives": {
+            "E": "EXECUTE applies to executable SQL objects such as procedures, not an ordinary table-level data privilege."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "GRANT (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -807,7 +1102,6 @@
         "correct": [
           1
         ],
-        "explanation": "Column-level privileges provide finer control, allowing SELECT privilege on specific columns rather than the entire table. This is particularly important for protecting sensitive data while allowing access to non-sensitive columns in the same table. Column-level privileges don't provide encryption or performance benefits - they provide security granularity. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -816,20 +1110,32 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Column-level privileges provide finer control, allowing SELECT privilege on specific columns rather than the entire table. This is particularly important for protecting sensitive data while allowing access to non-sensitive columns in the same table. Column-level privileges don't provide encryption or performance benefits - they provide security granularity. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "Column grants can expose only the required fields instead of granting whole-table access. Avoid a broader table grant that defeats the intended restriction, and test the actual SQL paths.",
+          "alternatives": {
+            "A": "Fine-grained authorization is not a general performance optimization.",
+            "C": "A privilege grant does not encrypt a field value.",
+            "D": "Granular grants often require more explicit administration, not automatic grouping."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "GRANT (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 27,
         "type": "single",
-        "question": "How can an application programmatically verify that a user has the necessary privileges before executing a SQL operation?",
+        "question": "Which Embedded SQL statement explicitly checks whether a user has specified SQL privileges, rather than executing the intended data operation?",
         "options": [
           "Use the SHOW PRIVILEGES command",
           "Use the %CHECKPRIV command",
@@ -839,7 +1145,6 @@
         "correct": [
           1
         ],
-        "explanation": "The %CHECKPRIV command allows programmatic verification of privileges before executing operations. This enables applications to provide appropriate feedback when users lack necessary permissions, rather than attempting the operation and handling errors after the fact. This is a best practice for user-friendly security implementation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -848,14 +1153,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The %CHECKPRIV command allows programmatic verification of privileges before executing operations. This enables applications to provide appropriate feedback when users lack necessary permissions, rather than attempting the operation and handling errors after the fact. This is a best practice for user-friendly security implementation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "%CHECKPRIV explicitly tests SQL privileges and reports the result through its documented SQL status behavior. It can support authorization before Embedded SQL, but does not replace business or record-scope checks.",
+          "alternatives": {
+            "A": "SHOW PRIVILEGES is not the documented Embedded SQL privilege-check statement here.",
+            "C": "A caught error after executing a data operation is not the explicit precheck asked for, and Embedded SQL does not automatically enforce SQL privileges.",
+            "D": "The proposed user-object property is not the documented privilege-check API."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "Using Embedded SQL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql"
+            },
+            {
+              "label": "%CHECKPRIV (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -871,7 +1192,6 @@
         "correct": [
           1
         ],
-        "explanation": "Holding an SQL privilege implicitly grants related system privileges required to perform the SQL action, but the reverse is not true: system-level privileges do not imply table-level privileges. This separation allows precise control over data access patterns while ensuring users have the necessary system privileges to execute their SQL operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -880,14 +1200,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Holding an SQL privilege implicitly grants related system privileges required to perform the SQL action, but the reverse is not true: system-level privileges do not imply table-level privileges. This separation allows precise control over data access patterns while ensuring users have the necessary system privileges to execute their SQL operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "Holding an SQL privilege implicitly supplies related system access needed for that SQL operation; the converse does not automatically grant table privileges. This is not a general grant of every system privilege or every direct-global capability.",
+          "alternatives": {
+            "A": "The documentation describes a relationship between the SQL and system permission layers.",
+            "C": "This reverses the documented implication.",
+            "D": "The two layers have different scope and granularity."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "GRANT (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -903,7 +1235,6 @@
         "correct": [
           2
         ],
-        "explanation": "Embedded SQL statements (using &sql() syntax) do not perform privilege checking. The application is responsible for implementing authorization logic before executing the query. This is true regardless of which columns are accessed. If this same query were executed via Dynamic SQL (%SQL.Statement), privilege checking would be enforced. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -912,14 +1243,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Embedded SQL statements (using &sql() syntax) do not perform privilege checking. The application is responsible for implementing authorization logic before executing the query. This is true regardless of which columns are accessed. If this same query were executed via Dynamic SQL (%SQL.Statement), privilege checking would be enforced. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql",
-          "alternatives": {},
+          "explanation": "The &sql statement is Embedded SQL, so it does not itself enforce the table and column SQL grants. The application must authorize the requested salary access and account for underlying database-resource security.",
+          "alternatives": {
+            "A": "Automatic table SELECT checking is not performed by this embedded statement.",
+            "B": "It also does not automatically enforce the specified column grants.",
+            "D": "Executing a different statement through Dynamic SQL does not change this embedded statement contract."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Using Embedded SQL",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql"
+            },
+            {
+              "label": "%CHECKPRIV (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -937,7 +1284,6 @@
           1,
           2
         ],
-        "explanation": "To grant a privilege with the ability to re-grant it, use WITH GRANT OPTION: 'GRANT SELECT ON Patient TO Billing WITH GRANT OPTION'. This allows recipients (including roles) to grant those privileges to others. Without WITH GRANT OPTION, the first statement would grant SELECT but not the ability to re-grant. Roles can receive WITH GRANT OPTION. The GRANT command requires appropriate privileges but not necessarily %ALTER_TABLE for all operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -946,14 +1292,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "To grant a privilege with the ability to re-grant it, use WITH GRANT OPTION: 'GRANT SELECT ON Patient TO Billing WITH GRANT OPTION'. This allows recipients (including roles) to grant those privileges to others. Without WITH GRANT OPTION, the first statement would grant SELECT but not the ability to re-grant. Roles can receive WITH GRANT OPTION. The GRANT command requires appropriate privileges but not necessarily %ALTER_TABLE for all operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant",
-          "alternatives": {},
+          "explanation": "WITH GRANT OPTION permits the recipient of the table privilege to grant that privilege onward. Use it deliberately; a normal SELECT grant permits reading but does not add onward-grant authority.",
+          "alternatives": {
+            "A": "This grants SELECT without the required onward-grant option.",
+            "D": "The documented grantee syntax permits users or roles; the option is not categorically limited to individual users.",
+            "E": "The grantor needs appropriate grant authority, not a universal %ALTER_TABLE prerequisite for every GRANT."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "GRANT (SQL)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant"
+            },
+            {
+              "label": "SQL Users, Roles, and Privileges",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -969,7 +1327,6 @@
         "correct": [
           1
         ],
-        "explanation": "The cached query mechanism stores prepared statements for reuse, avoiding the overhead of re-preparing the same query. While Dynamic SQL's initial execution is slightly less efficient due to lack of in-line code generation, subsequent executions of the same query benefit from caching, making performance comparable to Embedded SQL for repeated queries. This caches the query plan, not the results. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -978,14 +1335,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The cached query mechanism stores prepared statements for reuse, avoiding the overhead of re-preparing the same query. While Dynamic SQL's initial execution is slightly less efficient due to lack of in-line code generation, subsequent executions of the same query benefit from caching, making performance comparable to Embedded SQL for repeated queries. This caches the query plan, not the results. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql",
-          "alternatives": {},
+          "explanation": "Cached queries reuse prepared executable statement work where applicable. They do not mean the result rows are returned unchanged without executing against current data.",
+          "alternatives": {
+            "A": "This confuses cached preparation with a query result cache.",
+            "C": "Database block caching is a separate mechanism from cached SQL preparation.",
+            "D": "Global-buffer residency is not the statement-cache concept asked for."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Using Dynamic SQL",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -1001,7 +1366,6 @@
         "correct": [
           1
         ],
-        "explanation": "Full table scans appear when no suitable index exists for the query conditions, or when the optimizer determines scanning is more efficient than index lookups for high-selectivity conditions (where most rows match). Running TUNE TABLE to update statistics might help the optimizer make a better decision, but the fundamental issue is either missing indexes or conditions that aren't selective enough to benefit from indexes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -1010,20 +1374,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Full table scans appear when no suitable index exists for the query conditions, or when the optimizer determines scanning is more efficient than index lookups for high-selectivity conditions (where most rows match). Running TUNE TABLE to update statistics might help the optimizer make a better decision, but the fundamental issue is either missing indexes or conditions that aren't selective enough to benefit from indexes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
-          "alternatives": {},
+          "explanation": "A scan can be the best estimated access path or indicate missing or unsuitable indexes or statistics. Compare the work and estimates; seeing a scan is evidence to investigate, not proof of corruption.",
+          "alternatives": {
+            "A": "A valid prepared plan can scan a table without a syntax error.",
+            "C": "A full scan alone does not diagnose physical table corruption.",
+            "D": "The plan does not prove that TUNE TABLE has never been run."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 33,
         "type": "multiple",
-        "question": "Which of the following are IRIS-specific SQL features that extend beyond SQL-92 standards?",
+        "question": "Which listed capabilities are IRIS features beyond the core SQL-92 SELECT/JOIN/DML syntax? They need not be unique to IRIS among all products. (Select all that apply)",
         "options": [
           "Arrow syntax (->) for implicit joins",
           "TOP clause with query optimization",
@@ -1038,7 +1418,6 @@
           2,
           5
         ],
-        "explanation": "IRIS-specific SQL extensions include arrow syntax for implicit joins, TOP clause with optimization features, bitmap indexing technology, and %CHECKPRIV for programmatic privilege verification. INNER JOIN, LEFT OUTER JOIN, and basic DML statements (SELECT, INSERT, UPDATE, DELETE) are standard SQL-92 features available in most database systems. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -1047,20 +1426,35 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "IRIS-specific SQL extensions include arrow syntax for implicit joins, TOP clause with optimization features, bitmap indexing technology, and %CHECKPRIV for programmatic privilege verification. INNER JOIN, LEFT OUTER JOIN, and basic DML statements (SELECT, INSERT, UPDATE, DELETE) are standard SQL-92 features available in most database systems. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "These are documented IRIS capabilities beyond basic SQL-92 statement syntax: reference arrows, TOP behavior, bitmap indexing and %CHECKPRIV. Some also exist in other products; they are not all unique inventions of IRIS.",
+          "alternatives": {
+            "D": "INNER and LEFT OUTER JOIN are standard relational SQL constructs.",
+            "E": "These basic data statements are part of ordinary SQL rather than the extensions asked for."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 34,
         "type": "single",
-        "question": "A developer needs to execute the following query and wants to validate the syntax and verify table existence without actually running it:\n\nSELECT TOP 100 p.Name, c.Name AS CompanyName \nFROM Sample.Person p \nJOIN Sample.Company c ON p.Company = c.ID\nORDER BY p.Name\n\nWhich approach should they use?",
+        "question": "A developer needs to execute the following query and wants to prepare its plan and validate the referenced SQL entities without actually running it:\n\nSELECT TOP 100 p.Name, c.Name AS CompanyName \nFROM Sample.Person p \nJOIN Sample.Company c ON p.Company = c.ID\nORDER BY p.Name\n\nWhich approach should they use?",
         "options": [
           "Execute the query with LIMIT 0 to return no results",
           "Use Show Plan in the Management Portal SQL interface",
@@ -1070,7 +1464,6 @@
         "correct": [
           1
         ],
-        "explanation": "Show Plan in the Management Portal SQL interface validates syntax and checks for entity existence without executing the query. It displays the planned execution strategy, allowing developers to verify the query is correct and understand how it will be executed. This is the standard approach for validating queries without consuming execution resources. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.3-quiz.json",
@@ -1079,17 +1472,34 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Show Plan in the Management Portal SQL interface validates syntax and checks for entity existence without executing the query. It displays the planned execution strategy, allowing developers to verify the query is correct and understand how it will be executed. This is the standard approach for validating queries without consuming execution resources. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan",
-          "alternatives": {},
+          "explanation": "Show Plan prepares and analyzes the statement in the intended namespace without fetching its result set. It can reveal invalid referenced entities, but does not prove all runtime data and business behavior are correct.",
+          "alternatives": {
+            "A": "A row limit is not the documented no-execution plan-analysis workflow; even TOP 0 is an execution form.",
+            "C": "Do not assume generic EXPLAIN syntax is the specified IRIS SQL Shell command.",
+            "D": "A timeout is an execution limit, not a statement/entity-validation command."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql#GSQL_embedded_showplan"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Using the SQL Shell Interface",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

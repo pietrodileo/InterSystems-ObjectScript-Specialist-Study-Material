@@ -27,7 +27,7 @@ self.onmessage = async ({ data: { model, base, imageSettings } }) => {
       self.postMessage({ blob: await prepareZip(model.files, base) });
       return;
     }
-    const { makePdfDocument, pdfBlob } = await import('./pdf-document.mjs?v=worked-diagrams-1');
+    const { makePdfDocument, pdfBlob } = await import('./pdf-document.mjs?v=iris-reviewed-quizzes-1');
     const definition = await makePdfDocument(model, base, report, imageSettings);
     self.postMessage({ status: 'Laying out the PDF…' });
     importScripts('./vendor/pdfmake.min.js', './vendor/pdfmake-fonts.js');

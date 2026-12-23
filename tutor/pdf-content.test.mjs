@@ -166,3 +166,16 @@ test('worked figures appear between their study paragraphs in the PDF model', ()
   assert.deepEqual(nodes.map(node => node.image ?? node.text[0].text),
     ['Compare the two lists.', 'worked-list-clear-delete.png', 'Now check each length.']);
 });
+
+
+test('standalone visual guides do not require a duplicated glossary to export', async context => {
+  context.mock.method(globalThis, 'fetch', async () => new Response('# Visual guide\n\nRead the chapter diagrams.'));
+  const model = { title: 'IRIS guide', course: 'iris-dev', sections: [{ title: 'Study', blocks: [
+    { type: 'source', file: 'visuals.md', part: 'study-visuals' },
+  ] }] };
+  const document = await makePdfDocument(model, 'https://example.com/tutor/');
+  assert.match(JSON.stringify(document), /Read the chapter diagrams/);
+  await assert.rejects(makePdfDocument({ ...model, sections: [{ blocks: [
+    { type: 'source', file: 'study.md', part: 'glossary' },
+  ] }] }, 'https://example.com/tutor/'), /Glossary missing/);
+});

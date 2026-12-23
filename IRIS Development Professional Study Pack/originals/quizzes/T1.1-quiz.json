@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T1.1: Determines Database Storage Strategy",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,31 @@
           0
         ],
         "feedback": {
-          "explanation": "A global mapping changes how the namespace resolves reads and writes. It is configuration, not a data migration. Plan and verify any copy or move, then check mapping precedence and application behavior.",
+          "explanation": "Mappings change where global references resolve; they do not relocate existing nodes. Copy or move the intended data, validate it, and coordinate the cutover so writes do not split between old and new locations.",
           "alternatives": {
-            "B": "A namespace mapping does not copy existing data between databases.",
-            "C": "Compilation does not migrate arbitrary global contents.",
-            "D": "Mappings are namespace configuration and do not require a mirror failover."
+            "B": "A mapping is a routing rule, not a startup data-copy operation.",
+            "C": "Compiling classes does not copy existing global nodes to another database.",
+            "D": "Namespace mappings can be configured without a mirror or a failover."
+          },
+          "references": [
+            {
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+            },
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            }
+          ],
+          "example": {
+            "title": "A mapping cutover is not a data copy",
+            "code": "; Before changing mappings, plan and verify the data migration.\n; Mapping ^Orders to NEWDATA changes resolution; it does not copy OLD data.",
+            "note": "Coordinate writes during the cutover and verify the destination before switching application traffic."
           }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +59,26 @@
           1
         ],
         "feedback": {
-          "explanation": "IRIS mirroring replicates selected IRIS databases. Data held outside those databases needs its own replication and recovery design. Mirroring and backups address different failure and recovery needs.",
+          "explanation": "Database mirroring replicates mirrored IRIS databases. Attachments stored as external filesystem files need a separate, coordinated protection and recovery plan; test recovery of both the records and their referenced files.",
           "alternatives": {
-            "A": "External filesystem content is outside database mirroring's replication scope.",
-            "C": "A mirror does not replace a tested backup and restore plan.",
-            "D": "A journal records database changes; it is not a copy of external file content."
-          }
+            "A": "An external file is outside the contents replicated from a mirrored IRIS database.",
+            "C": "A second live database copy does not replace retained backups or protect against every logical error.",
+            "D": "The database journal cannot recreate file bytes that were never stored in the database."
+          },
+          "references": [
+            {
+              "label": "Configuring Mirroring",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+            },
+            {
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -62,12 +95,30 @@
           1
         ],
         "feedback": {
-          "explanation": "Storage capacity and CPU saturation are different constraints. Measure the workload and choose among vertical resources, ECP, sharding or other architecture changes based on the actual bottleneck and data distribution.",
+          "explanation": "Measure the limiting resource before choosing a scaling mechanism. Additional compute, distributed caching and sharding address different workload constraints; available database file space does not establish that storage capacity is the bottleneck.",
           "alternatives": {
-            "A": "Adding file capacity does not directly address a CPU-bound workload.",
-            "C": "Mirroring is an availability and recovery design, not a general read-scaling guarantee.",
-            "D": "Splitting globals without a workload or operations reason can add complexity without relieving CPU pressure."
-          }
+            "A": "Free file capacity and CPU saturation are different measurements.",
+            "C": "A failover mirror primarily provides availability; it does not automatically distribute application processing.",
+            "D": "Moving globals between files does not by itself add application CPU capacity."
+          },
+          "references": [
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,12 +135,34 @@
           2
         ],
         "feedback": {
-          "explanation": "TLS protects transport but does not decide which operations or records a caller may access. Use a least-privilege service identity and enforce authentication and business authorization at the API boundary.",
+          "explanation": "Apply least privilege to the service identity and check which operations and records each caller may access. Transport protection, authentication and authorization have separate responsibilities; all must fit the API design.",
           "alternatives": {
-            "A": "Administrative access increases the impact of an endpoint defect and is not least privilege.",
-            "B": "Encryption in transit does not grant or restrict data permissions.",
-            "D": "An obscure URL is not a reliable identity or authorization control."
-          }
+            "A": "Broad administrative rights make an endpoint defect more damaging and bypass useful resource boundaries.",
+            "B": "TLS protects the connection; it does not decide which records the caller may read.",
+            "D": "Knowledge of a route is not proof of identity or permission."
+          },
+          "references": [
+            {
+              "label": "Using Encrypted Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt"
+            },
+            {
+              "label": "Data-Element Encryption",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee"
+            },
+            {
+              "label": "Auditing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AAUDIT"
+            },
+            {
+              "label": "Using Resources to Protect Assets",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -105,7 +178,6 @@
         "correct": [
           1
         ],
-        "explanation": "Creating separate databases for each tenant mapped to dedicated namespaces provides the strongest logical and physical isolation. This approach enables independent backup/restore, security policies, and resource allocation per tenant. Single-database approaches with discriminators lack this level of isolation and can complicate operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -114,32 +186,43 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Creating separate databases for each tenant mapped to dedicated namespaces provides the strongest logical and physical isolation. This approach enables independent backup/restore, security policies, and resource allocation per tenant. Single-database approaches with discriminators lack this level of isolation and can complicate operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "Separate tenant databases and namespaces provide explicit data-placement and database-resource boundaries. Isolation still requires correct roles and mappings; a namespace name alone does not prevent an authorized user from accessing other databases.",
+          "alternatives": {
+            "A": "A discriminator can support a shared-tenancy design, but it does not provide the requested per-tenant database boundary.",
+            "C": "%SYS is for system administration, not the storage namespace for tenant applications.",
+            "D": "Different schemas in one shared database do not create separate database-resource boundaries."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+            },
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 6,
         "type": "multiple",
-        "question": "Which databases should you manually configure when creating a custom application namespace mapping? (Select all that apply)",
+        "question": "When creating an application namespace with separate defaults for routines and globals, which application databases must you choose or create? (Select all that apply)",
         "options": [
           "IRISSYS (for system classes)",
           "IRISLIB (for utility classes)",
           "A custom database for application code",
           "A custom database for application data",
-          "IRISAUDIT (for audit trail"
+          "IRISAUDIT (the system audit database)"
         ],
         "correct": [
           2,
           3
         ],
-        "explanation": "When creating a custom namespace, IRISSYS and IRISLIB are automatically mapped by default and don't require manual configuration. You need to manually configure custom databases for application code and application data. IRISAUDIT is a system database used specifically for audit logging and is not typically mapped to application namespaces. The correct answers are the custom databases that require explicit configuration. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -149,14 +232,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "When creating a custom namespace, IRISSYS and IRISLIB are automatically mapped by default and don't require manual configuration. You need to manually configure custom databases for application code and application data. IRISAUDIT is a system database used specifically for audit logging and is not typically mapped to application namespaces. The correct answers are the custom databases that require explicit configuration. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "Choose the application code database as the routine default and the application data database as the global default when code and data are separated. System-provided mappings and system audit storage are distinct from these application choices.",
+          "alternatives": {
+            "A": "System classes do not require a separate application-specific IRISSYS database to be created.",
+            "B": "IRISLIB supplies product library code; it is not the custom application code database.",
+            "E": "IRISAUDIT serves instance auditing, not the application namespace default for business globals."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+            },
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -172,7 +267,6 @@
         "correct": [
           3
         ],
-        "explanation": "Using global mappings to map specific lookup globals from a shared reference database into multiple namespaces is the most efficient approach. This provides a single source of truth, eliminates data duplication, and allows independent versioning while maintaining namespace isolation. Duplicating data creates maintenance issues, and storing in IRISSYS is inappropriate for application data. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -181,14 +275,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Using global mappings to map specific lookup globals from a shared reference database into multiple namespaces is the most efficient approach. This provides a single source of truth, eliminates data duplication, and allows independent versioning while maintaining namespace isolation. Duplicating data creates maintenance issues, and storing in IRISSYS is inappropriate for application data. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "Map the lookup globals to the shared database so the namespaces resolve those references to one maintained data set. For SQL lookup tables, also ensure the table definitions and any related storage mappings are available consistently.",
+          "alternatives": {
+            "A": "Copies require synchronization and can return different lookup values.",
+            "B": "A routine mapping exposes executable routines, not the lookup global data.",
+            "C": "IRISSYS is a system database and should not become an application reference-data store."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+            },
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -204,7 +310,6 @@
         "correct": [
           1
         ],
-        "explanation": "Using a Mirror Async Reporting member provides complete isolation from production while maintaining near-real-time data access (typically 1-2 minute lag). The reporting queries run on a separate instance, eliminating resource contention with production. Note: You cannot mount the same database twice on a single IRIS instance - databases can only be mounted once. User-level controls and SQL views can be circumvented. Nightly cloning introduces significant data latency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set#GHA_mirror_async_reporting",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -213,14 +318,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Using a Mirror Async Reporting member provides complete isolation from production while maintaining near-real-time data access (typically 1-2 minute lag). The reporting queries run on a separate instance, eliminating resource contention with production. Note: You cannot mount the same database twice on a single IRIS instance - databases can only be mounted once. User-level controls and SQL views can be circumvented. Nightly cloning introduces significant data latency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set#GHA_mirror_async_reporting",
-          "alternatives": {},
+          "explanation": "A reporting async member runs reporting queries against replicated databases on another instance. It reduces query resource contention on the primary, but replication and dejournaling lag must be monitored; there is no universal freshness guarantee.",
+          "alternatives": {
+            "A": "Read permissions can prevent writes but reporting still consumes production instance resources.",
+            "C": "Views can restrict exposed rows or columns, but queries still execute against production resources.",
+            "D": "A nightly copy cannot supply near-real-time changes."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set#GHA_mirror_async_reporting"
+              "label": "Configuring Mirroring",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+            },
+            {
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -230,7 +347,7 @@
         "options": [
           "Use multiple smaller databases instead of one large monolithic database",
           "Plan for horizontal sharding of data across databases based on access patterns",
-          "Configure database growth limits to prevent uncontrolled expansion",
+          "Use restrictive fixed database-size limits instead of monitoring and capacity planning",
           "Implement data archival strategies to move historical data to separate databases",
           "Keep all data in a single database for simplicity"
         ],
@@ -239,7 +356,6 @@
           1,
           3
         ],
-        "explanation": "For high-growth scenarios, use multiple databases to enable distributed I/O, implement horizontal sharding for scalability, and plan archival strategies to manage data lifecycle. Database growth limits should be set appropriately but not restrictively. Keeping all data in a single database creates bottlenecks and limits scalability options. Multiple databases enable better performance tuning, backup/restore parallelization, and storage tiering. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -248,20 +364,35 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "For high-growth scenarios, use multiple databases to enable distributed I/O, implement horizontal sharding for scalability, and plan archival strategies to manage data lifecycle. Database growth limits should be set appropriately but not restrictively. Keeping all data in a single database creates bottlenecks and limits scalability options. Multiple databases enable better performance tuning, backup/restore parallelization, and storage tiering. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
-          "alternatives": {},
+          "explanation": "Evaluate database separation, sharding and retention against measured workload and operating requirements. They are candidate designs, not automatic requirements at a particular size. Provision capacity and monitor growth rather than treating an arbitrary cap as the plan.",
+          "alternatives": {
+            "C": "A restrictive cap can stop database expansion and application writes without solving the capacity requirement.",
+            "E": "Keeping everything together may be valid for some workloads, but simplicity alone ignores the stated scaling and lifecycle needs."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 10,
         "type": "single",
-        "question": "A financial application expects transaction volume to grow 500% annually. The current database experiences 10,000 IOPS during peak hours. Which storage architecture recommendation is MOST appropriate?",
+        "question": "Measurements show that durable storage I/O is the bottleneck, the working set is already adequately cached, and the forecast exceeds the current storage IOPS capacity. Which option directly increases the storage service capacity?",
         "options": [
           "Plan for SSD-based storage with enterprise-grade NVMe drives to handle increased IOPS",
           "Increase database cache (global buffers) to reduce disk I/O requirements",
@@ -271,7 +402,6 @@
         "correct": [
           0
         ],
-        "explanation": "For applications with high growth in transaction volume and IOPS requirements, SSD-based storage (especially NVMe) provides the I/O capacity needed for sustained performance. While increasing cache helps, it cannot eliminate I/O for durable writes. RAID 5 with spinning disks cannot deliver the IOPS required. Journal performance is critical but secondary to database I/O capacity. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI#GCDI_db_create_recommendations",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -280,20 +410,36 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "For applications with high growth in transaction volume and IOPS requirements, SSD-based storage (especially NVMe) provides the I/O capacity needed for sustained performance. While increasing cache helps, it cannot eliminate I/O for durable writes. RAID 5 with spinning disks cannot deliver the IOPS required. Journal performance is critical but secondary to database I/O capacity. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI#GCDI_db_create_recommendations",
-          "alternatives": {},
+          "explanation": "The premise identifies storage service capacity as the measured constraint. Suitable enterprise SSD/NVMe storage is therefore the option to evaluate directly, using realistic durability and latency benchmarks rather than deriving capacity from transaction-growth percentages alone.",
+          "alternatives": {
+            "B": "The question already states that caching is adequate; additional memory is not evidence of more durable write capacity.",
+            "C": "Larger disks increase capacity but do not establish sufficient random I/O throughput or write latency.",
+            "D": "Moving journals can remove contention, but this wording does not demonstrate enough capacity for the measured database I/O bottleneck."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI#GCDI_db_create_recommendations"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 11,
         "type": "single",
-        "question": "An application's primary database is projected to grow from 500GB to 5TB. Which database configuration parameter should be adjusted to accommodate this growth?",
+        "question": "An application database has an explicitly configured maximum size of 500GB and is forecast to reach 5TB. Assuming sufficient filesystem capacity and supported format limits, which database property must be reviewed?",
         "options": [
           "Maximum database size (on database properties)",
           "Database block size",
@@ -303,7 +449,6 @@
         "correct": [
           0
         ],
-        "explanation": "The maximum database size setting limits how large a database can grow. This should be set to accommodate expected growth (or set to 0 for unlimited). Database block size cannot be changed after creation. While buffer pool size affects performance, it doesn't limit database growth. Journal size is separate from database size. Planning for adequate maximum size prevents production outages when databases reach configured limits. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI#GCDI_db_manage_size",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -312,14 +457,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "The maximum database size setting limits how large a database can grow. This should be set to accommodate expected growth (or set to 0 for unlimited). Database block size cannot be changed after creation. While buffer pool size affects performance, it doesn't limit database growth. Journal size is separate from database size. Planning for adequate maximum size prevents production outages when databases reach configured limits. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI#GCDI_db_manage_size",
-          "alternatives": {},
+          "explanation": "Review the explicitly configured maximum size and the filesystem capacity before the database reaches its cap. Databases normally grow dynamically within configured and format limits, so a forecast alone does not imply a nondefault maximum must always change.",
+          "alternatives": {
+            "B": "Block size is a database-format choice, not the configured 500GB growth cap.",
+            "C": "Global buffers cache database blocks in memory; they do not raise a file-size limit.",
+            "D": "Journal file sizing controls a different set of files and does not change this database property."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI#GCDI_db_manage_size"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -339,7 +500,6 @@
           2,
           3
         ],
-        "explanation": "Multiple databases enable independent retention policies, backup schedules, scalability strategies, and security controls. This is essential for compliance (e.g., HIPAA, PCI-DSS) and operational flexibility. While multiple databases add namespace complexity, the operational and compliance benefits outweigh this. Single-database architectures limit operational flexibility and can create security and performance bottlenecks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -348,14 +508,28 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Multiple databases enable independent retention policies, backup schedules, scalability strategies, and security controls. This is essential for compliance (e.g., HIPAA, PCI-DSS) and operational flexibility. While multiple databases add namespace complexity, the operational and compliance benefits outweigh this. Single-database architectures limit operational flexibility and can create security and performance bottlenecks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
-          "alternatives": {},
+          "explanation": "Separate databases can support distinct lifecycle, backup, capacity and security boundaries. Define the mappings and recovery dependencies together so a partial restore does not leave related application data inconsistent.",
+          "alternatives": {
+            "E": "More databases usually require additional configuration; simplification of namespace mappings is not the reason for this partitioning."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -371,7 +545,6 @@
         "correct": [
           1
         ],
-        "explanation": "Mapping only the specific global needed (^ProductCatalog) provides precise control, minimizes namespace pollution, and clearly documents dependencies. Mapping the entire database exposes unnecessary globals. Copying data creates synchronization issues and doubles storage. SQL views add query overhead and don't address ObjectScript access. Specific global mappings are the most efficient and maintainable approach. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -380,33 +553,44 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Mapping only the specific global needed (^ProductCatalog) provides precise control, minimizes namespace pollution, and clearly documents dependencies. Mapping the entire database exposes unnecessary globals. Copying data creates synchronization issues and doubles storage. SQL views add query overhead and don't address ObjectScript access. Specific global mappings are the most efficient and maintainable approach. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "A mapping for ^ProductCatalog routes that global to the shared database without copying the data. Its node count and nightly refresh frequency do not require a different mapping mechanism.",
+          "alternatives": {
+            "A": "Routine mappings concern routines and do not route ^ProductCatalog data.",
+            "C": "A nightly copy introduces another data set and synchronization work.",
+            "D": "A SQL view is not a replacement for the requested namespace global mapping."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+            },
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 14,
         "type": "multiple",
-        "question": "An application uses global mappings to share common utility code stored in ^Utils across multiple namespaces. Which of the following statements about this configuration are TRUE? (Select all that apply)",
+        "question": "Several namespaces map the same application lookup global ^Utils to a shared database. Assuming identical mappings and appropriate permissions, which statements are true? (Select all that apply)",
         "options": [
           "All namespaces will see the same data in ^Utils regardless of which namespace updates it",
           "Each namespace maintains its own copy of ^Utils synchronized automatically",
           "The mapping allows read-only access to ^Utils from mapped namespaces",
           "Updates to ^Utils from any mapped namespace affect all namespaces",
-          "Global mappings can map specific subscript ranges like ^Utils(1:1000"
+          "Global mappings can select a first-subscript range, with an inclusive lower bound and an exclusive upper bound"
         ],
         "correct": [
           0,
           3,
           4
         ],
-        "explanation": "Global mappings create a shared reference - all namespaces see the same physical data and updates from any namespace are visible to all. Mappings do not create copies or enforce read-only access (that requires database-level read-only mounting). Global mappings support subscript range mapping for fine-grained control. This enables efficient sharing while managing namespace scope. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -415,30 +599,40 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Global mappings create a shared reference - all namespaces see the same physical data and updates from any namespace are visible to all. Mappings do not create copies or enforce read-only access (that requires database-level read-only mounting). Global mappings support subscript range mapping for fine-grained control. This enables efficient sharing while managing namespace scope. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "Identical mappings route the selected global nodes to shared storage, so authorized writes are visible through those mappings. A mapping does not make copies or automatically impose read-only access. Subscript-range endpoints follow the documented half-open boundary rule.",
+          "alternatives": {
+            "B": "The namespaces share the mapped nodes; they do not maintain automatically synchronized local copies.",
+            "C": "Read-only access depends on resource permissions and database settings, not merely on having a mapping."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+            },
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 15,
         "type": "single",
-        "question": "A global ^OrderHistory contains historical order data with subscript structure ^OrderHistory(year,orderID). To optimize storage, you want to archive orders older than 5 years to a separate database. What is the BEST mapping approach?",
+        "question": "At an archive cutover, ^OrderHistory(year,orderID) must resolve years 1900–2019 to an archive database and years 2020–9999 to the active database. After migrating the data, which mapping design matches these boundaries?",
         "options": [
           "Map ^OrderHistory entirely to the archive database and copy recent data back",
-          "Create subscript-range mappings: ^OrderHistory(2020:9999) to active DB, ^OrderHistory(1900:2019) to archive DB",
+          "Use first-subscript ranges [1900,2020) for the archive database and [2020,10000) for the active database",
           "Use two different global names and update application code to check both",
           "Store all data in the active database and use SQL views to separate old data"
         ],
         "correct": [
           1
         ],
-        "explanation": "Subscript-range mappings allow you to physically partition data within a single global name across multiple databases based on subscript values. This maintains application transparency (code references ^OrderHistory uniformly) while achieving storage optimization. The ranges ^OrderHistory(2020:9999) and ^OrderHistory(1900:2019) partition by year without code changes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU#GSTU_ns_global_map_subrange",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -447,20 +641,32 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Subscript-range mappings allow you to physically partition data within a single global name across multiple databases based on subscript values. This maintains application transparency (code references ^OrderHistory uniformly) while achieving storage optimization. The ranges ^OrderHistory(2020:9999) and ^OrderHistory(1900:2019) partition by year without code changes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU#GSTU_ns_global_map_subrange",
-          "alternatives": {},
+          "explanation": "Use two nonoverlapping first-subscript ranges and migrate the nodes before changing resolution. The upper endpoint is exclusive: [1900,2020) includes 2019, and [2020,10000) includes 9999 without a gap at the cutover.",
+          "alternatives": {
+            "A": "A whole-global mapping does not express the requested split between older and newer years.",
+            "C": "Renaming globals and adding application routing can work, but does not use the requested mapping boundary.",
+            "D": "SQL views change query exposure, not which database stores and resolves the global nodes."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU#GSTU_ns_global_map_subrange"
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+            },
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 16,
         "type": "single",
-        "question": "When structuring data for optimal global mapping performance, which global structure provides the BEST balance of mapping flexibility and query efficiency?",
+        "question": "A design needs to map all customer records independently of other entity types. Which structure most directly provides a customer-specific whole-global mapping boundary?",
         "options": [
           "^Data(\"CustomerID\",recordID) - entity type as first subscript",
           "^Data(recordID,\"metadata\") - single record ID with nested properties",
@@ -470,7 +676,6 @@
         "correct": [
           2
         ],
-        "explanation": "Entity-specific globals with natural keys (^Customer, ^Order, ^Product) provide the best mapping flexibility - you can map entire entities to different databases or use subscript ranges on meaningful keys. Type-as-first-subscript makes cross-database queries complex. Single-level structures limit mapping options. Well-structured globals enable efficient range mappings, archival strategies, and database partitioning. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -479,14 +684,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Entity-specific globals with natural keys (^Customer, ^Order, ^Product) provide the best mapping flexibility - you can map entire entities to different databases or use subscript ranges on meaningful keys. Type-as-first-subscript makes cross-database queries complex. Single-level structures limit mapping options. Well-structured globals enable efficient range mappings, archival strategies, and database partitioning. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure",
-          "alternatives": {},
+          "explanation": "A customer-specific global provides a direct whole-global mapping boundary. Other layouts can also be mapped, including first-subscript ranges, so this is a match to the stated boundary rather than a universal performance ranking.",
+          "alternatives": {
+            "A": "This groups records under a common global and needs a subscript mapping to isolate the entity type.",
+            "B": "A record-ID-first shared global does not identify all customer records as a whole-global boundary.",
+            "D": "An opaque hash key does not itself identify the customer entity for routing."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure"
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+            },
+            {
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -502,10 +719,8 @@
         ],
         "correct": [
           0,
-          1,
-          3
+          1
         ],
-        "explanation": "Mirror application data and code databases to ensure business continuity and avoid code/data version mismatches during failover. Mirror the audit database if compliance requires audit trail preservation. Do NOT mirror IRISTEMP (temporary storage) or IRISLOCALDATA (instance-specific data like licenses). Mirroring these system databases causes conflicts and failover issues. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config#GHA_mirror_db_add",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -514,14 +729,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Mirror application data and code databases to ensure business continuity and avoid code/data version mismatches during failover. Mirror the audit database if compliance requires audit trail preservation. Do NOT mirror IRISTEMP (temporary storage) or IRISLOCALDATA (instance-specific data like licenses). Mirroring these system databases causes conflicts and failover issues. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config#GHA_mirror_db_add",
-          "alternatives": {},
+          "explanation": "Mirror supported application databases, including data and code databases that need to follow failover. System databases such as IRISAUDIT, IRISTEMP and IRISLOCALDATA cannot be mirrored; protect their relevant configuration or audit information separately.",
+          "alternatives": {
+            "C": "IRISTEMP is a system temporary database and cannot be added as a mirrored application database.",
+            "D": "IRISAUDIT is explicitly excluded from mirroring; enabled auditing does not change that restriction.",
+            "E": "IRISLOCALDATA is instance-local system storage and is excluded from mirroring."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config#GHA_mirror_db_add"
+              "label": "Configuring Mirroring",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+            },
+            {
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -537,7 +764,6 @@
         "correct": [
           2
         ],
-        "explanation": "Asynchronous mirror members receive journal data with latency, meaning there is potential for data loss during failover equal to the replication lag. This must be factored into disaster recovery planning and RTO/RPO requirements. Block sizes must match (true for all mirroring), but identical I/O performance is not required for async members. Encryption keys are managed separately from mirroring. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -546,14 +772,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Asynchronous mirror members receive journal data with latency, meaning there is potential for data loss during failover equal to the replication lag. This must be factored into disaster recovery planning and RTO/RPO requirements. Block sizes must match (true for all mirroring), but identical I/O performance is not required for async members. Encryption keys are managed separately from mirroring. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set",
-          "alternatives": {},
+          "explanation": "An async disaster-recovery member may not have received or applied the latest primary changes. Define and monitor the recovery-point objective and follow the documented promotion and journal-recovery procedure before accepting a possible loss window.",
+          "alternatives": {
+            "A": "Database compatibility is necessary, but it does not eliminate the remote async recovery-point risk.",
+            "B": "Identical hardware performance is not a requirement; sufficient capacity and acceptable lag are.",
+            "D": "Key availability must be planned, but the question asks about the defining asynchronous DR risk."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Configuring Mirroring",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+            },
+            {
+              "label": "Mirroring Architecture and Planning",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -569,7 +807,6 @@
         "correct": [
           0
         ],
-        "explanation": "When high availability is required, all application databases should be included in the same mirror set. This ensures consistent failover - when the primary fails, all databases failover together to the backup. In IRIS mirroring, sync replication is between failover members (for HA), while async members (DR/reporting) receive data with some lag. You cannot mix sync and async for different databases within a failover pair. Both critical databases should be mirrored together for operational consistency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -578,14 +815,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "When high availability is required, all application databases should be included in the same mirror set. This ensures consistent failover - when the primary fails, all databases failover together to the backup. In IRIS mirroring, sync replication is between failover members (for HA), while async members (DR/reporting) receive data with some lag. You cannot mix sync and async for different databases within a failover pair. Both critical databases should be mirrored together for operational consistency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config",
-          "alternatives": {},
+          "explanation": "Put both supported databases in the application mirror when both must be available after failover. A common mirror failover decision is more suitable than treating a frequently read database as dispensable; recovery dependencies still need testing.",
+          "alternatives": {
+            "B": "An IRIS instance does not create an independent failover mirror for each local database.",
+            "C": "Backups provide recovery, but not the requested failover availability.",
+            "D": "Low write volume does not remove ReferenceData from the application availability requirement."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Configuring Mirroring",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+            },
+            {
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -593,7 +842,7 @@
         "type": "multiple",
         "question": "Which mirroring implications should influence initial database architecture design decisions? (Select all that apply)",
         "options": [
-          "Mirror journal directories should be on separate physical storage from database files",
+          "Place journal files and database files on separate storage failure domains where feasible",
           "Database files must use specific block sizes to enable mirroring",
           "Each mirrored database increases network bandwidth requirements between mirror members",
           "Database creation directory paths must be identical on all mirror members",
@@ -603,7 +852,6 @@
           0,
           2
         ],
-        "explanation": "Mirroring recommends journal directories on separate storage for I/O performance and failure isolation - this is a best practice ('should'), not a strict requirement ('must'). Each mirrored database increases network traffic for journal shipping. Database block size and paths do not have to be identical (though paths are often standardized). Mirroring fully supports database encryption. Planning for network capacity and storage I/O is critical in mirrored architectures. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -613,20 +861,32 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Mirroring recommends journal directories on separate storage for I/O performance and failure isolation - this is a best practice ('should'), not a strict requirement ('must'). Each mirrored database increases network traffic for journal shipping. Database block size and paths do not have to be identical (though paths are often standardized). Mirroring fully supports database encryption. Planning for network capacity and storage I/O is critical in mirrored architectures. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set",
-          "alternatives": {},
+          "explanation": "Plan durable journal I/O and network capacity for the changes actually replicated. Separate storage failure domains can improve resilience. Mirroring supports encrypted databases, and corresponding database directories need not have identical pathnames.",
+          "alternatives": {
+            "B": "Mirroring does not require a special universal database block size.",
+            "D": "Members can store corresponding databases in different directory paths.",
+            "E": "Database encryption is supported with the documented mirror key-management requirements."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Configuring Mirroring",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+            },
+            {
+              "label": "Mirroring Architecture and Planning",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 21,
         "type": "single",
-        "question": "An organization plans to scale an application horizontally using ECP (Enterprise Cache Protocol) with application servers accessing a shared database server. Which database configuration setting is MOST critical for scaling?",
+        "question": "An ECP application server repeatedly rereads a large working set from the data server. Which setting directly controls the application server memory available to cache database blocks?",
         "options": [
           "Database block size on the data server",
           "Global buffer cache size on application servers",
@@ -636,7 +896,6 @@
         "correct": [
           1
         ],
-        "explanation": "In ECP architectures, application server global buffer cache size is critical for performance. Application servers cache global data from the data server, and adequate cache size reduces network traffic and ECP latency. Block size is fixed at database creation. Maximum size affects capacity, not scaling performance. Journals are typically disabled on ECP application servers. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -645,14 +904,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "In ECP architectures, application server global buffer cache size is critical for performance. Application servers cache global data from the data server, and adequate cache size reduces network traffic and ECP latency. Block size is fixed at database creation. Maximum size affects capacity, not scaling performance. Journals are typically disabled on ECP application servers. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
-          "alternatives": {},
+          "explanation": "Application server global buffers cache blocks obtained through ECP. Evaluate the working set, available RAM and cache behavior before resizing; ECP still requires sufficient network and data-server capacity.",
+          "alternatives": {
+            "A": "Block size affects storage layout, but does not set how much memory the application server allocates to its cache.",
+            "C": "A file growth cap does not allocate application-server cache memory.",
+            "D": "Journal placement affects durable write operations, not this application-server cache allocation."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -660,7 +935,7 @@
         "type": "multiple",
         "question": "Which configuration settings should be evaluated when planning for application scaling? (Select all that apply)",
         "options": [
-          "Maximum number of concurrent database processes (License units)",
+          "Process capacity and licensing requirements for the actual connection and application model",
           "Global buffer pool size relative to working set size",
           "ECP network MTU size and latency for distributed architectures",
           "Lock table size for concurrent transaction workloads",
@@ -672,7 +947,6 @@
           2,
           3
         ],
-        "explanation": "Scaling requires evaluating license capacity (concurrent processes), memory configuration (global buffers), network performance (ECP MTU/latency), and lock table sizing for transaction concurrency. Timezone is not a scaling factor. Inadequate settings in any of these areas creates bottlenecks that prevent horizontal or vertical scaling. Proper sizing ensures applications can scale to meet demand. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -681,20 +955,34 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Scaling requires evaluating license capacity (concurrent processes), memory configuration (global buffers), network performance (ECP MTU/latency), and lock table sizing for transaction concurrency. Timezone is not a scaling factor. Inadequate settings in any of these areas creates bottlenecks that prevent horizontal or vertical scaling. Proper sizing ensures applications can scale to meet demand. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
-          "alternatives": {},
+          "explanation": "Check process and licensing capacity, memory, network behavior and locking resources together under representative concurrency. Licensing units and process limits are different controls and depend on the actual application connection model.",
+          "alternatives": {
+            "E": "Timezone correctness matters to application semantics, but it is not a capacity setting for these scaling resources."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 23,
         "type": "single",
-        "question": "A web application currently runs on a single IRIS instance with 100 concurrent users. Growth projections indicate 1,000 concurrent users within 12 months. Which scaling approach is MOST cost-effective while maintaining performance?",
+        "question": "Measurements show that application CPU is the bottleneck on a single IRIS instance, while the data server has headroom. The team wants to evaluate adding application compute without independent writable database replicas. Which IRIS architecture directly supports this goal?",
         "options": [
           "Vertically scale the existing server by adding CPU, memory, and storage",
           "Implement ECP with multiple application servers and a shared database server",
@@ -704,7 +992,6 @@
         "correct": [
           1
         ],
-        "explanation": "ECP horizontal scaling with application servers sharing a database server is the most cost-effective approach for 10x user growth. It provides linear application tier scaling without database replication complexity. Vertical scaling has limits and single-point bottlenecks. Independent instances with replication is complex and costly. Containerization doesn't inherently solve scaling. ECP is designed specifically for this scaling pattern. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -713,14 +1000,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "ECP horizontal scaling with application servers sharing a database server is the most cost-effective approach for 10x user growth. It provides linear application tier scaling without database replication complexity. Vertical scaling has limits and single-point bottlenecks. Independent instances with replication is complex and costly. Containerization doesn't inherently solve scaling. ECP is designed specifically for this scaling pattern. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
-          "alternatives": {},
+          "explanation": "ECP separates application processing from the data server while preserving shared database access. It is a candidate for the measured application-compute constraint; benchmark the architecture rather than claiming it is universally cheapest at a given user count.",
+          "alternatives": {
+            "A": "Vertical expansion may also help, but does not meet the stated goal of evaluating additional application servers.",
+            "C": "Independent replicas introduce replication and write-coordination requirements the scenario explicitly avoids.",
+            "D": "Container packaging alone does not define shared IRIS data access or remove the CPU bottleneck."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -736,7 +1039,6 @@
         "correct": [
           1
         ],
-        "explanation": "Stateless application servers using ECP enable true horizontal auto-scaling - instances can be added/removed dynamically without data migration or replication. The shared database server maintains state while application servers are ephemeral. Stateful servers and local databases complicate scaling and failover. Database replication adds complexity and eventual consistency issues. This is the cloud-native pattern for IRIS. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -745,22 +1047,38 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Stateless application servers using ECP enable true horizontal auto-scaling - instances can be added/removed dynamically without data migration or replication. The shared database server maintains state while application servers are ephemeral. Stateful servers and local databases complicate scaling and failover. Database replication adds complexity and eventual consistency issues. This is the cloud-native pattern for IRIS. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE",
-          "alternatives": {},
+          "explanation": "Separate application execution from durable data ownership. ECP application servers can access shared data servers, supporting a scale-out design when application session state and provisioning are also handled appropriately; statelessness is an application property.",
+          "alternatives": {
+            "A": "Local durable state makes adding and removing application nodes require additional data-placement work.",
+            "C": "Per-node replicas add replication and consistency design rather than a single shared data service.",
+            "D": "Vertical resizing does not provide the same horizontal application-server pattern."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 25,
         "type": "single",
-        "question": "Your organization is planning to upgrade from IRIS 2023.1 to 2024.1. The current architecture uses separate databases for each application module. What is the PRIMARY upgrade impact consideration for this database architecture?",
+        "question": "Several application modules use separate databases within one IRIS instance. When upgrading that instance, what is the main coordination requirement?",
         "options": [
-          "All databases must be upgraded simultaneously during a single maintenance window",
+          "Plan and test every module against the upgraded instance; separate databases do not create independent engine versions",
           "Database block size may need to change, requiring database rebuilds",
           "Global structure changes may require application code modifications",
           "Database encryption algorithms are incompatible between versions"
@@ -768,7 +1086,6 @@
         "correct": [
           0
         ],
-        "explanation": "During an IRIS upgrade, all databases in the instance are upgraded together - you cannot have mixed-version databases. Multiple databases require coordinated downtime planning. Block size typically does not change between minor versions. Global structures are backward compatible. Encryption is forward compatible. The key impact is upgrade coordination and testing across all databases. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -777,14 +1094,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "During an IRIS upgrade, all databases in the instance are upgraded together - you cannot have mixed-version databases. Multiple databases require coordinated downtime planning. Block size typically does not change between minor versions. Global structures are backward compatible. Encryption is forward compatible. The key impact is upgrade coordination and testing across all databases. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI",
-          "alternatives": {},
+          "explanation": "One IRIS instance runs one installed engine version, so test all dependent applications against the upgrade. Separate database files help organize data but do not provide independent running versions of the database engine or imply that every file is automatically converted.",
+          "alternatives": {
+            "B": "Do not assume an upgrade requires a block-size change; check the supported upgrade path and release notes.",
+            "C": "Do not assume the release changes application global structures; assess documented compatibility changes.",
+            "D": "Encryption incompatibility is not a general property of every upgrade between these releases."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Upgrade an Instance",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI"
+            },
+            {
+              "label": "Upgrade a Mirrored System",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_mirror"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -804,7 +1133,6 @@
           2,
           4
         ],
-        "explanation": "Separating code from data enables independent upgrade strategies for application components. Global mappings provide upgrade flexibility by decoupling namespaces. Documentation is critical for upgrade planning and testing. Keeping system databases unmodified simplifies upgrades - InterSystems upgrades these databases and custom modifications may conflict or be lost. Configuration is stored in both CPF and databases (e.g., security settings), not exclusively in CPF, so that option is misleading. Good architectural practices reduce upgrade risk and downtime. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -813,30 +1141,39 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Separating code from data enables independent upgrade strategies for application components. Global mappings provide upgrade flexibility by decoupling namespaces. Documentation is critical for upgrade planning and testing. Keeping system databases unmodified simplifies upgrades - InterSystems upgrades these databases and custom modifications may conflict or be lost. Configuration is stored in both CPF and databases (e.g., security settings), not exclusively in CPF, so that option is misleading. Good architectural practices reduce upgrade risk and downtime. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI",
-          "alternatives": {},
+          "explanation": "Keep deployable code separate from durable data, prefer configurable mappings, document dependencies and leave product databases under product control. These practices aid testing and deployment; they do not replace the version-specific upgrade procedure.",
+          "alternatives": {
+            "D": "Security and application settings also reside in databases; the CPF is not the exclusive configuration store."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Upgrade an Instance",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI"
+            },
+            {
+              "label": "Upgrade a Mirrored System",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_mirror"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 27,
         "type": "single",
-        "question": "An upgrade from IRIS 2022.1 to 2024.1 requires database format conversion for improved performance. Your architecture has 15 databases totaling 8TB. Which approach minimizes production downtime?",
+        "question": "A production mirror must follow an InterSystems-supported upgrade path to a newer IRIS release. Compatibility has been checked and the documented procedure permits upgrading the backup first. Which approach can reduce application interruption?",
         "options": [
           "Perform in-place upgrade of all databases during a scheduled maintenance window",
-          "Set up a mirror failover member with the new version and perform a planned failover",
+          "Follow the documented mirror upgrade procedure, upgrade the backup, and perform the prescribed controlled failover",
           "Export all data, reinstall, and import to new-format databases",
           "Upgrade databases one at a time over several weeks"
         ],
         "correct": [
           1
         ],
-        "explanation": "Using a mirror member with the new version allows you to upgrade the backup member offline, test thoroughly, then perform a rapid planned failover to minimize downtime. In-place upgrades of 8TB require significant downtime. Export/import is extremely time-consuming. You cannot run mixed database versions in a single instance. Mirror-based upgrades are the industry best practice for large databases. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -845,14 +1182,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Using a mirror member with the new version allows you to upgrade the backup member offline, test thoroughly, then perform a rapid planned failover to minimize downtime. In-place upgrades of 8TB require significant downtime. Export/import is extremely time-consuming. You cannot run mixed database versions in a single instance. Mirror-based upgrades are the industry best practice for large databases. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI",
-          "alternatives": {},
+          "explanation": "Use the supported mirror procedure for the specific source and target versions. A permitted backup-first sequence can reduce interruption, but compatibility, synchronization, failover steps and application testing determine whether it is safe.",
+          "alternatives": {
+            "A": "An in-place outage does not exploit the permitted backup-first availability procedure.",
+            "C": "Export and import may be appropriate for some migrations, but the scenario already permits a mirror upgrade with less interruption.",
+            "D": "Separate local databases are not separate running engine versions that can be upgraded independently over weeks."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Upgrade an Instance",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI"
+            },
+            {
+              "label": "Upgrade a Mirrored System",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_mirror"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -868,7 +1217,6 @@
         "correct": [
           3
         ],
-        "explanation": "Having data in separate databases provides isolation for testing and recovery strategies. You cannot selectively roll back individual databases after upgrade (the entire instance version is coupled), but you can restore specific databases from backup if issues arise while preserving other data. Block size cannot be changed post-creation. Collation settings are typically not the cause of performance issues. Architectural separation provides operational flexibility and risk mitigation during upgrades. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -877,33 +1225,45 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Having data in separate databases provides isolation for testing and recovery strategies. You cannot selectively roll back individual databases after upgrade (the entire instance version is coupled), but you can restore specific databases from backup if issues arise while preserving other data. Block size cannot be changed post-creation. Collation settings are typically not the cause of performance issues. Architectural separation provides operational flexibility and risk mitigation during upgrades. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
-          "alternatives": {},
+          "explanation": "Database separation can aid isolated testing and targeted recovery. Investigate the changed query plan and statistics before considering restoration, and preserve cross-database consistency; restoring data is not a general rollback of an IRIS engine upgrade.",
+          "alternatives": {
+            "A": "Changing collation can alter application ordering and index behavior; it is not a general performance-recovery switch.",
+            "B": "Restoring a database does not roll back the installed engine version for that database alone.",
+            "C": "Increasing the existing database block size is not an in-place tuning action."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI"
+              "label": "Upgrade an Instance",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI"
+            },
+            {
+              "label": "Upgrade a Mirrored System",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_mirror"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 29,
         "type": "multiple",
-        "question": "Which security requirements should influence database storage design decisions? (Select all that apply)",
+        "question": "Which data-protection requirements can influence the design of storage boundaries and access to stored values? (Select all that apply)",
         "options": [
-          "Regulatory requirements for data encryption at rest (e.g., HIPAA, PCI-DSS)",
-          "Need for field-level encryption of sensitive data (e.g., SSN, credit cards)",
+          "Requirements to protect database blocks at rest",
+          "Requirements to protect particular sensitive field values",
           "Requirements for physical separation of sensitive data for access control",
           "Audit logging requirements for all data access operations",
-          "User authentication mechanisms (LDAP vs. local accounts"
+          "Choosing LDAP rather than local accounts, by itself, determines where globals are stored"
         ],
         "correct": [
           0,
+          1,
           2,
           3
         ],
-        "explanation": "Database design must address encryption at rest (database-level encryption), physical separation of sensitive data (separate databases with distinct access controls), and audit logging (potentially requiring separate audit databases). Field-level encryption is application-layer, not storage design. Authentication mechanisms affect security infrastructure but not database architecture. Compliance-driven design is critical for regulated industries. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -912,30 +1272,47 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Database design must address encryption at rest (database-level encryption), physical separation of sensitive data (separate databases with distinct access controls), and audit logging (potentially requiring separate audit databases). Field-level encryption is application-layer, not storage design. Authentication mechanisms affect security infrastructure but not database architecture. Compliance-driven design is critical for regulated industries. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
-          "alternatives": {},
+          "explanation": "At-rest database protection, data-element protection, data boundaries and audit storage can all influence the design. Field-level encryption is relevant even when implemented by application calls; it can coexist with database encryption.",
+          "alternatives": {
+            "E": "The authentication provider identifies users; choosing LDAP alone does not place application globals in particular databases."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI"
+              "label": "Using Encrypted Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt"
+            },
+            {
+              "label": "Data-Element Encryption",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee"
+            },
+            {
+              "label": "Auditing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AAUDIT"
+            },
+            {
+              "label": "Using Resources to Protect Assets",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
         "id": 30,
         "type": "single",
-        "question": "A healthcare application must store PHI (Protected Health Information) in compliance with HIPAA encryption requirements. Which database storage design BEST addresses this requirement?",
+        "question": "A team specifically requires IRIS-managed encryption of database blocks at rest, rather than encryption implemented separately in application code or the storage platform. Which option implements that requirement?",
         "options": [
-          "Use IRIS database encryption with AES-256 for databases containing PHI",
+          "Enable IRIS database encryption and manage the required encryption keys",
           "Encrypt individual fields containing PHI using application-level encryption",
           "Store PHI databases on hardware-encrypted SAN volumes",
-          "Use operating system file-level encryption (BitLocker, LUKS"
+          "Use operating system file-level encryption (for example BitLocker or LUKS)"
         ],
         "correct": [
           0
         ],
-        "explanation": "IRIS database encryption provides purpose-built encryption at rest with AES-256, integrated key management, and minimal performance overhead. This is the recommended approach for HIPAA compliance. Application-level encryption increases complexity and performance overhead. Storage-level encryption (SAN, OS) provides encryption but lacks database-aware features like block-level encryption and key rotation. IRIS encryption is designed for compliance requirements. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -944,20 +1321,40 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "IRIS database encryption provides purpose-built encryption at rest with AES-256, integrated key management, and minimal performance overhead. This is the recommended approach for HIPAA compliance. Application-level encryption increases complexity and performance overhead. Storage-level encryption (SAN, OS) provides encryption but lacks database-aware features like block-level encryption and key rotation. IRIS encryption is designed for compliance requirements. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
-          "alternatives": {},
+          "explanation": "IRIS database encryption implements the stated database-block protection. Plan key activation, startup and recovery separately, and assess journals, exports and backup destinations in their own scope; selecting encryption alone does not establish regulatory compliance.",
+          "alternatives": {
+            "B": "Application data-element encryption protects selected values rather than implementing the requested database-block control.",
+            "C": "Hardware volume encryption is a different layer from IRIS-managed database encryption.",
+            "D": "Operating-system volume or file encryption is also a separate layer from the required IRIS control."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI"
+              "label": "Using Encrypted Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt"
+            },
+            {
+              "label": "Data-Element Encryption",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee"
+            },
+            {
+              "label": "Auditing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AAUDIT"
+            },
+            {
+              "label": "Using Resources to Protect Assets",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 31,
         "type": "single",
-        "question": "An organization has security requirements mandating that only specific database administrators can access patient financial data, while clinical staff can access medical records. What is the MOST effective database architecture to enforce this separation?",
+        "question": "Two groups of non-administrative application users must be granted access to different sets of globals, including when using direct ObjectScript access. Which design provides a database-resource boundary for these groups?",
         "options": [
           "Use SQL GRANT/REVOKE permissions on tables within a single database",
           "Create separate databases for financial and medical data with resource-level security",
@@ -967,7 +1364,6 @@
         "correct": [
           1
         ],
-        "explanation": "Separate databases with resource-level (database-level) security provide the strongest access control enforcement. Database resources can be assigned to specific roles, and users without appropriate roles cannot access the database at all - even from Terminal or SQL. SQL permissions and row-level security can be bypassed by users with %All role. Application-level controls don't prevent direct database access. Physical separation is strongest. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCAS_resource",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -976,34 +1372,52 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Separate databases with resource-level (database-level) security provide the strongest access control enforcement. Database resources can be assigned to specific roles, and users without appropriate roles cannot access the database at all - even from Terminal or SQL. SQL permissions and row-level security can be bypassed by users with %All role. Application-level controls don't prevent direct database access. Physical separation is strongest. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCAS_resource",
-          "alternatives": {},
+          "explanation": "Map each group of globals to a database with an appropriate resource and grant only the needed permissions through roles. Database-resource checks cover direct global access; explicitly privileged administrators can still have broader access.",
+          "alternatives": {
+            "A": "SQL grants control SQL access and do not by themselves define permissions for direct ObjectScript global operations.",
+            "C": "SQL row filtering does not alone enforce a database-resource boundary on direct global access.",
+            "D": "Application-only checks do not protect paths that bypass that application code."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCAS_resource"
+              "label": "Using Encrypted Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt"
+            },
+            {
+              "label": "Data-Element Encryption",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee"
+            },
+            {
+              "label": "Auditing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AAUDIT"
+            },
+            {
+              "label": "Using Resources to Protect Assets",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 32,
         "type": "multiple",
-        "question": "A financial services application requires audit trails of all database modifications for compliance. Which database architecture considerations support comprehensive auditing? (Select all that apply)",
+        "question": "A financial application needs attributable business audit records and selected system security events. Which measures directly provide an audit trail, rather than only recovery or confidentiality? (Select all that apply)",
         "options": [
-          "Enabling database journaling to ensure all transactions are logged",
+          "Enable database journaling and rely on it alone as a complete record of business users and actions",
           "Configuring a separate audit database to store audit records",
           "Using triggers or code to write audit records for critical operations",
           "Enabling system-wide audit logging in IRIS",
           "Implementing database-level encryption"
         ],
         "correct": [
-          0,
           1,
           2,
           3
         ],
-        "explanation": "Comprehensive auditing requires journaling (transaction-level logging), a separate audit database (segregated audit storage), application audit triggers (business logic auditing), and system audit logging (login/logout, privilege use). Encryption addresses confidentiality, not auditing. Multi-layered audit architecture ensures regulatory compliance and forensic capability. Different audit mechanisms serve different purposes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1012,20 +1426,39 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Comprehensive auditing requires journaling (transaction-level logging), a separate audit database (segregated audit storage), application audit triggers (business logic auditing), and system audit logging (login/logout, privilege use). Encryption addresses confidentiality, not auditing. Multi-layered audit architecture ensures regulatory compliance and forensic capability. Different audit mechanisms serve different purposes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI",
-          "alternatives": {},
+          "explanation": "Configure the audit database and selected system and application events, then explicitly record the business actions that require accountability. An audit design also needs access controls, retention and review; no generic setting automatically records every business meaning.",
+          "alternatives": {
+            "A": "Journaling supports recovery and transaction processing; it is not a complete attributable business audit trail.",
+            "E": "Encryption protects confidentiality but does not create records of who performed each business action."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI"
+              "label": "Using Encrypted Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt"
+            },
+            {
+              "label": "Data-Element Encryption",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee"
+            },
+            {
+              "label": "Auditing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AAUDIT"
+            },
+            {
+              "label": "Using Resources to Protect Assets",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
         "id": 33,
         "type": "single",
-        "question": "When designing database storage for an interoperability production with multiple interfaces processing HL7, FHIR, and X12 messages, which database architecture provides the BEST balance of functionality and performance?",
+        "question": "An interoperability application needs independent retention and storage management for message bodies, application data and deployable code. Which design can support those operational boundaries, provided the documented production globals and dependencies are mapped consistently?",
         "options": [
           "Store all message data, productions, and application data in a single database",
           "Use separate databases for message storage, production configuration, and application data",
@@ -1035,7 +1468,6 @@
         "correct": [
           1
         ],
-        "explanation": "Separating message storage, production configuration, and application data provides operational flexibility - different backup schedules, independent scaling, message purging without affecting application data. A single database creates coupling and management complexity. IRISTEMP is non-persistent and inappropriate for messages. Global mappings add complexity without benefits. Interoperability best practices recommend database separation for manageability. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1044,14 +1476,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Separating message storage, production configuration, and application data provides operational flexibility - different backup schedules, independent scaling, message purging without affecting application data. A single database creates coupling and management complexity. IRISTEMP is non-persistent and inappropriate for messages. Global mappings add complexity without benefits. Interoperability best practices recommend database separation for manageability. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production",
-          "alternatives": {},
+          "explanation": "Database boundaries and mappings can separate operational data with different retention and deployment needs. Follow documented interoperability mappings and account for related globals; separating individual pieces arbitrarily can break the production.",
+          "alternatives": {
+            "A": "One database does not supply the independent storage and lifecycle boundaries specified here.",
+            "C": "IRISTEMP is temporary instance storage, unsuitable for the requested durable message history.",
+            "D": "An archive alone does not separate deployable code, active messages and application data."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Creating a Production",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production"
+            },
+            {
+              "label": "Defining Reusable Items for Use in Settings",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_reusable"
+            },
+            {
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -1062,7 +1510,7 @@
           "Implementing automated message purging after the retention period",
           "Using high-performance storage (SSD) for the message database due to write volume",
           "Ensuring adequate disk volume capacity for 30 days of message storage",
-          "Using database compression to reduce storage costs",
+          "Rely on a universal native compression setting to guarantee the required capacity",
           "Storing messages in JSON format for better interoperability"
         ],
         "correct": [
@@ -1070,7 +1518,6 @@
           1,
           2
         ],
-        "explanation": "High message volume requires automated purging (prevents unbounded growth), high-performance storage (handles write IOPS), and ensuring adequate disk volume capacity (IRIS databases grow dynamically up to the OS volume size by default - database max size is unlimited unless explicitly configured). IRIS doesn't have native database compression - this is handled by storage systems. Message format is determined by requirements, not storage design. Interoperability database design must address volume, retention, and I/O performance. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1079,20 +1526,35 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "High message volume requires automated purging (prevents unbounded growth), high-performance storage (handles write IOPS), and ensuring adequate disk volume capacity (IRIS databases grow dynamically up to the OS volume size by default - database max size is unlimited unless explicitly configured). IRIS doesn't have native database compression - this is handled by storage systems. Message format is determined by requirements, not storage design. Interoperability database design must address volume, retention, and I/O performance. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG",
-          "alternatives": {},
+          "explanation": "Size storage for observed message sizes, retention and write load, and automate supported purging. SSD is a candidate for the workload, not an absolute requirement for every production; capacity must include indexes, journals and operational headroom.",
+          "alternatives": {
+            "D": "There is no universal compression promise that can replace measuring the required storage capacity.",
+            "E": "Message format follows interface semantics; changing everything to JSON does not implement retention or I/O sizing."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG"
+              "label": "Creating a Production",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production"
+            },
+            {
+              "label": "Defining Reusable Items for Use in Settings",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_reusable"
+            },
+            {
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 35,
         "type": "single",
-        "question": "An interoperability production uses persistent message queues and experiences high queue depths during peak hours. What database configuration optimization provides the MOST benefit?",
+        "question": "Monitoring shows that an interoperability workload repeatedly reads a working set larger than its global buffer cache, causing storage reads and queue delays. Which configuration change should be evaluated to reduce those repeated reads?",
         "options": [
           "Increase database block size for queue storage",
           "Increase global buffer cache to reduce queue read/write latency",
@@ -1102,7 +1564,6 @@
         "correct": [
           1
         ],
-        "explanation": "Message queues involve intensive small reads/writes that benefit significantly from memory caching. Increasing global buffers reduces disk I/O for queue operations, directly improving throughput. Block size is fixed at creation and doesn't significantly affect queues. Mirroring addresses availability, not performance. RAM disks are risky (non-persistent) and unnecessary with proper cache configuration. Queue performance is cache-dependent. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1111,30 +1572,45 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Message queues involve intensive small reads/writes that benefit significantly from memory caching. Increasing global buffers reduces disk I/O for queue operations, directly improving throughput. Block size is fixed at creation and doesn't significantly affect queues. Mirroring addresses availability, not performance. RAM disks are risky (non-persistent) and unnecessary with proper cache configuration. Queue performance is cache-dependent. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production",
-          "alternatives": {},
+          "explanation": "The premise identifies repeated physical reads caused by a cache working-set mismatch. Evaluate increasing global buffers within the memory budget and measure the result; high queue depth alone would not prove caching was the cause.",
+          "alternatives": {
+            "A": "Changing block size is not a direct in-place increase of the available cache memory.",
+            "C": "Mirroring improves availability but does not automatically remove the measured cache misses.",
+            "D": "A RAM disk changes durability and recovery assumptions and is not a substitute for properly sizing the supported cache."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production"
+              "label": "Configuring Local Databases",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+            },
+            {
+              "label": "InterSystems IRIS Scalability Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability"
+            },
+            {
+              "label": "Overview of Distributed Caching",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 36,
         "type": "single",
-        "question": "Your interoperability production configuration includes business hosts, transformations, and routing rules. From a storage cost/benefit perspective, what is the PRIMARY advantage of storing production configuration in a dedicated database?",
+        "question": "A team separates deployable production classes and routines from runtime message data. Which benefit most directly supports promotion of application code between environments?",
         "options": [
           "Production configuration can be backed up independently and frequently",
           "Configuration changes do not impact application data database growth",
-          "Production database can be deployed to multiple environments easily",
+          "Deploy versioned production code independently of runtime message data, while handling environment settings separately",
           "Configuration database requires less storage than message databases"
         ],
         "correct": [
           2
         ],
-        "explanation": "The primary benefit of a separate production configuration database is deployment portability - the entire production can be exported/imported across environments (dev/test/prod) independently. While independent backup, isolation from data, and smaller size are true, the key value is environment promotion and version control. This is critical for CI/CD pipelines and change management in enterprise environments. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1143,14 +1619,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "The primary benefit of a separate production configuration database is deployment portability - the entire production can be exported/imported across environments (dev/test/prod) independently. While independent backup, isolation from data, and smaller size are true, the key value is environment promotion and version control. This is critical for CI/CD pipelines and change management in enterprise environments. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production",
-          "alternatives": {},
+          "explanation": "Versioned production classes and routines can be promoted independently of runtime message data. Keep environment-specific configuration and dependencies explicit; copying a configuration database is not a universal deployment procedure for every production setting.",
+          "alternatives": {
+            "A": "Independent backups are useful, but they do not directly describe code promotion.",
+            "B": "Independent growth accounting does not describe promotion of deployable artifacts.",
+            "D": "Smaller storage size does not establish portability or reproduce environment configuration."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Creating a Production",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production"
+            },
+            {
+              "label": "Defining Reusable Items for Use in Settings",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_reusable"
+            },
+            {
+              "label": "Adding Mappings to a Namespace",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -1166,7 +1658,6 @@
         "correct": [
           0
         ],
-        "explanation": "The primary tradeoff is resource contention - BI analytical queries can be resource-intensive (CPU, I/O, memory) and impact transactional performance if run against production databases. This often drives decisions to use read-only replicas, database copies, or scheduled extracts. SQL access is fully supported and doesn't limit design. Block sizes are independent. IRIS BI tools can query IRIS directly. Resource isolation is the key consideration. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1175,14 +1666,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "The primary tradeoff is resource contention - BI analytical queries can be resource-intensive (CPU, I/O, memory) and impact transactional performance if run against production databases. This often drives decisions to use read-only replicas, database copies, or scheduled extracts. SQL access is fully supported and doesn't limit design. Block sizes are independent. IRIS BI tools can query IRIS directly. Resource isolation is the key consideration. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
-          "alternatives": {},
+          "explanation": "Analytical queries can contend with transaction processing for CPU, memory and I/O. Evaluate isolation, query design and freshness needs together rather than assuming either direct analytics or a separate warehouse always wins.",
+          "alternatives": {
+            "B": "SQL access does not impose that universal limitation on global storage design.",
+            "C": "There is no rule requiring analytics databases to use a different block size.",
+            "D": "SQL-capable BI tools can connect to IRIS; an external warehouse is not always mandatory."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
+            },
+            {
+              "label": "Conceptual Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW_intro"
+            },
+            {
+              "label": "Using InterSystems Natural Language Processing (NLP)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -1201,7 +1708,6 @@
           1,
           2
         ],
-        "explanation": "Effective BI integration uses resource isolation: copying databases to a separate instance (physical isolation), async mirror members (logical isolation on a reporting member), or scheduled ETL (temporal isolation). Note that IRIS databases can only be mounted once per instance - you cannot mount a database read-only while it's already mounted elsewhere. Increasing buffers doesn't eliminate resource contention. ECP distributes application load but doesn't isolate BI from transactional workloads. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1210,30 +1716,40 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Effective BI integration uses resource isolation: copying databases to a separate instance (physical isolation), async mirror members (logical isolation on a reporting member), or scheduled ETL (temporal isolation). Note that IRIS databases can only be mounted once per instance - you cannot mount a database read-only while it's already mounted elsewhere. Increasing buffers doesn't eliminate resource contention. ECP distributes application load but doesn't isolate BI from transactional workloads. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
-          "alternatives": {},
+          "explanation": "Separate instances, reporting async members and scheduled extraction can move analytical work away from primary transaction execution. Assess the remaining replication or extraction overhead and freshness tradeoff; isolation is not a promise of zero primary cost.",
+          "alternatives": {
+            "D": "A larger cache may help a measured workload but still leaves the workloads sharing primary resources.",
+            "E": "ECP distributes application computation while retaining shared data-server dependencies; it does not by itself isolate the primary from analytics."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW"
+              "label": "Configuring Mirroring",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+            },
+            {
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 39,
         "type": "single",
-        "question": "A BI reporting system requires near-real-time access to transactional data (< 5 minute latency) for executive dashboards. What database architecture provides the BEST balance of freshness and performance isolation?",
+        "question": "BI dashboards need less than five minutes of data lag and a separate query execution environment. Which candidate architecture should be evaluated and monitored against that freshness target?",
         "options": [
           "Direct BI queries against the production database with query governor limits",
-          "Asynchronous mirror member dedicated to BI workloads with typical 1-2 minute lag",
+          "A reporting async mirror member, with monitored journal transfer and dejournaling lag",
           "Hourly database backup/restore to a separate BI instance",
           "ECP application server with BI-optimized global buffer configuration"
         ],
         "correct": [
           1
         ],
-        "explanation": "An async mirror member provides near-real-time data (typically 1-2 minute lag meets the < 5 minute requirement) with complete performance isolation from production. Direct queries against production risk contention even with governor limits. Hourly backup doesn't meet latency requirements. ECP doesn't provide isolation for analytical queries. Async mirror members are purpose-built for this use case - fresh data without production impact. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set#GHA_mirror_async_reporting",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1242,22 +1758,34 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "An async mirror member provides near-real-time data (typically 1-2 minute lag meets the < 5 minute requirement) with complete performance isolation from production. Direct queries against production risk contention even with governor limits. Hourly backup doesn't meet latency requirements. ECP doesn't provide isolation for analytical queries. Async mirror members are purpose-built for this use case - fresh data without production impact. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set#GHA_mirror_async_reporting",
-          "alternatives": {},
+          "explanation": "A reporting async member provides a separate reporting execution environment. Measure end-to-end transfer and dejournaling lag against the five-minute target, and alert on violations; neither a typical lag figure nor the architecture guarantees that target.",
+          "alternatives": {
+            "A": "Query limits constrain work but do not provide a separate reporting instance.",
+            "C": "Hourly refresh cannot meet a five-minute freshness requirement between refreshes.",
+            "D": "An ECP cache is not an independently replicated reporting database and still depends on the data server."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set#GHA_mirror_async_reporting"
+              "label": "Configuring Mirroring",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+            },
+            {
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 40,
         "type": "single",
-        "question": "When evaluating the costs and benefits of native IRIS BI capabilities (SQL, ODBC, iKnow) versus ETL to an external data warehouse (Snowflake, Redshift), which factor represents the PRIMARY benefit of the IRIS-native approach?",
+        "question": "Compared with periodic ETL to an external warehouse, what is a potential freshness benefit of querying current IRIS data directly?",
         "options": [
-          "Eliminates data latency from ETL processes, providing real-time analytics",
+          "Avoid the delay of the periodic ETL pipeline; actual freshness still depends on the query and analytics design",
           "IRIS SQL is more performant than external data warehouse SQL",
           "Reduces infrastructure costs by eliminating separate BI platforms",
           "IRIS analytics capabilities are more feature-rich than external BI tools"
@@ -1265,7 +1793,6 @@
         "correct": [
           0
         ],
-        "explanation": "The primary benefit of IRIS-native BI is data freshness - no ETL delay means real-time or near-real-time analytics on live data. External warehouses may have better analytical SQL performance and features, but require ETL with inherent latency. Infrastructure cost savings are real but secondary to the business value of real-time insight. The latency vs. features tradeoff is the core evaluation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1274,14 +1801,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "The primary benefit of IRIS-native BI is data freshness - no ETL delay means real-time or near-real-time analytics on live data. External warehouses may have better analytical SQL performance and features, but require ETL with inherent latency. Infrastructure cost savings are real but secondary to the business value of real-time insight. The latency vs. features tradeoff is the core evaluation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW_intro",
-          "alternatives": {},
+          "explanation": "Reading current source data can avoid waiting for a periodic extraction pipeline. Some native analytics structures still require builds or updates, so choose the access method and validate freshness, cost and workload interference explicitly.",
+          "alternatives": {
+            "B": "No platform has a universal SQL performance advantage over every warehouse workload.",
+            "C": "Infrastructure costs depend on the actual deployment and tooling; they are not the freshness property asked about.",
+            "D": "Feature comparisons depend on the specific tools and requirements, not a universal superiority claim."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
+            },
+            {
+              "label": "Conceptual Overview",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW_intro"
+            },
+            {
+              "label": "Using InterSystems Natural Language Processing (NLP)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -1300,7 +1843,6 @@
           1,
           3
         ],
-        "explanation": "iKnow domains require significant storage for indexed data (indices, entity dictionaries), are CPU/memory intensive during indexing, and generate journal data during builds. iKnow domains can be in the same or different databases as source data - separation is optional, not required. iKnow can process both SQL and global-based data. Understanding resource requirements is critical for architecture planning. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.1-quiz.json",
@@ -1309,17 +1851,33 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "iKnow domains require significant storage for indexed data (indices, entity dictionaries), are CPU/memory intensive during indexing, and generate journal data during builds. iKnow domains can be in the same or different databases as source data - separation is optional, not required. iKnow can process both SQL and global-based data. Understanding resource requirements is critical for architecture planning. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
-          "alternatives": {},
+          "explanation": "NLP indexing creates additional domain structures and consumes compute, storage and, when journaled, journal capacity. Plan these from the actual source and build workload; data sources are not restricted to SQL tables.",
+          "alternatives": {
+            "C": "Domain and source data do not have to occupy separate databases in every design.",
+            "E": "NLP loaders can obtain text from sources other than SQL-accessible tables."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Mirroring Architecture and Planning",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
+            },
+            {
+              "label": "Conceptual Overview",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW_intro"
+            },
+            {
+              "label": "Using InterSystems Natural Language Processing (NLP)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

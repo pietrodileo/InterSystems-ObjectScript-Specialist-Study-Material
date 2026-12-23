@@ -1,6 +1,6 @@
 import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
-import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-source-quizzes-1';
-import { createSimulationView } from './simulation-view.mjs?v=iris-source-quizzes-1';
+import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reconcilePracticeAnswers, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-reviewed-quizzes-1';
+import { createSimulationView } from './simulation-view.mjs?v=iris-reviewed-quizzes-1';
 import { simulationLimitsFor } from './simulation.mjs?v=iris-course-1';
 import { bindSidebarSections } from './sidebar-sections.mjs?v=independent-exam-topic-accordion-1';
 import * as objectScriptCourse from './lesson-guides.mjs?v=practice-feedback-1';
@@ -9,8 +9,8 @@ import { reviewScenarios } from './review-scenarios.mjs?v=1';
 import * as objectScriptExamples from './code-examples.mjs';
 import './sidebar-controls.mjs?v=mobile-native-nav-4';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
-import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-source-quizzes-1';
-import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=pdf-navigation-1';
+import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-reviewed-quizzes-1';
+import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=iris-reviewed-quizzes-1';
 import { courseConfigs, courseContentFor } from './course-config.mjs';
 
 const courseUrl = new URL(window.location.href);
@@ -1185,7 +1185,7 @@ function questionExplanation(question) {
 }
 
 function questionSource(question) {
-  return question.source ? `<p class="muted">Source: ${link(question.source.url, `${question.source.provider} · Question ${question.source.id}`)}. Answer and explanation reproduced from the source.</p>` : '';
+  return question.source ? `<p class="muted">Source: ${link(question.source.url, `${question.source.provider} · Question ${question.source.id}`)}. ${question.review ? 'Answers and explanations reviewed against InterSystems documentation.' : 'Answer and explanation reproduced from the source.'}</p>` : '';
 }
 
 function renderOptionReasons(question) {
@@ -1256,8 +1256,10 @@ function renderReview() {
 }
 
 function quizInline(text) {
-  const parts = text.split(/(##class\([^)]+\)(?:\.[%\w]+)*|(?:\${1,3}|%|\^(?:\|\|)?|\.\.?#?)[A-Za-z]\w*(?:\.\w+)*\*?|<[A-Z]+>)/g);
-  return parts.map((part, i) => i % 2 ? `<code translate="no">${escape(part)}</code>` : escape(part)).join('');
+  text = text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
+    .replace(/<code>([\s\S]*?)<\/code>/g, '`$1`');
+  const parts = text.split(/(`[^`]+`|##class\([^)]+\)(?:\.[%\w]+)*|(?:\${1,3}|%|\^(?:\|\|)?|\.\.?#?)[A-Za-z]\w*(?:\.\w+)*\*?|<[A-Z]+>)/g);
+  return parts.map((part, i) => i % 2 ? `<code translate="no">${escape(part.startsWith('`') ? part.slice(1, -1) : part)}</code>` : escape(part)).join('');
 }
 
 function quizText(text, allowTables = false) {
@@ -1922,6 +1924,7 @@ async function changeCourse(nextCourseId) {
     state.phase = 'roadmap';
     profileStatus = '';
     chapters = loadedChapters;
+    if (reconcilePracticeAnswers(chapters, state)) save();
     chapter = null;
     phase = 'roadmap';
     cursor = 0;
@@ -1978,6 +1981,7 @@ activeCourseController = initialController;
 try {
   chapters = await fetchCourseChapters(courseId, initialController.signal);
   if (initialCourseRequest === courseRequestSequence && !initialController.signal.aborted) {
+    if (reconcilePracticeAnswers(chapters, state)) save();
     const previous = chapters.find(item => item.topic === state.topic);
     if (!restoreRoute()) {
       if (window.location.hash && window.location.hash !== '#lesson') {

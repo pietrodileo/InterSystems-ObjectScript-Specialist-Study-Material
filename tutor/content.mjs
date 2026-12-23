@@ -70,6 +70,33 @@ export function recordPractice(state, topic, id, attempt) {
   results[id] = attempt.passed;
 }
 
+// Re-evaluate recorded selections after a documented answer-key correction.
+// Legacy booleans cannot be regraded; affected questions return to the pending queue.
+export function reconcilePracticeAnswers(chapters, state) {
+  let changed = false;
+  for (const chapter of chapters) {
+    for (const question of chapter.quiz) {
+      if (!question.review) continue;
+      const history = state.history?.[chapter.topic]?.[question.id] ?? [];
+      for (const attempt of history) {
+        if (typeof attempt !== 'object' || !Array.isArray(attempt?.selected)) continue;
+        const passed = correctSelection(question.correct, attempt.selected);
+        if (attempt.passed !== passed) { attempt.passed = passed; changed = true; }
+      }
+      const results = state.results?.[chapter.topic];
+      if (!results || !Object.hasOwn(results, question.id)) continue;
+      const last = history.at(-1);
+      if (typeof last === 'object' && Array.isArray(last?.selected)) {
+        if (results[question.id] !== last.passed) { results[question.id] = last.passed; changed = true; }
+      } else if (question.review.answerKeyChanged) {
+        delete results[question.id];
+        changed = true;
+      }
+    }
+  }
+  return changed;
+}
+
 export const passedAnswer = attempt => typeof attempt === 'boolean' ? attempt : attempt.passed;
 
 export function reviewItems(chapter, state) {
@@ -160,7 +187,7 @@ export const assessmentAnswered = final => final.answers.filter(answer => answer
 export const assessmentComplete = final =>
   final.submitted ?? (assessmentAnswered(final) === final.refs.length);
 
-// shortcut: the source quiz has plain text. Prefer explicit markup if the pack gains it.
+// Preserve explicit fenced code; detect the original plain-text quiz snippets too.
 const codeStarts = [
   /^(?:Class\s+[\w%]+\.\w|(?:ClassMethod|Method)\s+\w+\(|(?:Property|Index)\s+\w+\s+(?:As|On)\b|Parameter\s+\w+\s*=|Storage\s+\w+$)/i,
   /^(?:set\s+\S.*=|set:\S|(?:do|write|return|quit|throw|zwrite)\s+(?:[.$%^#"'0-9]|[\w.]+(?:\(|$))|(?:for|while|if)\s+.*\{)/i,
@@ -170,6 +197,19 @@ const codeStarts = [
 ];
 
 export function quizBlocks(text) {
+  const blocks = [];
+  const fenced = /^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n([\s\S]*?)^[ \t]*\1[ \t]*(?:\r?\n|$)/gm;
+  let offset = 0;
+  for (const match of text.matchAll(fenced)) {
+    blocks.push(...plainQuizBlocks(text.slice(offset, match.index)));
+    blocks.push({ text: match[2].replace(/\r?\n$/, ''), code: true });
+    offset = match.index + match[0].length;
+  }
+  return [...blocks, ...plainQuizBlocks(text.slice(offset))];
+}
+
+function plainQuizBlocks(text) {
+  if (!text.trim()) return [];
   return text.trim().split(/\r?\n[ \t]*\r?\n+/).flatMap(block => {
     const lines = block.split(/\r?\n/);
     // The pack uses pipe-delimited Markdown tables with a header separator.
@@ -302,9 +342,7 @@ export async function loadCourse(read) {
         throw new Error(`Incomplete feedback for ${chapter.topic} question ${question.id}`);
       }
       const alternatives = entry?.alternatives ?? distractors[chapter.topic]?.[question.id - 1];
-      const importedSource = question.source?.provider === 'exam-prep.es' &&
-        question.source.url === `https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/${chapter.topic}-quiz.json`;
-      if (!alternatives || (!importedSource && question.options.some((_, index) => !question.correct.includes(index) && !alternatives[String.fromCharCode(65 + index)]?.trim()))) {
+      if (!alternatives || question.options.some((_, index) => !question.correct.includes(index) && !alternatives[String.fromCharCode(65 + index)]?.trim())) {
         throw new Error(`Missing alternative explanations for ${chapter.topic} question ${question.id}`);
       }
       return { ...question, feedback: { explanation: entry.explanation, alternatives, example: entry.example, references, diagram } };

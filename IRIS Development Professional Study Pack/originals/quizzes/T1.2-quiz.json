@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T1.2: Determines Data Structures",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,26 @@
           0
         ],
         "feedback": {
-          "explanation": "A serial class is intended to represent values embedded in another object. A persistent class is appropriate when independent persistent identity and row access are required; registration alone does not provide persistence.",
+          "explanation": "A serial class models an embedded value with no independent persistent ID. It is saved with its containing persistent object; choose a separate persistent class when the value needs its own lifecycle or references.",
           "alternatives": {
-            "B": "An independent persistent row is unnecessary when the value is embedded and has no separate lifecycle.",
-            "C": "Registered object behavior does not imply a persistent SQL table.",
-            "D": "A global mapping routes namespace storage; it is not a class category."
-          }
+            "B": "A separate persistent extent introduces an independent identity that this value does not require.",
+            "C": "%RegisteredObject does not automatically create a persistent SQL table.",
+            "D": "A mapping routes database references; it does not define an embedded value-object class."
+          },
+          "references": [
+            {
+              "label": "Defining Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes"
+            },
+            {
+              "label": "Introduction to Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj_intro"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +54,22 @@
           0
         ],
         "feedback": {
-          "explanation": "Bitmap indexes are suited to low-cardinality values and combinations of filters. Confirm the plan and write/storage tradeoff with representative data before keeping the index.",
+          "explanation": "A bitmap index is a candidate for repeated low-cardinality filters and combinations of those filters. Inspect plans and measurements; cardinality alone does not determine the best index for every query.",
           "alternatives": {
-            "B": "A unique index requires values to be unique, which the scenario contradicts.",
-            "C": "IRIS supports indexes for query access patterns; the choice should be measured.",
-            "D": "A stream stores large content and is unrelated to indexing a relational predicate."
-          }
+            "B": "A unique index would reject repeated category values and therefore contradict the data model.",
+            "C": "Category predicates can use appropriate indexes.",
+            "D": "A file stream stores content and is not an index for table filtering."
+          },
+          "references": [
+            {
+              "label": "Define and Build Indexes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -62,12 +86,26 @@
           0
         ],
         "feedback": {
-          "explanation": "A global binary stream stores byte-oriented content in an IRIS database, bringing it within that database's backup design. A file stream stores content externally and requires a separate filesystem recovery plan.",
+          "explanation": "Use a global binary stream for binary bytes stored in database globals. Include the relevant stream database in backup and recovery; an external file stream requires separate filesystem protection.",
           "alternatives": {
-            "B": "A file stream is external to the database, and a character stream is intended for text rather than raw PDF bytes.",
-            "C": "A scalar string is not a suitable general representation for large binary attachments.",
-            "D": "A mapping routes global access and does not provide stream storage semantics."
-          }
+            "B": "This is both an external-file placement and a character-data interface, rather than database-backed binary storage.",
+            "C": "A scalar string has size limits and does not provide the large-document stream interface.",
+            "D": "A namespace mapping does not choose the stream class or create attachment storage."
+          },
+          "references": [
+            {
+              "label": "Working with Streams",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream"
+            },
+            {
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,12 +122,30 @@
           2
         ],
         "feedback": {
-          "explanation": "Dynamic JSON parsing produces a structured value; it does not establish that the data satisfies the application's schema, business rules or access policy. Validate each field before use.",
+          "explanation": "Parsing establishes a JSON representation, not business validity. Validate types and ranges, reject unsupported fields where appropriate, and authorize the requested operation before using the values.",
           "alternatives": {
-            "A": "Parsing JSON does not validate the business type or allowed range of a field.",
-            "B": "Dynamic objects can be used without making them persistent.",
-            "D": "JSON can carry malicious or unexpected values that become unsafe when used by application logic."
-          }
+            "A": "A syntactically valid JSON value may still have the wrong type or an unacceptable numeric range.",
+            "B": "A dynamic object can be used in memory without persisting it.",
+            "D": "JSON values can still reach SQL, HTML or dynamic execution sinks; parsing alone does not make those uses safe."
+          },
+          "references": [
+            {
+              "label": "Creating and Modifying Dynamic Entities",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create"
+            },
+            {
+              "label": "Converting Dynamic Entities to and from JSON",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting"
+            },
+            {
+              "label": "Using the JSON Adaptor",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -97,9 +153,9 @@
         "type": "multiple",
         "question": "Which of the following statements about %RegisteredObject, %SerialObject, and %Persistent classes are TRUE?",
         "options": [
-          "%RegisteredObject classes exist only in memory and are not stored in the database",
+          "%RegisteredObject provides in-memory objects without automatically supplying database persistence",
           "%SerialObject data is stored within the same database record as its parent class",
-          "%Persistent classes automatically generate SQL tables when compiled",
+          "An ordinary concrete %Persistent class with SQL projection enabled exposes its stored extent as an SQL table",
           "%RegisteredObject classes can have properties but cannot have methods",
           "%SerialObject classes project their own SQL table, separate from the parent's"
         ],
@@ -108,7 +164,6 @@
           1,
           2
         ],
-        "explanation": "%RegisteredObject lives only in memory with no storage, %SerialObject is embedded in its parent's record rather than stored on its own, and compiling a %Persistent class projects an SQL table automatically. %RegisteredObject certainly can have methods -- it is the base for all object behaviour. And a %SerialObject does NOT get its own table: being serialised into the parent's row is the whole point, which is why you query its fields through the parent.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -118,32 +173,31 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "%RegisteredObject lives only in memory with no storage, %SerialObject is embedded in its parent's record rather than stored on its own, and compiling a %Persistent class projects an SQL table automatically. %RegisteredObject certainly can have methods -- it is the base for all object behaviour. And a %SerialObject does NOT get its own table: being serialised into the parent's row is the whole point, which is why you query its fields through the parent.",
-          "alternatives": {},
+          "explanation": "Distinguish object behavior from storage identity. Registered objects supply an in-memory object model, serial objects are embedded values, and ordinary SQL-projected persistent classes expose persistent data through SQL.",
+          "alternatives": {
+            "D": "Registered classes can define methods as well as properties.",
+            "E": "A serial class does not automatically own a separate independent table extent."
+          },
           "references": [
             {
-              "label": "Persistent objects",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+              "label": "Defining Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes"
             },
             {
-              "label": "SQL index types",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices"
-            },
-            {
-              "label": "Stream classes",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams"
-            },
-            {
-              "label": "Dynamic objects and arrays",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic"
+              "label": "Introduction to Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 6,
         "type": "single",
-        "question": "You are designing a Patient class that needs to store a mailing address. The address should not exist independently and should be stored with the patient record. Which approach is most appropriate?",
+        "question": "You want a reusable Address value-object class embedded in a Patient record, with no independent persistent identity. Which class model directly matches this requirement?",
         "options": [
           "Create Address as a %Persistent class with a one-to-one relationship",
           "Create Address as a %SerialObject class embedded in the Patient class",
@@ -153,7 +207,6 @@
         "correct": [
           1
         ],
-        "explanation": "%SerialObject is the correct choice for embedded data that has no independent existence. The address data will be stored within the same database record as the Patient, avoiding the overhead of a separate table and relationship. This is more efficient than using a %Persistent class with a relationship, and more maintainable than individual properties. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -162,20 +215,32 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "%SerialObject is the correct choice for embedded data that has no independent existence. The address data will be stored within the same database record as the Patient, avoiding the overhead of a separate table and relationship. This is more efficient than using a %Persistent class with a relationship, and more maintainable than individual properties. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes",
-          "alternatives": {},
+          "explanation": "An Address serial class is a reusable embedded value that is saved as part of Patient. Individual address fields could also be embedded, but the question specifically asks for a reusable value-object class.",
+          "alternatives": {
+            "A": "A persistent Address has its own identity and extent, which are unnecessary here.",
+            "C": "An ordinary registered object does not automatically supply embedded persistent value storage.",
+            "D": "Flat fields do not provide the requested reusable Address class."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Defining Classes",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes"
+            },
+            {
+              "label": "Introduction to Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 7,
         "type": "single",
-        "question": "Consider the following class definition:\n\nClass Sample.Person Extends %Persistent\n{\n    Property Name As %String;\n    Property SSN As %String;  // Social Security Number - a unique government-issued ID\n    Property Email As %String;\n}\n\nThe SSN property stores a unique identifier assigned to each person (similar to national ID numbers in other countries). You need to optimize queries that frequently search by SSN. Which index type should you add?",
+        "question": "Consider the following class definition:\n\nClass Sample.Person Extends %Persistent\n{\n    Property Name As %String;\n    Property SSN As %String;  // Social Security Number - a unique government-issued ID\n    Property Email As %String;\n}\n\nThe SSN property stores a unique identifier assigned to each person (similar to national ID numbers in other countries). You need an index for SSN lookups that also rejects duplicate SSN values. Which declaration expresses both requirements?",
         "options": [
           "Index SSNIdx On SSN [ Type = bitmap ];",
           "Index SSNIdx On SSN [ Type = index ];",
@@ -185,7 +250,6 @@
         "correct": [
           2
         ],
-        "explanation": "A unique index is most appropriate for SSN since it is a unique identifier per person (like national ID numbers). The Unique keyword creates a standard index that enforces uniqueness and optimizes equality searches. Bitmap indexes are for low-cardinality data (few distinct values) - SSN has millions of unique values so bitmap would be inefficient. 'Type = index' is not valid syntax. 'Type = extent' is for class extent indexes, not property indexes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -194,14 +258,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "A unique index is most appropriate for SSN since it is a unique identifier per person (like national ID numbers). The Unique keyword creates a standard index that enforces uniqueness and optimizes equality searches. Bitmap indexes are for low-cardinality data (few distinct values) - SSN has millions of unique values so bitmap would be inefficient. 'Type = index' is not valid syntax. 'Type = extent' is for class extent indexes, not property indexes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "The Unique keyword supplies an index that can support SSN lookup while enforcing the uniqueness requirement. Query performance and uniqueness are separate concerns; an ordinary index alone does not reject duplicates.",
+          "alternatives": {
+            "A": "A bitmap does not enforce the required uniqueness constraint.",
+            "B": "An ordinary nonunique index can support lookup but permits duplicates.",
+            "D": "An extent bitmap tracks row existence; this is not a unique SSN declaration."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "Define and Build Indexes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -219,7 +291,6 @@
           0,
           2
         ],
-        "explanation": "Bitmap indexes suit low-cardinality columns, where a handful of distinct values each map to a compact bitmap -- Status with three values and Gender with three are textbook cases. High-cardinality columns defeat them: CustomerID with hundreds of thousands of values, or a unique EmailAddress, would produce one sparse bitmap per value and consume more space than a standard index. A timestamp is the extreme case of that, nearly unique per row, and range queries need the ordering a standard index provides.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -229,32 +300,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Bitmap indexes suit low-cardinality columns, where a handful of distinct values each map to a compact bitmap -- Status with three values and Gender with three are textbook cases. High-cardinality columns defeat them: CustomerID with hundreds of thousands of values, or a unique EmailAddress, would produce one sparse bitmap per value and consume more space than a standard index. A timestamp is the extreme case of that, nearly unique per row, and range queries need the ordering a standard index provides.",
-          "alternatives": {},
+          "explanation": "Status and the example category field are conventional low-cardinality bitmap candidates. This is a workload choice, not a rule forbidding bitmaps on other columns; verify plans, update costs and storage.",
+          "alternatives": {
+            "B": "A near-unique identifier is not the low-cardinality category-filter case described here.",
+            "D": "For unique email lookup, evaluate a standard or unique index rather than assuming a category bitmap is the right fit.",
+            "E": "A high-cardinality timestamp range calls for range-access analysis rather than the stated low-cardinality pattern."
+          },
           "references": [
             {
-              "label": "Persistent objects",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
-            },
-            {
-              "label": "SQL index types",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices"
-            },
-            {
-              "label": "Stream classes",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams"
-            },
-            {
-              "label": "Dynamic objects and arrays",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic"
+              "label": "Define and Build Indexes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 9,
         "type": "single",
-        "question": "What index type should you use to optimize queries with WHERE clauses that filter on multiple properties together, such as 'WHERE LastName = ? AND FirstName = ?'?",
+        "question": "Which option directly defines one ordered composite index key with LastName first and FirstName second, for evaluating queries that filter on both?",
         "options": [
           "Create separate indexes on LastName and FirstName",
           "Create a bitmap index on both properties",
@@ -264,7 +331,6 @@
         "correct": [
           2
         ],
-        "explanation": "A compound (multi-property) index optimizes queries that filter on multiple properties together. The index should list properties in the order they appear in the WHERE clause. While separate indexes might be used, a compound index is more efficient for multi-property queries. Bitmap indexes are for low-cardinality data, and full-text indexes are for text search operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -273,30 +339,37 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "A compound (multi-property) index optimizes queries that filter on multiple properties together. The index should list properties in the order they appear in the WHERE clause. While separate indexes might be used, a compound index is more efficient for multi-property queries. Bitmap indexes are for low-cardinality data, and full-text indexes are for text search operations. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "A compound index on (LastName, FirstName) defines one composite key in that order. Its usefulness depends on predicates, selectivity and ordering; separate indexes can also help other query shapes.",
+          "alternatives": {
+            "A": "Separate indexes do not define the requested single composite key.",
+            "B": "The wording does not specify the ordered standard composite key asked for.",
+            "D": "Full-text search is a different access pattern from ordered name-key lookup."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "Define and Build Indexes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 10,
         "type": "single",
-        "question": "When you compile a %Persistent class in InterSystems IRIS, what happens to the underlying global storage?",
+        "question": "For a persistent class using generated storage, how should you determine the globals that store its data?",
         "options": [
           "Data is stored in a global with the same name as the class",
-          "Data is stored in a global named ^Package.ClassD (e.g., ^Sample.PersonD)",
+          "Inspect the compiled storage definition; generated names may be hashed and storage may be customized",
           "Data is stored in multiple globals based on property types",
           "Data is stored directly in SQL tables without using globals"
         ],
         "correct": [
           1
         ],
-        "explanation": "By default, persistent class data is stored in globals named ^Package.ClassD (or ^ClassD for classes without a package). For example, Sample.Person stores data in ^Sample.PersonD. The .D suffix indicates 'Data'. Indexes use .I suffix. Note: In newer versions, when ManagedExtent or certain storage parameters are specified, global names may be shortened or auto-generated. InterSystems IRIS provides a unified data model where SQL tables are projections of the underlying global storage. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -305,14 +378,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "By default, persistent class data is stored in globals named ^Package.ClassD (or ^ClassD for classes without a package). For example, Sample.Person stores data in ^Sample.PersonD. The .D suffix indicates 'Data'. Indexes use .I suffix. Note: In newer versions, when ManagedExtent or certain storage parameters are specified, global names may be shortened or auto-generated. InterSystems IRIS provides a unified data model where SQL tables are projections of the underlying global storage. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj",
-          "alternatives": {},
+          "explanation": "Read the generated storage definition instead of guessing the global name. DataLocation, IdLocation and IndexLocation describe different storage roles; hashed names, inheritance and customized storage can change their values.",
+          "alternatives": {
+            "A": "A global is not universally named exactly like its class.",
+            "C": "The number and locations of globals depend on the storage definition, not simply on property datatypes.",
+            "D": "A SQL projection does not eliminate the underlying IRIS storage structures."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
+            },
+            {
+              "label": "Defining Persistent Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_defpersobj"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -320,18 +405,16 @@
         "type": "multiple",
         "question": "Which statements correctly describe the relationship between globals, objects, and SQL in InterSystems IRIS?",
         "options": [
-          "SQL tables are projections of persistent class definitions",
-          "Direct global access provides the fastest data retrieval method",
-          "Object property values are stored in global nodes (as $List data)",
+          "An ordinary SQL-projected persistent class can expose the same stored data through SQL and object access",
+          "Direct global access is guaranteed to outperform every equivalent SQL query",
+          "With the default row-oriented object storage, property values are commonly encoded in global nodes as lists",
           "SQL and object access cannot be used on the same data simultaneously",
           "Changing a global directly updates the object cache of any process holding that object open"
         ],
         "correct": [
           0,
-          1,
           2
         ],
-        "explanation": "SQL tables are projections of persistent class definitions, direct global access is the fastest path because it skips both the object and SQL layers, and property values are stored in global nodes as $List data. SQL and object access work on the same data simultaneously -- that unified access is a defining IRIS feature. The false statement is the dangerous one: writing a global behind the object layer's back does NOT refresh an already-open object in memory, which is exactly why mixing direct global writes with open objects risks stale in-memory state.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -341,42 +424,41 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "SQL tables are projections of persistent class definitions, direct global access is the fastest path because it skips both the object and SQL layers, and property values are stored in global nodes as $List data. SQL and object access work on the same data simultaneously -- that unified access is a defining IRIS feature. The false statement is the dangerous one: writing a global behind the object layer's back does NOT refresh an already-open object in memory, which is exactly why mixing direct global writes with open objects risks stale in-memory state.",
-          "alternatives": {},
+          "explanation": "Object and SQL access can address the same persistent extent. Default row-oriented object storage commonly encodes fields in lists, but custom and other storage layouts exist. Bypassing objects requires preserving their storage and index invariants.",
+          "alternatives": {
+            "B": "Direct access can avoid layers but is not guaranteed to beat optimized SQL for every task.",
+            "D": "SQL and object access are alternative interfaces to the same stored data, not mutually exclusive copies.",
+            "E": "A direct global write does not refresh objects already cached in other processes."
+          },
           "references": [
             {
-              "label": "Persistent objects",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
             },
             {
-              "label": "SQL index types",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices"
-            },
-            {
-              "label": "Stream classes",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams"
-            },
-            {
-              "label": "Dynamic objects and arrays",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic"
+              "label": "Defining Persistent Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_defpersobj"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
         "id": 12,
         "type": "single",
-        "question": "You need to find where a persistent class Sample.Patient stores its data (the underlying global location). Which command retrieves this information?",
+        "question": "You need to identify the global location used for Sample.Patient data. Which approach is reliable even when default global names are hashed or the storage is customized?",
         "options": [
           "Do ##class(Sample.Patient).%ShowGlobal()",
-          "Write ##class(Sample.Patient).%GetParameter(\"DEFAULTGLOBAL\")",
+          "Inspect the compiled storage definition DataLocation, then account for namespace mappings",
           "Do $SYSTEM.SQL.Schema.ShowGlobal(\"Sample.Patient\")",
           "Set global = ##class(%Dictionary.CompiledClass).%OpenId(\"Sample.Patient\").StorageStrategy"
         ],
         "correct": [
           1
         ],
-        "explanation": "The DEFAULTGLOBAL parameter contains the global name where a persistent class stores its data. You can retrieve it using %GetParameter(\"DEFAULTGLOBAL\"). For example, this would return ^Sample.PatientD for the data global. Alternatively, examine the Storage definition in the class definition or use the Class Reference documentation. The other options show invalid or non-existent methods. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -385,14 +467,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The DEFAULTGLOBAL parameter contains the global name where a persistent class stores its data. You can retrieve it using %GetParameter(\"DEFAULTGLOBAL\"). For example, this would return ^Sample.PatientD for the data global. Alternatively, examine the Storage definition in the class definition or use the Class Reference documentation. The other options show invalid or non-existent methods. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj",
-          "alternatives": {},
+          "explanation": "Inspect the effective storage definition and then the namespace mapping for that global. A class name or a parameter guessed from a naming convention is insufficient when names are hashed or storage is customized.",
+          "alternatives": {
+            "A": "%ShowGlobal is not the documented generic persistent-class method assumed by this option.",
+            "C": "This is not the documented generic SQL schema API for locating class storage.",
+            "D": "A storage strategy name is not necessarily the actual DataLocation or its mapped database."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
+            },
+            {
+              "label": "Defining Persistent Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_defpersobj"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -408,7 +502,6 @@
         "correct": [
           1
         ],
-        "explanation": "%Stream.GlobalBinary stores binary data in database globals, making it included in database backups and participating in transactions. %Stream.GlobalCharacter is for character/text data. %Stream.FileBinary and %Stream.FileCharacter store data in external files, which are not included in database backups and do not participate in transactions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -418,14 +511,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "%Stream.GlobalBinary stores binary data in database globals, making it included in database backups and participating in transactions. %Stream.GlobalCharacter is for character/text data. %Stream.FileBinary and %Stream.FileCharacter store data in external files, which are not included in database backups and do not participate in transactions. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream",
-          "alternatives": {},
+          "explanation": "A global binary stream stores document bytes in database globals and participates in the database-backed persistence design. Verify journaling, the enclosing save/transaction and backup coverage; external file contents do not become transactional merely through a persistent reference.",
+          "alternatives": {
+            "A": "A character stream applies text semantics and is not the appropriate interface for raw PDF bytes.",
+            "C": "This stores external character data, not database-backed binary content.",
+            "D": "An external binary file needs separate backup and transaction coordination."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Working with Streams",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream"
+            },
+            {
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -433,7 +538,7 @@
         "type": "multiple",
         "question": "When should you use stream data types instead of standard string properties?",
         "options": [
-          "When storing data larger than the maximum string length (3.6MB)",
+          "When the required value may exceed the supported scalar string length",
           "When storing very large text or binary data that benefits from chunked access",
           "When storing data that needs to be accessed via SQL BLOB/CLOB operations",
           "For all string data to optimize performance",
@@ -444,7 +549,6 @@
           1,
           2
         ],
-        "explanation": "Streams are for data beyond the maximum string length, for very large text or binary that benefits from chunked reads, and for values exposed through SQL BLOB/CLOB operations. They are not a blanket replacement for strings -- for short values they add indirection and cost. And indexing is a reason to AVOID a stream: stream fields cannot be indexed as a whole, and a LIKE on one matches the stream's OID rather than its text, so equality search on a stream needs an iFind index instead.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -454,26 +558,25 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Streams are for data beyond the maximum string length, for very large text or binary that benefits from chunked reads, and for values exposed through SQL BLOB/CLOB operations. They are not a blanket replacement for strings -- for short values they add indirection and cost. And indexing is a reason to AVOID a stream: stream fields cannot be indexed as a whole, and a LIKE on one matches the stream's OID rather than its text, so equality search on a stream needs an iFind index instead.",
-          "alternatives": {},
+          "explanation": "Use streams when content can exceed scalar limits, benefits from incremental access, or must be exposed through the relevant large-object interfaces. A large MAXLEN does not remove the platform scalar-length limit.",
+          "alternatives": {
+            "D": "Ordinary short strings do not all benefit from stream overhead.",
+            "E": "A stream value is not a general substitute for an equality-indexable scalar key."
+          },
           "references": [
             {
-              "label": "Persistent objects",
+              "label": "Working with Streams",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream"
+            },
+            {
+              "label": "Working with Persistent Objects",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
-            },
-            {
-              "label": "SQL index types",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices"
-            },
-            {
-              "label": "Stream classes",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams"
-            },
-            {
-              "label": "Dynamic objects and arrays",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -489,7 +592,6 @@
         "correct": [
           1
         ],
-        "explanation": "The key difference is that %Stream.GlobalCharacter handles character encoding, translation, and normalization (important for international text), while %Stream.GlobalBinary stores raw binary data without any conversion. Both are stored in globals, both can be queried via SQL (as CLOB and BLOB respectively), and both support very large data sizes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -498,30 +600,41 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The key difference is that %Stream.GlobalCharacter handles character encoding, translation, and normalization (important for international text), while %Stream.GlobalBinary stores raw binary data without any conversion. Both are stored in globals, both can be queried via SQL (as CLOB and BLOB respectively), and both support very large data sizes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream",
-          "alternatives": {},
+          "explanation": "Both properties are global streams. Character streams represent text and can apply character translation; binary streams preserve raw bytes such as PDF content.",
+          "alternatives": {
+            "A": "Both selected classes store their content in globals, rather than one being file-backed.",
+            "C": "The character-versus-binary distinction is not a 32KB-versus-unlimited size rule.",
+            "D": "Both kinds have documented SQL large-object projections, with applicable restrictions."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Working with Streams",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream"
+            },
+            {
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 16,
         "type": "single",
-        "question": "You are designing a document management system where documents may be very large (up to 2GB) and some documents require transactional integrity (rollback on failure). Which storage approach is most appropriate?",
+        "question": "A document design explicitly requires transactional documents to be database-backed and other large documents to remain external files. Which pairing matches those two placement requirements?",
         "options": [
           "%Stream.GlobalBinary for all documents",
           "%Stream.FileBinary for all documents",
           "%Stream.GlobalBinary for transactional documents, %Stream.FileBinary for non-transactional large files",
-          "%String with MAXLEN=2147483647"
+          "%String with MAXLEN large enough to hold any multi-gigabyte document"
         ],
         "correct": [
           2
         ],
-        "explanation": "The choice between GlobalBinary and FileBinary depends primarily on transactional requirements, not just size. Use %Stream.GlobalBinary when documents must participate in transactions (rollback support, included in backups, consistent with database state). Use %Stream.FileBinary when documents don't need transactional control, when external applications need direct file system access, or for extremely large files where database bloat is a concern. FileBinary streams are not managed by the IRIS transaction engine and are not included in database backups. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -530,14 +643,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The choice between GlobalBinary and FileBinary depends primarily on transactional requirements, not just size. Use %Stream.GlobalBinary when documents must participate in transactions (rollback support, included in backups, consistent with database state). Use %Stream.FileBinary when documents don't need transactional control, when external applications need direct file system access, or for extremely large files where database bloat is a concern. FileBinary streams are not managed by the IRIS transaction engine and are not included in database backups. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream",
-          "alternatives": {},
+          "explanation": "Use GlobalBinary for the required database-backed documents and FileBinary for the explicitly external documents. This follows the stated placement policy; file size alone does not make an external stream universally preferable.",
+          "alternatives": {
+            "A": "GlobalBinary does not implement the requirement that the second group remain external files.",
+            "B": "FileBinary does not place the transactional group in database-backed storage.",
+            "D": "MAXLEN cannot make an ordinary scalar string hold arbitrary multi-gigabyte content."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Working with Streams",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream"
+            },
+            {
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -553,7 +678,6 @@
         "correct": [
           2
         ],
-        "explanation": "%DynamicObject (and %DynamicArray) provide native support for working with JSON data in InterSystems IRIS. These classes offer dynamic property access, JSON parsing, and serialization. %Library.JSON is not a class. %JSON.Object is not the standard class for this purpose. %Stream.JSON is not a valid stream type. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -562,14 +686,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "%DynamicObject (and %DynamicArray) provide native support for working with JSON data in InterSystems IRIS. These classes offer dynamic property access, JSON parsing, and serialization. %Library.JSON is not a class. %JSON.Object is not the standard class for this purpose. %Stream.JSON is not a valid stream type. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create",
-          "alternatives": {},
+          "explanation": "%DynamicObject is the native dynamic object representation for JSON objects. Use %DynamicArray for arrays and the documented parsing and serialization methods for conversion.",
+          "alternatives": {
+            "A": "%Library.JSON is not the dynamic object class named by the documented API.",
+            "B": "%JSON.Object is not the native dynamic object class.",
+            "D": "A stream can hold JSON text but %Stream.JSON is not the dynamic object representation."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Creating and Modifying Dynamic Entities",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create"
+            },
+            {
+              "label": "Converting Dynamic Entities to and from JSON",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting"
+            },
+            {
+              "label": "Using the JSON Adaptor",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -580,15 +720,14 @@
           "{}.%FromJSON(jsonString)",
           "##class(%DynamicObject).%FromJSON(jsonString)",
           "##class(%Library.DynamicObject).%New(jsonString)",
-          "Set obj = {}.%FromJSON(stream",
-          "##class(%DynamicAbstractObject).%FromJSON(jsonString) with a %Status returned by reference"
+          "Set obj = {}.%FromJSON(stream)",
+          "Use %FromJSON as if it returns a %Status and fills an object output parameter"
         ],
         "correct": [
           0,
           1,
           3
         ],
-        "explanation": "{}.%FromJSON(...) works because {} is a %DynamicObject literal, the same method can be called on the class itself, and %FromJSON accepts a stream as readily as a string. %New(jsonString) does not parse: it accepts the argument and silently ignores it, returning an empty object -- which is worse than an error, because nothing tells you the JSON was dropped. %FromJSON also signals failure by throwing an exception, not by returning a %Status by reference, so that last form does not reflect how the API behaves.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -598,26 +737,29 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "{}.%FromJSON(...) works because {} is a %DynamicObject literal, the same method can be called on the class itself, and %FromJSON accepts a stream as readily as a string. %New(jsonString) does not parse: it accepts the argument and silently ignores it, returning an empty object -- which is worse than an error, because nothing tells you the JSON was dropped. %FromJSON also signals failure by throwing an exception, not by returning a %Status by reference, so that last form does not reflect how the API behaves.",
-          "alternatives": {},
+          "explanation": "%FromJSON can parse JSON text from a string or supported stream input and returns a dynamic entity. The object text must represent the intended entity, and parse failures need exception handling.",
+          "alternatives": {
+            "C": "%New does not parse a supplied JSON document as this option assumes.",
+            "E": "%FromJSON returns the parsed entity; this option invents a %Status/output-object calling convention."
+          },
           "references": [
             {
-              "label": "Persistent objects",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+              "label": "Creating and Modifying Dynamic Entities",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create"
             },
             {
-              "label": "SQL index types",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices"
+              "label": "Converting Dynamic Entities to and from JSON",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting"
             },
             {
-              "label": "Stream classes",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams"
-            },
-            {
-              "label": "Dynamic objects and arrays",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic"
+              "label": "Using the JSON Adaptor",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -628,12 +770,11 @@
           "\"John\" as a string",
           "John as a %DynamicObject property reference",
           "null because json is not a valid object",
-          "An error occurs because properties must be accessed using %Get("
+          "An error occurs because property access always requires %Get()"
         ],
         "correct": [
           0
         ],
-        "explanation": "The shorthand JSON syntax {...} creates a %DynamicObject, and properties can be accessed using dot notation (json.name) or %Get() method. The value returned is \"John\" as a string. Dynamic objects support both dot notation and method-based access for convenience. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -642,20 +783,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The shorthand JSON syntax {...} creates a %DynamicObject, and properties can be accessed using dot notation (json.name) or %Get() method. The value returned is \"John\" as a string. Dynamic objects support both dot notation and method-based access for convenience. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON",
-          "alternatives": {},
+          "explanation": "The JSON literal creates a dynamic object. Dot access retrieves the name value, so the ObjectScript variable contains the string John rather than a property-reference object.",
+          "alternatives": {
+            "B": "Reading a scalar property returns its value, not a deferred property reference.",
+            "C": "The object literal is valid ObjectScript dynamic-entity syntax.",
+            "D": "Valid property identifiers can be read with dot syntax; %Get is not always mandatory."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON"
+              "label": "Creating and Modifying Dynamic Entities",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create"
+            },
+            {
+              "label": "Converting Dynamic Entities to and from JSON",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting"
+            },
+            {
+              "label": "Using the JSON Adaptor",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 20,
         "type": "single",
-        "question": "Which data type should you use to store typical JSON documents (under 3.6MB) in a persistent class property with full SQL JSON function support?",
+        "question": "Which class represents a parsed, schema-flexible JSON object in ObjectScript, with properties accessed through dynamic-entity methods? Persisting it and querying its SQL representation require the appropriate storage and SQL design.",
         "options": [
           "%Library.String with JSON validation",
           "%Library.JSON",
@@ -665,7 +822,6 @@
         "correct": [
           2
         ],
-        "explanation": "%Library.DynamicObject (or its alias %DynamicObject) is the proper data type for storing JSON in persistent classes when you need SQL JSON functions (JSON_VALUE, JSON_QUERY, JSON_TABLE). It provides native JSON support with validation and indexing capabilities. %Library.JSON is not a valid property type. Note: For very large JSON documents exceeding the string limit (3.6MB), consider using %Stream.GlobalCharacter, though you lose some SQL JSON function support. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -674,20 +830,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "%Library.DynamicObject (or its alias %DynamicObject) is the proper data type for storing JSON in persistent classes when you need SQL JSON functions (JSON_VALUE, JSON_QUERY, JSON_TABLE). It provides native JSON support with validation and indexing capabilities. %Library.JSON is not a valid property type. Note: For very large JSON documents exceeding the string limit (3.6MB), consider using %Stream.GlobalCharacter, though you lose some SQL JSON function support. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON",
-          "alternatives": {},
+          "explanation": "%DynamicObject provides the in-memory dynamic object API. Do not equate that representation with a universal SQL JSON datatype; verify persistence and the supported SQL functions for the target release.",
+          "alternatives": {
+            "A": "A string holds text and does not itself supply the dynamic object methods.",
+            "B": "This is not the native dynamic object class.",
+            "D": "A character stream can hold JSON text, but is not the parsed object interface asked for."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON"
+              "label": "Creating and Modifying Dynamic Entities",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create"
+            },
+            {
+              "label": "Converting Dynamic Entities to and from JSON",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting"
+            },
+            {
+              "label": "Using the JSON Adaptor",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 21,
         "type": "multiple",
-        "question": "You have a persistent class with a %DynamicObject property storing JSON patient data. Which SQL JSON features actually exist in InterSystems IRIS for querying or constructing that data?",
+        "question": "For IRIS 2024.1 JSON processing, which of these documented SQL functions provide the specified construction or relational-projection operations? (Select all that apply)",
         "options": [
           "JSON_TABLE() in the FROM clause, mapping JSON values into relational columns",
           "JSON_OBJECT() to construct a JSON object from SQL values",
@@ -701,7 +873,6 @@
           1,
           2
         ],
-        "explanation": "InterSystems IRIS provides JSON_TABLE, which maps JSON into relational columns from the FROM clause (added in 2024.1 and powerful with lateral joins), plus the JSON_OBJECT and JSON_ARRAY constructors for building JSON from SQL values. JSON_VALUE, JSON_QUERY and JSON_PARSE are NOT InterSystems SQL -- JSON_VALUE and JSON_QUERY come from Oracle and SQL Server, and using them here fails with SQLCODE -359, 'User defined SQL function does not exist'. To pull a scalar out of a JSON column in IRIS you use JSON_TABLE, or reach the %DynamicObject from ObjectScript. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsontable)",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -711,30 +882,45 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "InterSystems IRIS provides JSON_TABLE, which maps JSON into relational columns from the FROM clause (added in 2024.1 and powerful with lateral joins), plus the JSON_OBJECT and JSON_ARRAY constructors for building JSON from SQL values. JSON_VALUE, JSON_QUERY and JSON_PARSE are NOT InterSystems SQL -- JSON_VALUE and JSON_QUERY come from Oracle and SQL Server, and using them here fails with SQLCODE -359, 'User defined SQL function does not exist'. To pull a scalar out of a JSON column in IRIS you use JSON_TABLE, or reach the %DynamicObject from ObjectScript. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsontable)",
-          "alternatives": {},
+          "explanation": "JSON_OBJECT and JSON_ARRAY construct JSON, while JSON_TABLE maps JSON input to relational columns. Use the IRIS 2024.1 function reference rather than assuming every SQL/JSON function from another vendor exists.",
+          "alternatives": {
+            "D": "JSON_PARSE is not the documented SQL JSON validation function assumed here.",
+            "E": "JSON_VALUE is not among the specified IRIS 2024.1 functions; do not import another vendor API by name.",
+            "F": "JSON_QUERY is not among the specified IRIS 2024.1 functions; check the target release reference."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "JSON_TABLE (SQL)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsontable"
+            },
+            {
+              "label": "JSON_OBJECT (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsonobject"
+            },
+            {
+              "label": "JSON_ARRAY (SQL)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsonarray"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 22,
         "type": "single",
-        "question": "Consider this class definition:\n\nClass App.Customer Extends %Persistent\n{\n    Property Name As %String;\n    Property Email As %String;\n    Index EmailIdx On Email;\n}\n\nA query frequently searches with 'WHERE Email LIKE 'john%''. How can you optimize this pattern-based search?",
+        "question": "For an eligible string collation and query, which option identifies the existing index that the optimizer can consider for an anchored prefix condition such as Email LIKE 'john%'?",
         "options": [
           "Change Index EmailIdx On Email [ Type = bitmap ];",
           "Change Index EmailIdx On Email [ Unique ];",
           "Create a full-text index on Email",
-          "The existing index already optimizes LIKE 'john%' queries"
+          "The existing standard Email index can support the anchored prefix; inspect the plan to see whether it is chosen"
         ],
         "correct": [
           3
         ],
-        "explanation": "A standard index on Email already optimizes leading-pattern searches like LIKE 'john%' (patterns that start with specific characters). The index can efficiently locate all values starting with 'john'. Bitmap indexes are for low-cardinality data. Unique constraints are for uniqueness enforcement. Full-text indexes are for word-based searching within large text, not email addresses. Note: LIKE '%john' (trailing pattern) cannot use indexes efficiently. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -743,14 +929,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "A standard index on Email already optimizes leading-pattern searches like LIKE 'john%' (patterns that start with specific characters). The index can efficiently locate all values starting with 'john'. Bitmap indexes are for low-cardinality data. Unique constraints are for uniqueness enforcement. Full-text indexes are for word-based searching within large text, not email addresses. Note: LIKE '%john' (trailing pattern) cannot use indexes efficiently. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
-          "alternatives": {},
+          "explanation": "An anchored prefix can be eligible for standard index access. Collation, the actual predicate and optimizer cost determine whether it is used; inspect the plan instead of promising every LIKE expression is indexed.",
+          "alternatives": {
+            "A": "Changing to a bitmap is not inherently required for an anchored email prefix.",
+            "B": "Uniqueness enforces a constraint and is not what makes a prefix predicate eligible.",
+            "C": "Full-text indexing targets a different search model and is not required for this prefix access."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT"
+              "label": "Define and Build Indexes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -766,7 +960,6 @@
         "correct": [
           2
         ],
-        "explanation": "%Persistent is correct because audit logs need permanent database storage, SQL query capability, and transactional integrity. %RegisteredObject exists only in memory. %SerialObject requires a parent object. %Stream.Object is not a valid class and streams are for large unstructured data, not structured records. Consider adding appropriate indexes and potentially using %Library.PersistentAppendOnly if available for write-optimized workloads. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_defpersobj",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -775,14 +968,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "%Persistent is correct because audit logs need permanent database storage, SQL query capability, and transactional integrity. %RegisteredObject exists only in memory. %SerialObject requires a parent object. %Stream.Object is not a valid class and streams are for large unstructured data, not structured records. Consider adding appropriate indexes and potentially using %Library.PersistentAppendOnly if available for write-optimized workloads. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_defpersobj",
-          "alternatives": {},
+          "explanation": "Use a persistent class for independently stored log rows that must be queried later. Append-only requirements still need application or privilege enforcement; %Persistent alone does not make records immutable.",
+          "alternatives": {
+            "A": "A registered object does not automatically persist a log extent.",
+            "B": "A serial object needs a containing persistent owner rather than its own independent log identity.",
+            "D": "A stream stores large content; it is not the row-oriented record model specified here."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_defpersobj"
+              "label": "Defining Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes"
+            },
+            {
+              "label": "Introduction to Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -798,7 +1003,6 @@
         "correct": [
           1
         ],
-        "explanation": "The shorthand [...] syntax creates a %DynamicArray. Arrays are 0-indexed, so %Get(1) returns the second element: \"banana\". json.%Get(0) would return \"apple\", and json.%Get(2) would return \"cherry\". The %Get() method is used to access array elements by index. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -807,24 +1011,40 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The shorthand [...] syntax creates a %DynamicArray. Arrays are 0-indexed, so %Get(1) returns the second element: \"banana\". json.%Get(0) would return \"apple\", and json.%Get(2) would return \"cherry\". The %Get() method is used to access array elements by index. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create",
-          "alternatives": {},
+          "explanation": "Dynamic array indexing is zero-based: apple is element 0 and banana is element 1. %Get(1) therefore returns banana.",
+          "alternatives": {
+            "A": "Apple is at index 0, not index 1.",
+            "C": "Cherry is at index 2.",
+            "D": "Square-bracket dynamic array literal syntax is valid."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Creating and Modifying Dynamic Entities",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create"
+            },
+            {
+              "label": "Converting Dynamic Entities to and from JSON",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting"
+            },
+            {
+              "label": "Using the JSON Adaptor",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 25,
         "type": "multiple",
-        "question": "You are designing an e-commerce system. Which index strategies are appropriate for the following Order class?\n\nClass Store.Order Extends %Persistent\n{\n    Property OrderDate As %Date;\n    Property Status As %String; // 'Pending','Shipped','Delivered'\n    Property CustomerID As %Integer;\n    Property TotalAmount As %Numeric;\n}",
+        "question": "You are designing an e-commerce system. Which index strategies are candidates to evaluate for the stated workload for the following Order class?\n\nClass Store.Order Extends %Persistent\n{\n    Property OrderDate As %Date;\n    Property Status As %String; // low-cardinality status values\n    Property CustomerID As %Integer;\n    Property TotalAmount As %Numeric;\n}",
         "options": [
           "Bitmap index on Status (low cardinality)",
           "Standard index on CustomerID (frequently queried)",
-          "Bitmap index on CustomerID (for better compression)",
+          "Prefer a CustomerID bitmap index solely because bitmaps must always compress better",
           "Compound index on (OrderDate, Status) for date-range queries with status filter",
           "Unique index on OrderDate, to prevent duplicate orders on the same day"
         ],
@@ -833,7 +1053,6 @@
           1,
           3
         ],
-        "explanation": "Status is low cardinality and suits a bitmap; CustomerID is queried often and high cardinality, so it wants a standard index; and a compound index on (OrderDate, Status) serves a date range narrowed by status because the leading column matches the range. A bitmap on CustomerID is the classic mistake -- high cardinality makes bitmaps larger and slower than the standard index they replace. A unique index on OrderDate would be actively harmful: it would forbid a second order on any date the store has already sold anything.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -843,42 +1062,37 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Status is low cardinality and suits a bitmap; CustomerID is queried often and high cardinality, so it wants a standard index; and a compound index on (OrderDate, Status) serves a date range narrowed by status because the leading column matches the range. A bitmap on CustomerID is the classic mistake -- high cardinality makes bitmaps larger and slower than the standard index they replace. A unique index on OrderDate would be actively harmful: it would forbid a second order on any date the store has already sold anything.",
-          "alternatives": {},
+          "explanation": "Evaluate a status bitmap, a standard customer lookup index and an appropriate composite index against representative queries. Composite key order matters; (OrderDate, Status) is a candidate rather than a universal optimum for every status/date query.",
+          "alternatives": {
+            "C": "Compression is not guaranteed to make a high-cardinality bitmap the best customer lookup index.",
+            "E": "A unique date index would wrongly reject multiple orders placed on the same day."
+          },
           "references": [
             {
-              "label": "Persistent objects",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
-            },
-            {
-              "label": "SQL index types",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices"
-            },
-            {
-              "label": "Stream classes",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams"
-            },
-            {
-              "label": "Dynamic objects and arrays",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic"
+              "label": "Define and Build Indexes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 26,
-        "type": "single",
-        "question": "You need to modify a JSON property value in a stored %DynamicObject. Which approach is correct?",
+        "type": "multiple",
+        "question": "Given a dynamic object patient whose address property is another dynamic object, which statements update the nested city property in memory? (Select all that apply)",
         "options": [
           "Set patient.address.city = \"Boston\" (direct assignment)",
           "Do patient.%Set(\"address.city\",\"Boston\") (method call)",
           "Do patient.address.%Set(\"city\",\"Boston\") (nested access)",
-          "All of these approaches are valid"
+          "Every %Set() property name is automatically interpreted as a dotted path"
         ],
         "correct": [
-          3
+          0,
+          2
         ],
-        "explanation": "All three approaches are valid for modifying JSON properties in dynamic objects. Direct assignment (patient.address.city = \"Boston\") is concise. The %Set() method with dot notation (%Set(\"address.city\",\"Boston\")) works for nested properties. Accessing the nested object first (patient.address.%Set(\"city\",\"Boston\")) is also valid. Choose based on code style and whether you need to handle dynamic property names. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -888,30 +1102,49 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "All three approaches are valid for modifying JSON properties in dynamic objects. Direct assignment (patient.address.city = \"Boston\") is concise. The %Set() method with dot notation (%Set(\"address.city\",\"Boston\")) works for nested properties. Accessing the nested object first (patient.address.%Set(\"city\",\"Boston\")) is also valid. Choose based on code style and whether you need to handle dynamic property names. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON",
-          "alternatives": {},
+          "explanation": "Both direct nested dot assignment and calling %Set on the nested address object change its city value in memory. Persist the containing data as required by its storage design; changing memory is not itself a database commit.",
+          "alternatives": {
+            "B": "%Set(\"address.city\",...) sets a property literally named address.city on patient; it does not traverse address.",
+            "D": "The %Set property name is a key, not an automatically interpreted dotted-path expression."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON"
+              "label": "Creating and Modifying Dynamic Entities",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create"
+            },
+            {
+              "label": "Converting Dynamic Entities to and from JSON",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting"
+            },
+            {
+              "label": "Using the JSON Adaptor",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor"
             }
-          ]
+          ],
+          "example": {
+            "title": "A nested property and a literal dotted key",
+            "code": "Set patient = {\"address\":{\"city\":\"Rome\"}}\nDo patient.address.%Set(\"city\",\"Boston\")\nDo patient.%Set(\"address.city\",\"Paris\")\nWrite patient.%ToJSON()",
+            "note": "The first call changes the nested city. The second adds a separate property whose name contains a dot."
+          }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
         "id": 27,
         "type": "single",
-        "question": "A table has 1 million rows. A Status column contains 5 distinct values distributed evenly (200K rows each). A standard index on Status consumes 500MB. Approximately how much space would a bitmap index consume?",
+        "question": "A table has one million rows and a Status column with five values. What can you conclude about the exact size of a proposed bitmap index from that information alone?",
         "options": [
-          "Approximately the same (500MB)",
-          "Significantly less (50-100MB)",
-          "Significantly more (1000MB)",
-          "Cannot determine without knowing row size"
+          "It must equal the size of the existing standard index",
+          "It must occupy between 50MB and 100MB",
+          "It must be twice the size of the standard index",
+          "The exact size requires actual ID distribution, storage characteristics and measurement; cardinality alone is insufficient"
         ],
         "correct": [
-          1
+          3
         ],
-        "explanation": "Bitmap indexes are highly compressed for low-cardinality data, typically 10x or more space-efficient than standard indexes. For 5 distinct values, a bitmap index stores one bit per row per value, compressed, versus a full index entry per row in a standard index. Space savings are most dramatic when cardinality is very low (under 100 distinct values). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -920,14 +1153,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Bitmap indexes are highly compressed for low-cardinality data, typically 10x or more space-efficient than standard indexes. For 5 distinct values, a bitmap index stores one bit per row per value, compressed, versus a full index entry per row in a standard index. Space savings are most dramatic when cardinality is very low (under 100 distinct values). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
-          "alternatives": {},
+          "explanation": "Low cardinality can favor bitmap filtering, but it does not determine an exact megabyte figure. Measure the built index with realistic IDs, distribution and storage settings; the source supplied unsupported fixed estimates.",
+          "alternatives": {
+            "A": "There is no rule requiring the two index representations to occupy equal space.",
+            "B": "The stated 50–100MB range cannot be derived from row count and cardinality alone.",
+            "C": "There is no rule making a bitmap exactly twice as large as a standard index."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT"
+              "label": "Define and Build Indexes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -943,7 +1184,6 @@
         "correct": [
           1
         ],
-        "explanation": "%SerialObject data is embedded directly within the parent object's database record (global structure). This means there is no separate table, no joins, and no separate ID. The serial object is part of the parent's storage, making it efficient but dependent on the parent. This is ideal for composite data like addresses, phone numbers, or measurements that have no independent existence. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json",
@@ -952,14 +1192,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "%SerialObject data is embedded directly within the parent object's database record (global structure). This means there is no separate table, no joins, and no separate ID. The serial object is part of the parent's storage, making it efficient but dependent on the parent. This is ideal for composite data like addresses, phone numbers, or measurements that have no independent existence. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes",
-          "alternatives": {},
+          "explanation": "A serial value is embedded in the storage of its containing persistent object and lacks an independent persistent identity. Its precise encoding depends on the storage definition, so avoid promising a separate fixed subscript tree.",
+          "alternatives": {
+            "A": "An independent global and foreign-key identity describe a different model.",
+            "C": "A saved serial value is persisted with its owner, not recreated solely from transient memory.",
+            "D": "There is no universal guarantee of a distinct subscript tree for every serial value."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Defining Classes",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes"
+            },
+            {
+              "label": "Introduction to Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -976,9 +1228,9 @@
         "correct": [
           0,
           1,
-          2
+          2,
+          3
         ],
-        "explanation": "Valid approaches: parse into a %DynamicObject and map the fields onto a persistent instance, keep the whole response in a %DynamicObject property when the schema is fluid, or let %JSON.Adaptor handle serialisation both ways for a typed class. Storing the raw JSON in a %String and reparsing on every read is the option to avoid -- it wastes the parse repeatedly and gives up validation and indexing. $CONVERT has no \"JSON\" mode at all; it transliterates characters and encodings, and cannot produce an object.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -988,29 +1240,32 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Valid approaches: parse into a %DynamicObject and map the fields onto a persistent instance, keep the whole response in a %DynamicObject property when the schema is fluid, or let %JSON.Adaptor handle serialisation both ways for a typed class. Storing the raw JSON in a %String and reparsing on every read is the option to avoid -- it wastes the parse repeatedly and gives up validation and indexing. $CONVERT has no \"JSON\" mode at all; it transliterates characters and encodings, and cannot produce an object.",
-          "alternatives": {},
+          "explanation": "All four named processing strategies can be valid: map parsed values, use supported dynamic-entity persistence, use %JSON.Adaptor, or store serialized text and parse later. Choose the schema, validation and size handling explicitly.",
+          "alternatives": {
+            "E": "$CONVERT(json,\"JSON\",\"OBJ\") is not a documented JSON-to-persistent-object conversion API."
+          },
           "references": [
             {
-              "label": "Persistent objects",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+              "label": "Creating and Modifying Dynamic Entities",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create"
             },
             {
-              "label": "SQL index types",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices"
+              "label": "Converting Dynamic Entities to and from JSON",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting"
             },
             {
-              "label": "Stream classes",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams"
-            },
-            {
-              "label": "Dynamic objects and arrays",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic"
+              "label": "Using the JSON Adaptor",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

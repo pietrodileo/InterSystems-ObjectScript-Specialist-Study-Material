@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T4.1: Writes Defensive Code",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,22 @@
           0
         ],
         "feedback": {
-          "explanation": "A returned `%Status` is an explicit result channel. Check it using the documented status macros or methods and handle failure before relying on the operation's outcome.",
+          "explanation": "Check the documented %Status result and stop or recover before executing dependent work. A call may report failure without throwing an exception, so exception handling alone is insufficient.",
           "alternatives": {
-            "B": "A status should be interpreted by its documented success/error convention, not merely by whether it is non-empty.",
-            "C": "A status failure may be returned without an exception.",
-            "D": "Reporting success before checking the operation can hide a failed write."
-          }
+            "B": "An encoded error status can be nonempty; use the documented status test.",
+            "C": "A returned error status does not have to raise an exception.",
+            "D": "Sending success first can report a completed operation that actually failed."
+          },
+          "references": [
+            {
+              "label": "Using TRY-CATCH",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +50,26 @@
           0
         ],
         "feedback": {
-          "explanation": "A STORE error concerns process memory allocation. Inspect `$STORAGE`, `$ZSTORAGE`, allocation patterns and concurrent memory demand before deciding whether to change limits or processing strategy.",
+          "explanation": "A STORE error concerns process storage, so inspect memory limits, allocations, large variables and request behavior. Reproduce the growth and find the retaining operation rather than merely raising limits or masking errors.",
           "alternatives": {
-            "B": "A longer HTTP timeout does not increase memory available to the process.",
-            "C": "An index may increase storage and does not directly explain process allocation failure.",
-            "D": "Suppressing error handling hides the failure and does not resolve it."
-          }
+            "B": "A longer HTTP timeout does not add process memory or remove retained data.",
+            "C": "An index does not generally fix local variable or object accumulation.",
+            "D": "Removing error handling hides evidence and can allow inconsistent continuation."
+          },
+          "references": [
+            {
+              "label": "$STORAGE (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vstorage"
+            },
+            {
+              "label": "ObjectScript Variables and Scope",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -62,12 +86,26 @@
           0
         ],
         "feedback": {
-          "explanation": "SQL runtime evidence helps isolate statement behavior; profiling or tracing can investigate broader code paths. Use the tool suited to each question and confirm under a reproducible workload.",
+          "explanation": "Use SQL statement statistics and plans for relational work, and routine profiling or tracing for the surrounding code. Measure comparable workloads so the evidence identifies the actual expensive path.",
           "alternatives": {
-            "B": "Source timestamps and mirror state do not identify SQL or routine execution cost.",
-            "C": "File and route names are not runtime performance measurements.",
-            "D": "A class description documents an API but does not measure execution."
-          }
+            "B": "Timestamps and mirror health do not attribute runtime cost to query or routine operations.",
+            "C": "Names identify locations but do not measure execution work.",
+            "D": "Dictionary descriptions document code, rather than recording its runtime costs."
+          },
+          "references": [
+            {
+              "label": "Examining Routine Performance Using ^%SYS.MONLBL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,12 +122,26 @@
           0
         ],
         "feedback": {
-          "explanation": "A retry can repeat work that completed before the process failed. Design idempotent effects or persist progress so a retry can safely determine what remains.",
+          "explanation": "Design a durable work identity and idempotent effects or checked progress checkpoints. Retrying after a crash must not duplicate changes already committed or external requests already accepted.",
           "alternatives": {
-            "B": "A process label helps identification but does not prevent duplicate work.",
-            "C": "An index does not define restart semantics.",
-            "D": "Foreground execution does not provide safe retry behavior."
-          }
+            "B": "A process label does not record committed business effects.",
+            "C": "An index does not provide retry semantics.",
+            "D": "Moving to foreground execution does not eliminate crashes or duplicate retries."
+          },
+          "references": [
+            {
+              "label": "JOB (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            },
+            {
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -100,7 +152,7 @@
         "options": [
           "If an exception is not handled within a <code>CATCH</code> block, it can propagate up the call stack and potentially terminate the process.",
           "The <code>TRY</code> block must always contain a <code>THROW</code> statement to generate an exception.",
-          "A <code>QUIT</code> statement inside a <code>TRY</code> block only exits the <code>TRY</code> block, not the entire method containing it.",
+          "A plain QUIT directly in TRY leaves that block and continues after the whole TRY/CATCH construct",
           "<code>CATCH</code> blocks allow error details to be logged, such as in the <code>^ERRORS</code> global.",
           "Exceptions in InterSystems IRIS are represented as standard <code>%Status</code> values.",
           "A <code>CATCH</code> block must specify a variable to store the caught exception."
@@ -110,7 +162,6 @@
           2,
           3
         ],
-        "explanation": "Statement (a) is true: unhandled exceptions propagate up the call stack. Statement (c) is true: QUIT within TRY only exits the TRY block. Statement (d) is true: CATCH blocks can log error details. Statement (b) is false: TRY blocks don't require THROW statements. Statement (e) is false: exceptions are exception objects, not %Status values. Statement (f) is false: CATCH blocks can optionally specify a variable but it's not required. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -119,23 +170,31 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Statement (a) is true: unhandled exceptions propagate up the call stack. Statement (c) is true: QUIT within TRY only exits the TRY block. Statement (d) is true: CATCH blocks can log error details. Statement (b) is false: TRY blocks don't require THROW statements. Statement (e) is false: exceptions are exception objects, not %Status values. Statement (f) is false: CATCH blocks can optionally specify a variable but it's not required. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch",
-          "alternatives": {},
+          "explanation": "TRY/CATCH handles exception objects and can log or rethrow them. A plain QUIT directly in TRY leaves the construct for the following statement; runtime operations can throw without an explicit THROW, and a CATCH variable is optional.",
+          "alternatives": {
+            "B": "Runtime errors can trigger the handler without any explicit THROW statement.",
+            "E": "Exception objects and returned %Status values are distinct error-reporting mechanisms.",
+            "F": "The documented CATCH exception variable is optional."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Using TRY-CATCH",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 6,
         "type": "single",
-        "question": "You are debugging an ObjectScript method that occasionally throws errors. You want to catch all exceptions, log them to a custom error table, and continue processing. Which error handling approach is most appropriate?",
+        "question": "Independent records can be processed after a failed record has been safely rolled back or discarded. What structured exception-handling pattern can log that failure and continue with the next independent record?",
         "options": [
           "Use $ZTRAP to handle all errors globally",
-          "Use TRY-CATCH with a generic exception handler that logs to a table and allows processing to continue",
+          "Use TRY/CATCH around each recoverable work unit, log safely, clean up, and continue according to policy",
           "Use $ZERROR to check for errors after each statement",
           "Wrap each statement in its own TRY-CATCH block",
           "Use %Status return values instead of exception handling"
@@ -143,7 +202,6 @@
         "correct": [
           1
         ],
-        "explanation": "TRY-CATCH is the modern, recommended approach for structured exception handling in ObjectScript. It allows you to catch exceptions, log them, and continue processing in a controlled manner. $ZTRAP is older and less flexible, $ZERROR doesn't prevent exceptions, wrapping each statement is inefficient, and %Status is for different error scenarios. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -152,14 +210,23 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "TRY-CATCH is the modern, recommended approach for structured exception handling in ObjectScript. It allows you to catch exceptions, log them, and continue processing in a controlled manner. $ZTRAP is older and less flexible, $ZERROR doesn't prevent exceptions, wrapping each statement is inefficient, and %Status is for different error scenarios. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch",
-          "alternatives": {},
+          "explanation": "Scope the handler to a recoverable work unit, record the error without leaking secrets, restore its state and then continue only with independent work. Catching an error does not itself make continuation safe.",
+          "alternatives": {
+            "A": "A broad legacy trap does not express the requested local structured recovery boundary.",
+            "C": "$ZERROR is diagnostic state, not an automatic per-statement exception handler.",
+            "D": "Catching each statement independently can lose the work-unit consistency boundary.",
+            "E": "Returned statuses do not replace handling exceptions that the operation can throw."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Using TRY-CATCH",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -169,7 +236,7 @@
         "question": "Consider the following ObjectScript code:\n\n```objectscript\nTRY {\n    Set result = ..ProcessData(input)\n    If result = \"\" Quit\n    Do ..SaveResult(result)\n} CATCH ex {\n    Write \"Error: \", ex.DisplayString()\n}\n```\n\nWhat happens if result equals an empty string?",
         "options": [
           "The CATCH block executes and displays an error",
-          "The method exits and returns control to the caller without executing CATCH",
+          "The TRY block ends, SaveResult is skipped, and execution continues after TRY/CATCH",
           "The SaveResult method is still called with an empty string",
           "The TRY block throws an exception automatically",
           "A runtime error occurs because QUIT is not allowed in TRY blocks"
@@ -177,7 +244,6 @@
         "correct": [
           1
         ],
-        "explanation": "When QUIT is executed inside a TRY block without throwing an exception, it exits the current method or code block normally, returning control to the caller. The CATCH block only executes if an exception is thrown. No exception is thrown by an empty string, so the code simply quits normally. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_quit",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -186,14 +252,28 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "When QUIT is executed inside a TRY block without throwing an exception, it exits the current method or code block normally, returning control to the caller. The CATCH block only executes if an exception is thrown. No exception is thrown by an empty string, so the code simply quits normally. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_quit",
-          "alternatives": {},
+          "explanation": "When result is empty, the plain QUIT exits TRY and bypasses SaveResult. No exception was thrown, so CATCH is skipped, and any code after the construct continues; this is not necessarily a method return.",
+          "alternatives": {
+            "A": "QUIT does not itself raise the exception that would enter CATCH.",
+            "C": "SaveResult is after the QUIT within the exited block.",
+            "D": "An empty result does not automatically cause THROW.",
+            "E": "A plain QUIT is allowed with the documented block-exit semantics."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_quit"
+              "label": "Using TRY-CATCH",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
             }
-          ]
+          ],
+          "example": {
+            "title": "A block exit is not necessarily a method return",
+            "code": "Try {\n    Write \"Before\",!\n    Quit\n    Write \"Skipped\",!\n} Catch ex {\n    Write \"Caught\",!\n}\nWrite \"After\",!",
+            "note": "The plain Quit leaves TRY/CATCH and reaches After; it does not raise an exception."
+          }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -202,9 +282,9 @@
         "type": "multiple",
         "question": "Which TWO of the following are valid strategies for diagnosing system performance issues in InterSystems IRIS?",
         "options": [
-          "Use the System Monitor (^MONLBL) to track routine execution statistics",
+          "Use ^%SYS.MONLBL to measure routine and line execution activity",
           "Disable journaling to improve performance during diagnosis",
-          "Review the Application Error Log for performance-related warnings",
+          "Treat an empty application error log as proof that no performance problem exists",
           "Use SQL Query Plans to identify inefficient queries",
           "Reduce global buffer size to force more efficient memory usage",
           "Disable all background tasks during performance testing"
@@ -213,7 +293,6 @@
           0,
           3
         ],
-        "explanation": "System Monitor (^MONLBL) is designed for tracking routine execution and identifying bottlenecks. SQL Query Plans help identify inefficient queries by showing execution paths and costs. Disabling journaling can affect recoverability and doesn't help diagnosis. The Application Error Log primarily contains errors, not performance data. Reducing global buffer size degrades performance rather than improving it. Disabling background tasks may mask real-world performance issues. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -222,14 +301,27 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "System Monitor (^MONLBL) is designed for tracking routine execution and identifying bottlenecks. SQL Query Plans help identify inefficient queries by showing execution paths and costs. Disabling journaling can affect recoverability and doesn't help diagnosis. The Application Error Log primarily contains errors, not performance data. Reducing global buffer size degrades performance rather than improving it. Disabling background tasks may mask real-world performance issues. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "Use supported profiling for routine work and SQL plans for query access paths, then compare actual measurements. Preserve durability and a representative environment while diagnosing performance.",
+          "alternatives": {
+            "B": "Disabling journaling changes recovery guarantees and workload behavior rather than diagnosing the cause safely.",
+            "C": "Many slow paths produce no application exception, so an empty log proves little about performance.",
+            "E": "Reducing cache can increase I/O and does not inherently improve efficiency.",
+            "F": "Disabling all background work removes part of the production workload and can invalidate comparisons."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "Examining Routine Performance Using ^%SYS.MONLBL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -247,7 +339,6 @@
         "correct": [
           0
         ],
-        "explanation": "$STORAGE returns the number of bytes available for local variable storage in the current process. When a process runs out of local variable memory, it generates a &lt;STORE&gt; error. Monitoring $STORAGE before and after operations helps identify which operations consume excessive memory. Note: Process private globals (option C) use IRISTEMP database space, not process memory, so they don't cause &lt;STORE&gt; errors. System-wide memory checks don't pinpoint process-specific issues. Restarting is a workaround, not diagnosis. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vstorage",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -256,14 +347,27 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "$STORAGE returns the number of bytes available for local variable storage in the current process. When a process runs out of local variable memory, it generates a &lt;STORE&gt; error. Monitoring $STORAGE before and after operations helps identify which operations consume excessive memory. Note: Process private globals (option C) use IRISTEMP database space, not process memory, so they don't cause &lt;STORE&gt; errors. System-wide memory checks don't pinpoint process-specific issues. Restarting is a workaround, not diagnosis. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vstorage",
-          "alternatives": {},
+          "explanation": "Track $STORAGE and the operations that reduce available local-variable storage, together with $ZSTORAGE and retained objects or arrays. It is not a complete measure of every instance or operating-system memory allocation.",
+          "alternatives": {
+            "B": "System-wide memory does not by itself identify which process locals are growing.",
+            "C": "The proposed method and private-global count do not directly establish the local-memory allocation path.",
+            "D": "A log may record the final failure but not attribute the accumulating local values.",
+            "E": "Periodic restarts can mask the leak without finding its cause."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "$STORAGE (ObjectScript)",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vstorage"
+            },
+            {
+              "label": "ObjectScript Variables and Scope",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -281,7 +385,6 @@
         "correct": [
           0
         ],
-        "explanation": "$ZTRAP is a legacy error-handling mechanism that should only be used in legacy code or for compatibility reasons. TRY-CATCH is the modern, recommended approach for new code because it provides structured exception handling, allows catching specific exception types, and integrates better with object-oriented programming. $ZTRAP uses string-based error handling which is less flexible and harder to maintain. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -290,14 +393,23 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "$ZTRAP is a legacy error-handling mechanism that should only be used in legacy code or for compatibility reasons. TRY-CATCH is the modern, recommended approach for new code because it provides structured exception handling, allows catching specific exception types, and integrates better with object-oriented programming. $ZTRAP uses string-based error handling which is less flexible and harder to maintain. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS",
-          "alternatives": {},
+          "explanation": "Maintain $ZTRAP behavior where legacy routine control flow requires it, while understanding its trap and stack semantics. Prefer structured TRY/CATCH for new scoped handlers when applicable.",
+          "alternatives": {
+            "B": "TRY/CATCH is the structured mechanism described by this option.",
+            "C": "Exception inspection in a CATCH is the clearer structured approach for this requirement.",
+            "D": "Detailed logging is possible with structured exception objects as well.",
+            "E": "There is no rule to prefer the legacy trap in every new routine."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS"
+              "label": "Using TRY-CATCH",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -318,7 +430,6 @@
           1,
           3
         ],
-        "explanation": "Killing local variables when no longer needed frees process memory. Using %New() and %OpenId() efficiently prevents memory bloat from unnecessary object references. Monitoring private global usage helps identify memory leaks. Disabling garbage collection would prevent memory cleanup, not help it. Global variables consume shared memory, not process memory. Keeping all data in memory indefinitely leads to memory exhaustion. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -327,31 +438,42 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Killing local variables when no longer needed frees process memory. Using %New() and %OpenId() efficiently prevents memory bloat from unnecessary object references. Monitoring private global usage helps identify memory leaks. Disabling garbage collection would prevent memory cleanup, not help it. Global variables consume shared memory, not process memory. Keeping all data in memory indefinitely leads to memory exhaustion. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "Release unused locals and object references and monitor process-private global usage. Distinguish private-global database space from the local process partition; both need bounded lifecycle and cleanup.",
+          "alternatives": {
+            "C": "Disabling memory cleanup is not the documented solution to retained references.",
+            "E": "Moving everything to globals creates durability, contention and cleanup concerns rather than a universal memory fix.",
+            "F": "Keeping all data for the entire process lifetime can create the unbounded growth being avoided."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "$STORAGE (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vstorage"
+            },
+            {
+              "label": "ObjectScript Variables and Scope",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 12,
         "type": "single",
-        "question": "What is the maximum string length in InterSystems IRIS ObjectScript?",
+        "question": "With long strings enabled, what is the documented maximum scalar string length in IRIS ObjectScript?",
         "options": [
           "32,767 characters (32KB)",
           "3,641,144 characters (approximately 3.6MB)",
           "1,048,576 characters (1MB)",
           "Unlimited, constrained only by available memory",
-          "2,147,483,647 characters (2GB"
+          "2,147,483,647 characters (about 2GB)"
         ],
         "correct": [
           1
         ],
-        "explanation": "The maximum string length in InterSystems IRIS ObjectScript is 3,641,144 characters (approximately 3.6MB). This is a hard limit enforced by the system. Understanding system limits is critical for defensive coding to prevent runtime errors when processing large data. If you need to work with larger data, you must use streams or split the data into chunks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables#GCOS_variables_strings",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -360,14 +482,23 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The maximum string length in InterSystems IRIS ObjectScript is 3,641,144 characters (approximately 3.6MB). This is a hard limit enforced by the system. Understanding system limits is critical for defensive coding to prevent runtime errors when processing large data. If you need to work with larger data, you must use streams or split the data into chunks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables#GCOS_variables_strings",
-          "alternatives": {},
+          "explanation": "The documented long-string limit is 3,641,144 characters. This is a character count, not a universal byte size: wide-character strings use more bytes, and streams are appropriate for larger content.",
+          "alternatives": {
+            "A": "32,767 describes the older short-string limit, not the stated long-string configuration.",
+            "C": "One megacharacter is not the documented maximum.",
+            "D": "Scalar strings have an explicit platform limit.",
+            "E": "A two-gigabyte limit is not the documented scalar string capacity."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables#GCOS_variables_strings"
+              "label": "General System Limits",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -375,7 +506,7 @@
         "type": "single",
         "question": "You are writing a method that processes user input and performs database operations. Which defensive coding practice is most important to implement?",
         "options": [
-          "Validate and sanitize all input before processing to prevent SQL injection and data corruption",
+          "Validate input, bind SQL values, authorize operations and check database statuses before accepting success",
           "Wrap all code in a single large TRY-CATCH block",
           "Use $ZTRAP to handle all errors globally",
           "Disable transaction management for better performance",
@@ -384,7 +515,6 @@
         "correct": [
           0
         ],
-        "explanation": "Input validation and sanitization are fundamental defensive coding practices that prevent security vulnerabilities (like SQL injection) and data corruption. A single large TRY-CATCH may be too broad and hide specific issues. $ZTRAP is legacy and less structured. Disabling transaction management compromises data integrity. Dynamic SQL without parameter binding is vulnerable to SQL injection attacks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_prepare",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -393,34 +523,42 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Input validation and sanitization are fundamental defensive coding practices that prevent security vulnerabilities (like SQL injection) and data corruption. A single large TRY-CATCH may be too broad and hide specific issues. $ZTRAP is legacy and less structured. Disabling transaction management compromises data integrity. Dynamic SQL without parameter binding is vulnerable to SQL injection attacks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_prepare",
-          "alternatives": {},
+          "explanation": "Validate expected types and ranges, parameterize data values, authorize the requested operation and handle statuses and exceptions. No single catch block replaces these separate checks.",
+          "alternatives": {
+            "B": "A broad handler does not prevent unsafe input from reaching a SQL or execution sink.",
+            "C": "A global trap does not validate or authorize the input.",
+            "D": "Removing transactions can leave partial updates and does not make input safe.",
+            "E": "Unbound concatenation introduces injection risk rather than defensive flexibility."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_prepare"
+              "label": "Using Dynamic SQL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 14,
         "revised": true,
         "type": "multiple",
-        "question": "Which TWO of the following commands or system variables can be used to diagnose performance issues in ObjectScript routines?",
+        "question": "Which two listed tools can provide timing or routine-execution evidence, rather than only identifying process context? (Select both)",
         "options": [
           "^PERFMON to enable performance monitoring",
-          "$HOROLOG to measure elapsed time between operations",
+          "Use $HOROLOG for coarse elapsed time, correctly accounting for the day and seconds components",
           "$TLEVEL to check transaction nesting depth",
           "$ZPI to get the process ID",
-          "VIEW to start and stop routine monitoring",
+          "Use ^%SYS.MONLBL for routine/line execution measurements",
           "$NAMESPACE to check the current namespace"
         ],
         "correct": [
           1,
           4
         ],
-        "explanation": "$HOROLOG can be used to measure elapsed time by comparing values before and after operations, which is useful for performance diagnosis. The VIEW command can start and stop routine monitoring with VIEW \"M\"/VIEW \"-M\". ^PERFMON is not a standard IRIS command. $TLEVEL is for transaction management, not performance diagnosis. $ZPI provides process ID but doesn't help with performance analysis. $NAMESPACE is for namespace identification only. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fview",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -429,14 +567,27 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "$HOROLOG can be used to measure elapsed time by comparing values before and after operations, which is useful for performance diagnosis. The VIEW command can start and stop routine monitoring with VIEW \"M\"/VIEW \"-M\". ^PERFMON is not a standard IRIS command. $TLEVEL is for transaction management, not performance diagnosis. $ZPI provides process ID but doesn't help with performance analysis. $NAMESPACE is for namespace identification only. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fview",
-          "alternatives": {},
+          "explanation": "$HOROLOG can provide coarse elapsed seconds when both components are handled; MONLBL measures routine/line activity. Choose higher-resolution timing when needed and avoid confusing context variables with performance measurements.",
+          "alternatives": {
+            "A": "^PERFMON is not the documented routine profiler named here.",
+            "C": "$TLEVEL reports transaction nesting, not elapsed execution cost.",
+            "D": "A process identifier alone does not measure work or elapsed time.",
+            "F": "$NAMESPACE identifies resolution context rather than performance."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fview"
+              "label": "Examining Routine Performance Using ^%SYS.MONLBL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -454,7 +605,6 @@
         "correct": [
           1
         ],
-        "explanation": "THROW ex in a CATCH block re-throws the caught exception, propagating it up the call stack to the calling code. This allows you to log the error locally while still passing it to higher-level error handlers for additional processing. This pattern is useful for implementing layered error handling where each layer can log or modify the error before passing it up. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_throw",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -463,23 +613,32 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "THROW ex in a CATCH block re-throws the caught exception, propagating it up the call stack to the calling code. This allows you to log the error locally while still passing it to higher-level error handlers for additional processing. This pattern is useful for implementing layered error handling where each layer can log or modify the error before passing it up. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_throw",
-          "alternatives": {},
+          "explanation": "THROW ex reissues the caught exception so an outer handler can decide how to recover. Logging before rethrow does not convert it to success or automatically terminate the process.",
+          "alternatives": {
+            "A": "The same caught exception object is being rethrown, not discarded for a new one.",
+            "C": "THROW is allowed from a CATCH block.",
+            "D": "An outer handler may catch it; process termination is not inevitable.",
+            "E": "AsStatus is the conversion concept, not THROW."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_throw"
+              "label": "Using TRY-CATCH",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 16,
         "type": "single",
-        "question": "What is the maximum number of subscripts (levels) allowed in a global reference in InterSystems IRIS?",
+        "question": "In the current documented IRIS ObjectScript limits, what is the maximum number of subscript levels in a global or process-private global reference? Encoded reference length limits also apply.",
         "options": [
           "16 subscripts",
-          "32 subscripts",
+          "253 subscript levels",
           "64 subscripts",
           "128 subscripts",
           "Unlimited subscripts"
@@ -487,7 +646,6 @@
         "correct": [
           1
         ],
-        "explanation": "InterSystems IRIS allows a maximum of 32 subscripts in a global reference. Understanding this limit is important for defensive coding when designing data structures. Exceeding this limit will result in a runtime error. If you need deeper hierarchies, you must redesign your data structure to stay within this constraint. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -496,14 +654,23 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "InterSystems IRIS allows a maximum of 32 subscripts in a global reference. Understanding this limit is important for defensive coding when designing data structures. Exceeding this limit will result in a runtime error. If you need deeper hierarchies, you must redesign your data structure to stay within this constraint. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "The current ObjectScript limit is 253 subscript levels for globals and process-private globals (255 for local variables). The whole encoded global reference must also fit its key-length limit, so reaching the level limit is not always possible with long subscripts.",
+          "alternatives": {
+            "A": "Sixteen is not the current documented global subscript-level maximum.",
+            "C": "Sixty-four is not the current documented maximum.",
+            "D": "One hundred twenty-eight is not the current documented maximum.",
+            "E": "Both the level count and encoded key length are bounded."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "General System Limits",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -524,7 +691,6 @@
           1,
           3
         ],
-        "explanation": "Steadily increasing process private memory indicates a memory leak. Growing private globals suggest objects or data are being allocated but not released. <STORE> errors specifically indicate out-of-memory conditions. Lock table entries relate to concurrency, not memory management. High CPU utilization may indicate performance issues but not necessarily memory problems. Database expansion is related to persistent storage, not process memory. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -533,32 +699,43 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Steadily increasing process private memory indicates a memory leak. Growing private globals suggest objects or data are being allocated but not released. <STORE> errors specifically indicate out-of-memory conditions. Lock table entries relate to concurrency, not memory management. High CPU utilization may indicate performance issues but not necessarily memory problems. Database expansion is related to persistent storage, not process memory. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "Persistent private-memory growth, accumulating private globals and STORE errors warrant investigating unbounded lifetime or allocation. These are clues, not proof of one particular leak; private globals use a different storage area from ordinary locals.",
+          "alternatives": {
+            "C": "Lock growth is primarily a concurrency/lifetime clue and does not by itself establish the specific memory-retention issue.",
+            "E": "High CPU has many causes unrelated to memory accumulation.",
+            "F": "Database growth can be normal application data growth rather than a process-memory leak."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "$STORAGE (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vstorage"
+            },
+            {
+              "label": "ObjectScript Variables and Scope",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 18,
         "revised": true,
         "type": "single",
-        "question": "Scenario: You are developing a method that calls multiple external systems via REST APIs. Each call may fail independently. You want to ensure that if one call fails, the others are still attempted, and all failures are logged.\n\nQuestion: Which error handling pattern is most appropriate?",
+        "question": "Independent external API calls can throw exceptions, and the requirement is to attempt the remaining calls after safely handling each failure. Which pattern directly provides that exception isolation?",
         "options": [
           "Wrap the entire method in a single TRY-CATCH block",
           "Wrap each individual API call in its own TRY-CATCH block and collect errors in a list",
           "Use $ZTRAP to handle all errors globally",
-          "Check the %Status value after each call and continue on failure",
+          "Check only returned %Status values and ignore exceptions",
           "Disable error handling and let all errors propagate to the caller"
         ],
         "correct": [
           1
         ],
-        "explanation": "Wrapping each API call in its own TRY-CATCH block allows independent error handling for each call. This ensures that a failure in one call doesn't prevent other calls from being attempted. You can collect all errors in a list or collection and process them at the end. A single TRY-CATCH would stop at the first error. $ZTRAP is less structured. %Status checking only works with methods that return %Status. Disabling error handling would crash the process on the first failure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_multiple",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -567,14 +744,23 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Wrapping each API call in its own TRY-CATCH block allows independent error handling for each call. This ensures that a failure in one call doesn't prevent other calls from being attempted. You can collect all errors in a list or collection and process them at the end. A single TRY-CATCH would stop at the first error. $ZTRAP is less structured. %Status checking only works with methods that return %Status. Disabling error handling would crash the process on the first failure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_multiple",
-          "alternatives": {},
+          "explanation": "Place a TRY/CATCH around each independent external call, check returned failure statuses too, and collect outcomes. Continue only after cleanup; use timeout and retry rules consistent with each operation business effects.",
+          "alternatives": {
+            "A": "One outer handler can skip all remaining calls when the first exception transfers control out of the protected sequence.",
+            "C": "A single legacy global trap does not directly provide these per-call recovery boundaries.",
+            "D": "Status checks alone miss exceptions that interrupt the call.",
+            "E": "Uncaught failure prevents the required attempt of the remaining independent calls."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch#GCOS_trycatch_multiple"
+              "label": "Using TRY-CATCH",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -583,7 +769,7 @@
         "question": "Which system limit should you be aware of when designing applications that create many concurrent processes in InterSystems IRIS?",
         "options": [
           "Maximum of 100 concurrent processes per namespace",
-          "Maximum number of processes determined by license and system configuration",
+          "Effective capacity depends on configured process limits, operating-system resources and the applicable licensing model",
           "Maximum of 1,000 processes per database",
           "Unlimited processes constrained only by CPU and memory",
           "Maximum of 256 processes per instance"
@@ -591,7 +777,6 @@
         "correct": [
           1
         ],
-        "explanation": "The maximum number of concurrent processes in InterSystems IRIS is determined by your license configuration and system settings (MaxServerConn parameter). There is no hard-coded limit like 100, 256, or 1,000. Understanding this limit is crucial for defensive coding in applications that spawn multiple processes, as exceeding the configured limit will prevent new processes from starting. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_maxserverconn",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -600,14 +785,27 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The maximum number of concurrent processes in InterSystems IRIS is determined by your license configuration and system settings (MaxServerConn parameter). There is no hard-coded limit like 100, 256, or 1,000. Understanding this limit is crucial for defensive coding in applications that spawn multiple processes, as exceeding the configured limit will prevent new processes from starting. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_maxserverconn",
-          "alternatives": {},
+          "explanation": "Process capacity depends on configured limits, operating-system resources and licensing rules for the application. Do not equate every process with one license unit or assume an arbitrary per-namespace ceiling.",
+          "alternatives": {
+            "A": "There is no universal 100-process-per-namespace rule.",
+            "C": "A database does not impose this universal 1,000-process limit.",
+            "D": "Configured and licensing limits can apply before CPU or RAM is exhausted.",
+            "E": "There is no universal 256-process limit for every IRIS instance."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_maxserverconn"
+              "label": "JOB (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            },
+            {
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -616,7 +814,7 @@
         "type": "multiple",
         "question": "When implementing defensive coding practices for process management, which TWO of the following should you implement?",
         "options": [
-          "Always check if required resources are available before starting a new process",
+          "Assess capacity and permissions, then check whether process startup actually succeeded",
           "Use $SYSTEM.Process.TerminateAll() regularly to clean up processes",
           "Implement proper cleanup in error handlers to release resources when a process fails",
           "Disable lock timeout to prevent deadlocks",
@@ -627,7 +825,6 @@
           0,
           2
         ],
-        "explanation": "Checking resource availability before starting processes prevents resource exhaustion errors. Implementing cleanup in error handlers ensures resources are released even when failures occur, preventing resource leaks. TerminateAll() is too aggressive and disrupts normal operations. Disabling lock timeout can cause indefinite waits and system hangs. Running with administrative privileges violates the principle of least privilege. Keeping processes running indefinitely can lead to resource exhaustion and makes maintenance difficult. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -636,14 +833,27 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Checking resource availability before starting processes prevents resource exhaustion errors. Implementing cleanup in error handlers ensures resources are released even when failures occur, preventing resource leaks. TerminateAll() is too aggressive and disrupts normal operations. Disabling lock timeout can cause indefinite waits and system hangs. Running with administrative privileges violates the principle of least privilege. Keeping processes running indefinitely can lead to resource exhaustion and makes maintenance difficult. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU",
-          "alternatives": {},
+          "explanation": "Check permissions and capacity and inspect the startup result because conditions can change after a precheck. Error cleanup must release or recover resources at the correct scope without undoing unrelated caller work.",
+          "alternatives": {
+            "B": "Terminating all processes is not a routine cleanup strategy.",
+            "D": "Removing timeouts can turn bounded contention into indefinite waits rather than prevent deadlocks.",
+            "E": "Administrative rights are unnecessary for ordinary work and increase impact.",
+            "F": "Indefinite process lifetime is not a substitute for durable state and cleanup."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTU"
+              "label": "JOB (ObjectScript)",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob"
+            },
+            {
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -660,7 +870,6 @@
         "correct": [
           0
         ],
-        "explanation": "Using %SQL.Statement with parameter markers (?) and binding parameters is the secure way to handle user input in SQL queries. This prevents SQL injection by treating user input as data rather than executable code. Concatenating user input directly is dangerous and the primary cause of SQL injection vulnerabilities. EXECUTE IMMEDIATE with unvalidated input is equally vulnerable. Disabling SQL security and trusting user input are both serious security risks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_prepare",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -669,14 +878,23 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "Using %SQL.Statement with parameter markers (?) and binding parameters is the secure way to handle user input in SQL queries. This prevents SQL injection by treating user input as data rather than executable code. Concatenating user input directly is dangerous and the primary cause of SQL injection vulnerabilities. EXECUTE IMMEDIATE with unvalidated input is equally vulnerable. Disabling SQL security and trusting user input are both serious security risks. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_prepare",
-          "alternatives": {},
+          "explanation": "Prepare the statement with value placeholders and supply the values separately. Validate identifiers through an allow-list and apply authorization; parameterization does not grant business permission.",
+          "alternatives": {
+            "B": "Concatenated request text can change SQL structure.",
+            "C": "A different execution keyword does not make untrusted statement construction safe.",
+            "D": "Disabling security removes a control and does not prevent injection.",
+            "E": "Input must be validated and kept separate from executable query structure."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql#GSQL_dynsql_prepare"
+              "label": "Using Dynamic SQL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -685,7 +903,7 @@
         "type": "single",
         "question": "What is the purpose of the DisplayString() method on exception objects in InterSystems IRIS?",
         "options": [
-          "To display the exception in a user-friendly format with stack trace and error details",
+          "Return a formatted diagnostic description of the exception; inspect stack details separately when needed",
           "To convert the exception to a %Status value",
           "To log the exception to the system error log automatically",
           "To suppress the exception and continue execution",
@@ -694,7 +912,6 @@
         "correct": [
           0
         ],
-        "explanation": "The DisplayString() method returns a formatted string representation of the exception, including the error message, code location, and stack trace. This is useful for logging and debugging purposes as it provides comprehensive error information in a readable format. It doesn't convert to %Status, doesn't automatically log (you must log it explicitly), doesn't suppress the exception, and doesn't throw a new exception. Reference: https://docs.intersystems.com/iris20253/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&CLASSNAME=%25Exception.AbstractException",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -703,14 +920,23 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "The DisplayString() method returns a formatted string representation of the exception, including the error message, code location, and stack trace. This is useful for logging and debugging purposes as it provides comprehensive error information in a readable format. It doesn't convert to %Status, doesn't automatically log (you must log it explicitly), doesn't suppress the exception, and doesn't throw a new exception. Reference: https://docs.intersystems.com/iris20253/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&CLASSNAME=%25Exception.AbstractException",
-          "alternatives": {},
+          "explanation": "DisplayString returns a diagnostic description. Use the exception properties or supported stack tools for the additional details required, and keep internal diagnostics separate from public API errors.",
+          "alternatives": {
+            "B": "AsStatus provides the status conversion; DisplayString is a description operation.",
+            "C": "Formatting a string does not automatically persist a log record.",
+            "D": "It does not itself suppress or recover the failed operation.",
+            "E": "It does not throw a new exception simply by formatting the current one."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/iris20253/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&CLASSNAME=%25Exception.AbstractException"
+              "label": "Using TRY-CATCH",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -719,7 +945,7 @@
         "type": "multiple",
         "question": "Which TWO of the following are valid approaches to diagnose why a process is consuming excessive CPU in InterSystems IRIS?",
         "options": [
-          "Use the System Monitor (^MONLBL) to identify hot spots in routine execution",
+          "Use ^%SYS.MONLBL profiling to identify routine/line hot spots",
           "Immediately terminate the process using $SYSTEM.Process.Terminate()",
           "Use the Management Portal's System Performance view to identify CPU-intensive processes",
           "Reduce the priority of all other processes to give more CPU to the problem process",
@@ -730,7 +956,6 @@
           0,
           2
         ],
-        "explanation": "System Monitor (^MONLBL) helps identify which routines or code sections are consuming the most CPU time. The Management Portal's System Performance view shows which processes are consuming CPU and provides diagnostic information. Terminating the process doesn't diagnose the issue. Reducing priority of other processes doesn't solve the root cause. Disabling lock management can cause data corruption. Increasing global buffer size addresses memory, not CPU issues. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -739,14 +964,27 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "System Monitor (^MONLBL) helps identify which routines or code sections are consuming the most CPU time. The Management Portal's System Performance view shows which processes are consuming CPU and provides diagnostic information. Terminating the process doesn't diagnose the issue. Reducing priority of other processes doesn't solve the root cause. Disabling lock management can cause data corruption. Increasing global buffer size addresses memory, not CPU issues. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA",
-          "alternatives": {},
+          "explanation": "Use process-level CPU observations to identify the process and routine profiling to attribute its work. Collect evidence before changing resources or terminating a potentially important operation.",
+          "alternatives": {
+            "B": "Termination may be an operational response but does not identify the expensive code path.",
+            "D": "Changing other priorities does not explain why this process consumes CPU.",
+            "E": "Disabling locking risks inconsistent data and is not a profiling method.",
+            "F": "Additional buffers may affect I/O, but do not diagnose arbitrary CPU-intensive code."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA"
+              "label": "Examining Routine Performance Using ^%SYS.MONLBL",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -756,7 +994,7 @@
         "question": "In a production environment, you notice that error messages are being logged to ^ERRORS global but the application continues to run. Which of the following best describes this error handling strategy?",
         "options": [
           "Fail-fast: the application terminates immediately on any error",
-          "Fail-safe: errors are logged and the application continues operation where possible",
+          "Catch and log failures, then continue only where the recovery policy permits",
           "Fail-silent: errors are suppressed without logging",
           "Fail-secure: the application locks down on any error",
           "No error handling: errors propagate uncaught"
@@ -764,7 +1002,6 @@
         "correct": [
           1
         ],
-        "explanation": "This is a fail-safe strategy where errors are caught, logged (to ^ERRORS), and the application continues operating. This is appropriate for non-critical errors in production systems where availability is important. Fail-fast would terminate immediately. Fail-silent would not log errors. Fail-secure would lock down the system. No error handling would crash the process. The choice of strategy depends on your application's requirements for availability, data integrity, and security. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T4.1-quiz.json",
@@ -773,17 +1010,27 @@
           "publishedDate": "2026-07-27"
         },
         "feedback": {
-          "explanation": "This is a fail-safe strategy where errors are caught, logged (to ^ERRORS), and the application continues operating. This is appropriate for non-critical errors in production systems where availability is important. Fail-fast would terminate immediately. Fail-silent would not log errors. Fail-secure would lock down the system. No error handling would crash the process. The choice of strategy depends on your application's requirements for availability, data integrity, and security. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch",
-          "alternatives": {},
+          "explanation": "The observation establishes catch-and-log with continuation. Whether this is safe depends on consistency recovery, operation independence and the application policy; logging alone does not prove a fail-safe design.",
+          "alternatives": {
+            "A": "The application is continuing rather than terminating on the first failure.",
+            "C": "The failures are logged, so this is not silent suppression as stated.",
+            "D": "There is no evidence that the application enters a deny-access state.",
+            "E": "The logged handled failure is not simply an uncaught propagation."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Using TRY-CATCH",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

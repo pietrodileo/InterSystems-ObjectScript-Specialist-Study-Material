@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T2.3: Uses Source Control",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,26 @@
           0
         ],
         "feedback": {
-          "explanation": "Versioned source supports review and reproducible builds. The team should define where edits happen and when source is imported and compiled, while keeping secrets out of the repository.",
+          "explanation": "Version readable source and define how it is loaded, compiled and tested. A repository provides reviewable history, while a running namespace may contain unreviewed changes and generated artifacts.",
           "alternatives": {
-            "B": "Compiled runtime state alone is not a reviewable source-control workflow.",
-            "C": "Credentials must be protected separately from versioned source.",
-            "D": "Compilation checks syntax and definitions, not business intent or operational safety."
-          }
+            "B": "A compiled namespace alone does not supply reproducible source history or reviewable diffs.",
+            "C": "Live credentials must not become repository history.",
+            "D": "Successful compilation checks language and class rules, not whether the business change is intended."
+          },
+          "references": [
+            {
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +54,26 @@
           0
         ],
         "feedback": {
-          "explanation": "Persistent class changes can affect generated SQL schema, stored data, indexes and dependent code. Review and test those effects in a representative non-production environment, then plan migration and recovery.",
+          "explanation": "Review persistent schema effects, dependent code and existing data before deployment. A source change can alter storage or constraints; test migrations and recovery rather than assuming recompilation is reversible.",
           "alternatives": {
-            "B": "Importing and compiling class source can change runtime schema and storage behavior.",
-            "C": "Deleting a class can cause data loss and is not a conflict-resolution strategy.",
-            "D": "Dependent code and old data compatibility are part of the change review."
-          }
+            "B": "Importing text can cause consequential schema and behavior changes when compiled.",
+            "C": "Deleting the class can remove required definitions and potentially data; it is not a routine conflict-resolution step.",
+            "D": "References to the old property can fail even if part of the import compiles."
+          },
+          "references": [
+            {
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -62,12 +90,26 @@
           0
         ],
         "feedback": {
-          "explanation": "Resolve conflicts by reviewing both changes and validating the merged source. A source-control diff and subsequent compile/test show whether the intended behavior remains intact.",
+          "explanation": "Resolve the source conflict deliberately and compile and test the combined behavior. Neither tool timestamp nor import order proves that both developers intents have survived.",
           "alternatives": {
-            "B": "Blind overwrite can silently discard valid changes.",
-            "C": "Renaming changes the public schema and does not resolve the underlying conflict.",
-            "D": "File timestamps do not establish correctness or compatibility."
-          }
+            "B": "Overwriting one definition can silently discard the other change.",
+            "C": "Renaming can introduce new references and schema issues without resolving the original conflict.",
+            "D": "A newer timestamp does not establish semantic correctness."
+          },
+          "references": [
+            {
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,12 +126,31 @@
           0
         ],
         "feedback": {
-          "explanation": "A successful transfer proves only that source arrived. Compile it and run relevant tests in the intended namespace to validate dependencies and behavior.",
+          "explanation": "Transport success establishes only that source arrived. Compile in the intended namespace and run appropriate tests, including any schema and configuration checks the change requires.",
           "alternatives": {
-            "B": "Connection state does not prove source compiled or works.",
-            "C": "Class imports do not inherently require a mapping for each class.",
-            "D": "Mirroring databases is not a source compilation or application test."
+            "B": "Connection status says nothing about compilation or application behavior.",
+            "C": "Not every class needs a new database mapping.",
+            "D": "Mirroring source does not prove that the imported change compiled or works."
+          },
+          "references": [
+            {
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
+            }
+          ],
+          "example": {
+            "title": "Compilation has its own result",
+            "code": "Set sc = $SYSTEM.OBJ.Compile(\"MyApp.Customer\",\"ck\")\nIf $SYSTEM.Status.IsError(sc) {\n    Do $SYSTEM.Status.DisplayError(sc)\n}",
+            "note": "Use the documented compiler flags appropriate to the deployment. Successful compilation does not prove that a persistent-schema migration or application behavior is correct."
           }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -97,7 +158,7 @@
         "type": "single",
         "question": "A development team is choosing between client-side and server-side source control integration for their InterSystems IRIS project. Which statement BEST describes the primary difference between these approaches?",
         "options": [
-          "Client-side integration uses Git repositories on developer workstations with REST API communication, while server-side integration uses %Studio.SourceControl hooks executing within IRIS",
+          "Client-side workflows version local source files; server-side workflows can invoke configured %Studio.SourceControl integration inside IRIS",
           "Client-side integration is only available in VS Code, while server-side integration works with all IDEs",
           "Client-side integration requires manual compilation, while server-side integration compiles automatically",
           "Client-side integration stores code in XML format, while server-side integration uses plain text files"
@@ -105,7 +166,6 @@
         "correct": [
           0
         ],
-        "explanation": "Client-side integration leverages modern development tools like VS Code with Git repositories maintained locally, using the Source Code File REST API for communication with IRIS. Server-side integration uses the %Studio.SourceControl class framework with hooks that execute within the IRIS server during development operations like save, compile, and delete. Both approaches serve different use cases and can be combined in hybrid workflows. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -114,20 +174,32 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Client-side integration leverages modern development tools like VS Code with Git repositories maintained locally, using the Source Code File REST API for communication with IRIS. Server-side integration uses the %Studio.SourceControl class framework with hooks that execute within the IRIS server during development operations like save, compile, and delete. Both approaches serve different use cases and can be combined in hybrid workflows. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF",
-          "alternatives": {},
+          "explanation": "Distinguish local file-based source control from server-side integration hooks. The editor may use the Source Code File API to reach the server; neither workflow automatically guarantees review or compilation policy.",
+          "alternatives": {
+            "B": "Client-side source control is not conceptually exclusive to one editor.",
+            "C": "Compilation automation is a workflow configuration, not an inherent universal difference.",
+            "D": "Both workflows can use supported source formats; XML versus text is not the defining distinction."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF"
+              "label": "Integrating InterSystems IRIS with Source Control Systems",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC"
+            },
+            {
+              "label": "Use Visual Studio Code as a Development Environment for InterSystems Applications",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 6,
         "type": "multiple",
-        "question": "Which REST API methods are provided by the Source Code File REST API for client-side source control integration?",
+        "question": "Which operations are documented by the Source Code File REST API? (Select all that apply)",
         "options": [
           "GetDoc - Retrieves source code content for a specified file",
           "PutDoc - Updates or creates source code files remotely",
@@ -141,7 +213,6 @@
           2,
           4
         ],
-        "explanation": "The Source Code File REST API provides GetDoc (retrieve source code), PutDoc (update/create files), GetDocNames (list files), GetModifiedDocNames (detect changes via hash values), and Compile (compile specified files). There is no CompileAll method in the REST API - compilation is done on individual files or lists of files. These methods enable IDEs like VS Code to interact with IRIS source code remotely. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -150,14 +221,24 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "The Source Code File REST API provides GetDoc (retrieve source code), PutDoc (update/create files), GetDocNames (list files), GetModifiedDocNames (detect changes via hash values), and Compile (compile specified files). There is no CompileAll method in the REST API - compilation is done on individual files or lists of files. These methods enable IDEs like VS Code to interact with IRIS source code remotely. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF",
-          "alternatives": {},
+          "explanation": "GetDoc and PutDoc transfer source, GetModifiedDocNames provides change information, and Compile invokes compilation for requested documents. These are API operations; HTTP methods and exact routes are specified in the reference.",
+          "alternatives": {
+            "D": "CompileAll is not the named operation in this API reference; use its documented Compile request."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Source Code File REST API Reference",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF_ref"
+            },
+            {
+              "label": "Accessing Source Code Files Using REST",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -173,7 +254,6 @@
         "correct": [
           1
         ],
-        "explanation": "The VS Code ObjectScript extension uses the Source Code File REST API to communicate with InterSystems IRIS. When a developer saves a file, VS Code calls the PutDoc REST API method to update the source code on the server. The REST API endpoint is typically accessed at https://server:port/api/atelier/ and provides methods for retrieving, updating, and compiling code remotely. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -182,20 +262,32 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "The VS Code ObjectScript extension uses the Source Code File REST API to communicate with InterSystems IRIS. When a developer saves a file, VS Code calls the PutDoc REST API method to update the source code on the server. The REST API endpoint is typically accessed at https://server:port/api/atelier/ and provides methods for retrieving, updating, and compiling code remotely. Reference: https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO",
-          "alternatives": {},
+          "explanation": "The extension uses the Source Code File REST API to transfer and compile source on IRIS. Save and compile behavior still depends on the workspace and extension settings.",
+          "alternatives": {
+            "A": "Hooks may participate in policy, but they are not the transport used by the local editor.",
+            "C": "Database journaling records database updates rather than transporting editor documents.",
+            "D": "Manual XML export/import is not the extension source synchronization transport."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
+              "label": "Source Code File REST API Reference",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF_ref"
+            },
+            {
+              "label": "Accessing Source Code Files Using REST",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 8,
         "type": "multiple",
-        "question": "A development team wants to implement server-side source control hooks for their IRIS application. Which events can trigger %Studio.SourceControl hook methods?",
+        "question": "Which source-editing and source-control events can a configured server-side integration handle through its documented hooks? Check exact method contracts in the target release. (Select all that apply)",
         "options": [
           "Before save - allows validation before a class is saved",
           "After compile - allows logging or integration after successful compilation",
@@ -209,7 +301,6 @@
           2,
           4
         ],
-        "explanation": "The %Studio.SourceControl framework provides hooks for before/after save, before/after compile, before/after delete, and check-in/check-out operations. These hooks execute within the IRIS server during development operations, allowing custom code to perform validation, logging, or integration with external systems. There is no 'after login' hook in the source control framework - that would be a security event. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -218,20 +309,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "The %Studio.SourceControl framework provides hooks for before/after save, before/after compile, before/after delete, and check-in/check-out operations. These hooks execute within the IRIS server during development operations, allowing custom code to perform validation, logging, or integration with external systems. There is no 'after login' hook in the source control framework - that would be a security event. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC",
-          "alternatives": {},
+          "explanation": "Configured server-side integrations can participate in source editing and version-control events, including save, compile, deletion and check-in/check-out workflows. Use the actual hook contracts; their existence does not automatically enforce business authorization.",
+          "alternatives": {
+            "D": "A generic Portal login is not one of these source-editing hook events."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Integrating InterSystems IRIS with Source Control Systems",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC"
+            },
+            {
+              "label": "Use Visual Studio Code as a Development Environment for InterSystems Applications",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 9,
         "type": "single",
-        "question": "Your organization has both developers using VS Code with Git and legacy developers using Studio. Which source control approach would BEST accommodate this mixed environment?",
+        "question": "A team must retain both Studio and VS Code workflows while sharing source governance. Which candidate approach accommodates local Git workflows and configured server-side validation?",
         "options": [
           "Use only client-side Git integration and require all developers to switch to VS Code",
           "Use only server-side hooks and disable the REST API",
@@ -241,7 +342,6 @@
         "correct": [
           2
         ],
-        "explanation": "A hybrid approach combines both methods: developers can use Git and VS Code for their daily workflow while server-side hooks provide additional validation, logging, or integration with enterprise systems. For example, a team might use client-side Git for version control but implement a server-side hook that prevents deployment of classes without proper documentation. This approach accommodates different development styles while maintaining consistent policies. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -250,20 +350,32 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "A hybrid approach combines both methods: developers can use Git and VS Code for their daily workflow while server-side hooks provide additional validation, logging, or integration with enterprise systems. For example, a team might use client-side Git for version control but implement a server-side hook that prevents deployment of classes without proper documentation. This approach accommodates different development styles while maintaining consistent policies. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF",
-          "alternatives": {},
+          "explanation": "A coordinated hybrid can retain local Git and configured server-side validation. Define a shared source of truth and avoid conflicting checkout or save policies; mixing tools alone does not provide synchronization.",
+          "alternatives": {
+            "A": "Forcing all developers to switch violates the stated retained-tool requirement.",
+            "B": "Disabling the API can break the VS Code connection rather than integrate it.",
+            "D": "Separate instances do not by themselves provide shared review and source governance."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF"
+              "label": "Integrating InterSystems IRIS with Source Control Systems",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC"
+            },
+            {
+              "label": "Use Visual Studio Code as a Development Environment for InterSystems Applications",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 10,
         "type": "single",
-        "question": "When importing updated persistent classes with schema changes, which InterSystems IRIS component determines the storage structures and creates SQL representations?",
+        "question": "Which overall compilation component coordinates dependency processing and generation of executable code and persistent-class projections?",
         "options": [
           "The Class Compiler",
           "The Storage Compiler",
@@ -271,9 +383,8 @@
           "The Import Directive Processor"
         ],
         "correct": [
-          1
+          0
         ],
-        "explanation": "The storage compiler determines storage structures for persistent and serial classes and creates SQL representations (tables, columns, indices). When importing updated persistent classes, IRIS must reconcile existing storage definitions with new requirements. This can cause conflicts if changes modify property datatypes, add required properties to classes with existing data, or alter index definitions incompatibly. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage_evolution",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -282,14 +393,26 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "The storage compiler determines storage structures for persistent and serial classes and creates SQL representations (tables, columns, indices). When importing updated persistent classes, IRIS must reconcile existing storage definitions with new requirements. This can cause conflicts if changes modify property datatypes, add required properties to classes with existing data, or alter index definitions incompatibly. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage_evolution",
-          "alternatives": {},
+          "explanation": "The class compiler coordinates dependencies, generated storage and SQL support, method routines and executable compilation. A storage-compilation phase contributes to persistence, but is not the whole coordinating component.",
+          "alternatives": {
+            "B": "Storage compilation is part of persistence generation, not the overall class-compilation coordinator asked for.",
+            "C": "Schema Manager is not the documented overall compiler component.",
+            "D": "Importing source is distinct from coordinating class compilation."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage_evolution"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -298,18 +421,16 @@
         "question": "A developer is importing an updated version of a class that references several other classes using short names (without package qualification). Which strategies will help resolve compilation dependencies?",
         "options": [
           "Use the Import directive at the top of the class to specify search packages",
-          "Use the /compile flag to automatically compile modified dependencies",
+          "Use a /compile flag instead of declaring the packages needed to resolve unqualified class names",
           "Delete all journal files before importing",
           "Use fully qualified class names in all references",
-          "Use $SYSTEM.OBJ.CompileList() with the 'ck' flag to check compile"
+          "Use explicit dependency declarations such as DependsOn or CompileAfter where compilation ordering requires them"
         ],
         "correct": [
           0,
-          1,
           3,
           4
         ],
-        "explanation": "To resolve compilation dependencies: use the Import directive (e.g., Import (Package1, Package2)) to specify packages for short name resolution; use the /compile flag for incremental compilation of changed dependencies; use fully qualified names to avoid ambiguity; and use compilation methods like CompileList() with flags such as 'ck' (compile with check). Deleting journal files is not related to compilation dependencies and would remove valuable recovery information. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_packages",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -318,14 +439,25 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "To resolve compilation dependencies: use the Import directive (e.g., Import (Package1, Package2)) to specify packages for short name resolution; use the /compile flag for incremental compilation of changed dependencies; use fully qualified names to avoid ambiguity; and use compilation methods like CompileList() with flags such as 'ck' (compile with check). Deleting journal files is not related to compilation dependencies and would remove valuable recovery information. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_packages",
-          "alternatives": {},
+          "explanation": "Use Import or fully qualified names to resolve class names, and explicit dependency metadata when ordering requires it. Package-name resolution and requesting compilation are separate concerns.",
+          "alternatives": {
+            "B": "Requesting compilation does not invent missing package qualifications.",
+            "C": "Deleting journals does not resolve source dependencies and can destroy recovery material."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_packages"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -334,14 +466,13 @@
         "question": "You are deploying updated persistent classes to production, and some classes have modified property datatypes. What is the BEST practice to mitigate risks before importing?",
         "options": [
           "Import directly to production and fix issues if they occur",
-          "Test the import in a non-production environment and validate using $SYSTEM.OBJ.Load() with compile flags",
+          "Test the import and compilation against representative data in a non-production environment, and verify migration and recovery",
           "Disable all indices before importing and rebuild them afterward",
           "Use the /force flag to override any validation errors"
         ],
         "correct": [
           1
         ],
-        "explanation": "Best practice is to test schema changes in non-production environments before deploying to production. Use $SYSTEM.OBJ.Load() to import and compile class definitions - this is the correct method for ObjectScript classes. Note: $SYSTEM.SQL.Schema.ImportDDL() is for SQL DDL statements, not ObjectScript class definitions. Importing directly to production without testing is risky, and using /force flags can cause data corruption or loss. Disabling indices is not a general solution for schema evolution challenges. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage_evolution",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -351,33 +482,44 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Best practice is to test schema changes in non-production environments before deploying to production. Use $SYSTEM.OBJ.Load() to import and compile class definitions - this is the correct method for ObjectScript classes. Note: $SYSTEM.SQL.Schema.ImportDDL() is for SQL DDL statements, not ObjectScript class definitions. Importing directly to production without testing is risky, and using /force flags can cause data corruption or loss. Disabling indices is not a general solution for schema evolution challenges. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage_evolution",
-          "alternatives": {},
+          "explanation": "Test datatype and storage changes with representative existing values before promotion. Compilation is necessary but does not prove that old values, client contracts and data migration remain valid.",
+          "alternatives": {
+            "A": "Production-first experimentation risks data and application compatibility.",
+            "C": "Disabling all indexes can remove constraints and does not generally make a datatype migration safe.",
+            "D": "A forced import cannot establish that the resulting data and application semantics are correct."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storage_evolution"
+              "label": "Compiling and Deploying Classes",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 13,
         "type": "multiple",
-        "question": "When using $SYSTEM.OBJ.LoadDir() to import classes from a directory, which compilation flags are recommended for controlled deployments with detailed logging?",
+        "question": "Which steps support a controlled class-source import with compilation diagnostics? (Select all that apply)",
         "options": [
-          "/compile - Compile all loaded files",
-          "/displaylog - Display detailed compilation logs",
-          "/displayerror - Display compilation errors",
-          "/force - Override all validation checks",
-          "/nodelete - Prevent deletion of existing classes"
+          "Load the required source set and compile it using documented options",
+          "Capture the compilation output and deployment log",
+          "Check returned status and compilation errors",
+          "Use a force option to bypass every schema and application consistency check",
+          "Assume the UnitTest /nodelete option makes any source import safe"
         ],
         "correct": [
           0,
           1,
           2
         ],
-        "explanation": "For controlled deployments, use /compile to compile imported files, /displaylog to show detailed results, and /displayerror to display errors. These flags provide visibility into the import process and allow deployment scripts to detect and halt on errors. The /force flag is dangerous as it bypasses validation, and /nodelete is not a standard flag for LoadDir(). The method returns status objects indicating success or failure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -386,14 +528,25 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "For controlled deployments, use /compile to compile imported files, /displaylog to show detailed results, and /displayerror to display errors. These flags provide visibility into the import process and allow deployment scripts to detect and halt on errors. The /force flag is dangerous as it bypasses validation, and /nodelete is not a standard flag for LoadDir(). The method returns status objects indicating success or failure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile",
-          "alternatives": {},
+          "explanation": "Load the intended source set, compile with documented flags and capture both returned status and diagnostic output. Treat schema and data migration as explicit operations, not as effects waived by an undocumented force flag.",
+          "alternatives": {
+            "D": "No universal force option can bypass every consistency requirement safely.",
+            "E": "UnitTest /nodelete concerns test-class lifecycle, not general source import safety."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Compiling and Deploying Classes",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -402,14 +555,13 @@
         "question": "A deployment script imports updated classes, but the import fails with compilation errors. The team needs to rollback to the previous working version. Which mitigation strategy would have BEST prepared for this scenario?",
         "options": [
           "Maintaining separate development and production environments only",
-          "Exporting classes to XML backup files before the import using $SYSTEM.OBJ.Export()",
+          "Retain versioned deployable source, recoverable data backups, and a tested schema migration/recovery plan",
           "Using the GetModifiedDocNames API to detect changes",
           "Implementing automated testing after imports"
         ],
         "correct": [
           1
         ],
-        "explanation": "Exporting classes to XML backup files using $SYSTEM.OBJ.Export() before major imports provides a recovery path if imports fail. While separate environments, change detection, and automated testing are all important practices, having a backup export is the most direct rollback mechanism. The XML export can be quickly re-imported to restore the previous state. Best practice includes maintaining version control tags/branches corresponding to deployed versions as well. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T2.3-quiz.json",
@@ -418,17 +570,30 @@
           "publishedDate": "2026-01-24"
         },
         "feedback": {
-          "explanation": "Exporting classes to XML backup files using $SYSTEM.OBJ.Export() before major imports provides a recovery path if imports fail. While separate environments, change detection, and automated testing are all important practices, having a backup export is the most direct rollback mechanism. The XML export can be quickly re-imported to restore the previous state. Best practice includes maintaining version control tags/branches corresponding to deployed versions as well. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile",
-          "alternatives": {},
+          "explanation": "Prepare both code and data recovery. Exported or versioned source helps restore definitions, but it does not reverse schema migrations, deleted values or external effects; rehearse a change-specific recovery plan.",
+          "alternatives": {
+            "A": "Separate environments are useful but do not preserve a recoverable production state.",
+            "C": "Change detection identifies differences but does not restore data or code.",
+            "D": "Post-import tests can reveal failure but do not supply the missing recovery artifacts."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Compiling and Deploying Classes",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile"
+            },
+            {
+              "label": "Persistent Objects and Storage Globals",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

@@ -1,0 +1,472 @@
+{
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap": {
+    "label": "Adding Mappings to a Namespace",
+    "retrieved": "2026-12-23",
+    "contentSha256": "afcf96d3030b16c881cbfe58b532e81ea1934982a76db4191d6437d338565de7"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database": {
+    "label": "Configuring Local Databases",
+    "retrieved": "2026-12-23",
+    "contentSha256": "5691b6c35e0f72555a9d52231b958db948875c4a46b24f651175d67a14d93dc6"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config": {
+    "label": "Configuring Mirroring",
+    "retrieved": "2026-12-23",
+    "contentSha256": "fc12917c7e1458f3c12b01a5b84b1adae2ab31791802f81611d3342d543bc6dd"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set": {
+    "label": "Mirroring Architecture and Planning",
+    "retrieved": "2026-12-23",
+    "contentSha256": "7e34e9697b2cdd364e5769e680e573d7b279de9bd1fc58c3106c7e7d53b2ab8e"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_scalability": {
+    "label": "InterSystems IRIS Scalability Overview",
+    "retrieved": "2026-12-23",
+    "contentSha256": "6c55270fd323fbe28877f63fc0aabb84283be7a768fb49d7754018e3b1522ae2"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview": {
+    "label": "Overview of Distributed Caching",
+    "retrieved": "2026-12-23",
+    "contentSha256": "77cfddef005b942e8f9c879986595a561a482f7e0858383be3b405ef2d0c26bb"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt": {
+    "label": "Using Encrypted Databases",
+    "retrieved": "2026-12-23",
+    "contentSha256": "d31e7e17189df327f137bd8c442f98235bff9512ecec85c2a00acd11f9df3d44"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee": {
+    "label": "Data-Element Encryption",
+    "retrieved": "2026-12-23",
+    "contentSha256": "07b506e4a3becd4567625fa2a14600f3720e869a38fd42dec980ef42964f891c"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AAUDIT": {
+    "label": "Auditing",
+    "retrieved": "2026-12-23",
+    "contentSha256": "604f525f15beb0b9be963d70c07f545ae12c3fa20aab7df6634315151724cc7d"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources": {
+    "label": "Using Resources to Protect Assets",
+    "retrieved": "2026-12-23",
+    "contentSha256": "24d464b808ad3d8e74dbc78726eec3ee1f55713999e75a06d6f7f5e8c210610a"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI": {
+    "label": "Upgrade an Instance",
+    "retrieved": "2026-12-23",
+    "contentSha256": "d7268a8d0e905b81fc57ddd143fae9146313d3a9590d5f244796b2452441a21b"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_mirror": {
+    "label": "Upgrade a Mirrored System",
+    "retrieved": "2026-12-23",
+    "contentSha256": "47baf2e76efebd2290a6f36f87ecf27f67a1c9a116c5f37b34b35c14440ec29e"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_production": {
+    "label": "Creating a Production",
+    "retrieved": "2026-12-23",
+    "contentSha256": "000cd4664fecc57be7a1151ec97b8dd24d8340a76543e85109975c67de409b19"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_reusable": {
+    "label": "Defining Reusable Items for Use in Settings",
+    "retrieved": "2026-12-23",
+    "contentSha256": "473cbb8d1357492461737e80a85918a2a50611186a2cc5fc1ab3762f85cffc44"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW_intro": {
+    "label": "Conceptual Overview",
+    "retrieved": "2026-12-23",
+    "contentSha256": "50373253d5f795773b4f4aef23cddac9e27ffb1e51060bd5a3af26034085b0f9"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW": {
+    "label": "Using InterSystems Natural Language Processing (NLP)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "c757d7bb18bd464bbd30689f789f33260b9ef1d6097a65f7e2d534a533e67f41"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes": {
+    "label": "Defining Classes",
+    "retrieved": "2026-12-23",
+    "contentSha256": "343374cbed70ff0b107f0a07917a4fdb478aecc60249fe523e6b33496b855ac9"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj_intro": {
+    "label": "Introduction to Persistent Objects",
+    "retrieved": "2026-12-23",
+    "contentSha256": "e0b99fa7f1c6652a592e29b9bb5ada1d497fc8c10d8c36dd3effa732f2caa8ab"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_indexes": {
+    "label": "Define and Build Indexes",
+    "retrieved": "2026-12-23",
+    "contentSha256": "504cc601b74f2450fac4e154ec7975fea314af4189dad9ed73837d6578e61298"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_propstream": {
+    "label": "Working with Streams",
+    "retrieved": "2026-12-23",
+    "contentSha256": "25db198f091d6b080fca378529b4cb0ccac87ca4453a03b49b763940dbc6fd78"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj": {
+    "label": "Working with Persistent Objects",
+    "retrieved": "2026-12-23",
+    "contentSha256": "abdcfb89dfa564bdb13f16fab4cc168768a7730a2591e798b9e7199ccc8a0432"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_create": {
+    "label": "Creating and Modifying Dynamic Entities",
+    "retrieved": "2026-12-23",
+    "contentSha256": "7996300e71bb19389b398569dad948ad842d927ca08168396bb8a42dbe57cc56"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_converting": {
+    "label": "Converting Dynamic Entities to and from JSON",
+    "retrieved": "2026-12-23",
+    "contentSha256": "471666e76c9e50069ec0fa51e6fb7af6d3da440720db290a0e0d0dcca7dcea22"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_adaptor": {
+    "label": "Using the JSON Adaptor",
+    "retrieved": "2026-12-23",
+    "contentSha256": "5922ddc27aa696bd94a76ab9fc993441ac3f1cd45fe458661746d90ec63ac9b0"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_storageglobals": {
+    "label": "Persistent Objects and Storage Globals",
+    "retrieved": "2026-12-23",
+    "contentSha256": "adeeae96278f1b1744aa138ad809a84321c5373a07953c9f55854f5535043625"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_defpersobj": {
+    "label": "Defining Persistent Classes",
+    "retrieved": "2026-12-23",
+    "contentSha256": "7a0453985de7225e0f2e3957fe5b9d45cc5367b546602afe369e653b52a5bfca"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsontable": {
+    "label": "JSON_TABLE (SQL)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "71b97fa7fe01fc83de5d0b6149b4cd47ded7cab686f9e9305271b898e029b2c3"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsonobject": {
+    "label": "JSON_OBJECT (SQL)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "79267ba84daf9fca48854c7c9605bb4ef0471c6da83ce604577c35c2e9c244e9"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsonarray": {
+    "label": "JSON_ARRAY (SQL)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "2a1e089811ffa396f032f260d3fee991d6260ddb21e45248521cf36b86e8563a"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2GMDX_intro_mdx": {
+    "label": "Introduction to MDX",
+    "retrieved": "2026-12-23",
+    "contentSha256": "87dff42f39a993103a80026315a13f5debdd880f2a6d5f7582cc8f8466df43d1"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp": {
+    "label": "Transaction Processing",
+    "retrieved": "2026-12-23",
+    "contentSha256": "272f4938c2af211c03710724dc142872f6e888d60fb3050c994e8a317c6325f8"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret": {
+    "label": "Interpreting an SQL Query Plan",
+    "retrieved": "2026-12-23",
+    "contentSha256": "2ca3661ca3177ae0d33d6349a3d559a411f6cd9a0cc516100006880f528ecb0c"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze": {
+    "label": "Analyze SQL Statements and Statistics",
+    "retrieved": "2026-12-23",
+    "contentSha256": "047550713518e5944b4b2b7b63919a72c55c1cb1c3ac87a58e215139af298e01"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_opttable": {
+    "label": "Table Statistics for Query Optimizer",
+    "retrieved": "2026-12-23",
+    "contentSha256": "460af52aaef110de1dba8865bdf7a07615607f777e6691870e1309d87e6ed262"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency": {
+    "label": "Object Concurrency Options",
+    "retrieved": "2026-12-23",
+    "contentSha256": "7819e1de8cd027c4f1e4a4bc46acbbe256f08860f1a479cbccb169398d2311b7"
+  },
+  "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO": {
+    "label": "Use Visual Studio Code as a Development Environment for InterSystems Applications",
+    "retrieved": "2026-12-23",
+    "contentSha256": "5e72f91d2bbb05fd4fe1198f694c9e31ab9298df3cb2bd9e0b8b2259fe3e3f7a"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl": {
+    "label": "Examining Routine Performance Using ^%SYS.MONLBL",
+    "retrieved": "2026-12-23",
+    "contentSha256": "b074e64cb719cc8846b55840cb128efc6c8c2213ee27fe419c24ecf970601419"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK": {
+    "label": "Running InterSystems Products in Containers",
+    "retrieved": "2026-12-23",
+    "contentSha256": "72c398c4ed95808f9c9459ec14bfe18ccac3104192b90daa33ef2bdb4d8497f5"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy": {
+    "label": "Configuration Merge in Deployment",
+    "retrieved": "2026-12-23",
+    "contentSha256": "5f58e8a59270f759ba00320acaa644fe958e9acac7c0b101db652c5afca0cd77"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob": {
+    "label": "JOB (ObjectScript)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "c4ac1b173db0a7c7ea3f7ca530ea4864112c4457dad200fc298807bd9cadd13f"
+  },
+  "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_DEBUG": {
+    "label": "Run and Debug Your ObjectScript Code",
+    "retrieved": "2026-12-23",
+    "contentSha256": "1da15de0038d6e1e84311e6a0ded23988d94b290300635881bed8827eb3c3f50"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA": {
+    "label": "System Administration Guide",
+    "retrieved": "2026-12-23",
+    "contentSha256": "7cc94a0053845cf55314e51e1d90d6c2817c3daad22e29b5ac27dfb91712af22"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro": {
+    "label": "Introduction to Configuration Merge",
+    "retrieved": "2026-12-23",
+    "contentSha256": "8df49debe339489f915e715d7d4262d151f7a47ccd959664bfe521da6895922f"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_testcase": {
+    "label": "Extending the %UnitTest.TestCase Class",
+    "retrieved": "2026-12-23",
+    "contentSha256": "782cd8de57c3b40a4c1159c283245a9eb187c8b07399a91d9e7971481a0b0237"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute": {
+    "label": "Executing Unit Tests Using the %UnitTest.Manager Methods",
+    "retrieved": "2026-12-23",
+    "contentSha256": "012eb4df15b53547a02fba02d236674dc4cf71b56de693e77b5cf4e9a9789fb1"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_macros": {
+    "label": "Macros of the %UnitTest.TestCase Class",
+    "retrieved": "2026-12-23",
+    "contentSha256": "a21df0f71bea73c806fdf04781cde470c41065881a740ea4999ec8d916ff1b6f"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes_compile": {
+    "label": "Compiling and Deploying Classes",
+    "retrieved": "2026-12-23",
+    "contentSha256": "4451fa9e875e36b2df0084729b1a74ccd0c95c04ea9045cdd8c2fd4821d99220"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TTEP_TestProd": {
+    "label": "Testing Productions",
+    "retrieved": "2026-12-23",
+    "contentSha256": "7c97113df323e2a1894ba7899c0f07a0f568376bfc4107e37a7af711cb17aefa"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=TTEP_TestProd_Overview": {
+    "label": "TestControl",
+    "retrieved": "2026-12-23",
+    "contentSha256": "e3edf956d98eac2ec96e8a044be5403bbba08734dfb59d6e7e876de6382f431e"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ASC": {
+    "label": "Integrating InterSystems IRIS with Source Control Systems",
+    "retrieved": "2026-12-23",
+    "contentSha256": "fe68dab3adf497d345efd48086a9328a9599b6fae47635c8ea5f603d5383ed29"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF_ref": {
+    "label": "Source Code File REST API Reference",
+    "retrieved": "2026-12-23",
+    "contentSha256": "758a7e8d82f6ce6843c3219b6a1fcb3e1ccb91b89ecc495a61601f7e1d651696"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCF": {
+    "label": "Accessing Source Code Files Using REST",
+    "retrieved": "2026-12-23",
+    "contentSha256": "2b2bf160480eefcb464a992bdf2d951eac6759a12cf3128b986a6f70e9b89a39"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes": {
+    "label": "Deciding How to Use InterSystems IRIS with Python",
+    "retrieved": "2026-12-23",
+    "contentSha256": "6cb532d0f2ae2068fb9c39c6874841c4b1da0f8c73355b4e15228e6ace3933d4"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs": {
+    "label": "Introduction and Configuration",
+    "retrieved": "2026-12-23",
+    "contentSha256": "fd615e7ee4eda8d465ec278d445aa195b12670bee27e3a1158fb8f9e7473dd0a"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata": {
+    "label": "Bridge the Gap Between ObjectScript and Embedded Python",
+    "retrieved": "2026-12-23",
+    "contentSha256": "3151f57515398c50ba79ae792ad32c3c12412caff2abcfe52a66e817b20118fe"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris": {
+    "label": "Call InterSystems IRIS from Embedded Python",
+    "retrieved": "2026-12-23",
+    "contentSha256": "bf8df4e0ed5d98ea67167ef0b39cc450ba2315a53727f6684cafe9de4526b210"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA_connecting": {
+    "label": "Using the JDBC Driver",
+    "retrieved": "2026-12-23",
+    "contentSha256": "e23aebf97afbf3a912cfd28195b80a6b76907497af8aedff9d67de8f3e3848a8"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA_refapi": {
+    "label": "JDBC Quick Reference",
+    "retrieved": "2026-12-23",
+    "contentSha256": "ceb27934d271beb6ffcee764b3bbd2514ca14a3a8442f9e154f1361d6d786b61"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_unixodbc": {
+    "label": "Defining an ODBC Data Source on UNIX®",
+    "retrieved": "2026-12-23",
+    "contentSha256": "4c08e344f79e0d1cd5b72b3625caf9ebd2a49ccdf737d5047ee0bcb6c32281c4"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_parms": {
+    "label": "ODBC Connection Parameters",
+    "retrieved": "2026-12-23",
+    "contentSha256": "758e49a96f7e4f2b1d496f82c7f7e07adf70d9c4a79670050893b7a0896e3aaa"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_winodbc": {
+    "label": "Defining an ODBC Data Source on Windows",
+    "retrieved": "2026-12-23",
+    "contentSha256": "f437e0faff3582fa2df3d94072752c5635541f64b9b404a0e5787534de2697cb"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_esql": {
+    "label": "Using Embedded SQL",
+    "retrieved": "2026-12-23",
+    "contentSha256": "02ff0fb9adb81ab7032d6270b72c33f3cd901133a13110d6204fb5bd0b76769a"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv": {
+    "label": "%CHECKPRIV (SQL)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "939f4a7e27cea16c8a921ce2eb4ddf857417d75d2a04d47efc4d0cfa4f0d211a"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges": {
+    "label": "SQL Users, Roles, and Privileges",
+    "retrieved": "2026-12-23",
+    "contentSha256": "b991df8a56b3e4621566bef5572b3ece41c8ce039ec69684715949cd5dd2fedf"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql": {
+    "label": "Using Dynamic SQL",
+    "retrieved": "2026-12-23",
+    "contentSha256": "6a2eda0b87c700b61dde839736b7d6812f6407f8909dc27aac3e38fc84d53a26"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_shell": {
+    "label": "Using the SQL Shell Interface",
+    "retrieved": "2026-12-23",
+    "contentSha256": "6e7a41fe9d077b1c8651815a67c7df8e454734b404f4b962fe4ffa3c58e5889e"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_grant": {
+    "label": "GRANT (SQL)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "e174ecd6dc552c13437a0c8efe0be9274adb1da509fccab2d7f8fbe49bff4187"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_top": {
+    "label": "TOP (SQL)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "dd05a7c20470204b35c5fad38a5b53e03e7822f8714534d2b3adc02797b39217"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_tunetable": {
+    "label": "TUNE TABLE (SQL)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "c95d4d969f7ddb95829ebd59c09138e0151b66e0402b06b18c00def51fe0af25"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_specification": {
+    "label": "Modifying the Specification Class",
+    "retrieved": "2026-12-23",
+    "contentSha256": "cf534e9f8b64fe975520558807dc583bdcfb0347d55fde3b4010722c82f852f6"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro": {
+    "label": "Introduction to Creating REST Services",
+    "retrieved": "2026-12-23",
+    "contentSha256": "e95563d2dd4aed597e0b45014a89d2c1ad448b652f479b11b3015c5109b12950"
+  },
+  "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_apimgr": {
+    "label": "InterSystems API Manager",
+    "retrieved": "2026-12-23",
+    "contentSha256": "e40403968de15d03b9bf8c808dbe67498dc0451da1ab166bab38c46f1d229bb4"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing": {
+    "label": "Securing REST Services",
+    "retrieved": "2026-12-23",
+    "contentSha256": "7e4a7f3f59d36af3c3a7017f61f0d4ca12be9c27e8c1b067933d5138ca266035"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_iam_oauth": {
+    "label": "OAuth 2.0 and OpenID Connect",
+    "retrieved": "2026-12-23",
+    "contentSha256": "361164ef2c13f40fb719c10a125a054da07d7f2c5da89db149251f029e3a698f"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest": {
+    "label": "Creating a REST Service Manually",
+    "retrieved": "2026-12-23",
+    "contentSha256": "b6a19fae1f92efda3963c6849e932a578d888b1b94f05d5265d7a6aa7d4b2c70"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_trycatch": {
+    "label": "Using TRY-CATCH",
+    "retrieved": "2026-12-23",
+    "contentSha256": "b986efea263386d24e4e0a9406281abae0e69f2ad4f9178b38335abdd9a88cf0"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_vstorage": {
+    "label": "$STORAGE (ObjectScript)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "866bcd04af7636fbac4c330ff8e8f95eab2e926d8453d8a74e06b77811694de1"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_variables": {
+    "label": "ObjectScript Variables and Scope",
+    "retrieved": "2026-12-23",
+    "contentSha256": "50dfe19bb7bbdef27022862b2b6372bb65b947280fd4bb7c6201b74e56f7a1cb"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_limits": {
+    "label": "General System Limits",
+    "retrieved": "2026-12-23",
+    "contentSha256": "25c2d3d899a68751b86ff02014e0bd5fab04c599270b1dae10df4b705f297523"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt": {
+    "label": "Encryption",
+    "retrieved": "2026-12-23",
+    "contentSha256": "aa0688c1bec32d8c8a08684a665eeabf590f09c4e1ecc4cfafec44a6b94a34cf"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fxecute": {
+    "label": "$XECUTE (ObjectScript)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "107ec6be695adf3b4a4123f7a6ad91e7207f2fcf62e6d9b4c71b2df6f8694235"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_backup": {
+    "label": "Backup and Restore",
+    "retrieved": "2026-12-23",
+    "contentSha256": "26558cddeaf317ef631ee1182ebc38f82e7f7956a9fc9991664d30a844ed60d1"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_tls": {
+    "label": "Configuring TLS",
+    "retrieved": "2026-12-23",
+    "contentSha256": "bce18de3abf3f70babeb6977a1234fc2c52c4f12cf0e31a3729b4409d2505e62"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fzconvert": {
+    "label": "$ZCONVERT (ObjectScript)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "200e7e2b27416b6ce840166c9b7074bd9c2065ae989cf9d614e7cf8e3fad6cb2"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_roles": {
+    "label": "Roles",
+    "retrieved": "2026-12-23",
+    "contentSha256": "fec220d25ac3ed0c81faba950fe5e1485e40036ba579afa62cb41769b018af04"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback": {
+    "label": "TROLLBACK (ObjectScript)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "d1d8d858a53d8118068e5489ad7b304e205b051d2ae8c44d7db79db4a2991c78"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit": {
+    "label": "TCOMMIT (ObjectScript)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "8723dbdad4463414d95c6f39229ce8ec9d285983f8f948b83f770f6cb4d0756d"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal": {
+    "label": "Journaling Overview",
+    "retrieved": "2026-12-23",
+    "contentSha256": "8a38a7de38d1f05d3649afb25104e6e53a18cc30d8706d6c377faafa96ef776c"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_clock": {
+    "label": "LOCK (ObjectScript)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "f71e7d9ae5fa00bc2e6e2ae1cebd9a690ce2a095b0a4ffb818c232bf0d94b48c"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_lock": {
+    "label": "LOCK (SQL)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "8deafb2c58fec571a35d824f350a1eaa9b888232cfccf11f86bfdd4bb622290f"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_slock": {
+    "label": "^$LOCK (ObjectScript)",
+    "retrieved": "2026-12-23",
+    "contentSha256": "d9d91a7d4d617a689217c6d59fd350d071fc4d600dc8765a9501910042f95557"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_intro": {
+    "label": "Introduction to the Work Queue Manager",
+    "retrieved": "2026-12-23",
+    "contentSha256": "b96d58dfc70b16a011fc2bd5680b201ae6a8739b96d6feb6db8b5535f65aa323"
+  },
+  "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GWORK_setup_teardown": {
+    "label": "Specifying Setup and Teardown Processing",
+    "retrieved": "2026-12-23",
+    "contentSha256": "82ab7389d8f37cebcb6af4e4ca94f947b9d792b9a874373bfb908b496095d0b7"
+  },
+  "https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?CLASSNAME=%25SYSTEM.AbstractWorkMgr&LIBRARY=%25SYS": {
+    "label": "%SYSTEM.AbstractWorkMgr class reference — Sync and WaitForComplete",
+    "retrieved": "2026-12-23",
+    "contentSha256": "dbb2d84491338c061df2e1cadb014d91765e7fa3901c83514e10efa3ab188e8c"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T3.4: Creates REST Services",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,26 @@
           0
         ],
         "feedback": {
-          "explanation": "IRIS supports specification-first workflows that generate supporting classes from an API description. The generated service still needs review, validation and application security rules.",
+          "explanation": "Specification-first tooling generates classes from the supported API contract, leaving business logic to the implementation. Keep the contract, generated dispatch and implementation responsibilities distinct.",
           "alternatives": {
-            "B": "Mirroring supports database availability and recovery, not REST class generation.",
-            "C": "An ODBC view is a relational interface, not an OpenAPI service workflow.",
-            "D": "A process memory limit does not define a REST contract."
-          }
+            "B": "A mirror replicates databases and does not generate an HTTP contract implementation.",
+            "C": "An ODBC view is a SQL data-access object, not a REST code generator.",
+            "D": "A memory limit does not define or generate API operations."
+          },
+          "references": [
+            {
+              "label": "Modifying the Specification Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_specification"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +54,22 @@
           0
         ],
         "feedback": {
-          "explanation": "IAM is a separate API gateway component for monitoring, controlling and governing API traffic. The service still needs its own request validation and business authorization.",
+          "explanation": "IAM is a separate API gateway/management component for monitoring and controlling HTTP API traffic. It complements endpoint authentication, authorization and validation rather than replacing application business checks.",
           "alternatives": {
-            "B": "IAM does not replace class compilation or service-level business authorization.",
-            "C": "Request validation remains part of the endpoint's application contract and handling.",
-            "D": "IAM is not a database mirror member."
-          }
+            "B": "IAM does not compile IRIS classes or automatically add business authorization to their methods.",
+            "C": "Input must still be validated by the service at the appropriate trust boundary.",
+            "D": "An API gateway is not a database failover mirror member."
+          },
+          "references": [
+            {
+              "label": "InterSystems API Manager",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_apimgr"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -64,10 +88,24 @@
           2
         ],
         "feedback": {
-          "explanation": "A secure endpoint separates transport protection, caller identity, authorization and input validation. Error responses should not disclose internal implementation details.",
+          "explanation": "Combine transport protection, supported authentication, operation/data authorization and input validation. Bind database values and return safe errors; valid JSON or a successful login does not authorize every operation.",
           "alternatives": {
-            "D": "Stack traces and internal paths can expose sensitive implementation information."
-          }
+            "D": "Stack traces and internal paths can disclose implementation details and should not be returned indiscriminately."
+          },
+          "references": [
+            {
+              "label": "Securing REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing"
+            },
+            {
+              "label": "OAuth 2.0 and OpenID Connect",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_iam_oauth"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -84,18 +122,32 @@
           0
         ],
         "feedback": {
-          "explanation": "The API contract, documentation and examples should stay aligned with response behavior so consumers can assess compatibility. A schema change may need versioning or migration guidance.",
+          "explanation": "Update the versioned contract and examples and assess consumer compatibility. A code change alone can leave clients relying on obsolete fields, types or status behavior.",
           "alternatives": {
-            "B": "Lock threshold configuration does not document an API response schema.",
-            "C": "Unchanged certificates do not require a trust-store change for a schema update.",
-            "D": "REST resources do not require a distinct global mapping for each path."
-          }
+            "B": "A lock threshold does not document or version the API response.",
+            "C": "Unchanged certificates do not require a trust-store change merely because JSON fields changed.",
+            "D": "REST response schema changes do not universally require new global mappings."
+          },
+          "references": [
+            {
+              "label": "Modifying the Specification Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_specification"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 5,
         "type": "single",
-        "question": "Which class must your REST service class extend to create a REST service in InterSystems IRIS?",
+        "question": "Which base class is used for an IRIS REST dispatch class? Spec-first services also have separate specification and implementation classes.",
         "options": [
           "%CSP.REST",
           "%REST.Service",
@@ -105,7 +157,6 @@
         "correct": [
           0
         ],
-        "explanation": "REST services in InterSystems IRIS must extend %CSP.REST, which provides the foundation for handling HTTP requests and routing them to appropriate methods. %SOAP.WebService is for SOAP services, not REST. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -114,14 +165,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "REST services in InterSystems IRIS must extend %CSP.REST, which provides the foundation for handling HTTP requests and routing them to appropriate methods. %SOAP.WebService is for SOAP services, not REST. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "The dispatch class inherits %CSP.REST and routes incoming requests. In spec-first development, the specification and implementation have their own base classes and should not be conflated with dispatch.",
+          "alternatives": {
+            "B": "%REST.Service is not the documented dispatch superclass.",
+            "C": "The named SOAP service model is not the REST dispatch class.",
+            "D": "%Net.REST.Service is not the documented dispatch superclass."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -139,7 +202,6 @@
           0,
           2
         ],
-        "explanation": "Two approaches are supported: an XData UrlMap block in a %CSP.REST subclass, and a spec-first OpenAPI definition from which IRIS generates the dispatch class. Routes do not live in iris.cpf, which configures the instance rather than any application, and the Management Portal defines the web application that hosts the service, not its routes. [ WebMethod ] is real but belongs to SOAP web services, where it marks a method as a SOAP operation -- it registers no REST route.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -149,22 +211,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Two approaches are supported: an XData UrlMap block in a %CSP.REST subclass, and a spec-first OpenAPI definition from which IRIS generates the dispatch class. Routes do not live in iris.cpf, which configures the instance rather than any application, and the Management Portal defines the web application that hosts the service, not its routes. [ WebMethod ] is real but belongs to SOAP web services, where it marks a method as a SOAP operation -- it registers no REST route.",
-          "alternatives": {},
+          "explanation": "Manually coded dispatch uses XData UrlMap, while specification-first tooling generates routing from the supported OpenAPI specification. Configure the web application dispatch separately.",
+          "alternatives": {
+            "B": "The CPF is not the REST operation routing map.",
+            "D": "A web application selects dispatch, but Portal configuration alone does not define all operation routes.",
+            "E": "WebMethod is not the automatic REST routing registration mechanism described here."
+          },
           "references": [
             {
-              "label": "Creating REST services",
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
-            },
-            {
-              "label": "Securing REST services",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_security"
-            },
-            {
-              "label": "InterSystems API Manager",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_apimgr_help"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -180,7 +246,6 @@
         "correct": [
           1
         ],
-        "explanation": "The XData UrlMap block defines the routing configuration, mapping URL patterns and HTTP methods to class methods. This block contains XML that specifies Routes and Maps for the REST service. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -189,14 +254,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The XData UrlMap block defines the routing configuration, mapping URL patterns and HTTP methods to class methods. This block contains XML that specifies Routes and Maps for the REST service. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "XData UrlMap contains the Routes map for a manually coded %CSP.REST subclass. Route and Map entries select handler methods or forward to other dispatch classes.",
+          "alternatives": {
+            "A": "Routes is an XML element inside the UrlMap content, not the required XData block name.",
+            "C": "Mapping is not the documented block name.",
+            "D": "HTTPConfig is not the documented routing XData name."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -212,7 +289,6 @@
         "correct": [
           0
         ],
-        "explanation": "The correct syntax uses the Route element with Url attribute containing the path (with :id for parameters), Method for the HTTP verb, and Call for the method name to invoke. The colon notation (:id) indicates a URL parameter. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -221,14 +297,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The correct syntax uses the Route element with Url attribute containing the path (with :id for parameters), Method for the HTTP verb, and Call for the method name to invoke. The colon notation (:id) indicates a URL parameter. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "A Route uses Url, Method and Call attributes, with :id as a path parameter passed to the handler. Validate and authorize the received ID in the handler.",
+          "alternatives": {
+            "B": "Map Forward delegates to another REST class rather than calling GetPatient as a route method.",
+            "C": "These attribute names and path-variable notation do not match the shown IRIS UrlMap syntax.",
+            "D": "URL/Pattern/GET is not the documented Route element form."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -250,7 +338,6 @@
           3,
           5
         ],
-        "explanation": "RESTful services typically use GET (retrieve), POST (create), PUT (update), DELETE (remove), and OPTIONS (describe). CONNECT is used for proxying and is not typically part of REST API design. PATCH is also common for partial updates. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -259,30 +346,39 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "RESTful services typically use GET (retrieve), POST (create), PUT (update), DELETE (remove), and OPTIONS (describe). CONNECT is used for proxying and is not typically part of REST API design. PATCH is also common for partial updates. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "GET, POST, PUT, DELETE and OPTIONS have commonly used API semantics. PUT can create or replace depending on the API contract, and POST is not restricted to creation; use the documented operation semantics.",
+          "alternatives": {
+            "E": "CONNECT is an HTTP tunneling method, not the resource-operation method targeted by this REST design question."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 10,
         "type": "single",
-        "question": "In spec-first REST development, what is the primary file format used to define the REST API contract?",
+        "question": "Which specification defines the contract used by the documented IRIS specification-first REST tooling?",
         "options": [
           "WSDL (Web Services Description Language)",
-          "OpenAPI Specification (formerly Swagger)",
+          "OpenAPI 2.0 (Swagger), in the format supported by the IRIS generator",
           "RAML (RESTful API Modeling Language)",
           "JSON Schema"
         ],
         "correct": [
           1
         ],
-        "explanation": "InterSystems IRIS supports the OpenAPI Specification (OAS) format for spec-first REST development. You can import an OpenAPI specification to automatically generate REST service classes. WSDL is for SOAP services, not REST. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -291,14 +387,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "InterSystems IRIS supports the OpenAPI Specification (OAS) format for spec-first REST development. You can import an OpenAPI specification to automatically generate REST service classes. WSDL is for SOAP services, not REST. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "The documented IRIS specification-first mechanism uses OpenAPI 2.0. JSON or YAML are representation formats; OpenAPI defines the API contract model and supported generator behavior.",
+          "alternatives": {
+            "A": "WSDL describes a different service-contract model commonly associated with SOAP.",
+            "C": "RAML is another API description approach, not the specification used by this documented IRIS generator.",
+            "D": "JSON Schema describes data structures but is not the complete OpenAPI service contract."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Modifying the Specification Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_specification"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -307,7 +415,7 @@
         "question": "What are the advantages of using the spec-first approach for REST service development? Select all that apply.",
         "options": [
           "API contract is defined before implementation",
-          "Automatic generation of implementation classes",
+          "Generation of dispatch code and initial implementation stubs",
           "Better collaboration between frontend and backend teams",
           "No need to write any code",
           "Automatic documentation generation",
@@ -319,7 +427,6 @@
           2,
           4
         ],
-        "explanation": "Spec-first advantages include defining the contract upfront, automatic class generation, improved team collaboration, and automatic documentation. You still need to implement business logic, and performance depends on implementation quality. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -328,30 +435,40 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Spec-first advantages include defining the contract upfront, automatic class generation, improved team collaboration, and automatic documentation. You still need to implement business logic, and performance depends on implementation quality. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "A contract-first process supports shared design, generated dispatch/stubs and documentation. Generated stubs still require business code, validation and tests; performance must be measured independently.",
+          "alternatives": {
+            "D": "Application behavior is not implemented automatically merely by writing the specification.",
+            "F": "Code generation does not guarantee an optimized workload or latency budget."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Modifying the Specification Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_specification"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 12,
         "type": "single",
-        "question": "When using JWT (JSON Web Token) authentication for a REST service, which two classes must you configure to enable this authentication method?",
+        "question": "For the documented OAuth-secured REST resource-server pattern, which setup is appropriate?",
         "options": [
           "OAuth/OpenID Connect client configuration and the dispatch class",
           "The implementation (.impl) class and the specification (.spec) class",
-          "OAuth/OpenID Connect client configuration and the specification (.spec) class",
+          "Configure the OAuth resource-server/client metadata and the web application delegated-authentication path, with the documented authentication routine",
           "The dispatch class and CSP application security settings"
         ],
         "correct": [
           2
         ],
-        "explanation": "To enable JWT authentication, you must configure the OAuth/OpenID Connect client configuration in the system and update the specification (.spec) class to reference this authentication method. The .impl class contains business logic, not security configuration. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -360,14 +477,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "To enable JWT authentication, you must configure the OAuth/OpenID Connect client configuration in the system and update the specification (.spec) class to reference this authentication method. The .impl class contains business logic, not security configuration. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing",
-          "alternatives": {},
+          "explanation": "Use the documented OAuth resource-server setup, delegated web authentication and the authentication routine appropriate to the deployment. JWT is a token representation, not a rule that configuring two generated class names automatically authenticates callers.",
+          "alternatives": {
+            "A": "A dispatch class alone omits the required resource-server and authentication-path configuration.",
+            "B": "Generating specification and implementation classes does not establish token validation.",
+            "D": "Generic application security settings without the OAuth resource-server setup do not complete this pattern."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Securing REST Services",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing"
+            },
+            {
+              "label": "OAuth 2.0 and OpenID Connect",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_iam_oauth"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -383,7 +512,6 @@
         "correct": [
           2
         ],
-        "explanation": "Setting 'Parameter HandleCorsRequest = 1;' enables CORS support in the REST service class. This allows the service to handle preflight OPTIONS requests and add appropriate CORS headers to responses for cross-origin requests. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -392,35 +520,47 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Setting 'Parameter HandleCorsRequest = 1;' enables CORS support in the REST service class. This allows the service to handle preflight OPTIONS requests and add appropriate CORS headers to responses for cross-origin requests. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "HandleCorsRequest=1 enables the documented CORS header-processing path for manually coded REST. Configure the allowed origins and relevant request behavior as required; CORS is not authentication or authorization.",
+          "alternatives": {
+            "A": "CORS is not the documented parameter name in this class.",
+            "B": "A content type does not enable CORS processing.",
+            "D": "AllowOrigin is not the documented class parameter named here."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 14,
         "type": "multiple",
-        "question": "Which of the following are valid authentication methods for securing REST services in InterSystems IRIS?",
+        "question": "Which authentication patterns can secure an IRIS API when implemented through the appropriate supported web application, OAuth or gateway configuration? (Select all that apply)",
         "options": [
           "Basic Authentication (username/password)",
-          "JWT (JSON Web Token)",
+          "JWT-based authentication with proper token validation in a supported configuration",
           "OAuth 2.0",
-          "API Key",
+          "An API key checked only by JavaScript in the caller browser",
           "Kerberos",
-          "Certificate-based authentication"
+          "Client-certificate authentication enforced by an appropriately configured gateway or delegated-authentication layer"
         ],
         "correct": [
           0,
           1,
           2,
-          4
+          4,
+          5
         ],
-        "explanation": "InterSystems IRIS REST services support Basic Authentication, JWT, OAuth 2.0, and Kerberos authentication methods through CSP application configuration and OAuth/OpenID Connect integration. API Key and certificate-based authentication require custom implementation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -429,14 +569,24 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "InterSystems IRIS REST services support Basic Authentication, JWT, OAuth 2.0, and Kerberos authentication methods through CSP application configuration and OAuth/OpenID Connect integration. API Key and certificate-based authentication require custom implementation. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing",
-          "alternatives": {},
+          "explanation": "Authentication can be enforced through supported web, OAuth and gateway layers. Basic credentials require protected transport; JWTs require validation, and certificate identity must be mapped appropriately. The endpoint must still authorize the operation.",
+          "alternatives": {
+            "D": "A browser-only check is controlled by the caller and does not authenticate the request at the server."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Securing REST Services",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing"
+            },
+            {
+              "label": "OAuth 2.0 and OpenID Connect",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_iam_oauth"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -452,7 +602,6 @@
         "correct": [
           0
         ],
-        "explanation": "REST service authentication is configured in the Web Applications settings under System Administration > Security > Applications > Web Applications. Here you specify the CSP application path, authentication method, and required security settings. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -461,14 +610,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "REST service authentication is configured in the Web Applications settings under System Administration > Security > Applications > Web Applications. Here you specify the CSP application path, authentication method, and required security settings. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing",
-          "alternatives": {},
+          "explanation": "Configure the REST web application through the Web Applications security page and select its supported authentication settings. The dispatch code still needs appropriate operation and data authorization.",
+          "alternatives": {
+            "B": "This is not the documented Portal path for web application authentication.",
+            "C": "Interoperability production configuration is not the REST web application security page.",
+            "D": "This is not the documented authentication configuration navigation."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Securing REST Services",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing"
+            },
+            {
+              "label": "OAuth 2.0 and OpenID Connect",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_iam_oauth"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -484,7 +645,6 @@
         "correct": [
           1
         ],
-        "explanation": "The %request object provides access to all incoming HTTP request data including headers, query parameters, URL parameters, and the request body. It is automatically available in REST service methods for processing client requests. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -493,30 +653,41 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The %request object provides access to all incoming HTTP request data including headers, query parameters, URL parameters, and the request body. It is automatically available in REST service methods for processing client requests. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "%request supplies the incoming HTTP request context, including supported header, parameter and body access. Treat its contents as input requiring validation and authorization.",
+          "alternatives": {
+            "A": "The response context and output operations construct the response.",
+            "C": "A request object does not itself manage database transaction boundaries.",
+            "D": "Access to request fields does not automatically implement all authentication and authorization policy."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 17,
         "type": "single",
-        "question": "Which method should you call to return a JSON response from a REST service method?",
+        "question": "For a small %DynamicObject response in a manually coded REST handler, which option sets the JSON content type and actually writes the serialized body?",
         "options": [
           "Write ##class(%Library.DynamicObject).%ToJSON()",
-          "Do ..WriteJSON(myObject)",
+          "Set %response.ContentType = \"application/json\" Write myObject.%ToJSON()",
           "Return %response.WriteJSON(myObject)",
           "Set %response.ContentType = \"application/json\""
         ],
         "correct": [
           1
         ],
-        "explanation": "The inherited method WriteJSON() is used to serialize objects or dynamic objects to JSON and write them to the HTTP response stream with the correct content-type header. This is the standard pattern for returning JSON data from REST endpoints. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -525,14 +696,31 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The inherited method WriteJSON() is used to serialize objects or dynamic objects to JSON and write them to the HTTP response stream with the correct content-type header. This is the standard pattern for returning JSON data from REST endpoints. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "Set the response content type and write the JSON serialization of the actual dynamic object. This small-response example is not a streaming strategy for arbitrarily large content.",
+          "alternatives": {
+            "A": "Calling %ToJSON on the class rather than the response object does not serialize the requested instance.",
+            "C": "The invented %response.WriteJSON call is not the documented operation used here.",
+            "D": "Setting ContentType alone does not emit a response body."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
-          ]
+          ],
+          "example": {
+            "title": "Write a JSON body explicitly",
+            "code": "Set body = {\"status\":\"ok\"}\nSet %response.ContentType = \"application/json\"\nWrite body.%ToJSON()",
+            "note": "The content type describes the representation; Write emits it. Define HTTP status and error handling according to the endpoint contract."
+          }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -553,7 +741,6 @@
           3,
           4
         ],
-        "explanation": "API Manager provides monitoring, rate limiting, analytics/reporting, and a developer portal. Code generation is handled by the OpenAPI import feature in IRIS itself, and database migration is not an API Manager function. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -562,20 +749,27 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "API Manager provides monitoring, rate limiting, analytics/reporting, and a developer portal. Code generation is handled by the OpenAPI import feature in IRIS itself, and database migration is not an API Manager function. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
-          "alternatives": {},
+          "explanation": "IAM provides traffic monitoring, usage controls, analytics and developer onboarding features appropriate to the installed edition and version. REST implementation generation and database migration remain separate responsibilities.",
+          "alternatives": {
+            "C": "IRIS REST generation tools generate application classes; that is not IAM gateway code generation.",
+            "F": "Database schema migration is not an API gateway feature."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW"
+              "label": "InterSystems API Manager",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_apimgr"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 19,
         "type": "single",
-        "question": "When documenting a REST service using OpenAPI, which section defines the data structures used in requests and responses?",
+        "question": "In an OpenAPI 2.0 (Swagger) document used by the documented IRIS spec-first generator, where are reusable schema definitions declared?",
         "options": [
           "definitions",
           "components/schemas",
@@ -583,9 +777,8 @@
           "types"
         ],
         "correct": [
-          1
+          0
         ],
-        "explanation": "In OpenAPI 3.x, the components/schemas section defines reusable data structures (schemas) for request and response bodies. In OpenAPI 2.0 (Swagger), this was called 'definitions'. These schemas use JSON Schema format. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -594,14 +787,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "In OpenAPI 3.x, the components/schemas section defines reusable data structures (schemas) for request and response bodies. In OpenAPI 2.0 (Swagger), this was called 'definitions'. These schemas use JSON Schema format. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "OpenAPI 2.0 uses definitions for reusable schemas. OpenAPI 3 uses components/schemas, so choose the location for the specification version actually consumed by the tooling.",
+          "alternatives": {
+            "B": "components/schemas belongs to OpenAPI 3, not the specified OpenAPI 2 document.",
+            "C": "models is not the reusable schema container for this specification.",
+            "D": "types is not that OpenAPI 2 container."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Modifying the Specification Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_specification"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": true
         }
       },
       {
@@ -617,7 +822,6 @@
         "correct": [
           1
         ],
-        "explanation": "HTTP status code 201 Created indicates that a new resource was successfully created. The response should typically include a Location header with the URI of the new resource. 200 OK is for successful GET/PUT, 204 for successful DELETE. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -626,14 +830,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "HTTP status code 201 Created indicates that a new resource was successfully created. The response should typically include a Location header with the URI of the new resource. 200 OK is for successful GET/PUT, 204 for successful DELETE. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "201 Created reports successful resource creation. Follow the API contract for a representation and Location header where applicable; distinguish completed creation from asynchronous acceptance.",
+          "alternatives": {
+            "A": "200 can represent successful operations, but does not specifically communicate newly created resource semantics here.",
+            "C": "202 indicates accepted processing that need not have completed.",
+            "D": "204 indicates success without response content, not the specific creation status asked for."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -643,7 +859,7 @@
         "options": [
           "Use nouns for resource names (e.g., /patients, not /getPatients)",
           "Use HTTP methods to indicate operations (GET, POST, PUT, DELETE)",
-          "Include version number in the URL (e.g., /api/v1/patients)",
+          "Define an explicit versioning policy; a versioned URL is one possible approach",
           "Always return XML format for compatibility",
           "Use meaningful HTTP status codes",
           "Include authentication tokens in URL query parameters"
@@ -654,7 +870,6 @@
           2,
           4
         ],
-        "explanation": "REST best practices include using nouns for resources, HTTP methods for operations, API versioning, and meaningful status codes. JSON is the standard format (not XML), and authentication tokens should be in headers (Authorization), not URL parameters for security. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -663,14 +878,25 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "REST best practices include using nouns for resources, HTTP methods for operations, API versioning, and meaningful status codes. JSON is the standard format (not XML), and authentication tokens should be in headers (Authorization), not URL parameters for security. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro",
-          "alternatives": {},
+          "explanation": "Use resource-oriented routes, HTTP method semantics, a documented version policy and meaningful status codes. Versioning need not always be in the URL, and response format follows the contract.",
+          "alternatives": {
+            "D": "REST does not require XML for every response.",
+            "F": "Tokens in query strings can leak through logs and browser history; use the supported protected authorization channel."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -686,7 +912,6 @@
         "correct": [
           1
         ],
-        "explanation": "The Forward attribute in a Map element delegates request handling to another REST service class. This allows you to organize large APIs by splitting functionality across multiple classes while maintaining a unified URL structure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -695,14 +920,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The Forward attribute in a Map element delegates request handling to another REST service class. This allows you to organize large APIs by splitting functionality across multiple classes while maintaining a unified URL structure. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "A Map prefix forwards matching URL segments to another REST dispatch class inside the routing structure. Map order matters because the first matching prefix is used.",
+          "alternatives": {
+            "A": "Forward here names another REST class rather than an arbitrary remote server.",
+            "C": "Internal dispatch delegation is not an HTTP permanent redirect.",
+            "D": "This is not a proxy configuration switch."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -718,7 +955,6 @@
         "correct": [
           1
         ],
-        "explanation": "URL parameters defined with colon notation (:id) are automatically passed as method parameters with a 'p' prefix. So ':id' becomes the 'pId' parameter in the method signature: Method GetPatient(pId As %String). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -727,14 +963,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "URL parameters defined with colon notation (:id) are automatically passed as method parameters with a 'p' prefix. So ':id' becomes the 'pId' parameter in the method signature: Method GetPatient(pId As %String). Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "The route placeholder is passed as a positional handler argument; pId is the chosen method parameter name. It is not automatically stored as a query-string parameter merely because it appears in the path.",
+          "alternatives": {
+            "A": "The shown Get call is not how this route argument is passed.",
+            "C": "%request.Data is used for applicable request parameters, not the automatic path-argument mechanism.",
+            "D": "%urlparameters is not the documented route-argument object."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -750,7 +998,6 @@
         "correct": [
           1
         ],
-        "explanation": "Best practice is to set an appropriate HTTP status code (4xx for client errors, 5xx for server errors) and return error details in a consistent JSON structure. Use %response.Status to set the status code and return structured error information. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -759,30 +1006,41 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Best practice is to set an appropriate HTTP status code (4xx for client errors, 5xx for server errors) and return error details in a consistent JSON structure. Use %response.Status to set the status code and return structured error information. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "Return an appropriate status and a contract-defined safe error body. Record diagnostic details server-side; distinguish client input, authentication, authorization, missing resources and unexpected server failures.",
+          "alternatives": {
+            "A": "Always returning 200 hides the operation failure from HTTP clients and monitoring.",
+            "C": "An uncaught exception does not guarantee the intended safe, stable API error contract.",
+            "D": "A missing resource or validation error is not automatically a server-internal 500 error."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 25,
         "type": "single",
-        "question": "When importing an OpenAPI specification into InterSystems IRIS, which type of class is automatically generated?",
+        "question": "Which class set does the documented IRIS specification-first tooling generate?",
         "options": [
           "Only the implementation (.impl) class",
           "Only the specification (.spec) class",
-          "Both specification (.spec) and implementation (.impl) classes",
+          "A specification (.spec), dispatch (.disp), and initial implementation (.impl) class",
           "A single combined REST service class"
         ],
         "correct": [
           2
         ],
-        "explanation": "Importing an OpenAPI specification generates both a .spec class (containing the API contract and routing) and a .impl class (containing method stubs for implementation). The .spec class should not be modified as it's regenerated from the specification. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -791,14 +1049,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Importing an OpenAPI specification generates both a .spec class (containing the API contract and routing) and a .impl class (containing method stubs for implementation). The .spec class should not be modified as it's regenerated from the specification. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "The generator creates specification, dispatch and implementation stub classes. Extend the implementation with business logic and avoid editing generated dispatch directly; regenerating preserves the documented implementation editing workflow.",
+          "alternatives": {
+            "A": "The implementation is only one part of the generated class set.",
+            "B": "The specification alone is not the generated request handling implementation.",
+            "D": "The documented architecture separates these responsibilities across classes."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Modifying the Specification Class",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_specification"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -822,7 +1092,6 @@
           4,
           5
         ],
-        "explanation": "IRIS REST services handle the standard web content types: application/json and application/xml for structured payloads, text/plain for simple responses, multipart/form-data for uploads, application/x-www-form-urlencoded for form posts, and application/octet-stream for arbitrary binary. There is no application/x-iris-global media type -- globals are an internal storage structure, never a wire format, and nothing is served in it. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST)",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -832,14 +1101,24 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "IRIS REST services handle the standard web content types: application/json and application/xml for structured payloads, text/plain for simple responses, multipart/form-data for uploads, application/x-www-form-urlencoded for form posts, and application/octet-stream for arbitrary binary. There is no application/x-iris-global media type -- globals are an internal storage structure, never a wire format, and nothing is served in it. (Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST)",
-          "alternatives": {},
+          "explanation": "These media types can describe JSON, XML, text, forms, multipart content or raw bytes when the handler supports them. A valid media type does not mean IRIS automatically parses or validates every possible payload for the application.",
+          "alternatives": {
+            "G": "There is no documented universal application/x-iris-global native serialization format in this REST contract."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -847,7 +1126,7 @@
         "type": "single",
         "question": "What is the purpose of the OnPreDispatch() method in a REST service class?",
         "options": [
-          "To validate the request before routing to the appropriate handler method",
+          "A pre-dispatch hook where application checks can run before the route handler",
           "To generate the response after the handler method completes",
           "To define URL routing patterns",
           "To configure database connections"
@@ -855,7 +1134,6 @@
         "correct": [
           0
         ],
-        "explanation": "OnPreDispatch() is called before dispatching the request to the handler method. It's commonly used for authentication, request validation, logging, or setting up resources needed by handler methods. Return 1 to continue, 0 to halt processing. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -864,14 +1142,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "OnPreDispatch() is called before dispatching the request to the handler method. It's commonly used for authentication, request validation, logging, or setting up resources needed by handler methods. Return 1 to continue, 0 to halt processing. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro",
-          "alternatives": {},
+          "explanation": "OnPreDispatch is a hook that can perform checks before the selected handler runs. Implement and honor its documented return and continuation contract; the hook name does not automatically validate arbitrary application fields.",
+          "alternatives": {
+            "B": "It runs before dispatch rather than generating a post-handler response.",
+            "C": "UrlMap defines routing patterns; this hook does not replace that map.",
+            "D": "Database connection provisioning is not its defining lifecycle purpose."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOAP_intro"
+              "label": "Creating a REST Service Manually",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_csprest"
+            },
+            {
+              "label": "Introduction to Creating REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -880,14 +1170,13 @@
         "question": "In API Manager, what is the primary purpose of defining a Service?",
         "options": [
           "To create the REST service implementation code",
-          "To group and expose one or more REST APIs through a common endpoint",
+          "Represent an upstream HTTP API, with Routes determining which gateway requests reach it",
           "To configure database connections",
           "To generate API documentation"
         ],
         "correct": [
           1
         ],
-        "explanation": "In API Manager, a Service groups one or more REST APIs (Routes) and exposes them through a managed endpoint. Services provide centralized control for monitoring, rate limiting, authentication, and analytics across multiple APIs. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -896,26 +1185,34 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "In API Manager, a Service groups one or more REST APIs (Routes) and exposes them through a managed endpoint. Services provide centralized control for monitoring, rate limiting, authentication, and analytics across multiple APIs. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW",
-          "alternatives": {},
+          "explanation": "An IAM/Kong Service describes an upstream API, while Routes match inbound requests to it. Traffic policies and plugins are configured at their supported scopes; defining a Service does not create the IRIS business implementation.",
+          "alternatives": {
+            "A": "A gateway Service is not generated IRIS endpoint code.",
+            "C": "The Service represents HTTP upstream connectivity rather than an IRIS SQL database connection.",
+            "D": "Documentation can describe the API, but is not the upstream Service definition itself."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIKNOW"
+              "label": "InterSystems API Manager",
+              "url": "https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_apimgr"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 29,
         "type": "multiple",
-        "question": "When implementing OAuth 2.0 authentication for a REST service, which components are required? Select all that apply.",
+        "question": "For the documented IRIS REST OAuth resource-server pattern, which configuration concerns must be addressed? The authorization server may be external. (Select all that apply)",
         "options": [
-          "OAuth 2.0 Authorization Server configuration",
-          "OAuth 2.0 Client configuration in IRIS",
-          "Resource Server configuration in the REST service",
+          "A trusted OAuth authorization server and its metadata/configuration",
+          "The documented IRIS OAuth client/resource-server configuration",
+          "Token authentication and authorization on the REST resource server",
           "SQL database for token storage",
-          "SSL/TLS certificates for secure communication"
+          "HTTPS/TLS trust and server certificates for the relevant communication paths"
         ],
         "correct": [
           0,
@@ -923,7 +1220,6 @@
           2,
           4
         ],
-        "explanation": "OAuth 2.0 implementation requires an Authorization Server (may be external like Azure AD), Client configuration in IRIS, Resource Server settings in the REST service to validate tokens, and SSL/TLS for secure token transmission. Tokens are typically stored in memory or cache, not SQL databases. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_iam_oauth",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T3.4-quiz.json",
@@ -932,17 +1228,28 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "OAuth 2.0 implementation requires an Authorization Server (may be external like Azure AD), Client configuration in IRIS, Resource Server settings in the REST service to validate tokens, and SSL/TLS for secure token transmission. Tokens are typically stored in memory or cache, not SQL databases. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_iam_oauth",
-          "alternatives": {},
+          "explanation": "Configure trust in the authorization server, the documented IRIS resource-server/client settings and token authentication and authorization. Protect communication with TLS. The authorization server need not be hosted in this same IRIS instance.",
+          "alternatives": {
+            "D": "The resource server does not universally require a particular SQL token-storage database to validate every OAuth deployment."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Securing REST Services",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing"
+            },
+            {
+              "label": "OAuth 2.0 and OpenID Connect",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_iam_oauth"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

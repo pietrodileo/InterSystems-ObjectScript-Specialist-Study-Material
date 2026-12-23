@@ -1,5 +1,7 @@
 # T1.2: Determines Data Structures · Practice quiz
 
-The practice tab contains 29 questions: four original scenarios and 25 questions from [exam-prep.es](https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.2-quiz.json), reproduced with permission confirmed by the tutor maintainer. Imported questions retain the source options, answer keys and explanations, with a source link. These third-party answers have not received a complete independent technical audit. The original source files are archived under `sources/exam-prep/`.
+The practice tab contains 29 questions, including four original scenarios and the imported exam-prep.es questions for this chapter. The bank was reviewed against official InterSystems documentation on 23 December 2026.
+
+Each question includes an explanation of the expected answer, a specific reason for every incorrect option, and direct official references. Worked examples are included where useful. This is the same Practice/Review explanation structure used by ObjectScript Specialist. Corrected or clarified wording, options and answer keys are recorded in the [question audit](../../question-audit.md); the original downloaded JSON remains under `sources/exam-prep/` at the pack root.
 
 [Back to chapter contents](index.md)

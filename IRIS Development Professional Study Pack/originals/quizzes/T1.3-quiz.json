@@ -1,7 +1,7 @@
 {
   "quiz": {
     "title": "T1.3: Plans Data Lifecycle",
-    "description": "Original chapter scenarios plus practice questions reproduced from exam-prep.es with permission confirmed by the tutor maintainer.",
+    "description": "Chapter practice with reviewed answer explanations, reasons for every incorrect option, and official InterSystems references. Imported originals are preserved separately for provenance.",
     "version": "1.0",
     "questions": [
       {
@@ -18,12 +18,22 @@
           0
         ],
         "feedback": {
-          "explanation": "MDX is intended for multidimensional analytic models. SQL, object access and MDX can coexist, but the query model should match the question and result shape.",
+          "explanation": "MDX queries an analytical model organized around measures and dimensions. First ensure the model and its refresh behavior fit the requirement; a cube is not required for every grouped SQL report.",
           "alternatives": {
-            "B": "Direct globals do not provide the multidimensional model described by the use case.",
-            "C": "Object lifecycle methods are not a general replacement for analytical queries.",
-            "D": "REST is a service boundary, not a multidimensional retrieval model."
-          }
+            "B": "Hand-walking globals does not directly provide the requested multidimensional model.",
+            "C": "Object lifecycle methods manage objects, not a general analytical query model.",
+            "D": "A route exposes an interface but does not define measures or dimensions."
+          },
+          "references": [
+            {
+              "label": "Introduction to MDX",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2GMDX_intro_mdx"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -40,12 +50,22 @@
           0
         ],
         "feedback": {
-          "explanation": "When database changes form one business operation, place them in a transaction and commit only after required operations succeed. Roll back on failure. External effects need additional coordination because a database rollback cannot undo them.",
+          "explanation": "Put the dependent database changes within one transaction and check every operation. On failure, stop the sequence and roll back at the intended scope so the account and ledger cannot be committed independently.",
           "alternatives": {
-            "B": "Independent commits allow the account and ledger to diverge if the second operation fails.",
-            "C": "Reconstructing old values is not an atomicity strategy and can race with concurrent changes.",
-            "D": "A stream does not replace transaction semantics for related database records."
-          }
+            "B": "A successful first transaction remains committed if the second transaction fails.",
+            "C": "Manual reconstruction is not an atomic rollback mechanism under concurrent access.",
+            "D": "External file writes are not made database-transactional by choosing a stream."
+          },
+          "references": [
+            {
+              "label": "Transaction Processing",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -62,12 +82,30 @@
           0
         ],
         "feedback": {
-          "explanation": "Parameter selectivity can affect access-plan choice and runtime. Compare plans and actual execution evidence for both representative values before changing indexes or configuration.",
+          "explanation": "Compare the selected plan, statistics and actual work for common and rare values. Data skew may affect selectivity and plan suitability; observations should determine whether indexes, statistics or query changes are needed.",
           "alternatives": {
-            "B": "Adding indexes without diagnosis can increase storage and write cost and may not address selectivity.",
-            "C": "File capacity does not explain a parameter-dependent query slowdown.",
-            "D": "A timeout changes caller behavior, not the query optimizer's access plan."
-          }
+            "B": "Adding indexes blindly adds write and storage costs without identifying the cause.",
+            "C": "More file capacity does not directly change predicate selectivity or a poor access path.",
+            "D": "A timeout limits execution duration; it does not itself select a better plan."
+          },
+          "references": [
+            {
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Table Statistics for Query Optimizer",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_opttable"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -86,16 +124,34 @@
           2
         ],
         "feedback": {
-          "explanation": "Capacity depends on current and future data, access patterns, concurrency and transaction behavior. Current file size alone does not describe workload pressure or growth.",
+          "explanation": "Capacity estimates need growth, concurrency, transaction sizes and realistic query/data distributions. Validate them with representative tests and operational headroom rather than extrapolating only the current allocated file size.",
           "alternatives": {
-            "D": "Current file size omits growth, concurrency, query work and recovery requirements."
-          }
+            "D": "The current database size alone omits workload intensity, future growth, memory and I/O needs."
+          },
+          "references": [
+            {
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Table Statistics for Query Optimizer",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_opttable"
+            }
+          ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 5,
         "type": "single",
-        "question": "A healthcare application needs to display a dashboard showing patient admission trends across multiple hospitals, grouped by month, region, and diagnosis. Which data access strategy is MOST appropriate for this scenario?",
+        "question": "An existing IRIS Business Intelligence cube defines admission measures and dimensions for hospital, month, region and diagnosis. Which access model directly queries that multidimensional cube?",
         "options": [
           "Object access using %OpenId() to iterate through patient records",
           "SQL SELECT with GROUP BY clauses for aggregations",
@@ -105,7 +161,6 @@
         "correct": [
           2
         ],
-        "explanation": "MDX (Multidimensional Expressions) is specifically designed for analytical queries involving dimensions, hierarchies, and aggregations across groups. This dashboard requires multidimensional analysis (time, geography, diagnosis) with automatic aggregation - exactly what MDX cubes provide. While SQL can perform aggregations, MDX is optimized for OLAP/BI scenarios with complex pivot table displays. Object access would be extremely inefficient for aggregating across many records. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2GMDX_intro_mdx",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -114,14 +169,22 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "MDX (Multidimensional Expressions) is specifically designed for analytical queries involving dimensions, hierarchies, and aggregations across groups. This dashboard requires multidimensional analysis (time, geography, diagnosis) with automatic aggregation - exactly what MDX cubes provide. While SQL can perform aggregations, MDX is optimized for OLAP/BI scenarios with complex pivot table displays. Object access would be extremely inefficient for aggregating across many records. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2GMDX_intro_mdx",
-          "alternatives": {},
+          "explanation": "MDX is the query language for the existing multidimensional BI model. SQL GROUP BY is also useful for relational aggregation, but it is not the interface directly targeting the cube specified here.",
+          "alternatives": {
+            "A": "Opening every patient object bypasses the existing analytical model and can add unnecessary per-record work.",
+            "B": "Relational grouping does not directly query the stated cube dimensions and measures.",
+            "D": "Dynamic SQL and an embedded SQL cursor are distinct interfaces; neither names the cube query model."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
+              "label": "Introduction to MDX",
               "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2GMDX_intro_mdx"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -140,7 +203,6 @@
           1,
           2
         ],
-        "explanation": "Object access fits single-record transactional work with business logic attached, SQL fits set-based work across many rows, and swizzling gives object access lazy loading of related objects for free. Neither is universally faster, so 'always use SQL' is wrong. And the two are not separate copies: object and SQL access read and write THE SAME globals, which is why a change made through one is immediately visible to the other.",
         "revised": true,
         "source": {
           "provider": "exam-prep.es",
@@ -150,28 +212,31 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Object access fits single-record transactional work with business logic attached, SQL fits set-based work across many rows, and swizzling gives object access lazy loading of related objects for free. Neither is universally faster, so 'always use SQL' is wrong. And the two are not separate copies: object and SQL access read and write THE SAME globals, which is why a change made through one is immediately visible to the other.",
-          "alternatives": {},
+          "explanation": "Object access fits work centered on object behavior and relationships; SQL expresses set operations directly. Swizzling loads referenced objects on demand. Benchmark performance and account for already-open in-memory objects when mixing access paths.",
+          "alternatives": {
+            "D": "Neither SQL nor object access is always fastest for every operation.",
+            "E": "They can address the same stored data; in-memory object state may nevertheless require refresh after another access path writes."
+          },
           "references": [
             {
-              "label": "InterSystems SQL features",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro"
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
             },
             {
-              "label": "Transaction processing",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp"
-            },
-            {
-              "label": "SQL performance analysis",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOB"
+              "label": "Object Concurrency Options",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 7,
         "type": "single",
-        "question": "An application performs frequent updates to individual customer records based on user interactions. Which access pattern offers the BEST combination of performance and maintainability?\n\n```objectscript\nSet customer = ##class(MyApp.Customer).%OpenId(customerId)\nIf $IsObject(customer) {\n    Set customer.LastContactDate = $HOROLOG\n    Set customer.ContactCount = customer.ContactCount + 1\n    Set sc = customer.%Save()\n}\n```",
+        "question": "A customer class implements validation and business callbacks. Which option illustrates an object-oriented read/modify/save approach? The application must also handle status failures and use an appropriate concurrency policy.\n\n```objectscript\nSet customer = ##class(MyApp.Customer).%OpenId(customerId,4,.sc)\nIf $IsObject(customer) {\n    Set customer.LastContactDate = $Piece($Horolog,\",\",1)\n    Set customer.ContactCount = customer.ContactCount + 1\n    Set sc = customer.%Save()\n}\n```",
         "options": [
           "MDX queries for analytical performance",
           "Object access as shown above for transactional operations",
@@ -181,7 +246,6 @@
         "correct": [
           1
         ],
-        "explanation": "Object access is optimal for single-record transactional operations. It provides strong typing, automatic property validation, business logic encapsulation through methods, and swizzling for related objects. The %Save() method handles all persistence atomically with transaction support. SQL would add unnecessary overhead for single-record updates, and MDX is for analytical queries, not transactional updates. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -190,20 +254,32 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Object access is optimal for single-record transactional operations. It provides strong typing, automatic property validation, business logic encapsulation through methods, and swizzling for related objects. The %Save() method handles all persistence atomically with transaction support. SQL would add unnecessary overhead for single-record updates, and MDX is for analytical queries, not transactional updates. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "Opening the object, changing properties and saving it invokes the object persistence and callback model. The illustrated concurrency 4 can protect the read/modify/write lifetime, but real code must handle failed opens and saves and release references promptly.",
+          "alternatives": {
+            "A": "MDX is for analytical querying, not this per-customer update workflow.",
+            "C": "An atomic SQL update can be appropriate, but this option does not illustrate the requested object callback approach.",
+            "D": "A row cursor is unnecessary for directly opening one identified object."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+            },
+            {
+              "label": "Object Concurrency Options",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 8,
         "type": "single",
-        "question": "A reporting system needs to generate monthly sales summaries for 50,000+ transactions. The report aggregates data by product category, region, and sales representative. What is the MOST efficient data access approach?",
+        "question": "A relational sales table needs an ad hoc monthly grouped aggregation. There is no existing cube, and the requirement is to avoid opening every row as an object. Which approach matches this request directly?",
         "options": [
           "Use %OpenId() to iterate through all transaction objects and calculate totals in ObjectScript",
           "Execute a SQL SELECT with GROUP BY clauses for aggregations",
@@ -213,7 +289,6 @@
         "correct": [
           1
         ],
-        "explanation": "SQL is specifically optimized for set-based operations like aggregations across large datasets. The query optimizer will use appropriate indexes and generate efficient execution plans for GROUP BY operations. Object iteration would be extremely inefficient, requiring 50,000+ object loads and manual aggregation logic. While MDX could be used if a cube exists, SQL provides excellent performance for standard aggregations without requiring pre-built cubes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -222,20 +297,36 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "SQL is specifically optimized for set-based operations like aggregations across large datasets. The query optimizer will use appropriate indexes and generate efficient execution plans for GROUP BY operations. Object iteration would be extremely inefficient, requiring 50,000+ object loads and manual aggregation logic. While MDX could be used if a cube exists, SQL provides excellent performance for standard aggregations without requiring pre-built cubes. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "SQL GROUP BY expresses set aggregation without instantiating each transaction as an object. Inspect the plan and data statistics to tune the actual query; relational aggregation does not require a predefined BI cube.",
+          "alternatives": {
+            "A": "Per-row object loading adds application work for an operation SQL can express as a set.",
+            "C": "Copying all rows into process memory adds transfer and memory costs before aggregating.",
+            "D": "There is no cube in the scenario, and a cube is not a prerequisite for SQL grouping."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Table Statistics for Query Optimizer",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_opttable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 9,
         "type": "single",
-        "question": "What is the correct sequence of operations to create and persist a new object in InterSystems IRIS?\n\n```objectscript\n// Option A\nSet obj = ##class(MyApp.Order).%New()\nSet obj.OrderDate = $HOROLOG\nSet obj.CustomerId = 12345\nSet sc = obj.%Save()\nIf $$$ISERR(sc) Do $System.Status.DisplayError(sc)\n```",
+        "question": "What is the correct sequence of operations to create and persist a new object in InterSystems IRIS?\n\n```objectscript\n// Option A\nSet obj = ##class(MyApp.Order).%New()\nSet obj.OrderDate = $Piece($Horolog,\",\",1)\nSet obj.CustomerId = 12345\nSet sc = obj.%Save()\nIf $$$ISERR(sc) Do $System.Status.DisplayError(sc)\n```",
         "options": [
           "The code above is correct - %New(), set properties, %Save(), check status",
           "%New() should be called with parameters: %New(OrderDate, CustomerId)",
@@ -245,7 +336,6 @@
         "correct": [
           0
         ],
-        "explanation": "The correct create sequence is: (1) instantiate with %New(), (2) set property values, (3) call %Save() to persist, (4) check the returned %Status value. %Save() automatically determines if this is a new object (insert) or existing object (update). While constructors can accept parameters if defined, the shown pattern is the standard approach. %Insert() is not a standard persistence API method. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -254,20 +344,37 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The correct create sequence is: (1) instantiate with %New(), (2) set property values, (3) call %Save() to persist, (4) check the returned %Status value. %Save() automatically determines if this is a new object (insert) or existing object (update). While constructors can accept parameters if defined, the shown pattern is the standard approach. %Insert() is not a standard persistence API method. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "Create an instance, assign valid property values, save and inspect the returned %Status. For a %Date property, the example uses the date component of $Horolog rather than the combined date/time value.",
+          "alternatives": {
+            "B": "Constructor arguments depend on the class %OnNew definition; this is not a universal positional constructor signature.",
+            "C": "Saving before required values are assigned can fail validation or persist an incomplete object.",
+            "D": "%Save is the standard persistent-object operation for both new and existing instances."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+            },
+            {
+              "label": "Object Concurrency Options",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
             }
-          ]
+          ],
+          "example": {
+            "title": "Create, assign and check the save",
+            "code": "Set order = ##class(MyApp.Order).%New()\nSet order.OrderDate = $Piece($Horolog,\",\",1)\nSet sc = order.%Save()\nIf $SYSTEM.Status.IsError(sc) Do $SYSTEM.Status.DisplayError(sc)",
+            "note": "The application class must exist and all its required fields must be populated. Check the returned status before reporting success."
+          }
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 10,
         "type": "multiple",
-        "question": "Which statements about the %Save() method in InterSystems IRIS are TRUE?",
+        "question": "Under the documented persistent-object save behavior, with appropriate object concurrency and database-backed changes, which statements about %Save() are true? (Select all that apply)",
         "options": [
           "%Save() returns a %Status value indicating success or failure",
           "%Save() automatically saves embedded objects, collections, and streams",
@@ -282,7 +389,6 @@
           2,
           4
         ],
-        "explanation": "%Save() returns a %Status value for error checking, automatically saves all related objects (embedded, collections, streams), executes atomically with automatic rollback on failure, and calls callback hooks for business logic. However, object IDs are only auto-generated if not specified by an IDKEY index, and failed saves do NOT leave partial data - the atomic nature ensures complete rollback. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -291,20 +397,31 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "%Save() returns a %Status value for error checking, automatically saves all related objects (embedded, collections, streams), executes atomically with automatic rollback on failure, and calls callback hooks for business logic. However, object IDs are only auto-generated if not specified by an IDKEY index, and failed saves do NOT leave partial data - the atomic nature ensures complete rollback. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "%Save returns %Status and handles its save set as a transaction, including reachable modified objects that participate in the save. Validation and save callbacks can fail the operation. This does not make unrelated external side effects rollback-capable.",
+          "alternatives": {
+            "D": "Saving an existing object does not allocate a new ID, and ID strategies are not universally a direct $Increment.",
+            "F": "The documented transactional save set rolls back on failure; external side effects must be handled separately."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+            },
+            {
+              "label": "Object Concurrency Options",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 11,
         "type": "single",
-        "question": "An application needs to read a Customer object and its related Company information. Which code snippet demonstrates proper object opening with swizzling?\n\n```objectscript\n// Option 1\nSet customer = ##class(MyApp.Customer).%OpenId(123, , .sc)\nIf $$$ISERR(sc) Quit\nSet companyName = customer.Company.Name\n```",
+        "question": "Assume Customer.Company is a populated object-valued reference to an existing Company. What happens when its Name property is first accessed?\n\n```objectscript\nSet customer = ##class(MyApp.Customer).%OpenId(123,,.sc)\nIf $$$ISERR(sc) Quit\nSet companyName = customer.Company.Name\n```",
         "options": [
           "The code is correct - swizzling automatically loads the Company object when accessed",
           "The Company object must be explicitly opened: Set company = ##class(MyApp.Company).%OpenId(customer.CompanyId)",
@@ -314,7 +431,6 @@
         "correct": [
           0
         ],
-        "explanation": "The code correctly demonstrates swizzling. When customer.Company.Name is accessed, IRIS automatically opens (swizzles) the related Company object if not already in memory. This lazy loading happens transparently when traversing object relationships via dot syntax. No explicit %OpenId() call is needed for related objects. Swizzling works at all concurrency levels and doesn't require specific LAZY settings. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -323,14 +439,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The code correctly demonstrates swizzling. When customer.Company.Name is accessed, IRIS automatically opens (swizzles) the related Company object if not already in memory. This lazy loading happens transparently when traversing object relationships via dot syntax. No explicit %OpenId() call is needed for related objects. Swizzling works at all concurrency levels and doesn't require specific LAZY settings. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "Accessing an object-valued reference can swizzle it into an in-memory object automatically. The premise ensures Company exists; production code must still handle absent references and failed opens rather than assuming every relationship is populated.",
+          "alternatives": {
+            "B": "An explicit second %OpenId is not required merely to trigger normal reference swizzling.",
+            "C": "Swizzling is not restricted to concurrency level 4.",
+            "D": "The stated LAZY=0 requirement is not the documented mechanism for this property access."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+            },
+            {
+              "label": "Object Concurrency Options",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -346,7 +474,6 @@
         "correct": [
           0
         ],
-        "explanation": "Concurrency 0 means no locking is performed, providing maximum performance for read-only or single-user scenarios. However, it offers no atomic write guarantees since no locks prevent concurrent modifications. Concurrency 1 (atomic read) is the default for most operations. Concurrency levels range from 0 (no locking) to 4 (exclusive/retained locks), with higher values providing stronger isolation at the cost of performance and concurrency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -355,14 +482,26 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Concurrency 0 means no locking is performed, providing maximum performance for read-only or single-user scenarios. However, it offers no atomic write guarantees since no locks prevent concurrent modifications. Concurrency 1 (atomic read) is the default for most operations. Concurrency levels range from 0 (no locking) to 4 (exclusive/retained locks), with higher values providing stronger isolation at the cost of performance and concurrency. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "Concurrency 0 disables the object concurrency locks. The documented atomic object access guarantees associated with positive concurrency levels therefore do not apply; this is distinct from saying every database transaction stops functioning.",
+          "alternatives": {
+            "B": "Retained exclusive locking is a different concurrency option.",
+            "C": "Zero is a valid documented concurrency value.",
+            "D": "The ordinary process default is 1 unless overridden, and zero does not maximize integrity."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+            },
+            {
+              "label": "Object Concurrency Options",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -381,7 +520,6 @@
           2,
           3
         ],
-        "explanation": "For high-concurrency applications, short transactions minimize lock contention. Higher concurrency levels (2-4) provide stronger isolation but increase contention - use the minimum level needed. Swizzling does trigger locks based on default concurrency settings. However, concurrency 4 for all operations would create excessive contention, and concurrency 0 would cause data corruption with concurrent writers. Balance is key. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -390,30 +528,40 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "For high-concurrency applications, short transactions minimize lock contention. Higher concurrency levels (2-4) provide stronger isolation but increase contention - use the minimum level needed. Swizzling does trigger locks based on default concurrency settings. However, concurrency 4 for all operations would create excessive contention, and concurrency 0 would cause data corruption with concurrent writers. Balance is key. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ",
-          "alternatives": {},
+          "explanation": "Keep the protected operation short, choose the locking level intentionally, and account for object references that may acquire additional locks when swizzled. Stronger retained locking can increase contention rather than improving every workload.",
+          "alternatives": {
+            "A": "Exclusive retained locks for every operation can unnecessarily serialize readers and create long lock lifetimes.",
+            "E": "Removing locks solely to improve throughput can introduce inconsistent reads or lost updates."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ"
+              "label": "Working with Persistent Objects",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj"
+            },
+            {
+              "label": "Object Concurrency Options",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_concurrency"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
         "id": 14,
         "type": "single",
-        "question": "You execute a SQL query in the SQL Shell and observe these performance metrics:\n\n```\nPrepare Time: 0.05s\nExecute Time: 12.3s\nGlobal References: 2,450,000\nDisk I/O: 125,000\n```\n\nThe query scans a table with 500,000 rows. What is the MOST likely performance issue?",
+        "question": "You execute a SQL query in the SQL Shell and observe these performance metrics:\n\n```\nPrepare Time: 0.05s\nExecute Time: 12.3s\nGlobal References: 2,450,000\nDisk I/O: 125,000\n```\n\nThe query scans a table with 500,000 rows. Which hypothesis should be checked in the execution plan?",
         "options": [
           "High prepare time indicates query compilation issues",
-          "High global references and disk I/O suggest a full table scan without index usage",
+          "Investigate excessive row access, including whether the plan uses an unsuitable table scan",
           "The execute time is normal for this data volume",
           "Disk I/O is too low, indicating insufficient cache utilization"
         ],
         "correct": [
           1
         ],
-        "explanation": "The very high global references (2.45 million) and disk I/O (125,000) relative to execute time strongly suggest a full table scan. For 500,000 rows, an indexed query should require far fewer global references. Prepare time is low (good), but execute time is excessive. Using EXPLAIN/SHOW PLAN would confirm missing indexes. This pattern indicates the need for index creation on frequently queried columns. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -422,14 +570,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The very high global references (2.45 million) and disk I/O (125,000) relative to execute time strongly suggest a full table scan. For 500,000 rows, an indexed query should require far fewer global references. Prepare time is low (good), but execute time is excessive. Using EXPLAIN/SHOW PLAN would confirm missing indexes. This pattern indicates the need for index creation on frequently queried columns. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "The measurements justify inspecting row access and the execution plan, not diagnosing a scan from counters alone. Compare returned rows, selectivity and cache behavior to determine whether the amount of work is avoidable.",
+          "alternatives": {
+            "A": "The small prepare time does not identify compilation as the dominant measured cost.",
+            "C": "Row count alone does not establish that a 12-second execution is acceptable.",
+            "D": "A high physical-I/O count does not prove that the I/O count is too low."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Table Statistics for Query Optimizer",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_opttable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -438,14 +602,13 @@
         "question": "An application performs well with 1,000 customer records but slows significantly at 100,000 records. This query is used frequently:\n\n```sql\nSELECT * FROM MyApp.Customer \nWHERE LastName = 'Smith' AND State = 'CA'\n```\n\nWhat is the BEST approach to predict and resolve performance degradation?",
         "options": [
           "Switch from SQL to object access for better performance",
-          "Use EXPLAIN to analyze the query plan and create appropriate indexes",
+          "Inspect the IRIS query plan and statistics, then evaluate suitable indexes with representative data",
           "Increase the global buffer pool size to cache more data",
           "Reduce data volume by archiving old customer records"
         ],
         "correct": [
           1
         ],
-        "explanation": "The performance degradation with increasing data volume strongly suggests missing indexes. Use EXPLAIN/SHOW PLAN to analyze the query execution plan and identify table scan operations. Creating indexes on LastName and/or State (or a composite index on both) would dramatically improve performance. Object access would be slower for filtered queries. While buffer pool size helps, it doesn't address the root cause. Data archival doesn't solve the indexing issue. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -454,14 +617,30 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "The performance degradation with increasing data volume strongly suggests missing indexes. Use EXPLAIN/SHOW PLAN to analyze the query execution plan and identify table scan operations. Creating indexes on LastName and/or State (or a composite index on both) would dramatically improve performance. Object access would be slower for filtered queries. While buffer pool size helps, it doesn't address the root cause. Data archival doesn't solve the indexing issue. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL",
-          "alternatives": {},
+          "explanation": "Inspect the IRIS plan and statistics before adding indexes. Test common and rare predicate values on realistic data, then evaluate an index order and query shape that reduce actual work.",
+          "alternatives": {
+            "A": "Switching to object iteration does not automatically fix an inefficient relational search.",
+            "C": "More cache can reduce physical reads but does not necessarily remove excessive logical work.",
+            "D": "Archival requires a lifecycle policy and is not a substitute for diagnosing this query."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Table Statistics for Query Optimizer",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_opttable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       },
       {
@@ -482,7 +661,6 @@
           3,
           5
         ],
-        "explanation": "Performance prediction requires analyzing data volume (affecting index usage), concurrent users (affecting lock contention), and monitoring performance metrics for capacity planning. The query optimizer uses table statistics to generate plans. However, query plans DO change with data volume - small tables may use table scans while large tables require indexes. Long-running transactions INCREASE contention, not reduce it; short transactions with narrow scope minimize contention. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
         "source": {
           "provider": "exam-prep.es",
           "url": "https://exam-prep.es/exams/iris-dev/quiz.html?file=quizzes/T1.3-quiz.json",
@@ -491,17 +669,33 @@
           "publishedDate": "2026-09-17"
         },
         "feedback": {
-          "explanation": "Performance prediction requires analyzing data volume (affecting index usage), concurrent users (affecting lock contention), and monitoring performance metrics for capacity planning. The query optimizer uses table statistics to generate plans. However, query plans DO change with data volume - small tables may use table scans while large tables require indexes. Long-running transactions INCREASE contention, not reduce it; short transactions with narrow scope minimize contention. Reference: https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT",
-          "alternatives": {},
+          "explanation": "Forecast from data distribution, concurrency, plan choices and observed resource use. Statistics influence optimizer estimates, so keep test data and statistics representative as volume changes.",
+          "alternatives": {
+            "C": "Plans can change with statistics, schema, query form and release behavior.",
+            "E": "Long broad transactions usually retain more locks for longer and can increase contention."
+          },
           "references": [
             {
-              "label": "InterSystems documentation linked by the source",
-              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT"
+              "label": "Interpreting an SQL Query Plan",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_interpret"
+            },
+            {
+              "label": "Analyze SQL Statements and Statistics",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOE_analyze"
+            },
+            {
+              "label": "Table Statistics for Query Optimizer",
+              "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_opttable"
             }
           ]
+        },
+        "review": {
+          "date": "2026-12-23",
+          "answerKeyChanged": false
         }
       }
-    ]
+    ],
+    "reviewedDate": "2026-12-23"
   },
   "references": [
     {

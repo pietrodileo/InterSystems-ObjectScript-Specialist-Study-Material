@@ -1,6 +1,6 @@
 # Source review and coverage
 
-Reviewed 22 December 2026. The official InterSystems certification page is the authority for exam scope and exam parameters. InterSystems product documentation is the authority for technical explanations. The exam-prep.es pages are a supplementary, independent topic map and are not treated as verified technical references.
+Exam scope reviewed 22 December 2026; all 382 practice questions reviewed 23 December 2026. The official InterSystems certification page is the authority for exam scope and exam parameters. InterSystems product documentation is the authority for technical explanations. The exam-prep.es pages are a supplementary, independent topic map and are not treated as verified technical references.
 
 ## Exam information
 
@@ -12,15 +12,15 @@ The official KSA chart defines 14 chapters and 62 skill statements. Those skill 
 
 - T1.1 has 10 official skills. The supplementary page's contents list has nine sections and does not list secure REST API design.
 - T4.4 has three official skills. The supplementary page adds Work Queue Manager as a fourth section; it can be useful background but is not listed as a T4.4 KSA item.
-- The supplementary site advertises 311 practice questions. On 23 December 2026, its 14 downloaded quiz files contained 326 questions. These are now included alongside the 56 original questions, with permission confirmed by the tutor maintainer. Source JSON snapshots and per-question attribution preserve provenance. Imported answer keys and explanations have not received a complete independent technical audit.
+- The supplementary site advertises 311 practice questions. On 23 December 2026, its 14 downloaded quiz files contained 326 questions. These are now included alongside the 56 original questions, with permission confirmed by the tutor maintainer. Source JSON snapshots and per-question attribution preserve provenance. The active question bank now uses reviewed explanations and corrected keys; see the [question review](question-audit.md), its per-question change record and the official source registry.
 
 ## Verification rules
 
 1. Keep the official KSA skill statements traceable from each chapter's numbered Study sections.
 2. Link technical explanations to current InterSystems documentation, preferring documentation that applies to IRIS 2024.1 and later.
 3. Avoid presenting tuning figures, connection options, API behavior, or deployment defaults as universal unless official documentation supports the exact claim and version.
-4. Treat the imported site's answer keys and detailed notes as unverified third-party material. Distinguish source explanations from independently checked course explanations; verify disputed claims in InterSystems documentation.
-5. Keep original questions and their saved-progress IDs. Preserve imported quiz prompts, option order, answer indices and explanations with source attribution; do not invent missing per-option rationales.
+4. Preserve imported source snapshots for provenance, but use the reviewed answer keys and explanations in Practice and Review. Verify disputed or version-dependent claims in the linked official documentation.
+5. Keep original questions and their saved-progress IDs. Record any corrected imported prompt, option, answer key or type in question-audit.json. Provide an explanation for each incorrect option and retain source attribution.
 
 ## Technical checks already completed
 
@@ -83,3 +83,8 @@ The official KSA chart defines 14 chapters and 62 skill statements. Those skill 
 - [InterSystems IRIS documentation](https://docs.intersystems.com/irislatest/)
 
 The official KSA was used to define all 14 chapters and their study-section counts. Each chapter lists its technical references beside the supported concepts. Selected high-impact details received an additional focused check against the linked official documentation; this was not an exhaustive audit of every API behavior across every IRIS release. The corrections and scope differences above record the findings that affect study decisions.
+
+
+## Complete practice review
+
+The 23 December review covers every practice question and supplies 1,045 wrong-option explanations with 94 official source pages. See [question-audit.md](question-audit.md) for the correction summary and scope. This review does not certify every code fragment on every IRIS release.

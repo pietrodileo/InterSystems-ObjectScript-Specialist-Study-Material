@@ -1,4 +1,4 @@
-import { quizBlocks, topics } from './content.mjs?v=glossary-tab-1';
+import { quizBlocks, topics } from './content.mjs?v=iris-reviewed-quizzes-1';
 import { diagramExamples, studyExamples } from './code-examples.mjs';
 import { caseFocus, guides, variations } from './lesson-guides.mjs?v=practice-feedback-1';
 import { elapsedMs, formatDuration, simulationItems, simulationStats } from './simulation.mjs';
@@ -16,7 +16,8 @@ const examples = items => (items ?? []).flatMap(([title, snippet, note]) => [
 function quizText(value, prefix = '') {
   const blocks = quizBlocks(value).map(block => block.table
     ? { type: 'table', header: block.table.head, rows: block.table.rows }
-    : block.code ? code(block.text) : text(block.text));
+    : block.code ? code(block.text) : text(block.text.replace(/<code>([\s\S]*?)<\/code>/g, '$1')
+      .replace(/`([^`]+)`/g, '$1').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')));
   if (!prefix) return blocks;
   if (blocks[0]?.type === 'text') blocks[0].text = `${prefix} ${blocks[0].text}`;
   else blocks.unshift(text(prefix));
@@ -60,6 +61,8 @@ function practiceBlocks({ quiz }) {
       ...(item.source ? [{ type: 'links', links: [{ label: `Source: ${item.source.provider} · Question ${item.source.id}`, url: item.source.url }] }] : []),
       { ...text(`Correct ${correct.length > 1 ? 'answers' : 'answer'}: ${correct.map(i => String.fromCharCode(65 + i)).join(', ')}`), bold: true },
       markdown(feedback.explanation),
+      ...(Object.keys(feedback.alternatives).length ? [{ ...text('Why the other answers are incorrect'), bold: true },
+        ...Object.entries(feedback.alternatives).map(([letter, reason]) => text(`${letter}: ${reason}`))] : []),
       ...(feedback.example ? examples([[feedback.example.title, feedback.example.code, feedback.example.note]]) : []),
       { type: 'links', links: feedback.references },
       ...(feedback.diagram ? [text(`Related diagram in Review · ${feedback.diagram.caption ?? feedback.diagram.alt}`)] : []),

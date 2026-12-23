@@ -1,4 +1,4 @@
-import { packPath } from './content.mjs?v=glossary-tab-1';
+import { packPath } from './content.mjs?v=iris-reviewed-quizzes-1';
 import { marked } from './vendor/marked.mjs';
 
 export const pdfImages = { maxEdge: 1200, quality: 0.50 };
@@ -221,7 +221,7 @@ export async function makePdfDocument(model, base, progress = () => {}, imageSet
         let source = await read(url);
         if (['study', 'glossary', 'study-visuals'].includes(block.part)) {
           const [study, glossary] = source.split(/^## Glossary & Cheat Sheet\s*$/m);
-          if (!glossary?.trim()) throw new Error(`Glossary missing in ${block.file}.`);
+          if (!glossary?.trim() && block.part !== 'study-visuals') throw new Error(`Glossary missing in ${block.file}.`);
           source = block.part === 'glossary' ? glossary
             : study.replace(/^\[Glossary & Cheat Sheet\]\(#glossary--cheat-sheet\)\s*$/m, '');
         }
