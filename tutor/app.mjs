@@ -2,6 +2,7 @@ import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
 import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-source-quizzes-1';
 import { createSimulationView } from './simulation-view.mjs?v=iris-source-quizzes-1';
 import { simulationLimitsFor } from './simulation.mjs?v=iris-course-1';
+import { bindSidebarSections } from './sidebar-sections.mjs?v=independent-exam-topic-accordion-1';
 import * as objectScriptCourse from './lesson-guides.mjs?v=practice-feedback-1';
 import * as irisCourse from './iris-course-content.mjs?v=iris-course-2';
 import { reviewScenarios } from './review-scenarios.mjs?v=1';
@@ -295,10 +296,7 @@ courseMenuBackdrop.addEventListener('click', () => {
   setSidebarOpen(false);
   sidebarToggle.focus({ preventScroll: true });
 });
-sidebarSections.forEach(section => section.addEventListener('toggle', () => {
-  if (!mobileMenu.matches || !section.open) return;
-  sidebarSections.filter(other => other !== section).forEach(other => { other.open = false; });
-}));
+bindSidebarSections(sidebarSections, () => mobileMenu.matches);
 document.addEventListener('keydown', event => {
   if (mobileNavigation.open && mobileMenu.matches) {
     if (event.key === 'Escape') {
