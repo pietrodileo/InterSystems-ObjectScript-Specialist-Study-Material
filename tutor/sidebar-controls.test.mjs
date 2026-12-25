@@ -8,7 +8,7 @@ function createHarness(savedTheme = null) {
   const makeElement = (name, { inDrawer = false } = {}) => {
     const label = { textContent: '' };
     return {
-      name,
+      name, isConnected: true,
       dataset: {},
       attributes: {},
       listeners: {},
@@ -90,30 +90,31 @@ test('applies saved theme with the selected course header color', async () => {
   await harness.load();
   assert.equal(harness.root.dataset.theme, 'dark');
   assert.equal(harness.themeColor.value, '#071b20');
-  assert.equal(harness.mobileTheme.attributes['aria-label'], 'Switch to light mode');
+  assert.equal(harness.mobileTheme.attributes['aria-checked'], 'true');
   assert.equal(harness.mobileTheme.label.textContent, 'Light mode');
 });
 
-test('mobile theme action persists the setting and closes the drawer', async () => {
+test('mobile theme action persists the setting and keeps Settings open', async () => {
   const harness = createHarness('dark');
   await harness.load();
   harness.mobileTheme.listeners.click();
   assert.equal(harness.root.dataset.theme, 'light');
   assert.equal(harness.themeColor.value, '#07575b');
   assert.equal(harness.values.get('objectscript-tutor-theme'), 'light');
-  assert.equal(harness.drawer.open, false);
-  assert.equal(harness.hamburger.focused, true);
+  assert.equal(harness.mobileTheme.attributes['aria-checked'], 'false');
+  assert.equal(harness.mobileTheme.label.textContent, 'Dark mode');
+  assert.equal(harness.drawer.open, true);
 });
 
-test('About transfers from the drawer to its dialog and returns focus to the hamburger', async () => {
+test('About opens above Settings and restores focus to its row', async () => {
   const harness = createHarness();
   await harness.load();
   harness.mobileInfo.listeners.click();
-  assert.equal(harness.drawer.open, false);
+  assert.equal(harness.drawer.open, true);
   assert.equal(harness.infoDialog.open, true);
   harness.closeInfo.listeners.click();
   assert.equal(harness.infoDialog.open, false);
-  assert.equal(harness.hamburger.focused, true);
+  assert.equal(harness.mobileInfo.focused, true);
 });
 
 test('Privacy & legal opens the privacy tab and tab selection resets its scroll position', async () => {
@@ -129,4 +130,14 @@ test('Privacy & legal opens the privacy tab and tab selection resets its scroll 
   assert.equal(harness.tabs[2].attributes['aria-selected'], 'true');
   assert.equal(harness.panels[2].hidden, false);
   assert.equal(harness.panels[1].hidden, true);
+});
+
+test('one switch and one set of actions serve both layouts', async () => {
+  const html = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+  assert.match(html, /data-theme-toggle role="switch" aria-label="Dark mode" aria-checked="false"/);
+  for (const marker of ['data-theme-toggle', 'id="export-progress"', 'id="import-progress"', 'data-clear-local-data', 'id="info-button"']) {
+    assert.equal(html.split(marker).length, 2, marker);
+  }
+  assert.match(html, /id="close-settings" aria-label="Close settings"/);
+  assert.match(html, /id="theme-toggle"[\s\S]*id="course-menu"[\s\S]*id="progress"[\s\S]*id="settings-groups"/);
 });

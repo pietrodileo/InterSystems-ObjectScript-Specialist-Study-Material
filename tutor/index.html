@@ -8,9 +8,9 @@
   <title>ObjectScript Certification Tutor</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=header-icon-state-20261223-1">
+  <link rel="stylesheet" href="./style.css?v=settings-1">
   <script type="module" src="./image-viewer.mjs?v=study-usability-2"></script>
-  <script type="module" src="./app.mjs?v=iris-source-theory-20261223-1"></script>
+  <script type="module" src="./app.mjs?v=settings-1"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to content</a>
@@ -62,7 +62,6 @@
         <nav class="header-links" aria-label="Resources and project information">
           <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
           <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
-          <a class="header-privacy-link" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/PRIVACY.md" data-legal-link="privacy" data-info-open="privacy" aria-haspopup="dialog" aria-controls="info-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg>Privacy &amp; legal ↗</a>
         </nav>
       </details>
     </div>
@@ -70,41 +69,32 @@
   <dialog id="mobile-navigation-drawer" class="mobile-navigation-drawer" aria-labelledby="mobile-navigation-title">
     <div class="mobile-drawer-header">
       <h2 id="mobile-navigation-title">Settings</h2>
+      <button type="button" id="close-settings" aria-label="Close settings" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
     </div>
-    <div id="drawer-certification"></div>
-    <section class="drawer-section" aria-labelledby="drawer-resources-title">
-      <h3 class="drawer-section-title" id="drawer-resources-title">Resources</h3>
-      <nav class="drawer-link-list" aria-label="Reference links">
-        <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline ↗</a>
-        <a href="https://exam-prep.es">Other exam preparation materials ↗</a>
-      </nav>
-    </section>
-    <section class="drawer-section" aria-labelledby="drawer-preferences-title">
-      <h3 class="drawer-section-title" id="drawer-preferences-title">Preferences</h3>
-      <div class="mobile-utility-actions">
-      <a class="nav-link mobile-nav-action" href="#page=profile" aria-label="Open profile settings" title="Open profile settings">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
-        <span>Profile</span>
-      </a>
-      <button type="button" class="mobile-nav-action" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
-        <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>
-        <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-        <span data-theme-label>Dark mode</span>
-      </button>
-      <button type="button" class="mobile-nav-action" data-info-open aria-haspopup="dialog" aria-controls="info-dialog" aria-label="About this website" title="About this website">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><circle cx="12" cy="8" r=".85" fill="currentColor" stroke="none"></circle></svg>
-        <span>About</span>
-      </button>
-      <button type="button" class="mobile-nav-action" data-info-open="privacy" aria-haspopup="dialog" aria-controls="info-dialog" aria-label="Privacy and legal information" title="Privacy and legal information">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg>
-        <span>Privacy &amp; legal</span>
-      </button>
-      </div>
-    </section>
-    <section class="drawer-section" aria-labelledby="drawer-backup-title">
-      <h3 class="drawer-section-title" id="drawer-backup-title">Backup &amp; restore</h3>
-      <div id="drawer-backup"></div>
-    </section>
+    <div class="settings-body">
+      <section id="drawer-appearance" aria-labelledby="appearance-title">
+        <h3 class="settings-title" id="appearance-title">Appearance</h3>
+      </section>
+      <div id="drawer-settings"></div>
+      <section aria-labelledby="settings-course-title">
+        <h3 class="settings-title" id="settings-course-title">Course</h3>
+        <div class="settings-group">
+          <div id="drawer-certification"></div>
+          <a class="settings-row" href="#page=profile" aria-label="Open profile settings" title="Open profile settings">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+            <span>Profile</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </section>
+      <section aria-labelledby="drawer-resources-title">
+        <h3 class="settings-title" id="drawer-resources-title">Resources</h3>
+        <nav class="drawer-link-list" aria-label="Reference links">
+          <a class="official-exam-link" href="https://www.intersystems.com/certifications/intersystems-objectscript-specialist/">Official exam outline<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <a href="https://exam-prep.es">Other exam preparation materials<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </nav>
+      </section>
+    </div>
   </dialog>
   <dialog id="info-dialog" class="info-dialog" aria-modal="true" aria-labelledby="info-title" aria-describedby="info-subtitle">
     <div class="info-dialog-header">
@@ -256,7 +246,7 @@
   <div class="layout">
     <aside class="sidebar" id="course" aria-label="Course navigation">
       <div class="sidebar-actions">
-        <button type="button" id="theme-toggle" class="sidebar-action" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+        <button type="button" id="theme-toggle" class="settings-row theme-switch" data-theme-toggle role="switch" aria-label="Dark mode" aria-checked="false">
           <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path>
           </svg>
@@ -265,14 +255,7 @@
             <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
           </svg>
           <span id="theme-mode-label" data-theme-label>Dark mode</span>
-        </button>
-        <button type="button" id="info-button" class="sidebar-action" aria-haspopup="dialog" aria-controls="info-dialog" aria-label="About this website" title="About this website">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 11v5"></path>
-            <circle cx="12" cy="8" r=".85" fill="currentColor" stroke="none"></circle>
-          </svg>
-          <span>About</span>
+          <span class="switch-track" aria-hidden="true"></span>
         </button>
       </div>
       <div class="sidebar-scroll-content">
@@ -290,21 +273,36 @@
         <p id="progress-label" class="muted"></p>
         <p id="quiz-progress-label" class="muted"></p>
       </div>
-      <div class="progress-transfer" id="backup-and-restore">
-        <h2>Backup &amp; restore</h2>
-        <p class="muted">Move your profile and course progress between browsers with a backup file.</p>
-        <div class="progress-transfer-actions">
-          <button type="button" id="export-progress" disabled>Export</button>
-          <button type="button" id="import-progress" disabled>Import</button>
+      <div id="settings-groups">
+        <section aria-labelledby="storage-title">
+          <h2 class="settings-title" id="storage-title">Data &amp; storage</h2>
+          <div class="settings-group" id="backup-and-restore">
+            <div class="backup-intro">
+              <h3>Backup &amp; restore</h3>
+              <p>Transfer your profile and study progress<span class="settings-mobile"> between browsers</span>.</p>
+            </div>
+            <button type="button" class="settings-row" id="export-progress" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg>Export backup</button>
+            <button type="button" class="settings-row" id="import-progress" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"></path></svg>Import backup</button>
+            <button type="button" class="settings-row" aria-haspopup="dialog" aria-controls="clear-data-dialog" data-clear-local-data><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>Clear local data</button>
+          </div>
           <input id="progress-file" type="file" accept=".json,application/json" hidden>
-        </div>
-        <p id="progress-transfer-status" class="muted" role="status" aria-live="polite"></p>
-        <section class="local-data-settings" aria-labelledby="local-data-title">
-          <h3 id="local-data-title">Local data &amp; privacy</h3>
-          <p>Your profile, preferences and study progress are stored locally in this browser. You can export a backup or permanently remove the tutor's local data at any time.</p>
-          <a class="privacy-legal-link" href="#backup-and-restore" data-backup-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"></path></svg><span>Backup &amp; restore</span><span aria-hidden="true">›</span></a>
-          <a class="privacy-legal-link" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/PRIVACY.md" data-legal-link="privacy" data-info-open="privacy" aria-haspopup="dialog" aria-controls="info-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Privacy &amp; legal</span><span aria-hidden="true">›</span></a>
-          <button type="button" class="clear-local-data-button" data-clear-local-data><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>Clear local data</button>
+          <p id="progress-transfer-status" role="status" aria-live="polite"></p>
+          <p class="settings-note"><span class="settings-mobile">Your profile, preferences and study progress are stored locally in this browser.</span><span class="settings-desktop">Your data is stored locally in this browser.</span></p>
+        </section>
+        <section aria-labelledby="information-title">
+          <h2 class="settings-title" id="information-title">Information</h2>
+          <div class="settings-group">
+            <button type="button" id="info-button" class="settings-row" data-info-open="about" aria-haspopup="dialog" aria-controls="info-dialog">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 11v5"></path>
+              <circle cx="12" cy="8" r=".85" fill="currentColor" stroke="none"></circle>
+              </svg>
+              <span>About</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+            </button>
+            <a class="settings-row" href="https://github.com/pietrodileo/InterSystems-ObjectScript-Specialist-Study-Material/blob/main/PRIVACY.md" data-legal-link="privacy" data-info-open="privacy" aria-haspopup="dialog" aria-controls="info-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Privacy &amp; legal</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+          </div>
         </section>
       </div>
       </div>

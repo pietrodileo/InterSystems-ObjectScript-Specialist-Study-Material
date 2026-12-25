@@ -7,7 +7,7 @@ import * as objectScriptCourse from './lesson-guides.mjs?v=practice-feedback-1';
 import * as irisCourse from './iris-course-content.mjs?v=iris-course-2';
 import { reviewScenarios } from './review-scenarios.mjs?v=1';
 import * as objectScriptExamples from './code-examples.mjs';
-import './sidebar-controls.mjs?v=about-privacy-legal-1';
+import './sidebar-controls.mjs?v=settings-1';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=about-privacy-legal-1';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=iris-reviewed-quizzes-1';
@@ -85,10 +85,6 @@ document.querySelectorAll('[data-legal-link]').forEach(anchor => {
   const url = legalLinks[anchor.dataset.legalLink];
   if (url) anchor.href = url;
 });
-document.querySelectorAll('[data-backup-link]').forEach(anchor => anchor.addEventListener('click', event => {
-  event.preventDefault();
-  document.querySelector('#backup-and-restore')?.scrollIntoView({ block: 'nearest' });
-}));
 
 function loadCourseState(id) {
   const config = courseConfigs[id];
@@ -129,7 +125,6 @@ function loadCourseState(id) {
 const lesson = document.querySelector('#lesson');
 const nav = document.querySelector('#chapters');
 const courseMenu = document.querySelector('#course-menu');
-const appLayout = document.querySelector('.layout');
 const skipLink = document.querySelector('.skip');
 const sidebar = document.querySelector('#course');
 const sidebarToggle = document.querySelector('#sidebar-toggle');
@@ -137,9 +132,10 @@ const sidebarBrand = sidebarToggle.parentElement;
 const mobileNavigation = document.querySelector('#mobile-navigation-drawer');
 const mobileNavigationToggle = document.querySelector('#mobile-navigation-toggle');
 const courseMenuBackdrop = document.querySelector('#course-menu-backdrop');
-const drawerBackup = document.querySelector('#drawer-backup');
-const transferPanel = document.querySelector('.progress-transfer');
-const transferHome = transferPanel?.parentElement;
+const settingsGroups = document.querySelector('#settings-groups');
+const settingsHome = settingsGroups.parentElement;
+const themeSwitch = document.querySelector('#theme-toggle');
+const themeHome = themeSwitch.parentElement;
 const sidebarSections = [...document.querySelectorAll('.sidebar-section')];
 const mobileMenu = window.matchMedia('(max-width: 899px)');
 const exportProgress = document.querySelector('#export-progress');
@@ -228,9 +224,6 @@ function syncSettingsToggle() {
 
 function closeMobileNavigation({ restoreFocus = false } = {}) {
   if (mobileNavigation.open) mobileNavigation.close();
-  mobileNavigation.removeAttribute('aria-modal');
-  appLayout.inert = false;
-  skipLink.inert = false;
   syncSettingsToggle();
   if (document.body.dataset.drawerOpen === 'settings') delete document.body.dataset.drawerOpen;
   if (restoreFocus) mobileNavigationToggle.focus({ preventScroll: true });
@@ -244,25 +237,27 @@ function syncSidebarLayout() {
   const open = !mobileMenu.matches && (state.sidebarOpen ?? true);
   const focused = document.activeElement;
   const focusInDesktopResources = document.querySelector('.desktop-resources-menu')?.contains(focused);
+  const wasInSettings = mobileNavigation.contains(focused);
+  closeMobileNavigation();
   if (mobileMenu.matches) {
-    if (transferPanel && drawerBackup && transferPanel.parentElement !== drawerBackup) drawerBackup.append(transferPanel);
+    document.querySelector('#drawer-appearance').append(themeSwitch);
+    document.querySelector('#drawer-settings').append(settingsGroups);
     drawerCertification.append(certificationLabel);
-    closeMobileNavigation();
     sidebarSections.forEach(section => { section.open = section.matches('.sidebar-course-pages'); });
   } else {
-    if (transferPanel && transferHome && transferPanel.parentElement !== transferHome) transferHome.append(transferPanel);
+    themeHome.append(themeSwitch);
+    settingsHome.append(settingsGroups);
     headerTools.prepend(certificationLabel);
-    closeMobileNavigation();
     sidebarBrand.prepend(sidebarToggle);
     sidebarSections.forEach(section => { section.open = true; });
   }
   setSidebarOpen(open);
   updateTopbarHeight();
-  if (!mobileMenu.matches && mobileNavigation.contains(focused)) {
-    if (focused.matches('[data-theme-toggle]')) document.querySelector('#theme-toggle').focus({ preventScroll: true });
-    else if (focused.matches('[data-info-open]')) document.querySelector('#info-button').focus({ preventScroll: true });
-    else if (focused.closest('.mobile-resources-menu')) document.querySelector('.desktop-resources-menu > summary').focus({ preventScroll: true });
-    else sidebarToggle.focus({ preventScroll: true });
+  if (!mobileMenu.matches && wasInSettings) {
+    const target = (open && sidebar.contains(focused)) || certificationLabel.contains(focused) ? focused : sidebarToggle;
+    target.focus();
+  } else if (mobileMenu.matches && mobileNavigation.contains(focused)) {
+    mobileNavigationToggle.focus({ preventScroll: true });
   } else if (focused === sidebarToggle || (!open && sidebar.contains(focused)) || focusInDesktopResources) {
     sidebarToggle.focus({ preventScroll: true });
   }
@@ -291,23 +286,15 @@ mobileNavigationToggle.addEventListener('click', () => {
   }
   setSidebarOpen(false);
   document.body.dataset.drawerOpen = 'settings';
-  appLayout.inert = true;
-  skipLink.inert = true;
-  mobileNavigation.setAttribute('aria-modal', 'true');
-  mobileNavigation.show();
+  mobileNavigation.showModal();
+  mobileNavigation.scrollTop = 0;
   syncSettingsToggle();
-  mobileNavigation.querySelector('select, a, button')?.focus({ preventScroll: true });
 });
+document.querySelector('#close-settings').addEventListener('click', () => closeMobileNavigation({ restoreFocus: true }));
 mobileNavigation.addEventListener('close', () => {
-  mobileNavigation.removeAttribute('aria-modal');
-  appLayout.inert = false;
-  skipLink.inert = false;
+  if (mobileNavigation.open) return;
   syncSettingsToggle();
   if (document.body.dataset.drawerOpen === 'settings') delete document.body.dataset.drawerOpen;
-});
-document.addEventListener('click', event => {
-  if (!mobileNavigation.open || event.target.closest('#mobile-navigation-toggle, #sidebar-toggle, #mobile-navigation-drawer')) return;
-  closeMobileNavigation({ restoreFocus: true });
 });
 courseMenuBackdrop.addEventListener('click', () => {
   setSidebarOpen(false);
@@ -315,32 +302,7 @@ courseMenuBackdrop.addEventListener('click', () => {
 });
 bindSidebarSections(sidebarSections, () => mobileMenu.matches);
 document.addEventListener('keydown', event => {
-  if (mobileNavigation.open && mobileMenu.matches) {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      closeMobileNavigation({ restoreFocus: true });
-      return;
-    }
-    if (event.key === 'Tab') {
-      const drawerControls = [...mobileNavigation.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')]
-        .filter(element => !element.hidden && element.getClientRects().length);
-      const focusOrder = [sidebarToggle, mobileNavigationToggle, ...drawerControls];
-      const currentIndex = focusOrder.indexOf(document.activeElement);
-      if (event.shiftKey && currentIndex <= 0) {
-        event.preventDefault();
-        focusOrder.at(-1)?.focus({ preventScroll: true });
-      } else if (!event.shiftKey && currentIndex === focusOrder.length - 1) {
-        event.preventDefault();
-        sidebarToggle.focus({ preventScroll: true });
-      } else if (document.activeElement === sidebarToggle && event.shiftKey) {
-        event.preventDefault();
-        focusOrder.at(-1)?.focus({ preventScroll: true });
-      } else if (document.activeElement === mobileNavigationToggle && !event.shiftKey) {
-        event.preventDefault();
-        drawerControls[0]?.focus({ preventScroll: true });
-      }
-    }
-  }
+  if (mobileNavigation.open) return;
   if (mobileMenu.matches && !mobileNavigation.open && !sidebar.hidden) {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -2200,7 +2162,6 @@ document.querySelectorAll('[data-clear-local-data]').forEach(button => button.ad
   clearDialogOpener = button;
   clearDataError.hidden = true;
   clearDataError.textContent = '';
-  if (mobileNavigation.open) closeMobileNavigation();
   clearDataDialog.showModal();
 }));
 
@@ -2209,8 +2170,7 @@ clearDataDialog.addEventListener('click', event => {
   if (event.target === clearDataDialog) clearDataDialog.close('cancel');
 });
 clearDataDialog.addEventListener('close', () => {
-  if (clearDialogOpener?.closest('#mobile-navigation-drawer')) mobileNavigationToggle.focus({ preventScroll: true });
-  else if (clearDialogOpener?.isConnected) clearDialogOpener.focus({ preventScroll: true });
+  if (clearDialogOpener?.isConnected) clearDialogOpener.focus({ preventScroll: true });
   clearDialogOpener = null;
 });
 

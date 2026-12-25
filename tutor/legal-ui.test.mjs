@@ -5,15 +5,15 @@ import test from 'node:test';
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 
-test('About modal exposes three accessible tabs and persistent Privacy & legal entry points', async () => {
+test('About modal exposes three accessible tabs and a single Privacy & legal settings entry', async () => {
   const html = await read('tutor/index.html');
   assert.match(html, /id="info-dialog"[^>]*aria-labelledby="info-title"/);
   assert.equal((html.match(/role="tab"/g) ?? []).length, 3);
   assert.equal((html.match(/role="tabpanel"/g) ?? []).length, 3);
-  assert.match(html, /data-info-open="privacy"/);
-  assert.match(html, /class="header-privacy-link"/);
-  assert.match(html, /class="privacy-legal-link"/);
-  assert.match(html, /href="#backup-and-restore"/);
+  assert.equal(html.match(/data-info-open="privacy"/g)?.length, 1);
+  assert.equal(html.match(/<h3>Backup &amp; restore/g)?.length, 1);
+  assert.doesNotMatch(html, /data-backup-link/);
+  assert.match(html, /id="information-title">Information[\s\S]*id="info-button"[\s\S]*data-info-open="privacy"/);
   assert.match(html, /<span>Privacy &amp; legal<\/span>/);
   assert.match(html, /No tracking/);
 });
