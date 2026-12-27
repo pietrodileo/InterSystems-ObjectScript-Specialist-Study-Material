@@ -105,7 +105,8 @@
     "source": "https://exam-prep.es/exams/objectscript/knowledge/T3.5.html",
     "sections": 3,
     "questions": 15,
-    "source_sha256": "a0f671f26f4f558a7c8cd191a18080b74c068d13495ac7d2f940ec9049622aa3"
+    "source_sha256": "a0f671f26f4f558a7c8cd191a18080b74c068d13495ac7d2f940ec9049622aa3",
+    "study_sha256": "b7a16ff4501d79fd7e11226d4cec1b9aaf51f85ee0c5742d28e40f067095cabc"
   },
   {
     "topic": "T4.1",
@@ -131,8 +132,10 @@
     "folder": "T4 - Functions & APIs/T4.3 - Manipulates Strings",
     "source": "https://exam-prep.es/exams/objectscript/knowledge/T4.3.html",
     "sections": 7,
-    "questions": 18,
-    "source_sha256": "17555c4625c595ce2b8233f4b1e633641626e43584d52554cda5cc708b75e755"
+    "questions": 26,
+    "source_sha256": "17555c4625c595ce2b8233f4b1e633641626e43584d52554cda5cc708b75e755",
+    "quizFile": "T4 - Functions & APIs/T4.3 - Manipulates Strings/practice-supplement.json",
+    "study_sha256": "1e63ce86022c258abce187cd0009fddc8b4068804e406ee72bb062acc9f55ba4"
   },
   {
     "topic": "T4.4",
@@ -175,9 +178,11 @@
     "title": "T5.1: Uses Troubleshooting Tools",
     "folder": "T5 - Error Handling/T5.1 - Uses Troubleshooting Tools",
     "source": "https://exam-prep.es/exams/objectscript/knowledge/T5.1.html",
-    "sections": 2,
-    "questions": 15,
-    "source_sha256": "2dd50d5892df1c080e2444f0d2c500301871438c9135115b6c02610e3217647c"
+    "sections": 3,
+    "questions": 21,
+    "source_sha256": "2dd50d5892df1c080e2444f0d2c500301871438c9135115b6c02610e3217647c",
+    "quizFile": "T5 - Error Handling/T5.1 - Uses Troubleshooting Tools/practice-supplement.json",
+    "study_sha256": "10b752eed1fa272f6ceae71e83be6b7babd4e0585688fb29e9e6bd6a397b0acd"
   },
   {
     "topic": "T5.2",

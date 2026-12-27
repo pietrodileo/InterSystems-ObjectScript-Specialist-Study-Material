@@ -186,6 +186,16 @@ WRITE "Average open time: ", $FN(totalTime/iterations*1000, "", 3), " ms", !
 - **$ZHOROLOG ($ZH)**: Returns high-precision elapsed seconds since system start; ideal for performance timing
 - **For timing**: Always use `$ZH` - it provides sub-millisecond precision
 
+#### From a performance baseline to continuous monitoring
+
+Use the native REST Monitoring API to collect instance measurements over time, Prometheus to retain them and Grafana to compare trends. A counter records cumulative activity; a gauge records a current quantity. Neither identifies a costly line of code by itself. Move from an observed change to SQL statistics/plans or a controlled profiling session. See [T5.1: native REST monitoring, Prometheus and Grafana](#topic=T5.1) for endpoints, authentication, custom sensors, configuration and a worked investigation. Standard IRIS metrics do not require a custom REST service.
+
+```objectscript
+ // In the application namespace, inspect the lab queue gauge from T5.1.
+ WRITE $GET(^StudyMetrics("waiting"),0),!
+ // Expected: 3 after seeding the T5.1 lab; 0 when the node is absent.
+```
+
 ### Documentation References
 
 - [%UnitTest Framework](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST)

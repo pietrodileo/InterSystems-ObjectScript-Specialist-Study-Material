@@ -17,10 +17,10 @@ test('study notes render chapter cross-references and logical operators inside t
   assert.match(html, /<td><code translate="no">\|\|<\/code><\/td><td>OR<\/td>/);
 });
 
-test('all 358 questions explain the alternatives and reference only valid option letters', async () => {
+test('all 372 questions explain the alternatives and reference only valid option letters', async () => {
   const chapters = await loadCourse(read);
   const feedback = JSON.parse(await read('practice-distractors.json'));
-  assert.equal(chapters.flatMap(chapter => chapter.quiz).length, 358);
+  assert.equal(chapters.flatMap(chapter => chapter.quiz).length, 372);
   for (const chapter of chapters) {
     assert.equal(feedback[chapter.topic].length, chapter.quiz.length, chapter.topic);
     for (const question of chapter.quiz) {

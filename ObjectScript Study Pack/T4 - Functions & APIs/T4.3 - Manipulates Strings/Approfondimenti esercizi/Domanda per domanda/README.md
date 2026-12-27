@@ -2,7 +2,7 @@
 
 [Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**18 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
+**26 question analyses:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
 | Question | Topic for Further Study |
 | --- | --- |
@@ -24,3 +24,19 @@
 | Q16 | [Encoding suitable for the output context](Q16.md) |
 | Q17 | [Vacuum field and CSV complete](Q17.md) |
 | Q18 | [Subsequent to individual characters](Q18.md) |
+
+- [Q19: Independent supplement: In compiled code with Include %occMessages, what does $$$FormatText("%1 / %2 / %1","M](Q19.md)
+
+- [Q20: Independent supplement: A routine uses $$$FormatText but compilation cannot resolve the macro. Which include](Q20.md)
+
+- [Q21: Independent supplement: What does WRITE $CHANGE("cat cat cat cat","cat","dog",1,2) output?](Q21.md)
+
+- [Q22: Independent supplement: What does WRITE $REPLACE("cat cat cat cat","cat","dog",5,1) output?](Q22.md)
+
+- [Q23: Independent supplement: What does WRITE $TRANSLATE("abcabc","ab","X") output?](Q23.md)
+
+- [Q24: Independent supplement: A template has two identical %S tokens. The expression $CHANGE($CHANGE(template,"%S",](Q24.md)
+
+- [Q25: Independent supplement: Which expression changes both Cat and cat to dog without dropping a prefix?](Q25.md)
+
+- [Q26: Independent supplement: Which native method formats numbered placeholders without requiring a macro include a](Q26.md)

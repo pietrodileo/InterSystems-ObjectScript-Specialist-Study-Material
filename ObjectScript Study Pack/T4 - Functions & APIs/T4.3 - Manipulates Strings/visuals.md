@@ -33,3 +33,9 @@ Covers:
 ![T4.3 Glossary & Cheat Sheet — System methods and functions, 2/2: System methods and functions](visual-guide-glossary-02.png)
 
 [Open the text recap](study.md#glossary--cheat-sheet).
+
+## Independent educational integration
+
+![Numbered placeholders and argument values](worked-placeholder-values.png)
+
+![Replacement coordinates and character mapping](worked-replacement-coordinates.png)

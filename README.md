@@ -80,7 +80,7 @@ The Study, Full chapter and full course PDFs have a clickable table of contents 
 
 ## Study Pack
 
-Use the Markdown files for offline reading or to look up a specific topic. The pack contains 93 study sections, 358 practice questions with answer explanations and individual analyses, 66 worked cases, and illustrated guides for every chapter. The source lessons, quiz questions, and diagrams are in English. The additional question-by-question commentary is in Italian.
+Use the Markdown files for offline reading or to look up a specific topic. The pack contains 95 study sections, 372 practice questions with answer explanations and individual analyses, 66 worked cases, and illustrated guides for every chapter. The source lessons, quiz questions, and diagrams are in English. The additional question-by-question commentary is in Italian.
 
 - [Topic index](ObjectScript%20Study%20Pack/index.md) for the full chapter list.
 - [Visual study index](ObjectScript%20Study%20Pack/visual-index.md) for the illustrated lesson guides.
@@ -112,3 +112,5 @@ python3 -m http.server --bind 127.0.0.1 8000
 ```
 
 [Open the local tutor](http://127.0.0.1:8000/tutor/) in your browser. It reads the lessons, quizzes, and diagrams from your local copy of the study pack. The linked InterSystems documentation and official exam outline require an internet connection.
+
+[Formatting, replacement and monitoring integration changelog](<ObjectScript Study Pack/integration-changelog.md>) — sources, examples, diagrams and validation limits.

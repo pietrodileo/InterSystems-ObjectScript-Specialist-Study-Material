@@ -71,25 +71,15 @@ ClassMethod CompareApproaches()
 
 #### ^PERFMON System Performance Monitor
 
-The `^PERFMON` utility is a system-level performance monitor that collects metrics including global references, routine calls, lines executed, and other counters. It runs as a background process sampling at configurable intervals. The routine lives in the `%SYS` namespace, so all invocations must be preceded by `zn "%SYS"`.
+The `^PERFMON` utility controls the MONITOR facility and reports counters by process, routine, global, database or network node. Run the utility in `%SYS` and choose the collection and report scope. It is not the periodic REST scrape mechanism. The first argument to its programmatic `$$Start^PERFMON(process,routine,global,database,network)` interface reserves process slots; it is not a sampling interval.
 
 ```objectscript
 // Switch to %SYS namespace, then start the performance monitor (from Terminal)
 zn "%SYS"
 Do ^PERFMON
 
-// Programmatic control
-// Start collecting with 5-second sample interval
-Do Start^PERFMON(5)
-
-// Let it run for a period...
-Hang 60
-
-// Stop collecting
-Do Stop^PERFMON
-
-// Display collected results
-Do Report^PERFMON
+// Use the interactive menu to start, stop and report a controlled collection.
+// Do not run PERFMON collection concurrently with ^%SYS.MONLBL.
 ```
 
 Key metrics captured by ^PERFMON include:
@@ -164,6 +154,16 @@ The Management Portal provides several key pages under **System Operation**:
 - **System Usage**: Detailed resource consumption breakdown
 
 Navigate to: **System Operation &gt; System Dashboard** for the main overview. From the **Processes** page, you can drill into individual processes to see their call stack, variables, and resource usage.
+
+#### Reading cache efficiency and I/O together
+
+**Global References/sec** counts logical global activity; it is not the physical disk-read rate. **Routine Commands/sec** describes code execution activity. Neither rate alone proves that storage is the bottleneck.
+
+**Cache Efficiency** is a ratio: global references divided by the combined physical block reads **and writes**, using counters from the same observation interval. It is not a cache-hit percentage. A larger ratio means more logical activity per physical block I/O; interpretation depends on the workload and its normal baseline.
+
+For Q14, 2,450,000 global references/sec divided by a cache efficiency of 150 implies approximately 16,333 physical block I/O operations/sec, combining reads and writes. This is a reason to investigate I/O alongside latency, read/write rates, cache size and workload changes. It does not prove that every I/O operation was a read, nor that 150 is universally unhealthy. The question's best diagnostic clue is C; a diagnosis needs more measurements.
+
+Do not confuse database buffer cache efficiency with the SQL query-plan cache: an absent SQL plan can require compilation, whereas a database buffer miss can require reading a data block. Their causes and remedies differ.
 
 ### Documentation References
 

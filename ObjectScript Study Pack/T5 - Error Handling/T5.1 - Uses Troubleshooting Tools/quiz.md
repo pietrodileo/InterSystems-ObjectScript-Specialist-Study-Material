@@ -447,3 +447,145 @@ d) The line-by-line routine profiler ^%SYS.MONLBL
 **Correct answer: D.** ^%SYS.MONLBL \-- profiles execution time and hit counts for each line in a routine
 
 ^%SYS.MONLBL (Monitor by Line) is the line-by-line profiler that tracks how many times each line executes and how long each line takes. This is the most targeted tool for finding bottlenecks within a routine. ^%PERFMON provides system-wide metrics, $ZH is manual and only measures between two chosen points, and %SYS.PTools is for SQL queries only. (Reference: [Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl))
+
+## Independent educational supplement
+
+These original learning exercises cover topics reported during certification experience. They are not official examination questions. Expected outputs were checked against documentation, not executed on IRIS.
+
+## Question 16 (single)
+
+A team wants standard IRIS metrics in Prometheus. Which first approach is appropriate?
+
+**A.** Configure scraping of the native /api/monitor/metrics endpoint.
+
+**B.** Implement a new REST class for every standard metric.
+
+**C.** Ask Grafana to store every metric directly in IRIS.
+
+**D.** Enable MONLBL continuously to create the metrics endpoint.
+
+### Answer and explanation
+
+**Correct answer: A.** IRIS already exposes standard metrics through its native monitoring service.
+
+- **A:** Use the native service with environment-appropriate routing and access.
+- **B:** A custom REST implementation is unnecessary for standard metrics.
+- **C:** Grafana queries a configured data source; this does not configure metric scraping.
+- **D:** Detailed profiling does not create the native REST service.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_rest).
+
+## Question 17 (single)
+
+Which component periodically scrapes IRIS metrics and stores the time series in the illustrated architecture?
+
+**A.** Grafana
+
+**B.** Prometheus
+
+**C.** The ObjectScript compiler
+
+**D.** The browser Study page
+
+### Answer and explanation
+
+**Correct answer: B.** Prometheus is the collector and time-series store; Grafana queries it.
+
+- **A:** Grafana visualizes data obtained through its data source.
+- **B:** Prometheus performs the configured scrapes and stores their samples.
+- **C:** Compilation resolves code and macros, not time-series collection.
+- **D:** The study tutor is educational software, not an IRIS metrics collector.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_rest).
+
+## Question 18 (single)
+
+An application exposes completed imports and the number of imports currently waiting. Which metric models fit?
+
+**A.** Both should be counters.
+
+**B.** Both should be gauges because requests are HTTP.
+
+**C.** Completed imports: counter; waiting imports: gauge.
+
+**D.** Completed imports: gauge; waiting imports: counter.
+
+### Answer and explanation
+
+**Correct answer: C.** Completions accumulate; queue depth can increase or decrease.
+
+- **A:** A waiting queue can shrink, so it is not a cumulative counter.
+- **B:** The transport protocol does not determine metric semantics.
+- **C:** The chosen models match cumulative work and current state.
+- **D:** This reverses the meanings of cumulative activity and queue depth.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_rest).
+
+## Question 19 (single)
+
+GET /api/monitor/alerts succeeds. What response semantics should the client expect?
+
+**A.** All historical metrics in PromQL syntax.
+
+**B.** A line-by-line routine profile.
+
+**C.** An immutable dump of every alert ever recorded.
+
+**D.** JSON alerts generated since the preceding call to this endpoint.
+
+### Answer and explanation
+
+**Correct answer: D.** The native alerts endpoint returns recent alerts with a since-last-call boundary.
+
+- **A:** Metrics exposition and PromQL queries belong to different endpoints/components.
+- **B:** MONLBL produces code-level profiling information, not this REST response.
+- **C:** The endpoint is not a complete historical archive; coordinate readers.
+- **D:** The endpoint returns new alerts in JSON rather than metric text.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_rest).
+
+## Question 20 (single)
+
+A custom sensor reads USER data but the native monitoring request fails its database permission check. What should the administrator inspect?
+
+**A.** The database protecting resource, effective permissions and /api/monitor Application Roles.
+
+**B.** Only the Grafana dashboard colors.
+
+**C.** Give every scraper %All without checking the resource.
+
+**D.** Replace the native service with an unauthenticated custom REST service.
+
+### Answer and explanation
+
+**Correct answer: A.** Authentication does not automatically grant access to data required by a custom sensor.
+
+- **A:** Confirm the actual database resource and grant only the needed effective access.
+- **B:** Dashboard appearance cannot resolve a server-side database access check.
+- **C:** Unrestricted privileges are not a justified substitute for identifying needed permissions.
+- **D:** Changing implementation and removing authentication does not solve authorization correctly.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing).
+
+## Question 21 (single)
+
+Historical dashboards show a new latency spike. You now need to identify the expensive lines in one routine. Which next step fits?
+
+**A.** Infer the exact slow line from the queue gauge alone.
+
+**B.** Run controlled ^%SYS.MONLBL profiling after ensuring PERFMON collection is not active.
+
+**C.** Run PERFMON and MONLBL collection concurrently on the same instance.
+
+**D.** Change /api/monitor/metrics to /api/monitor/alerts in the Prometheus scrape job.
+
+### Answer and explanation
+
+**Correct answer: B.** MONLBL attributes resource use to selected routine lines; it shares MONITOR memory with PERFMON.
+
+- **A:** An aggregated queue size does not attribute cost to a particular code line.
+- **B:** Controlled line profiling answers the code-attribution question and respects the shared facility.
+- **C:** The two collection tools cannot run concurrently on one instance.
+- **D:** The alerts endpoint supplies JSON alerts, not a routine profile or metric scrape.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl).

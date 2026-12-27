@@ -7,7 +7,7 @@
 [Open the visual study guides](visuals.md)
 
 
-[Read the full topic guide](study.md) · [Practice quiz (18 questions)](quiz.md)
+[Read the full topic guide](study.md) · [Practice quiz (26 questions)](quiz.md)
 
 ## Contents in study order
 
@@ -20,3 +20,5 @@
 7. [07. Escaping special characters](07%20-%20Escaping%20special%20characters/study.md)
 
 Saved 2 November 2026 from [exam-prep.es](https://exam-prep.es/exams/objectscript/knowledge/T4.3.html). Reference links require internet access.
+
+Sections 3 and 4 also cover [$CHANGE and replacement coordinates](study.md#3-replace-translate-zstrip) and [numbered message placeholders](study.md#4-string-concatenation).

@@ -1248,6 +1248,46 @@
       "B": "This option changes the case of the mapped n output.",
       "C": "This option replaces only one substring occurrence.",
       "D": "This option leaves a final lowercase character despite the same per-character mapping applying throughout."
+    },
+    {
+      "B": "Repeating %1 does not consume the next argument.",
+      "C": "The macro substitutes documented numbered placeholders.",
+      "D": "Repeated numbered slots are supported message formatting."
+    },
+    {
+      "A": "Status helpers are a different family of macros.",
+      "C": "An error-code include is not the documented provider of FormatText.",
+      "D": "Prometheus is unrelated to ObjectScript preprocessing."
+    },
+    {
+      "A": "This changes the first occurrence rather than the second.",
+      "B": "This drops a prefix as if a character-position suffix were returned.",
+      "D": "This ignores the one-replacement limit."
+    },
+    {
+      "A": "REPLACE does not retain the characters preceding start.",
+      "B": "Start is a character position, not occurrence 5 or a request for the final match.",
+      "C": "Count 1 permits only the first matching substitution in the suffix."
+    },
+    {
+      "B": "There is no Y in the associator.",
+      "C": "An unmatched identifier character is removed rather than preserved.",
+      "D": "TRANSLATE does not map every search character to the whole associator string."
+    },
+    {
+      "A": "The expression explicitly invokes CHANGE twice.",
+      "C": "The documented positional template syntax uses numeric slots.",
+      "D": "The fourth argument 1 limits each CHANGE call to one match."
+    },
+    {
+      "A": "TRANSLATE maps characters independently and is case-sensitive.",
+      "B": "CHANGE is case-sensitive, leaving the initial Cat unchanged.",
+      "D": "Start 5 returns only the final suffix, dropping Cat and its following space."
+    },
+    {
+      "A": "The documented method does not define sequential %S substitution.",
+      "B": "This valid numbered template uses A twice, not both supplied values.",
+      "C": "Character mapping leaves the percent signs and is not message formatting."
     }
   ],
   "T4.5": [
@@ -1803,6 +1843,36 @@
       "A": "This option describes system-wide monitoring, not line attribution, and also gives the wrong PERFMON routine name.",
       "B": "This option measures only chosen block boundaries.",
       "C": "This option targets SQL execution plans, not individual ObjectScript source lines."
+    },
+    {
+      "B": "A custom REST implementation is unnecessary for standard metrics.",
+      "C": "Grafana queries a configured data source; this does not configure metric scraping.",
+      "D": "Detailed profiling does not create the native REST service."
+    },
+    {
+      "A": "Grafana visualizes data obtained through its data source.",
+      "C": "Compilation resolves code and macros, not time-series collection.",
+      "D": "The study tutor is educational software, not an IRIS metrics collector."
+    },
+    {
+      "A": "A waiting queue can shrink, so it is not a cumulative counter.",
+      "B": "The transport protocol does not determine metric semantics.",
+      "D": "This reverses the meanings of cumulative activity and queue depth."
+    },
+    {
+      "A": "Metrics exposition and PromQL queries belong to different endpoints/components.",
+      "B": "MONLBL produces code-level profiling information, not this REST response.",
+      "C": "The endpoint is not a complete historical archive; coordinate readers."
+    },
+    {
+      "B": "Dashboard appearance cannot resolve a server-side database access check.",
+      "C": "Unrestricted privileges are not a justified substitute for identifying needed permissions.",
+      "D": "Changing implementation and removing authentication does not solve authorization correctly."
+    },
+    {
+      "A": "An aggregated queue size does not attribute cost to a particular code line.",
+      "C": "The two collection tools cannot run concurrently on one instance.",
+      "D": "The alerts endpoint supplies JSON alerts, not a routine profile or metric scrape."
     }
   ]
 }

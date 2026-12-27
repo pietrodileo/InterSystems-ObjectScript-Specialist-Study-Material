@@ -250,6 +250,66 @@ These three functions handle different string transformation needs: $REPLACE for
 
 Choose based on what the data looks like: `$REPLACE` targets a complete substring (for example, change `12` to `18` in `A-12-Rome`), `$TRANSLATE` maps individual characters (every hyphen can become a slash), and `$ZSTRIP` removes characters according to its mode. They are not interchangeable: `$TRANSLATE` works character by character, while `$REPLACE` can target a multi-character string.
 
+#### $CHANGE, $REPLACE and $TRANSLATE: choose the coordinate system
+
+```objectscript
+$CHANGE(string,searchstr,replacestr,occurrences,begin)
+$REPLACE(string,searchstr,replacestr,start,count,case)
+$TRANSLATE(string,identifier,associator)
+```
+
+| Decision | $CHANGE | $REPLACE | $TRANSLATE |
+| --- | --- | --- | --- |
+| Match unit | Substring | Substring | Individual character |
+| Where to begin | `begin`: occurrence number | `start`: character position | Entire input |
+| Replacement limit | `occurrences` (argument 4) | `count` (argument 5) | All matching characters |
+| Original prefix | Preserved | Excluded when `start>1` | Preserved unless mapped/deleted |
+| Case | Sensitive | Sensitive; `case=1` ignores case | Sensitive |
+| Delete | `replacestr=""` | `replacestr=""` | Omit/shorten `associator` |
+
+**Read optional arguments by name, not by their position alone.** A fourth argument of `1` limits `$CHANGE` to one match; it tells `$REPLACE` to start at character 1 and leaves its replacement count unlimited.
+
+```objectscript
+ // Begin with occurrence 2; change just one match; keep the prefix.
+ WRITE $CHANGE("cat cat cat cat","cat","dog",1,2),!
+ // Expected: cat dog cat cat
+
+ // Begin at character 5; return only that suffix; change one match.
+ WRITE $REPLACE("cat cat cat cat","cat","dog",5,1),!
+ // Expected: dog cat cat
+
+ // Independent character mappings: a -> X, b -> Y; c is unchanged.
+ WRITE $TRANSLATE("abcabc","ab","XY"),!
+ // Expected: XYcXYc
+```
+
+![Substring replacement coordinates and character mapping](worked-replacement-coordinates.png)
+
+**Defaults and boundaries.** For `$CHANGE`, omitting `occurrences` changes every match; use `-1` with `begin` for all remaining matches. Omitted `begin`, 0 and 1 select the first occurrence. An oversized positive limit changes only the matches available. A missing match leaves the string intact. Use documented positive counts or `-1`; the reference does not define every nonpositive count/begin combination, so do not import `$REPLACE` coercion rules.
+
+For `$REPLACE`, omitted `start` means 1; zero, negative, empty or nonnumeric starts act as 1. A start past the string returns `""`. Omitted `count` means -1 (all); 0 and negative values other than -1 mean no replacements. Empty/nonnumeric counts act as 0. `case=0` is sensitive; any nonzero numeric value ignores case. Empty input returns empty output; empty search returns the input. All three return a value: assign it to retain a change. Avoid substring edits on encoded `$LIST` data.
+
+```objectscript
+ WRITE $CHANGE("cat cat cat cat","cat","dog",-1,2),!
+ // Expected: cat dog dog dog
+ WRITE $REPLACE("Cat cat","cat","dog",1,-1,1),!
+ // Expected: dog dog
+ WRITE $REPLACE("cat cat","cat","dog",5,0),!
+ // Expected: cat (the prefix is still excluded)
+ WRITE $REPLACE("cat","cat","dog",9),!
+ // Expected: empty string
+ WRITE $CHANGE("a-b-a","a",""),!
+ // Expected: -b-
+ WRITE $TRANSLATE("abcabc","ab"),!
+ // Expected: cc
+ WRITE $TRANSLATE("abcabc","ab","X"),!
+ // Expected: XcXc (b has no corresponding replacement and is deleted)
+```
+
+**Try it: repair only the third tag.** Predict `$CHANGE("id|id|id","id","KEY",1,3)` and `$REPLACE("id|id|id","id","KEY",7,1)` before looking at the solution.
+
+**Worked solution:** `id|id|KEY` versus `KEY`. The third occurrence begins at character 7. Both choose it, but only `$CHANGE` returns the untouched prefix. For full-string occurrence edits choose `$CHANGE`; for a transformed suffix choose `$REPLACE`; for a character alphabet or deletion set choose `$TRANSLATE`.
+
 #### $REPLACE: Substring Replacement
 
 ```objectscript
@@ -344,6 +404,7 @@ Choose based on what the data looks like: `$REPLACE` targets a complete substrin
 
 ### Documentation References
 
+- [$CHANGE Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fchange)
 - [$REPLACE Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_freplace)
 - [$TRANSLATE Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ftranslate)
 - [$ZSTRIP Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fzstrip)
@@ -353,7 +414,7 @@ Choose based on what the data looks like: `$REPLACE` targets a complete substrin
 ### Key Points
 
 - **Concatenation operator (_)**: The underscore joins strings: "Hello" _ " " _ "World"
-- **No template literals**: ObjectScript does not support string interpolation or template strings
+- **Message templates**: Use `$$$FormatText` for numbered placeholders; `_` remains the concatenation operator
 - **Type coercion**: Non-string values are automatically converted when concatenated
 - **Building strings in loops**: Common pattern to build output incrementally
 - **$CHAR for special characters**: Use $CHAR(n) to concatenate non-printable characters
@@ -362,7 +423,7 @@ Choose based on what the data looks like: `$REPLACE` targets a complete substrin
 
 #### Overview
 
-ObjectScript uses the underscore character (_) as its string concatenation operator. There is no string interpolation or template literal syntax -- all string building uses explicit concatenation.
+ObjectScript uses the underscore character (_) as its string concatenation operator. Use explicit concatenation for joining fragments or the system formatting macros for message templates.
 
 `_` joins values exactly as supplied; it does not add spaces or separators for you. For example, `first _ " " _ last` produces `Ada Lovelace`, while `first _ last` produces `AdaLovelace`. Add separators explicitly, and format dates or numbers before concatenating them when the output needs a particular representation.
 
@@ -385,6 +446,69 @@ ObjectScript uses the underscore character (_) as its string concatenation opera
  SET msg = first _ " is " _ age _ " years old"
  WRITE msg, !                       // John is 42 years old
 ```
+
+#### Dynamic messages with numbered placeholders
+
+Concatenation joins fragments; formatting associates arguments with slots in a template; replacement searches existing content. These operations can produce the same sentence, but express different intentions. Formatting keeps message wording separate from values, which is useful for application notices, log entries and error descriptions.
+
+The `$$$FormatText(text,arg1,arg2,...)` system macro requires `%occMessages.inc` (also included by `%occInclude.inc`). In a routine use `#Include %occMessages`; at class level use `Include %occMessages`. Macros expand during compilation, so compile this routine or class rather than pasting `$$$...` directly into Terminal.
+
+```objectscript
+Include %occMessages
+
+Class Study.DynamicMessages Extends %RegisteredObject
+{
+ClassMethod Demo()
+{
+    SET name="Mario", role="Student"
+    WRITE "My name is "_name_" and I am a "_role,!
+    // Expected: My name is Mario and I am a Student
+    WRITE $$$FormatText("My name is %1 and I am a %2",name,role),!
+    // Expected: My name is Mario and I am a Student
+    WRITE $$$FormatText("%1 (%2): welcome, %1",name,role),!
+    // Expected: Mario (Student): welcome, Mario
+    WRITE $$$FormatText("%3 / %2 / %1","A","B","C"),!
+    // Expected: C / B / A
+}
+}
+```
+
+![Numbered placeholders associate message slots with argument values](worked-placeholder-values.png)
+
+`%1`, `%2`, `%3`, and so on identify argument positions. Repeating `%1` reuses argument 1; it does not consume another argument. Supply every referenced value and prefer explicit numbering to ambiguous tokens. The system-macro reference specifies variadic arguments without a portable numeric maximum: do not infer a nine-argument limit or promise unlimited capacity. Consult the installed include/class definition for implementation limits. This is message substitution, not C `printf` width, precision or type formatting. Format dates/numbers separately; formatting alone does not localize a literal message. Message dictionaries and `$$$Text` provide the translation workflow.
+
+A native method avoids the macro include and can be called from Terminal:
+
+```objectscript
+ WRITE ##class(%Library.MessageDictionary).FormatText("%1 is a %2","Mario","Student"),!
+ // Expected: Mario is a Student
+```
+
+The related macros `$$$FormatTextHTML` and `$$$FormatTextJS` format first and then apply HTML or JavaScript escaping respectively. Choose the output context; plain `$$$FormatText` performs no such escaping. Avoid double escaping and use the correct serializer for structured output. For error handling, a formatted string is still text, not a `%Status`; use the status/exception mechanisms described in T5.2. For logs, omit credentials and other sensitive values.
+
+#### Repeated identical tokens: one statement can contain two calls
+
+No documented general-purpose sequential `%S`/`printf` formatter was found in the official system-macro, string-function and MessageDictionary references reviewed for this supplement. This is a bounded documentation finding, not a claim that no product-specific or user-defined utility exists. The native `FormatText()` method above uses numbered slots; it does not assign successive values to identical `%S` tokens.
+
+```objectscript
+ SET template="My name is %S and I am a %S"
+ WRITE $CHANGE($CHANGE(template,"%S","Mario",1),"%S","Student",1),!
+ // Expected: My name is Mario and I am a Student
+```
+
+The inner call changes the first token; the outer call changes the next remaining token. There is one `WRITE` statement containing **two `$CHANGE` calls**, not one formatting call. If replacement values themselves contain `%S`, a later call may replace that inserted text. Prefer redesigning the template as `%1` and `%2` for arbitrary values.
+
+**Try it: log a failed import.** Produce `Import 42 failed: missing city` from separate ID and reason values; then repeat the ID at the end of the message.
+
+```objectscript
+ // In compiled code with Include %occMessages:
+ SET id=42, reason="missing city"
+ SET message=$$$FormatText("Import %1 failed: %2 (ID %1)",id,reason)
+ WRITE message,!
+ // Expected: Import 42 failed: missing city (ID 42)
+```
+
+**Worked solution:** both `%1` slots use the ID, while `%2` uses the reason. Pass the resulting string to the application's logging interface; changing message wording must not change its status code or exception type.
 
 #### Special Characters with $CHAR
 
@@ -436,6 +560,9 @@ ObjectScript uses the underscore character (_) as its string concatenation opera
 
 ### Documentation References
 
+- [System Macros](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_sysmacros)
+- [String Localization](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTRLOC_intro)
+- [%Library.MessageDictionary](https://docs.intersystems.com/irislatest/csp/documatic/%25CSP.Documatic.cls?CLASSNAME=%25Library.MessageDictionary&LIBRARY=%25SYS)
 - [Concatenation Operator](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_operators#GCOS_operators_string)
 - [$CHAR Function](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fchar)
 
@@ -791,6 +918,11 @@ Inside ObjectScript source, include a quotation mark by doubling it: `Set text =
 
 ## Exam Preparation Summary
 
+- Distinguish occurrence-based `$CHANGE` from character-position `$REPLACE`, including prefix retention.
+- Map `%1`/`%2` to arguments; repeated `%1` reuses one value. Include `%occMessages` for the macros.
+- A nested `$CHANGE` expression uses two function calls even inside one `WRITE`.
+- Choose plain, HTML or JavaScript formatting for the output context.
+
 ### Critical Concepts to Master:
 
 1. **$PIECE vs $EXTRACT**: $PIECE works with delimiters, $EXTRACT works with character positions
@@ -830,6 +962,12 @@ Inside ObjectScript source, include a quotation mark by doubling it: `Set text =
 
 ### Key terms
 
+- **Integration concepts**
+  - **Occurrence coordinate** — `$CHANGE` argument 5 counts substring matches and retains the prefix.
+  - **Character coordinate** — `$REPLACE` argument 4 counts characters and excludes the earlier prefix.
+  - **Positional placeholder** — `%1` maps every matching slot to argument 1.
+  - **Sequential token** — Identical `%S` slots need separate replacements in the demonstrated workaround.
+
 - **Fields and character positions**
   - `$PIECE` — Reads or sets one-based delimited fields.
   - `$EXTRACT` — Reads or sets characters by one-based position.
@@ -856,6 +994,13 @@ Inside ObjectScript source, include a quotation mark by doubling it: `Set text =
   - `WRITE` — Sends formatted output to the current device.
 
 ### System methods and functions
+
+- `$CHANGE(text,old,new,occurrences,begin)` — Substring substitution with an occurrence-based start.
+- `$REPLACE(text,old,new,start,count,case)` — Substring substitution on a suffix; nonzero `case` ignores case.
+- `$$$FormatText(text,args...)` — Numbered message slots; requires `%occMessages.inc`.
+- `$$$FormatTextHTML(text,args...)` — Format and HTML-escape the result.
+- `$$$FormatTextJS(text,args...)` — Format and JavaScript-escape the result.
+- `##class(%Library.MessageDictionary).FormatText(text,args...)` — Native method alternative without a macro include.
 
 - `$ASCII(text, position)` — Returns the numeric character code at a position.
 - `$CHAR(code1, code2)` — Builds a string from character codes.

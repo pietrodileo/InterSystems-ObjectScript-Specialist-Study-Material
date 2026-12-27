@@ -2,7 +2,7 @@
 
 [Chapter Exercise Insights](../README.md) · [Illustrated Guides](../tavole-esercizi.md)
 
-**15 schede specifiche:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
+**21 question analyses:** each question has its own reasoning, an additional point and a variant with response. The previous three thematic paths remain available as transversal links. The boards group concepts: no distinct image is promised for each question.
 
 | Question | Topic for Further Study |
 | --- | --- |
@@ -21,3 +21,15 @@
 | Q13 | [Macro is not variable runtime](Q13.md) |
 | Q14 | [Cache and baseline ratio](Q14.md) |
 | Q15 | [Hot point for line](Q15.md) |
+
+- [Q16: Independent supplement: A team wants standard IRIS metrics in Prometheus. Which first approach is appropriate](Q16.md)
+
+- [Q17: Independent supplement: Which component periodically scrapes IRIS metrics and stores the time series in the i](Q17.md)
+
+- [Q18: Independent supplement: An application exposes completed imports and the number of imports currently waiting.](Q18.md)
+
+- [Q19: Independent supplement: GET /api/monitor/alerts succeeds. What response semantics should the client expect?](Q19.md)
+
+- [Q20: Independent supplement: A custom sensor reads USER data but the native monitoring request fails its database](Q20.md)
+
+- [Q21: Independent supplement: Historical dashboards show a new latency spike. You now need to identify the expensiv](Q21.md)

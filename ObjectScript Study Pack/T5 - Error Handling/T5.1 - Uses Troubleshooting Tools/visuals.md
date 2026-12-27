@@ -23,3 +23,7 @@ Covers:
 
 
 [Open the text recap](study.md#glossary--cheat-sheet).
+
+## Independent educational integration
+
+![Native monitoring architecture](worked-monitoring-pipeline.png)

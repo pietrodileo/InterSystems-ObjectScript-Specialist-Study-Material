@@ -32,3 +32,11 @@ The original 31 overviews and the two new T2.2 guides were generated with ImageG
 Two ImageGen companion sheets expand sections 3 and 4 using the existing chapter images as style references. The section notes and full guide distinguish shared/exclusive compatibility, I/D unlock behavior, E-type escalation and the in-memory registry versus SQL row/table lock scope. The SQL example in section 6 now places `%NOLOCK` after SELECT and explains READ UNCOMMITTED. SELECT and DML effects are described separately, with official command references in the chapter. The original quiz wording has not been comprehensively revised. No IRIS runtime verification was performed.
 
 Exact prompts and the refinement prompt are saved in [T2.1 image prompts](T2%20-%20Basic%20Programming/T2.1%20-%20Ensures%20Data%20Integrity/lock-image-generation-prompts.json).
+
+### T4.3 integration diagrams
+
+Original programmatic figures follow the documented slot mapping, replacement coordinates and metrics data flow. Existing overview images remain historical summaries; the new figures and text supply the added detail.
+
+### T5.1 integration diagrams
+
+Original programmatic figures follow the documented slot mapping, replacement coordinates and metrics data flow. Existing overview images remain historical summaries; the new figures and text supply the added detail.

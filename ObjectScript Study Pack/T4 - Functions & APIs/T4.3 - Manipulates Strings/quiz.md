@@ -504,3 +504,191 @@ What is the output?
 **Correct answer: A.** bXXa / bXYXYX
 
 $REPLACE works on substrings: it finds "an" in "banana" and replaces each occurrence. "b-an-an-a" has two occurrences of "an", giving "bXXa". $TRANSLATE works character-by-character: 'a' maps to 'X' (pos 1-\>pos 1\) and 'n' maps to 'Y' (pos 2-\>pos 2). So in "banana": b stays, a-\>X, n-\>Y, a-\>X, n-\>Y, a-\>X \= "bXYXYX". This illustrates the fundamental difference: $REPLACE matches substrings, $TRANSLATE maps individual characters. (Reference: [Reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_freplace))
+
+## Independent educational supplement
+
+These original learning exercises cover topics reported during certification experience. They are not official examination questions. Expected outputs were checked against documentation, not executed on IRIS.
+
+## Question 19 (single)
+
+In compiled code with Include %occMessages, what does $$$FormatText("%1 / %2 / %1","Mario","Student") return?
+
+**A.** Mario / Student / Mario
+
+**B.** Mario / Student / Student
+
+**C.** %1 / %2 / %1
+
+**D.** A sequential formatting error
+
+### Answer and explanation
+
+**Correct answer: A.** Each numbered slot selects its corresponding argument, including repeated slots.
+
+- **A:** Every %1 selects Mario; %2 selects Student.
+- **B:** Repeating %1 does not consume the next argument.
+- **C:** The macro substitutes documented numbered placeholders.
+- **D:** Repeated numbered slots are supported message formatting.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_sysmacros).
+
+## Question 20 (single)
+
+A routine uses $$$FormatText but compilation cannot resolve the macro. Which include directly provides it?
+
+**A.** %occStatus.inc
+
+**B.** %occMessages.inc
+
+**C.** %occErrors.inc
+
+**D.** A Prometheus include file
+
+### Answer and explanation
+
+**Correct answer: B.** The message-formatting macros are supplied by %occMessages.inc.
+
+- **A:** Status helpers are a different family of macros.
+- **B:** Include %occMessages makes the message-formatting macro available.
+- **C:** An error-code include is not the documented provider of FormatText.
+- **D:** Prometheus is unrelated to ObjectScript preprocessing.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_appx_sysmacros).
+
+## Question 21 (single)
+
+What does WRITE $CHANGE("cat cat cat cat","cat","dog",1,2) output?
+
+**A.** dog cat cat cat
+
+**B.** dog cat cat
+
+**C.** cat dog cat cat
+
+**D.** cat dog dog dog
+
+### Answer and explanation
+
+**Correct answer: C.** One match is changed, beginning at occurrence 2, and the original prefix is retained.
+
+- **A:** This changes the first occurrence rather than the second.
+- **B:** This drops a prefix as if a character-position suffix were returned.
+- **C:** The fourth argument limits replacements to one, and the fifth selects occurrence 2.
+- **D:** This ignores the one-replacement limit.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fchange).
+
+## Question 22 (single)
+
+What does WRITE $REPLACE("cat cat cat cat","cat","dog",5,1) output?
+
+**A.** cat dog cat cat
+
+**B.** cat cat cat dog
+
+**C.** dog dog dog
+
+**D.** dog cat cat
+
+### Answer and explanation
+
+**Correct answer: D.** Start is character 5 and count is 1; the returned value excludes the earlier prefix.
+
+- **A:** REPLACE does not retain the characters preceding start.
+- **B:** Start is a character position, not occurrence 5 or a request for the final match.
+- **C:** Count 1 permits only the first matching substitution in the suffix.
+- **D:** The suffix starts at the second cat and its first match becomes dog.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_freplace).
+
+## Question 23 (single)
+
+What does WRITE $TRANSLATE("abcabc","ab","X") output?
+
+**A.** XcXc
+
+**B.** XYcXYc
+
+**C.** XbcXbc
+
+**D.** XXcXXc
+
+### Answer and explanation
+
+**Correct answer: A.** The character a maps to X; b has no corresponding associator character and is deleted.
+
+- **A:** Only a has an associated output character; c remains unchanged.
+- **B:** There is no Y in the associator.
+- **C:** An unmatched identifier character is removed rather than preserved.
+- **D:** TRANSLATE does not map every search character to the whole associator string.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ftranslate).
+
+## Question 24 (single)
+
+A template has two identical %S tokens. The expression $CHANGE($CHANGE(template,"%S","Mario",1),"%S","Student",1) appears in one WRITE. Which description is accurate?
+
+**A.** One native printf function consumes both values.
+
+**B.** One statement contains two function calls; later replacement may match a token inserted by the first value.
+
+**C.** %S is another spelling of %1.
+
+**D.** The first call changes every %S token.
+
+### Answer and explanation
+
+**Correct answer: B.** Nested replacement evaluates twice; numbered slots are preferable when values can contain the token.
+
+- **A:** The expression explicitly invokes CHANGE twice.
+- **B:** The statement/call distinction and inserted-token risk both apply.
+- **C:** The documented positional template syntax uses numeric slots.
+- **D:** The fourth argument 1 limits each CHANGE call to one match.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_fchange).
+
+## Question 25 (single)
+
+Which expression changes both Cat and cat to dog without dropping a prefix?
+
+**A.** $TRANSLATE("Cat cat","cat","dog")
+
+**B.** $CHANGE("Cat cat","cat","dog")
+
+**C.** $REPLACE("Cat cat","cat","dog",1,-1,1)
+
+**D.** $REPLACE("Cat cat","cat","dog",5,1,1)
+
+### Answer and explanation
+
+**Correct answer: C.** REPLACE uses case=1 for case-insensitive matching, start=1 and count=-1 for all matches.
+
+- **A:** TRANSLATE maps characters independently and is case-sensitive.
+- **B:** CHANGE is case-sensitive, leaving the initial Cat unchanged.
+- **C:** The final flag ignores case and the replacement covers the entire input.
+- **D:** Start 5 returns only the final suffix, dropping Cat and its following space.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_freplace).
+
+## Question 26 (single)
+
+Which native method formats numbered placeholders without requiring a macro include at the call site?
+
+**A.** ##class(%Library.MessageDictionary).FormatText("%S %S","A","B")
+
+**B.** ##class(%Library.MessageDictionary).FormatText("%1 %1","A","B")
+
+**C.** $TRANSLATE("%1 %2","12","AB")
+
+**D.** ##class(%Library.MessageDictionary).FormatText("%1 %2","A","B")
+
+### Answer and explanation
+
+**Correct answer: D.** The documented class method uses numbered arguments just like the formatting macro.
+
+- **A:** The documented method does not define sequential %S substitution.
+- **B:** This valid numbered template uses A twice, not both supplied values.
+- **C:** Character mapping leaves the percent signs and is not message formatting.
+- **D:** The method selects argument 1 then argument 2, producing A B.
+
+[Official reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSTRLOC_intro).

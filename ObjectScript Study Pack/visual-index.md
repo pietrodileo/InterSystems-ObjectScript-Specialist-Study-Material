@@ -30,3 +30,7 @@
 | [T5.1: Uses Troubleshooting Tools](T5%20-%20Error%20Handling/T5.1%20-%20Uses%20Troubleshooting%20Tools/visuals.md) | 3 | [Read](T5%20-%20Error%20Handling/T5.1%20-%20Uses%20Troubleshooting%20Tools/study.md) |
 | [T5.2: Handles and Logs Runtime Errors](T5%20-%20Error%20Handling/T5.2%20-%20Handles%20and%20Logs%20Runtime%20Errors/visuals.md) | 4 | [Read](T5%20-%20Error%20Handling/T5.2%20-%20Handles%20and%20Logs%20Runtime%20Errors/study.md) |
 | [T5.3: Diagnoses Common Errors](T5%20-%20Error%20Handling/T5.3%20-%20Diagnoses%20Common%20Errors/visuals.md) | 5 | [Read](T5%20-%20Error%20Handling/T5.3%20-%20Diagnoses%20Common%20Errors/study.md) |
+
+- [T4.3: formatting/replacement/monitoring figures](<T4 - Functions & APIs/T4.3 - Manipulates Strings/visuals.md#independent-educational-integration>)
+
+- [T5.1: formatting/replacement/monitoring figures](<T5 - Error Handling/T5.1 - Uses Troubleshooting Tools/visuals.md#independent-educational-integration>)

@@ -12,7 +12,7 @@ test('course search finds chapters and concept text and preserves concept positi
   const chapters = await loadCourse(path => readFile(new URL(packPath(path), import.meta.url), 'utf8'));
   const all = searchCourse(chapters, '  ');
   assert.equal(all.length, 22);
-  assert.equal(all.flatMap(match => match.sections).length, 94);
+  assert.equal(all.flatMap(match => match.sections).length, 95);
   assert.deepEqual(searchCourse(chapters, ' t1.1 ').map(match => match.item.topic), ['T1.1']);
   const matches = searchCourse(chapters, '  STORAGE   definitions ');
   assert.ok(matches.some(match => match.item.topic === 'T1.1'));
@@ -26,7 +26,7 @@ test('course search finds chapters and concept text and preserves concept positi
 test('gallery covers every course diagram with captions and valid course locations', async () => {
   const chapters = await loadCourse(path => readFile(new URL(packPath(path), import.meta.url), 'utf8'));
   const images = galleryItems(chapters);
-  assert.equal(images.filter(image => !image.glossary).length, 135);
+  assert.equal(images.filter(image => !image.glossary).length, 138);
   assert.equal(new Set(images.map(image => image.file)).size, images.length);
   for (const image of images) {
     const chapter = chapters[image.chapter - 1];
@@ -46,7 +46,7 @@ test('gallery covers every course diagram with captions and valid course locatio
   const lifecycle = images.find(image => image.file.endsWith('/visual-guide-object-lifecycle.png'));
   assert.ok(lifecycle.locations.some(location => location.startsWith('Study · 2.')));
   const worked = images.filter(image => /\/worked-[\w-]+\.png$/.test(image.file));
-  assert.equal(worked.length, 46);
+  assert.equal(worked.length, 49);
   assert.ok(worked.every(image => image.locations.filter(location => /^Study · \d+\./.test(location)).length === 1));
 });
 
@@ -54,10 +54,10 @@ test('the real study pack supplies every lesson, question, and worked case', asy
   const packFile = path => new URL(packPath(path), import.meta.url);
   const chapters = await loadCourse(path => readFile(packFile(path), 'utf8'));
   assert.equal(chapters.length, 22);
-  assert.equal(chapters.flatMap(chapter => chapter.sections).length, 94);
-  assert.equal(chapters.flatMap(chapter => chapter.quiz).length, 358);
+  assert.equal(chapters.flatMap(chapter => chapter.sections).length, 95);
+  assert.equal(chapters.flatMap(chapter => chapter.quiz).length, 372);
   assert.equal(chapters.flatMap(chapter => chapter.cases).length, 66);
-  assert.equal(chapters.flatMap(chapter => chapter.diagrams).filter(diagram => !diagram.glossary).length, 91);
+  assert.equal(chapters.flatMap(chapter => chapter.diagrams).filter(diagram => !diagram.glossary).length, 94);
   assert.equal(chapters.flatMap(chapter => chapter.exerciseDiagrams).length, 44);
   assert.deepEqual(Object.keys(reviewScenarios).sort(), chapters.map(chapter => chapter.topic).filter(topic => topic !== orderLabTopic).sort());
   const studyKeys = chapters.flatMap(chapter => chapter.sections.map((_, i) => `${chapter.topic}/${i + 1}`));
@@ -145,7 +145,7 @@ test('the real study pack supplies every lesson, question, and worked case', asy
 test('practice feedback covers every question with official references', async () => {
   const chapters = await loadCourse(path => readFile(new URL(packPath(path), import.meta.url), 'utf8'));
   const questions = chapters.flatMap(chapter => chapter.quiz);
-  assert.equal(questions.length, 358);
+  assert.equal(questions.length, 372);
   for (const chapter of chapters) {
     assert.ok(chapter.quiz.some(question => question.feedback.example), chapter.topic);
     for (const question of chapter.quiz) {
