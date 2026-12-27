@@ -86,6 +86,37 @@ Embedded SQL places a known statement in ObjectScript source. The routine compil
 
 For example, an embedded query can suit a fixed `SELECT ... WHERE ID = :id`; dynamic SQL can suit a query whose values change per request while its structure remains controlled. If a table name or sort direction must vary, choose from a fixed allow-list and construct only that trusted structural fragment. A successful ObjectScript compile is not proof that the referenced SQL table exists or that the first execution will succeed. Test the first-use path and inspect its generated plan. Keep SQL errors, `%Status` results, and ObjectScript exceptions distinct in the caller’s error handling.
 
+#### Worked example — Compare Embedded and Dynamic SQL in a real class
+
+Compile this after the lab's `Demo.Person`:
+
+```objectscript
+Class Demo.Lookup Extends %RegisteredObject
+{
+ClassMethod Embedded(id As %Integer) As %String
+{
+    &sql(SELECT Name INTO :name FROM Demo.Person WHERE ID = :id)
+    If SQLCODE=100 { Return "Not found" }
+    If SQLCODE<0 { Return "SQL error: "_SQLCODE }
+    Return name
+}
+ClassMethod Dynamic(name As %String)
+{
+    Set stmt=##class(%SQL.Statement).%New()
+    Set sc=stmt.%Prepare("SELECT ID,Name FROM Demo.Person WHERE Name = ?")
+    If $SYSTEM.Status.IsError(sc) {
+        Do $SYSTEM.Status.DisplayError(sc)
+        Return
+    }
+    Set rs=stmt.%Execute(name)
+    While rs.%Next() { Write rs.%Get("ID")," ",rs.%Get("Name"),! }
+    If rs.%SQLCODE<0 { Write rs.%Message,! }
+}
+}
+```
+
+Embedded SQL uses host variables and checks `SQLCODE`; Dynamic SQL explicitly prepares a runtime statement, checks `%Status`, binds values and checks result errors. Embedded statement processing includes routine-compilation syntax checks and the documented execution-time SQL compilation/entity checks; do not assume the whole SQL plan is fixed at source compilation. This teaching class does not authorize business access: T3.3 §6 shows the privilege guard needed before a protected Embedded SQL operation.
+
 ### Documentation References
 - [Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
 - [Dynamic SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql)
@@ -170,6 +201,21 @@ A useful example is an order list filtered by customer and date, returning only 
 
 Two common IRIS-specific forms illustrate the trade-offs. Arrow syntax can follow a supported object reference in a select item, for example `SELECT Name, Company->Name AS CompanyName FROM Sample.Employee`; it acts as an implicit left outer join in supported cases and requires SELECT privilege on the referenced data, including the relevant ID when column-level privileges are used. `TOP 20 ... ORDER BY ...` returns a bounded ordered set; with both `TOP` and `ORDER BY`, the optimizer targets fastest time to first row. For stable pagination, include a deterministic tie-breaker in the ordering. Do not assume every relationship shape supports arrow syntax, or that `TOP` alone changes the optimizer’s objective.
 
+#### Worked example — Use TOP, object navigation and JSON construction
+
+With the lab table, this SQL returns a bounded ordered result:
+
+```sql
+SELECT TOP 5 ID, Name
+FROM Demo.Person
+WHERE Name %STARTSWITH 'A'
+ORDER BY Name, ID
+```
+
+The ID tie-breaker makes ordering stable when names match. IRIS `->` navigation follows an object-reference property: for a separately defined `Demo.Employee` whose `Company` references a persistent Company class, `SELECT Company->Name FROM Demo.Employee` navigates that relationship; it requires the relevant source and referenced-column/ID privileges. These classes are prerequisites, not built-in sample data.
+
+`%STARTSWITH` handles anchored prefix matching. `JSON_OBJECT`/`JSON_ARRAY` construct SQL JSON values, and `JSON_TABLE` projects JSON into columns. A Dynamic SQL value placeholder cannot replace an arbitrary table name or an SQL keyword: allow-list structural choices. TOP can affect first-row optimization; it does not guarantee one universal plan or make an unordered result deterministic.
+
 ### Documentation References
 - [InterSystems SQL features](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
 - [SQL and JSON](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_json)
@@ -253,6 +299,20 @@ Do not judge a plan only by its length or by the presence of an index. Confirm a
 For a query filtering `Order` by `CustomerID` and a date range, inspect the access path, predicates, estimated rows, join order, and any sort or temporary work. The plan describes the optimizer’s chosen strategy and estimates; it is not a timing report. An index scan is useful when it avoids enough work. A full table scan can be the right choice when a predicate matches a large fraction of a small table.
 
 Compare two controlled cases: one customer with 10 rows and one with 20,000. The same plan may have very different runtime and row counts. Use representative parameters and data distributions, then compare actual statement measurements with the estimates. Statistics may be stale or may not represent skew. Do not add an index solely because a plan says “scan,” and do not call a query bad just because the plan is unfamiliar. Capture the statement, plan, parameter class, row count, execution count, and relevant I/O before proposing a change. Recheck after schema or statistics changes because the optimizer can choose a different plan.
+
+#### Worked example — Compare a selective and a broad predicate
+
+In Portal SQL Show Plan, compare these statements on a realistically populated table:
+
+```sql
+SELECT ID,Name FROM Demo.Person WHERE Name = 'RareName'
+```
+
+```sql
+SELECT ID,Name FROM Demo.Person WHERE Name %STARTSWITH 'A'
+```
+
+Record table scan versus index access, selected index, join strategy where present, selectivity and estimated rows. Lower selectivity percentages mean fewer matching rows, not fewer values in the column's domain. A broad predicate may justify a scan even with an index. Show Plan explains the planned strategy without running the workload; execute representative cases separately and compare actual timings/reads. The SQL Shell also supports a deferred execution workflow (`set executemode=deferred`, query, `SHOW STATEMENT`) in the documented shell context. These are shell commands, not SQL to paste into an arbitrary JDBC prepared statement.
 
 ### Documentation References
 - [How InterSystems IRIS processes SQL statements](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOS)
@@ -347,6 +407,12 @@ Statement Index and SQL statement statistics help find which statements run, how
 
 Before removing an index, check all statements and access patterns that may use it, including writes, constraints, and uncommon predicates. Compare representative parameter values over a meaningful interval. A lack of observed use during a narrow capture window does not prove that an index is unnecessary. After a tuning change, recapture the same evidence and verify correctness as well as runtime.
 
+#### Worked example — Use Statement Index evidence to prioritize work
+
+Suppose Statement A averages 2 ms and runs 1,000,000 times/day; Statement B averages 500 ms and runs 100 times/day. Their approximate daily execution-time totals are 2,000 seconds and 50 seconds respectively. Inspect both user-visible latency and aggregate cost before optimizing only the slowest single call.
+
+Find the statement in the Portal Statement Index, record its normalized SQL, plan, execution count and available runtime evidence for a defined observation window. Check indexes used by the important statements and account for unobserved scheduled/rare workloads before calling an index unused. A prepared-statement cache reuses plans/work; the Statement Index helps investigate statements and metadata. Neither is proof that every parameter value performs equally. Recheck statistics, plans and measurements after a change, and retain the before/after workload details.
+
 ### Documentation References
 - [Analyze SQL statements and statistics](https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=GSQLOPT_sqlstmts)
 - [How InterSystems IRIS processes SQL statements](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOS)
@@ -394,6 +460,18 @@ Use the supported statistics utility and scheduling guidance for the installed r
 The optimizer uses table statistics to estimate row counts and selectivity. Statistics collected before a large or skewed load may describe the old distribution. Suppose `Status='Complete'` is common for one tenant but rare for another; a single average estimate can hide parameter skew. Load representative data, collect statistics using the supported `TUNE TABLE` workflow, and compare the plan and observed execution for both common and rare values.
 
 Statistics are inputs to optimization, not guarantees of a particular index choice. An unchanged plan does not prove that refresh failed, and a changed plan does not prove that runtime improved. Record the data volume, distribution, statistics action, plan, and execution measurements together. The documented form is `TUNE TABLE schema.table`; it requires `%ALTER_TABLE` privilege, and the optional sample/recompile behavior is release-specific. When SQL security is enabled, verify the identity has the needed privileges. Use the exact syntax and options documented for the target release; avoid copying an old command that may behave differently. Refresh after material data changes or when evidence shows estimates are inaccurate, not on an arbitrary fixed schedule without measuring the cost.
+
+#### Worked example — Gather statistics after a representative data load
+
+In a test namespace, after loading representative `Demo.Person` data, run in SQL:
+
+```sql
+TUNE TABLE Demo.Person
+```
+
+**Expected result:** success (`SQLCODE=0`) and refreshed extent/map/selectivity estimates when the data calls for changes. Compare the table's important query plans and timings before/after. `SAMPLE` controls the documented sample percentage; choose it from data size/distribution and the target release rather than copying a universal percentage. A tiny uniform fixture cannot model a heavily skewed production column.
+
+Tuning requires namespace-level `%ALTER_TABLE` and table `%ALTER` privileges. It gathers optimizer statistics, not an index rebuild. Changed tuning values trigger dependent cached-query recompilation; unchanged values do not require that recompilation. Plan the operational cost and run only with a deliberate change window on production-sized data.
 
 ### Documentation References
 - [SQL statistics and query performance](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOS)
@@ -487,7 +565,25 @@ With SQL security enabled, Dynamic SQL and JDBC/ODBC enforce the privileges of t
 
 Embedded SQL is different: it does not automatically enforce SQL privileges. Where an Embedded SQL routine must respect a user’s privilege, use the documented `%CHECKPRIV` approach and handle `SQLCODE=0` (allowed), `SQLCODE=100` (not held), and actual SQL errors distinctly. `%CHECKPRIV` checks the current user; it is not itself an enforcement mechanism for Dynamic SQL. SQL table privileges also do not replace business checks such as “this physician may read this patient.” Test the identity, namespace, SQL security configuration, and application policy together. Never solve a privilege failure by giving the service user a broad administrative role without reviewing the operation and its caller context.
 
+#### Worked example — Guard an Embedded SQL query explicitly
+
+This method body requires the lab table and a caller identity whose SQL grants you can test:
+
+```objectscript
+&sql(%CHECKPRIV SELECT ON Demo.Person)
+If SQLCODE'=0 { Return "Not authorized" }
+&sql(SELECT Name INTO :name FROM Demo.Person WHERE ID = :id)
+If SQLCODE=100 { Return "Not found" }
+If SQLCODE<0 { Return "Query failed" }
+Return name
+```
+
+`%CHECKPRIV` reports 0 for held privilege and 100 when it is absent; the code must enforce the result. Add record-scope authorization before retrieving a protected person's data. Dynamic SQL, JDBC, ODBC, Portal SQL and SQL Shell enforce SQL privileges through their execution path; Embedded SQL does not automatically supply that check.
+
+In a test security setup, `GRANT SELECT ON Demo.Person TO DemoReader` grants table reads to an existing role. `GRANT SELECT(Name) ON Demo.Person TO DemoReader` illustrates a column grant; `WITH GRANT OPTION` permits onward granting and needs separate justification. Database `%DB` permissions and SQL grants are related but not interchangeable: a system/database resource grant does not automatically give arbitrary table SELECT. Use nonadministrative test identities and verify allowed and denied operations.
+
 ### Documentation References
+- [SQL privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_privileges)
 - [%CHECKPRIV](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_checkpriv)
 - [Dynamic SQL and SQL security](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql)
 - [InterSystems security](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_intro)

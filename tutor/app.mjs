@@ -9,7 +9,7 @@ import { reviewScenarios } from './review-scenarios.mjs?v=1';
 import * as objectScriptExamples from './code-examples.mjs';
 import './sidebar-controls.mjs?v=settings-1';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
-import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=about-privacy-legal-1';
+import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-practical-study-20261227';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=iris-reviewed-quizzes-1';
 import { courseConfigs, courseContentFor } from './course-config.mjs';
 import { clearTutorLocalData, clearSignalKey, signalTutorDataCleared, tutorStorage } from './tutor-storage.mjs';
@@ -1008,6 +1008,9 @@ function renderStudyNotes(markdown, diagrams) {
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>')
       .replace(/\[([^\]]+)\]\((#topic=T\d+\.\d+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\[([^\]]+)\]\(\.\.\/\.\.\/(examples\/[\w./-]+)\)/g,
+        (_, label, path) => path.split('/').includes('..') ? label :
+          '<a href="' + escape(packPath(path, courseId)) + '" target="_blank" rel="noopener">' + label + ' ↗</a>')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
         (_, label, url) => '<a href="' + escape(url) + '" target="_blank" rel="noopener">' + escape(label) + ' ↗</a>')
       .replace(/\uE000(\d+)\uE001/g, (_, index) => code[index]);

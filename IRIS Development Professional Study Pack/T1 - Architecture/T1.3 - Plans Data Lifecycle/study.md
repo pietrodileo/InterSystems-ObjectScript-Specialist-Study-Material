@@ -84,6 +84,19 @@ For an order detail page, use the object API when behavior belongs to a persiste
 
 A useful experiment is to render 500 orders and count related-object reads. If each row swizzles a customer separately, query count may rise; a joined SQL projection may suit the list better. Conversely, SQL aggregation is not automatically the best place for domain behavior. Compare equivalent results under realistic data and concurrency, and include model setup and refresh costs in the decision.
 
+#### Worked example — Choose set-based aggregation or object behavior
+
+Run this SQL after the lab has created `Demo.Person` rows:
+
+```sql
+SELECT Name, COUNT(*) AS Occurrences
+FROM Demo.Person
+GROUP BY Name
+ORDER BY Name
+```
+
+It returns one count per distinct Name without opening one object per row. Use `%OpenId()` when one entity's methods, relationships or callbacks are needed; SQL is a natural starting point for joins and aggregates. For a cube already defined and built as Sales, an illustrative MDX shape is `SELECT [Measures].[Revenue] ON COLUMNS, [Region].Members ON ROWS FROM [Sales]`; those identifiers must exist in the actual cube. SQL tables, object identity and MDX dimensions are different models, even when they originate from related operational data. Compare freshness, result size and total work rather than assuming one model is always faster.
+
 ### Documentation References
 - [InterSystems SQL features](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
 - [Persistent objects](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
@@ -168,6 +181,25 @@ Treat a multi-record business action as one transaction when partial completion 
 For a customer record, validate input, create the object, save it, and check the returned status before reporting success. On read, distinguish “not found” from an open failure and authorize before exposing fields. On update, load the current object, apply a validated change, and save; if concurrent edits matter, use the class’s documented concurrency strategy or an explicit lock. On delete, confirm the business rule and handle the delete status. Exact object method signatures should come from the class documentation for the target release.
 
 A single object save and a multi-record business action are different boundaries. Suppose transferring 25 units must update an account balance and create a ledger entry. Those writes belong in one transaction so that a failure in either leaves neither partial result. Check every status and roll back only the transaction scope owned by the routine. Avoid making a network call while holding the database transaction open; a remote system cannot be undone by a local rollback. A useful walkthrough table records the expected state after each step: before save, persisted, modified, committed, or rolled back. Include failure cases for validation, missing ID, conflicting update, and ledger-write failure rather than demonstrating only the happy path.
+
+#### Worked example — Create and reopen a persistent record with status checks
+
+Prerequisite: the lab's `Demo.Person` class, in a disposable namespace.
+
+```objectscript
+Set p=##class(Demo.Person).%New(),p.Name="Ada"
+Set sc=p.%Save()
+If $SYSTEM.Status.IsError(sc) { Do $SYSTEM.Status.DisplayError(sc) }
+Else {
+    Set id=p.%Id()
+    Set reopened=##class(Demo.Person).%OpenId(id,,.sc)
+    If $SYSTEM.Status.IsError(sc) { Do $SYSTEM.Status.DisplayError(sc) }
+    ElseIf '$IsObject(reopened) { Write "Not found",! }
+    Else { Write reopened.Name,! }
+}
+```
+
+**Expected result:** `Ada`. `%Save()` returns `%Status`, not the row ID; `%Id()` retrieves the ID after success. `%Save()` normally saves embedded values/streams and invokes save callbacks, but a business action spanning several saves still needs its own transaction boundary. `%DeleteId(id)` also returns a status; before deleting, define retention, referential behavior and authorization. Explicit object concurrency modes change locking; mode 0 removes object locking and requires another correct concurrency strategy.
 
 ### Documentation References
 - [Object lifecycle methods](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
@@ -313,6 +345,12 @@ Suppose a search handles 1,000 requests per minute, each returning up to 20 orde
 | statement frequency | does a moderate query dominate total workload? |
 
 Separate users signed in, active sessions, concurrent requests, and transactions per second; they are not the same number. Capture a baseline with representative data, then change one query/index/configuration factor and compare both common and rare parameters. An index that speeds a read can slow writes and increase storage. Report estimates as assumptions and observed measurements as measurements.
+
+#### Worked example — Measure a reproducible workload
+
+Suppose 80 requests/s each spend a measured average 0.25 s in the service. In steady state, about 20 requests are in flight (`arrival rate × mean response time`). This estimate does not mean 20 CPU cores are needed: requests may wait on locks, I/O or remote calls.
+
+Benchmark the common and rare values of each parameter on realistic row counts and distributions. Record prepare versus execute time, physical reads, global references, CPU, throughput, p50/p95/p99 latency and failures at increasing concurrency. Compare cold-cache and warmed runs deliberately. A full table scan can be reasonable for a small table or a low-selectivity predicate; investigate plans and statistics before adding an index. An index that speeds reads also adds write/storage work, so rerun the mixed workload before accepting it.
 
 ### Documentation References
 - [SQL performance analysis](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOB)

@@ -78,6 +78,12 @@ In a client-side workflow, ObjectScript source lives in a repository workspace a
 
 For a team, choose one authoritative direction and make it visible: edit in the workspace, review a diff, commit source, and deploy from that commit. Do not let an untracked server edit silently become the production source. Keep generated or environment-specific files out of the repository unless they are deliberate inputs. Review class, routine, configuration, test, and migration changes together. A merge conflict in source should be resolved and compiled in a clean test namespace before deployment. Document how a developer refreshes from the repository and how an emergency server-side fix is exported back so the next deployment does not erase it.
 
+#### Worked example — Make the source-to-server path reviewable
+
+Use the client workflow to commit a changed `.cls` file, its tests and any nonsecret deployment merge. Review the diff, import to the target test namespace, compile and run checks. In a server workflow, configured `%Studio.SourceControl` hooks can validate or log save/compile/delete/check-in actions; they do not automatically make every server edit a Git commit.
+
+The Source Code File REST API offers operations such as GetDoc, PutDoc, GetModifiedDocNames and Compile. Treat upload and compilation as separate outcomes and inspect both. For example, an automation should compare returned source hashes before overwriting, put the reviewed document, invoke compilation, then retain compilation errors and tests in its release record. Never resolve a class conflict by blindly taking the newer server file; resolve the source diff, compile the combined dependencies and verify behavior.
+
 ### Documentation References
 - [Source control in InterSystems IRIS](https://docs.intersystems.com/irislatest/csp/docbook/Doc.View.cls?KEY=ASC)
 - [VS Code workspaces and server connections](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO)
@@ -253,6 +259,21 @@ For schema changes, test against a copy with representative data and validate bo
 A persistent class definition may create or alter SQL tables, properties, indexes, storage layout, and methods. Before import, inspect the diff and dependencies, check whether the change is additive or destructive, and decide how existing rows will be populated or transformed. Compile in a disposable namespace with representative data and inspect the resulting SQL projection and indexes. A successful class compile does not prove that old data satisfies a new constraint or that a query still performs acceptably.
 
 Use a migration plan for data transformations and keep a tested backup/restore point before irreversible changes. Import related classes in dependency order and stop if a compilation or migration status is an error. For a destructive column change, first verify all application versions no longer read it, then migrate and remove it in a later controlled step. Do not modify generated storage globals directly to “make the schema fit”; use supported class and SQL APIs. Record schema version and deployment order so an operator can tell which data shape is installed. Test both a fresh namespace and an upgrade from the previous release, because they exercise different paths.
+
+#### Worked example — Import and compile with an explicit status gate
+
+In a disposable namespace containing representative test data:
+
+```objectscript
+Set sc=$SYSTEM.OBJ.LoadDir("/workspace/src","ck",,1)
+If $SYSTEM.Status.IsError(sc) {
+    Do $SYSTEM.Status.DisplayError(sc)
+} Else {
+    Write "Source import and requested compilation succeeded",!
+}
+```
+
+`ck` is an import/compiler flag string, not an operating-system command. Review the documented flags for the deployment. An individual compile can use `$SYSTEM.OBJ.Compile("Demo.Person","ck")` and must check its returned status too. Fully qualify referenced classes or use the class `Import` directive; `DependsOn`/`CompileAfter` can express ordering where required. Compilation success does not prove a schema migration is safe: inspect storage/schema changes, test old records and clients, and plan index rebuilds and data recovery. Keep logs plus a versioned source set and a tested data recovery point.
 
 ### Documentation References
 - [Compiling classes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_compile)

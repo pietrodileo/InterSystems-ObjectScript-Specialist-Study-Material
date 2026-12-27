@@ -78,6 +78,21 @@ An explicit transaction groups supported database updates into a unit whose inco
 
 At crash recovery, IRIS uses journal/database state to recover committed work and deal with incomplete transactions. A runtime `TROLLBACK` changes database transaction state; it does not rewrite the past journal file into a record of no attempt. `TCOMMIT` requests journal data to be written, but waiting for that flush depends on synchronous-commit configuration. Therefore distinguish transaction boundary, journal write, and durable completion. Verify the database’s journaling configuration and the official release documentation before making an operational promise.
 
+#### Worked example — Observe rollback of global data versus local state
+
+Run at `$TLEVEL=0` in a disposable namespace/database configured for ordinary journaled transactional globals:
+
+```objectscript
+Set ^DemoTxn("value")="before",localValue="before"
+TStart
+Set ^DemoTxn("value")="inside",localValue="inside"
+TRollback
+Write ^DemoTxn("value")," / ",localValue," / ",$TLevel,!
+Kill ^DemoTxn("value")
+```
+
+**Expected result:** `before / inside / 0`. Rollback restores the transactional database value, not the local variable. Journaled global updates outside an explicit transaction are still journaled under the database/process policy; TCOMMIT is not a prerequisite for journaling. Journal records remain after rollback, with rollback information; a large transaction can span files. WIJ protects physical database write integrity and differs from the transaction journal. Synchronous commit governs waiting for the journal flush, so distinguish a transaction boundary from its durability policy.
+
 ### Documentation References
 - [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 - [TSTART](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctstart)
@@ -131,6 +146,21 @@ Suppose a batch updates the same order’s progress field 1,000 times but only t
 | bounded batches of 100 | moderate commit count | checkpoint and retry logic needed |
 
 Measure bytes written to journal, commit latency, lock wait, and recovery implications under representative load. Batch size is a design variable, not a universal constant. Do not disable journaling for critical application data merely to reduce volume. Keep remote calls outside the database transaction and avoid repeated writes that do not change the stored value. A volume reduction is acceptable only if the resulting failure and recovery behavior still meets the data-integrity requirement.
+
+#### Worked example — Compare redundant writes with one final update
+
+If intermediate values are not part of the business contract, compute them locally:
+
+```objectscript
+; Compute before opening the shortest required transaction.
+Set finalValue=0
+For i=1:1:1000 { Set finalValue=finalValue+i }
+TStart
+Set ^DemoBatch("total")=finalValue
+TCommit
+```
+
+**Expected result:** 500500 with one application global assignment rather than 1,000 successive total updates. Run only on an isolated demo key; real shared totals need a concurrency protocol. Removing redundant writes may reduce journal traffic while preserving recovery, but batch atomicity, callbacks, auditing and retries must still match the contract. Measure journal bytes, commit latency and lock duration. Dedicated fast journal storage, appropriate buffers and planned file switching may help a measured I/O bottleneck; disabling required journaling is not this optimization. Purge journals through supported retention/backup/mirror dependencies, not by deleting whatever files look old.
 
 ### Documentation References
 - [Journaling and journal files](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJOURNAL)
@@ -188,6 +218,30 @@ A helper may be called inside a transaction started by its caller. Record the en
 
 Check every returned `%Status` and SQL result; failure does not always throw. On an exception, unwind only the scope your method owns and preserve the original error. Keep user input, network calls, and long waits outside the transaction where possible. If a helper blindly issues full `TROLLBACK`, it can cancel unrelated caller work. If it commits without ownership, it can leave an expected outer rollback impossible. Document transaction ownership in the method contract and test nested call behavior.
 
+#### Worked example — Own only the transaction levels you open
+
+Compile this small helper in a disposable namespace:
+
+```objectscript
+Class Demo.Transaction Extends %RegisteredObject
+{
+ClassMethod Store(key As %String, value As %String)
+{
+    Set entryLevel=$TLevel
+    Try {
+        TStart
+        Set ^DemoOwned(key)=value
+        TCommit
+    } Catch ex {
+        While $TLevel>entryLevel { TRollback 1 }
+        Throw ex
+    }
+}
+}
+```
+
+The helper opens and closes one level; if called within an outer transaction, its TCOMMIT does not commit the caller's work. On failure it rolls back only levels above its entry level and rethrows. For object/SQL operations, inspect failure statuses/SQLCODE and convert or handle them before committing; not every failed save throws. Avoid a bare `TRollback` in a reusable helper because it clears the caller's entire transaction. Collect user input and avoid slow external calls before opening the atomic database scope. Transaction rollback alone does not provide direct-global reader isolation; coordinate cooperating readers/writers with appropriate locks.
+
 ### Documentation References
 - [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)
 - [TCOMMIT](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctcommit)
@@ -214,7 +268,7 @@ Check every returned `%Status` and SQL result; failure does not always throw. On
 
 #### Detailed Notes
 
-InterSystems IRIS automatically rolls back incomplete transactions in several scenarios. During recovery after a system crash, which occurs as part of InterSystems IRIS startup, the system uses journal entries to roll back any transactions that were in progress at the time of the failure. When you halt your process while transactions are in progress, the system automatically rolls back those transactions. If you terminate a process using the Terminate option from the Processes page of the Management Portal (System Operation > Processes), the system handles rollback differently depending on how the process was initiated: for processes started with the Job command, transactions are automatically rolled back; for user processes, the system prompts whether to commit or roll back incomplete transactions.
+InterSystems IRIS automatically rolls back incomplete transactions in several scenarios. During recovery after a system crash, which occurs as part of InterSystems IRIS startup, the system uses journal entries to roll back any transactions that were in progress at the time of the failure. Noninteractive process termination rolls back incomplete transactions; an interactive Terminal HALT can prompt for commit or rollback. If you terminate a process using the Terminate option from the Processes page of the Management Portal (System Operation > Processes), the system handles rollback differently depending on how the process was initiated: for processes started with the Job command, transactions are automatically rolled back; for user processes, the system prompts whether to commit or roll back incomplete transactions.
 
 ROLLFAIL errors occur when TROLLBACK cannot successfully complete the rollback operation. Common causes include journal files being unavailable, corrupted, or deleted; the database being dismounted during the transaction; or journaling being disabled before database changes were made. The system behavior when a ROLLFAIL occurs depends on the Freeze on error journal configuration setting. If Freeze on error is not set (the default), the process receives a ROLLFAIL error, the transaction is closed, and any locks retained for the transaction are released - this trades data integrity for system availability. If Freeze on error is set, the process halts and the clean job daemon (CLNDMN) retries rolling back the transaction, potentially causing the system to hang while locks remain held - this trades availability for data integrity.
 
@@ -293,6 +347,24 @@ A database rollback reverses journaled transactional database changes in its sco
 | interactive `HALT` | Terminal prompts for commit or rollback | external side effects remain |
 
 A `TSTART` does not give direct global reads SQL-style read-committed isolation; coordinate global readers and writers with a shared lock protocol when the invariant requires it. Halting a background job with an open transaction rolls it back, while halting an interactive Terminal process prompts for commit or rollback. Exception handling and logging routines can have their own rules, so use explicit rollback in application code. Do not treat “logged” as “recovered,” or “request failed” as proof that no remote change occurred. Check the HTTP response and local status, record an idempotent operation state, and reconcile uncertain outcomes. Keep transactions short and make the recovery path explicit for timeout, exception, client disconnect, and process termination.
+
+#### Worked example — Test inner rollback and external-effect boundaries
+
+Start at `$TLEVEL=0` in a disposable journaled database:
+
+```objectscript
+TStart
+Set ^DemoNested("outer")="keep"
+TStart
+Set ^DemoNested("inner")="undo"
+TRollback 1
+Write $TLevel,!
+TCommit
+Write $Get(^DemoNested("outer"))," / ",$Data(^DemoNested("inner")),!
+Kill ^DemoNested
+```
+
+**Expected result:** level 1 after inner rollback, then `keep / 0`. Use fresh demo keys so an old inner value does not change the observation. `$INCREMENT`/`$SEQUENCE` global counters are exceptions to ordinary rollback restoration; do not require gapless numbers from them. Local variables, external files, emails and accepted HTTP effects are not restored either. Recovery rolls back incomplete transactions after a crash. A terminated noninteractive owning process has rollback cleanup; a lost network connection alone does not tell you when the process terminates, and interactive Terminal termination has prompts. For remote effects, use idempotency/reconciliation or an outbox design and verify both local and remote outcomes.
 
 ### Documentation References
 - [TROLLBACK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_ctrollback)

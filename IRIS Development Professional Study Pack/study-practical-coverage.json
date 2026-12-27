@@ -1,0 +1,826 @@
+{
+  "reviewed": "2026-12-27",
+  "scope": "All 62 Study sections and all 382 current practice questions; practical examples added to existing Study sections.",
+  "runtimeValidation": "Examples reviewed against official interfaces and static checks; IRIS/Docker runtime not available in this authoring environment.",
+  "sections": [
+    {
+      "topic": "T1.1",
+      "section": 1,
+      "exampleTitle": "Read and write through a shared mapping",
+      "questions": [
+        5,
+        6,
+        7,
+        13,
+        14
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 2,
+      "exampleTitle": "Calculate storage IOPS capacity",
+      "questions": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 3,
+      "exampleTitle": "Test both sides of a subscript boundary",
+      "questions": [
+        1,
+        15,
+        16
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 4,
+      "exampleTitle": "Make RPO and RTO observable",
+      "questions": [
+        2,
+        8,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 5,
+      "exampleTitle": "Choose the setting that matches the bottleneck",
+      "questions": [
+        3,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 6,
+      "exampleTitle": "Rehearse an upgrade with separate code and data",
+      "questions": [
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 7,
+      "exampleTitle": "Separate recovery records from an audit trail",
+      "questions": [
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 8,
+      "exampleTitle": "Estimate message retention and purge headroom",
+      "questions": [
+        33,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 9,
+      "exampleTitle": "Budget a reporting freshness target",
+      "questions": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "topic": "T1.1",
+      "section": 10,
+      "exampleTitle": "Trace authorization for one REST record",
+      "questions": [
+        4
+      ]
+    },
+    {
+      "topic": "T1.2",
+      "section": 1,
+      "exampleTitle": "Define serial values and persistent identity",
+      "questions": [
+        1,
+        5,
+        6,
+        23,
+        28
+      ]
+    },
+    {
+      "topic": "T1.2",
+      "section": 2,
+      "exampleTitle": "Express index intent in class source",
+      "questions": [
+        2,
+        7,
+        8,
+        9,
+        22,
+        25,
+        27
+      ]
+    },
+    {
+      "topic": "T1.2",
+      "section": 3,
+      "exampleTitle": "Read the same record as an object and a SQL row",
+      "questions": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "topic": "T1.2",
+      "section": 4,
+      "exampleTitle": "Write and rewind a database-backed text stream",
+      "questions": [
+        3,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "topic": "T1.2",
+      "section": 5,
+      "exampleTitle": "Parse JSON, validate its type and iterate an array",
+      "questions": [
+        4,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        26,
+        29
+      ]
+    },
+    {
+      "topic": "T1.3",
+      "section": 1,
+      "exampleTitle": "Choose set-based aggregation or object behavior",
+      "questions": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        11
+      ]
+    },
+    {
+      "topic": "T1.3",
+      "section": 2,
+      "exampleTitle": "Create and reopen a persistent record with status checks",
+      "questions": [
+        2,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "topic": "T1.3",
+      "section": 3,
+      "exampleTitle": "Measure a reproducible workload",
+      "questions": [
+        3,
+        4,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "topic": "T2.1",
+      "section": 1,
+      "exampleTitle": "Connect a local VS Code workspace",
+      "questions": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        29,
+        32
+      ]
+    },
+    {
+      "topic": "T2.1",
+      "section": 2,
+      "exampleTitle": "Debug a tiny method and inspect state",
+      "questions": [
+        9,
+        10,
+        11,
+        30
+      ]
+    },
+    {
+      "topic": "T2.1",
+      "section": 3,
+      "exampleTitle": "Build an image and persist a development instance",
+      "questions": [
+        3,
+        12,
+        13,
+        14,
+        15,
+        28,
+        33
+      ]
+    },
+    {
+      "topic": "T2.1",
+      "section": 4,
+      "exampleTitle": "Match a diagnostic tool to the question",
+      "questions": [
+        2,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "topic": "T2.1",
+      "section": 5,
+      "exampleTitle": "Document a callable contract beside the code",
+      "questions": [
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "topic": "T2.1",
+      "section": 6,
+      "exampleTitle": "Start and monitor a separate job",
+      "questions": [
+        4,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        31,
+        34
+      ]
+    },
+    {
+      "topic": "T2.2",
+      "section": 1,
+      "exampleTitle": "Separate image build, runtime settings and data",
+      "questions": [
+        5,
+        6,
+        7,
+        33
+      ]
+    },
+    {
+      "topic": "T2.2",
+      "section": 2,
+      "exampleTitle": "Read a CPF and apply a partial merge",
+      "questions": [
+        1,
+        8,
+        9,
+        10,
+        27
+      ]
+    },
+    {
+      "topic": "T2.2",
+      "section": 3,
+      "exampleTitle": "Write and run an isolated unit test",
+      "questions": [
+        2,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "topic": "T2.2",
+      "section": 4,
+      "exampleTitle": "Check an integration boundary and its failure path",
+      "questions": [
+        4,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "topic": "T2.2",
+      "section": 5,
+      "exampleTitle": "Define a load-test acceptance gate",
+      "questions": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "topic": "T2.2",
+      "section": 6,
+      "exampleTitle": "Promote with a recoverable compatibility window",
+      "questions": [
+        3,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        34
+      ]
+    },
+    {
+      "topic": "T2.3",
+      "section": 1,
+      "exampleTitle": "Make the source-to-server path reviewable",
+      "questions": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "topic": "T2.3",
+      "section": 2,
+      "exampleTitle": "Import and compile with an explicit status gate",
+      "questions": [
+        2,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "topic": "T3.1",
+      "section": 1,
+      "exampleTitle": "Call Embedded Python and cross the language boundary",
+      "questions": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "topic": "T3.1",
+      "section": 2,
+      "exampleTitle": "Query from an external Python SQL client",
+      "questions": [
+        2,
+        3,
+        10,
+        11,
+        13
+      ]
+    },
+    {
+      "topic": "T3.2",
+      "section": 1,
+      "exampleTitle": "Configure JDBC transport and bind a query",
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "topic": "T3.3",
+      "section": 1,
+      "exampleTitle": "Compare Embedded and Dynamic SQL in a real class",
+      "questions": [
+        1,
+        5,
+        6,
+        7,
+        11,
+        31
+      ]
+    },
+    {
+      "topic": "T3.3",
+      "section": 2,
+      "exampleTitle": "Use TOP, object navigation and JSON construction",
+      "questions": [
+        2,
+        8,
+        9,
+        10,
+        11,
+        33
+      ]
+    },
+    {
+      "topic": "T3.3",
+      "section": 3,
+      "exampleTitle": "Compare a selective and a broad predicate",
+      "questions": [
+        3,
+        12,
+        13,
+        14,
+        15,
+        32,
+        34
+      ]
+    },
+    {
+      "topic": "T3.3",
+      "section": 4,
+      "exampleTitle": "Use Statement Index evidence to prioritize work",
+      "questions": [
+        16,
+        17
+      ]
+    },
+    {
+      "topic": "T3.3",
+      "section": 5,
+      "exampleTitle": "Gather statistics after a representative data load",
+      "questions": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "topic": "T3.3",
+      "section": 6,
+      "exampleTitle": "Guard an Embedded SQL query explicitly",
+      "questions": [
+        4,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "topic": "T3.4",
+      "section": 1,
+      "exampleTitle": "Implement a complete small REST route",
+      "questions": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        22,
+        23,
+        25
+      ]
+    },
+    {
+      "topic": "T3.4",
+      "section": 2,
+      "exampleTitle": "Trace a request through API Manager",
+      "questions": [
+        2,
+        18,
+        28
+      ]
+    },
+    {
+      "topic": "T3.4",
+      "section": 3,
+      "exampleTitle": "Validate authentication, authorization and output separately",
+      "questions": [
+        3,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        24,
+        27,
+        29
+      ]
+    },
+    {
+      "topic": "T3.4",
+      "section": 4,
+      "exampleTitle": "Describe the example route as an API contract",
+      "questions": [
+        4,
+        9,
+        19,
+        20,
+        21,
+        26
+      ]
+    },
+    {
+      "topic": "T4.1",
+      "section": 1,
+      "exampleTitle": "Check returned failures as well as exceptions",
+      "questions": [
+        1,
+        5,
+        6,
+        7,
+        10,
+        13,
+        15,
+        18,
+        21,
+        22,
+        24
+      ]
+    },
+    {
+      "topic": "T4.1",
+      "section": 2,
+      "exampleTitle": "Measure elapsed seconds across midnight",
+      "questions": [
+        3,
+        8,
+        14,
+        23
+      ]
+    },
+    {
+      "topic": "T4.1",
+      "section": 3,
+      "exampleTitle": "Observe and release a local allocation",
+      "questions": [
+        2,
+        9,
+        11,
+        17
+      ]
+    },
+    {
+      "topic": "T4.1",
+      "section": 4,
+      "exampleTitle": "Make background retries observable",
+      "questions": [
+        4,
+        19,
+        20
+      ]
+    },
+    {
+      "topic": "T4.1",
+      "section": 5,
+      "exampleTitle": "Validate scalar boundaries and choose a stream",
+      "questions": [
+        12,
+        16
+      ]
+    },
+    {
+      "topic": "T4.2",
+      "section": 1,
+      "exampleTitle": "Choose a protection layer and test recovery",
+      "questions": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        28
+      ]
+    },
+    {
+      "topic": "T4.2",
+      "section": 2,
+      "exampleTitle": "Make an outbound HTTPS request with two error checks",
+      "questions": [
+        10,
+        11,
+        12,
+        29
+      ]
+    },
+    {
+      "topic": "T4.2",
+      "section": 3,
+      "exampleTitle": "Bind values and allow-list SQL structure",
+      "questions": [
+        2,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "topic": "T4.2",
+      "section": 4,
+      "exampleTitle": "Dispatch fixed actions and encode browser output",
+      "questions": [
+        3,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "topic": "T4.2",
+      "section": 5,
+      "exampleTitle": "Enforce a resource before protected work",
+      "questions": [
+        4,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "topic": "T4.3",
+      "section": 1,
+      "exampleTitle": "Observe rollback of global data versus local state",
+      "questions": [
+        1,
+        5,
+        6,
+        7,
+        15,
+        16,
+        17,
+        19
+      ]
+    },
+    {
+      "topic": "T4.3",
+      "section": 2,
+      "exampleTitle": "Compare redundant writes with one final update",
+      "questions": [
+        2,
+        8,
+        9,
+        21
+      ]
+    },
+    {
+      "topic": "T4.3",
+      "section": 3,
+      "exampleTitle": "Own only the transaction levels you open",
+      "questions": [
+        3,
+        10,
+        11,
+        13,
+        14,
+        18,
+        22,
+        25,
+        26
+      ]
+    },
+    {
+      "topic": "T4.3",
+      "section": 4,
+      "exampleTitle": "Test inner rollback and external-effect boundaries",
+      "questions": [
+        4,
+        12,
+        20,
+        23,
+        24
+      ]
+    },
+    {
+      "topic": "T4.4",
+      "section": 1,
+      "exampleTitle": "See advisory locking in two sessions",
+      "questions": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        15,
+        17,
+        20,
+        23,
+        26,
+        28
+      ]
+    },
+    {
+      "topic": "T4.4",
+      "section": 2,
+      "exampleTitle": "Protect a short update and detect stale edits",
+      "questions": [
+        2,
+        10,
+        18,
+        25,
+        29
+      ]
+    },
+    {
+      "topic": "T4.4",
+      "section": 3,
+      "exampleTitle": "Distinguish SQL locks, unlock deferral and parallel work",
+      "questions": [
+        3,
+        4,
+        11,
+        12,
+        14,
+        16,
+        19,
+        21,
+        22,
+        24,
+        27,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    }
+  ],
+  "questionCount": 382,
+  "sectionCount": 62
+}

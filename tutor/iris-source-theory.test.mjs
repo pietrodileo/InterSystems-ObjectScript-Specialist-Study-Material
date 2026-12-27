@@ -10,6 +10,9 @@ const read = file => readFile(new URL(file, pack), 'utf8');
 
 test('all imported lessons and recaps remain traceable without shifting the 62 KSA sections', async () => {
   const manifest = JSON.parse(await read('sources/exam-prep/study-import-manifest.json'));
+  const corrections = JSON.parse(await read('study-editorial-corrections.json'));
+  const corrected = (topic, text) => (corrections.chapters[topic] ?? [])
+    .reduce((value, change) => value.replaceAll(change.before, change.after), text);
   const chapters = await loadCourse(read);
   assert.deepEqual(manifest.totals, { studyPages: 14, sourceSections: 65, ksaSections: 62, sourceQuestions: 326 });
   assert.equal(chapters.flatMap(c => c.sections).length, 62);
@@ -25,13 +28,13 @@ test('all imported lessons and recaps remain traceable without shifting the 62 K
       if (chapter.topic === 'T1.1') {
         assert.ok(section.studyContent, `T1.1/${lesson.sourceSection} has integrated study content`);
       } else {
-        assert.ok(section.sourceTheory.includes(lesson.markdown), `${chapter.topic}/${lesson.sourceSection} source lesson remains available in Study`);
+        assert.ok(section.sourceTheory.includes(corrected(chapter.topic, lesson.markdown)), `${chapter.topic}/${lesson.sourceSection} source lesson remains traceable with documented technical corrections`);
         assert.ok(!section.detail.includes('Reproduced with permission.'), 'source attribution is not duplicated inside the explanation');
       }
     }
     assert.ok(entry.sourceRecap.length > 100);
     if (chapter.topic === 'T1.1') assert.ok(chapter.chapterSummary, 'the T1.1 recap is consolidated at chapter level');
-    else assert.ok(chapter.sections.some(s => s.sourceTheory?.includes(entry.sourceRecap)), 'other source recaps remain in Study pending editorial review');
+    else assert.ok(chapter.sections.some(s => s.sourceTheory?.includes(corrected(chapter.topic, entry.sourceRecap))), 'source recaps remain traceable with documented corrections');
   }
   assert.equal(chapters[0].sections[9].sourceTheory, undefined, 'KSA-only secure REST section retains its original source status');
   assert.ok(chapters[0].sections[9].studyContent.includes('GET /patients/482'));

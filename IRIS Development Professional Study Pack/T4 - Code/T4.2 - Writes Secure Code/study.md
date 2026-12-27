@@ -80,6 +80,12 @@ Database encryption protects covered database blocks at rest. Data-element encry
 
 A backup that contains encrypted database files is useful only if authorized recovery can obtain the required keys. A plain export or attached file may have a different protection path. Avoid hard-coded key material, printing plaintext in logs, or inventing a second cipher wrapper around managed APIs. Test encrypt/decrypt round-trip, denied access, rotation compatibility, and a restore in a controlled environment. Do not treat confidentiality as proof of tamper detection; follow the documented cryptographic design for any integrity requirement. Do not equate encryption with authorization: users who can run decryption code still need least-privilege access.
 
+#### Worked example — Choose a protection layer and test recovery
+
+For a patient database plus external PDF files, make a protection inventory: database blocks, journals, IRISAUDIT, backups, external files and encryption keys. Enable supported database/journal encryption through the administrative configuration and verify restore with the required keys on an isolated recovery host.
+
+Data-element encryption such as the documented `$SYSTEM.Encryption.AESCBCManagedKeyEncrypt()` API protects selected values and requires managed key IDs/material and the exact supported argument contract. It is not a substitute for authorization or TLS. Store an encrypted synthetic value, confirm ordinary logs do not expose plaintext, then decrypt it only through the authorized application path and test the missing-key failure. Keep the key recovery procedure separate from the encrypted data backup. These are configuration/use checks for established encryption facilities; do not invent an application encryption algorithm or embed real keys in sample source.
+
 ### Documentation References
 - [Encryption in InterSystems IRIS](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt)
 - [Data-element encryption](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dee)
@@ -144,6 +150,28 @@ Treat the remote response as untrusted input. Set useful timeouts, define retry 
 For an outbound HTTPS call using `%Net.HttpRequest`, configure the documented HTTPS/TLS settings and a named SSL/TLS configuration that trusts the intended certificate chain. The HTTP utility’s default behavior includes checking that the certificate server name matches the DNS name used for the connection; verify the exact behavior and configuration for the target release instead of disabling checks to make a connection pass. Mutual TLS adds client-certificate validation on the remote server and requires a separate identity/certificate setup.
 
 A call has at least two outcomes: transport status and HTTP response status. Check the request method’s `%Status`, then inspect the HTTP status code and response body according to the API contract. A successful TLS handshake does not mean the business request succeeded. For production adapters, place secrets in the supported credentials mechanism and reference them through deployment configuration, never in source or logs. Test an untrusted CA, hostname mismatch, expired credential, timeout, and valid response. Keep retries bounded and idempotent for non-idempotent methods. TLS provides transport protection; it does not grant IRIS SQL privileges or prove that the external service is authorized to receive a particular patient or account record.
+
+#### Worked example — Make an outbound HTTPS request with two error checks
+
+ObjectScript method-body example; create the named client TLS configuration first, with a trusted CA and server-identity validation, and substitute an approved test endpoint:
+
+```objectscript
+Set req=##class(%Net.HttpRequest).%New()
+Set req.Server="api.example.test",req.Https=1,req.Port=443
+Set req.SSLConfiguration="DemoClientTLS"
+Set sc=req.Get("/health")
+If $SYSTEM.Status.IsError(sc) {
+    Do $SYSTEM.Status.DisplayError(sc)
+    Return 0
+}
+If req.HttpResponse.StatusCode'=200 {
+    Write "Remote service did not report healthy",!
+    Return 0
+}
+Return 1
+```
+
+A successful `%Status` reports request/transport processing, not application success: inspect the HTTP status and validate the response contract too. Configure timeouts suitable for the caller. Check an untrusted/wrong-server certificate rejection with the actual TLS settings. Supply API credentials through the supported protected credential facility; production adapters often refer to an explicitly configured Credentials entry. Avoid logging tokens or response bodies containing sensitive data.
 
 ### Documentation References
 - [TLS configuration](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GTLS)
@@ -215,6 +243,23 @@ set rs = stmt.%Execute(pattern, categoryId)
 
 This illustrates value binding; the caller must also handle execution errors and result-set lifecycle using the documented API. A placeholder cannot represent a table name, column name, or `ORDER BY` direction. For those, map a small user choice to a fixed code-owned allow-list, then insert only the selected literal SQL fragment. Validate business rules and authorize the operation separately. Prepared statements prevent values from becoming SQL structure; they do not prove the user is allowed to query every row or column.
 
+#### Worked example — Bind values and allow-list SQL structure
+
+```objectscript
+Set stmt=##class(%SQL.Statement).%New()
+Set sc=stmt.%Prepare("SELECT ID,Name FROM Demo.Person WHERE Name LIKE ?")
+If $SYSTEM.Status.IsError(sc) {
+    Do $SYSTEM.Status.DisplayError(sc)
+    Return
+}
+Set pattern="%"_searchTerm_"%"
+Set rs=stmt.%Execute(pattern)
+While rs.%Next() { Write rs.%Get("Name"),! }
+If rs.%SQLCODE<0 { Write rs.%Message,! }
+```
+
+This method-body fragment needs `searchTerm` as a validated argument and the lab table. A quote in the term remains data; it does not become an SQL operator. Binding prevents SQL structure injection but does not neutralize `%`/`_` LIKE wildcards, enforce a search-size limit or authorize rows. For a user-selectable sort, map `name` to the fixed identifier `Name` and `id` to `ID`; reject other choices and bind the actual search values. Do not write `ORDER BY ?` expecting an identifier. Apply least-privilege SQL grants and record-scope authorization as separate controls.
+
 ### Documentation References
 - [Dynamic SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_dynsql)
 - [Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
@@ -281,6 +326,22 @@ Review file paths, template expansion, deserialization hooks and extension mecha
 A REST request should select from fixed application actions and pass validated values to them. Do not let a parameter name an ObjectScript command, routine body, arbitrary class, or method. A request value passed to `XECUTE` or an unsafe indirection path can become code, and dynamically dispatching to any class or method named by the caller can expose unintended behavior.
 
 Use a small server-owned mapping such as `GET-ORDER` → `OrderService.Get`, `CANCEL-ORDER` → `OrderService.Cancel`, and reject any other action. Validate the order ID and caller authorization before invoking the chosen method. For output, encode untrusted text for the actual context: HTML text, HTML attribute, JavaScript string, URL, and SQL each need different treatment. HTML encoding is not SQL escaping, and `$ZCONVERT` is not a universal contextual encoder. Keep executable templates and commands static, limit the service identity’s privileges, and test malformed action names, extra parameters, and unauthorized records. Review both the direct endpoint and any gateway or job path that can reach the same operation.
+
+#### Worked example — Dispatch fixed actions and encode browser output
+
+Instead of evaluating an incoming command or class/method name, dispatch a validated action through fixed code:
+
+```objectscript
+If action="summary" {
+    Set result="Summary requested"
+} ElseIf action="detail" {
+    Set result="Detail requested"
+} Else {
+    Set result="Unsupported action"
+}
+```
+
+For actual operations, replace each fixed branch with an authorized known method call and reject the unsupported action through the API's error contract. Do not pass request content to `XECUTE`, `$XECUTE()` or unconstrained `$CLASSMETHOD` targets. If rendering an untrusted comment in HTML text, `Write $ZConvert(comment,"O","HTML")` illustrates HTML encoding. This is specific to the HTML text context: JSON serialization, URL encoding and JavaScript contexts have different rules. Avoid inserting untrusted text into executable/browser code and validate any allowed attributes separately.
 
 ### Documentation References
 - [InterSystems security](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_intro)
@@ -418,7 +479,24 @@ An IRIS user receives roles; roles grant permissions on resources such as databa
 
 For example, a `Physician` role may be granted an application permission to call a patient-read operation, but the handler must still check that the authenticated physician has a current care relationship with the requested patient. `Nurse` and `Billing` can have different allowed operations. This is record-level business authorization, beyond a broad role or SQL table grant. Verify the effective user/roles at the boundary, enforce the resource permission through the supported security API or web-application setting, and deny by default when identity or context is missing. Audit high-risk outcomes with the required actor and action while avoiding sensitive payloads. Test a valid role with the wrong patient relationship, a role with no endpoint permission, and an unauthenticated request.
 
+#### Worked example — Enforce a resource before protected work
+
+Create an application resource `App_DemoRead`, grant Use through a `DemoReader` role and assign it to the intended test identity. Application-defined resources do not use the system-reserved leading `%`. Method-body guard:
+
+```objectscript
+If '$SYSTEM.Security.Check("App_DemoRead","U") {
+    Return 0
+}
+; Continue with record-level authorization before returning protected data.
+Return 1
+```
+
+The calling service must translate 0 into its documented denial response and stop the operation. Merely defining the resource does not enforce it. Separately, `$SYSTEM.Security.Check("%DB_USER","W")` checks effective Write on that database resource when it is actually configured for USER. Test without administrative/public grants.
+
+Users acquire permissions through roles and resources. `%DB`, `%Service`, `%Admin` and documented development resources protect different boundaries. SQL grants cover SQL objects; a patient-provider relationship requires an application check. Audit both allowed/denied security-relevant operations according to policy and review role membership regularly.
+
 ### Documentation References
+- [Resource checks](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources)
 - [Security overview](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_intro)
 - [Users, roles and resources](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_roles)
 - [SQL privileges](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_sql)

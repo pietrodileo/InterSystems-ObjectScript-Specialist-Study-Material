@@ -35,7 +35,28 @@ Suppose `APP` handles order writes and `REPORT` runs read-only reporting. Give e
 
 Before `REPORT` reads order data, the order database must also be available through a supported local or remote assignment and an appropriate mapping. A mapping does not copy `^Order` into `REPORTDATA`. For tenant isolation, separate namespaces and databases can clarify backup and access boundaries, but a tenant ID in a global subscript is not an authorization check.
 
+### Worked example — Read and write through a shared mapping
+
+A mapping belongs to a **namespace**, and its target is a **database**. A database does not “receive a namespace” or a read-only copy. In two disposable namespaces, APP_A and APP_B, use Global Mappings in the Portal to map the global name `DemoReference` (without `^`) to the same database REFDATA. Give the test identity Read and Write on REFDATA's database resource, and mount REFDATA read-write.
+
+Run these as separate Terminal sessions:
+
+```objectscript
+; Session A, namespace APP_A
+Set ^DemoReference("country","IT")="Italy"
+Write ^DemoReference("country","IT"),!
+; Session B, namespace APP_B
+Write ^DemoReference("country","IT"),!
+Set ^DemoReference("country","IT")="Italia"
+; Session A again
+Write ^DemoReference("country","IT"),!
+```
+
+**Expected result:** A first prints `Italy`; B reads the same value; A then reads `Italia`. Both references reach the same stored node. Read-only behavior comes from the database mount and effective resource permissions, not the mapping itself. Repeat with an identity that has Read but lacks Write and confirm reads succeed while a write is rejected. Test without administrative roles or public Write permissions, which could invalidate that check. Existing local nodes are not copied when the mapping is added. Remove only this demo node after the test with `Kill ^DemoReference("country","IT")`.
+
 ### Official documentation
+- [Using resources](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources)
+- [Mapping globals for reads and writes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_skills)
 
 - [Namespaces and databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro)
 - [Configuring namespaces](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace)
@@ -73,7 +94,16 @@ Suppose a service stores 100 GB today and a forecast says it will reach 10 TB in
 
 Document the assumptions beside each estimate, then compare actual growth and workload measurements with the forecast. Elastic compute or storage may help where the deployment provides it, but it does not remove retention, backup, throughput, or failure-domain planning.
 
+### Worked example — Calculate storage IOPS capacity
+
+**IOPS** means **Input/Output Operations Per Second**: the count of storage reads and writes completed each second. IOPS capacity is the sustained rate the storage path can serve for a stated operation size, read/write mix, concurrency and latency target. It differs from capacity in GB/TB, bandwidth in MB/s, and application transactions per second.
+
+Suppose measurements at peak show 12,000 physical 8-KiB reads/s and 4,000 physical 8-KiB writes/s on a database volume. The workload requests 16,000 IOPS and about 125 MiB/s (`16,000 × 8 KiB ÷ 1,024`). An illustrative 25% headroom target is 20,000 IOPS; it is a planning choice, not an IRIS constant. A 10-TB volume limited to 8,000 IOPS still cannot serve this demand within the same latency target.
+
+Cache hits do not become physical reads. Do not equate global references or SQL rows with disk IOPS, and model sequential journal and WIJ traffic separately. Verify sustained limits, burst credits, queueing and tail latency under the real storage configuration. More cache can reduce repeated reads; it cannot directly raise an already saturated storage service's IOPS limit.
+
 ### Official documentation
+- [System resource planning](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ARES)
 
 - [Configuring local databases](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database)
 - [Overview of distributed caching with ECP](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview)
@@ -111,6 +141,19 @@ write ^Patient(17,9001,"Name"), !
 
 Adding or editing a mapping changes where a namespace resolves matching content; it does not move existing nodes. If data remains only in the old database, the new route can make it appear absent through that namespace. Inventory the source and destination, move or copy the data deliberately, then test representative reads and writes through the target namespace, especially at range boundaries. Keep the old copy until the cutover and recovery plan have been verified.
 
+### Worked example — Test both sides of a subscript boundary
+
+In a disposable namespace, map `DemoFacility(1):(101)` to FACILITY_A and `DemoFacility(101):(201)` to FACILITY_B. Create and mount both targets first; grant the test identity the needed permissions.
+
+```objectscript
+Set ^DemoFacility(100,"status")="last in A"
+Set ^DemoFacility(101,"status")="first in B"
+Write ^DemoFacility(100,"status"),!
+Write ^DemoFacility(101,"status"),!
+```
+
+**Expected result:** 100 resolves to FACILITY_A and 101 to FACILITY_B. Check the physical databases in the Portal as well as the logical reads. This tests lower-inclusive, upper-exclusive routing. It does not demonstrate migration: if those nodes already existed elsewhere, a mapping change alone would hide the old location rather than copy it. Keep numeric keys numeric and verify the configured collation before adapting this example to string keys.
+
 ### Official documentation
 
 - [Global mappings and subscript-level mappings](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_mapping)
@@ -142,6 +185,12 @@ A primary stores `APPDATA` and `APPCODE` in the mirror, while uploaded PDFs live
 | audit records | `IRISAUDIT` is not a mirror database | protect and retain according to the audit policy |
 | reporting async member | receives updates with possible lag | measure lag and set a freshness and recovery target |
 
+### Worked example — Make RPO and RTO observable
+
+**RPO** (Recovery Point Objective) is the tolerable amount of lost recent data, commonly expressed as time. **RTO** (Recovery Time Objective) is the tolerable time to restore service. **HA** is high availability; **DR** is disaster recovery. An async DR member with 20 seconds of unapplied journal data may fall outside a 5-second RPO even when its database is large enough.
+
+For a rehearsal, write a timestamped synthetic record every second, record the last acknowledged ID, and exercise the documented failover/recovery procedure. Check the last recovered ID, elapsed service outage, application reconnection, and attachment availability. A reporting async is a read-offload candidate with replication lag, not a second independently writable production copy. Synchronous failover members, async reporting/DR members and backups solve different requirements. Retain a restore test even when the mirror rehearsal succeeds.
+
 ### Official documentation
 
 - [Mirroring architecture and planning](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set)
@@ -167,6 +216,19 @@ Temporary databases such as `IRISTEMP` can hold data that is expected to be temp
 For ECP, assess application-server request distribution, cache reuse, network latency, connection recovery, and data-server load. ECP shares data access, locks, and executable code across the distributed-cache architecture while the data server manages the stored databases. It can add application-tier capacity, but it is not the same as partitioning a database across nodes.
 
 For sharding, assess the shard key, distribution of rows, data-node capacity, and query or ingestion pattern. Compute nodes can separate read-query execution from data ingestion and increase concurrent query throughput in suitable workloads, but they do not increase the speed of one query simply by being added. Evaluate the basic cluster first and add nodes according to the bottleneck shown by representative measurements.
+
+### Worked example — Choose the setting that matches the bottleneck
+
+Use this diagnostic example to connect cache, compute, locks and storage questions:
+
+| Observation at the same peak load | Candidate to evaluate | Evidence after the change |
+| --- | --- | --- |
+| Repeated physical reads of the same working set | larger global buffer cache within the memory budget | fewer physical reads and lower request latency |
+| Application CPU saturated; data server has headroom | more ECP application compute | throughput increases without saturating the data server/network |
+| Durable storage queue grows despite adequate cache | a storage path with higher sustained IOPS | queue and storage latency fall |
+| Many concurrent transactions wait for locks | shorter critical sections and correct lock sizing | lower wait time with unchanged correctness |
+
+**ECP** is Enterprise Cache Protocol: application servers access shared data through a data server and coherent caches. Sharding partitions eligible data across shard data servers; it is a different architecture. Size processes, licensing, network latency/MTU and memory for the actual topology. CPF `globals` sets cache allocations; see the concrete CPF example in T2.2 §2. Increasing a database maximum size addresses a configured size ceiling, not CPU saturation.
 
 ### Official documentation
 
@@ -194,6 +256,12 @@ For a mirrored deployment, use the procedure for the specific version pair and t
 ### Example: upgrade a mirrored service
 
 Before upgrading an order service, list its local and mirrored databases, ECP connections, namespaces, mappings, web applications, drivers, integrations, and data-volume assumptions. Rehearse the upgrade and restore path in a representative environment. Then follow the applicable mirror procedure, checking the mirror monitor after shutdown, restart, and failover steps. After the change, verify that required databases mount, credentials work, scheduled jobs run, and query latency remains within the service target.
+
+### Worked example — Rehearse an upgrade with separate code and data
+
+Suppose APP_CODE and APP_DATA serve two modules on one IRIS instance. Separating them helps package code and scope data recovery, but both still run on the same engine version. On a restored test instance, record the engine version with `Write $ZVersion,!`, import/compile the candidate source, run both modules' smoke tests, and compare the important query plans and timings. Validate mappings, jobs, credentials and client drivers.
+
+For a mirror upgrade, follow the procedure supported for the exact source/target versions. A backup-first upgrade and controlled failover are available only when that procedure permits them. Define rollback at the code, configuration and data levels: replacing yesterday's image does not reverse today's incompatible schema migration. Keep the unmodified system databases and the application's deployable artifacts separate.
 
 ### Official documentation
 
@@ -232,6 +300,12 @@ For a service that stores notes in a database and PDFs in an external directory,
 
 Performance costs depend on hardware, workload, and configuration. Measure an encryption change on representative systems instead of relying on a fixed overhead percentage.
 
+### Worked example — Separate recovery records from an audit trail
+
+A billing operator may read billing globals but must not read clinical globals through SQL **or direct ObjectScript**. Put the protected sets behind distinct database resources, grant them through business roles, then add record-level authorization where needed. A namespace name alone does not enforce this policy.
+
+A useful acceptance test has four identities: billing, clinician, service and administrator. For each, attempt an allowed read, a denied read and an unauthorized update; verify the intended business audit events. Journals support recovery and are not an attributable business-access audit trail. Database encryption protects stored blocks; it does not stop an authorized process reading plaintext. Include IRISAUDIT, journal encryption, backups, external attachments and key availability in the protection/recovery design.
+
 ### Official documentation
 
 - [Using resources to protect assets](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_resource)
@@ -258,6 +332,12 @@ Production definitions and code can be versioned and promoted; environment-speci
 ### Example: estimate payload retention
 
 A production receives 1,000,000 messages each day and retains them for 30 days. At an illustrative average payload of 4 KiB, the payload alone is roughly 123 GiB (`1,000,000 × 30 × 4 KiB`). Message headers, indexes, journal activity, retries, stored object properties, backups, and a backlog can increase the actual requirement. Measure representative message classes and test the purge settings with complete and incomplete sessions before using the estimate for capacity planning.
+
+### Worked example — Estimate message retention and purge headroom
+
+At 1,000,000 messages/day, an observed average retained payload of 4 KiB and 30 days of retention yield about 114.4 GiB of payload (`1,000,000 × 4,096 × 30 ÷ 1,024³`). Headers, message bodies, indexes, logs, queues, journals, backups and free-space headroom add to that figure. A three-day backlog adds another 11.4 GiB of payload alone.
+
+Choose a purge policy from retention requirements, validate it on completed and incomplete sessions, and measure its effect on I/O and journals. Do not manually kill production globals to simulate a supported purge. When separating message storage, map the documented dependent globals together; moving one guessed message global can break the production. Deployable production classes and environment-specific credentials/configuration also have different lifecycles from runtime messages.
 
 ### Official documentation
 
@@ -301,6 +381,12 @@ A dashboard needs monthly totals with no more than five minutes of staleness. A 
 
 For every option, measure both report latency and operational impact. A fast single-user query does not show how analytics behave under concurrency, and a stale result is acceptable only if the product requirement says so.
 
+### Worked example — Budget a reporting freshness target
+
+A dashboard requires data less than five minutes old. In a hypothetical measurement, journal transfer takes 40 seconds, application on the reporting async takes 50 seconds, and the BI refresh takes 120 seconds: total lag is about 210 seconds before query/cache effects. Monitor the full chain, not only network transfer.
+
+A cube adds dimensions and measures for MDX analysis; building or synchronizing it has its own cost. **ETL** means Extract, Transform, Load and adds a refresh pipeline. **iKnow** indexes text concepts and relationships; budget domain storage, indexing CPU and journals separately from ordinary rows. **IntegratedML** trains and invokes predictive models and is not a replacement name for BI or iKnow. Choose the reporting design from workload isolation and measured freshness.
+
 ### Official documentation
 
 - [InterSystems IRIS Business Intelligence](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2IMP_intro)
@@ -323,6 +409,12 @@ Logs should support investigation without recording tokens, passwords, or unnece
 ### Example: enforce record-level access
 
 For `GET /patients/482`, validate the token or other configured credentials, determine the caller's identity and permissions, parse `482` as an identifier, and check the caller's relationship to that patient before reading or serializing the record. A valid JWT is not sufficient until its signature, issuer, audience, and expiry are checked and the application's authorization policy is applied. Test a caller with no role, a role with no patient relationship, malformed input, and an authorized request. Choose `403` or `404` according to the API's information-disclosure policy.
+
+### Worked example — Trace authorization for one REST record
+
+For `GET /patients/42`, test these distinct outcomes: no valid credentials → 401; authenticated caller lacking the operation's permission → 403; permitted caller with access to patient 42 → 200; permitted caller requesting an unavailable record → the service's documented 404 policy. An application may intentionally conceal existence for unauthorized records; document that choice consistently.
+
+TLS protects transport. A service's database permissions enable the handler to read storage; the handler must still enforce the caller's permitted patient scope. A global mapping supplies neither authentication nor patient-level authorization. T3.4 §1 supplies an actual `%CSP.REST` class, and T4.2 §5 shows a custom-resource check that can guard a protected operation.
 
 ### Official documentation
 

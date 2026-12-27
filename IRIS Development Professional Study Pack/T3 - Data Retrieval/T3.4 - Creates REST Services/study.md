@@ -99,6 +99,37 @@ An OpenAPI-driven IRIS workflow can generate service classes from the OpenAPI 2.
 
 For `GET /patients/{id}`, define the path parameter, success response, not-found response, and JSON representation. The handler parses the ID, authenticates/authorizes the caller, fetches allowed fields, and returns an explicit content type and status. For `POST /patients`, validate the body and return `201` only after persistence succeeds. Keep implementation edits in the designated class so regenerating the specification does not overwrite hand-written business logic. A mapping or class generator can create scaffold, not validation, authorization, error policy, or persistence correctness. Verify the exact generated files and extension points for the target IRIS release before designing a regeneration workflow.
 
+#### Worked example — Implement a complete small REST route
+
+Compile this self-contained class in a disposable namespace:
+
+```objectscript
+Class Demo.Rest Extends %CSP.REST
+{
+XData UrlMap [ XMLNamespace = "http://www.intersystems.com/urlmap" ]
+{
+<Routes>
+    <Route Url="/hello/:name" Method="GET" Call="Hello"/>
+</Routes>
+}
+ClassMethod Hello(name As %String) As %Status
+{
+    Set %response.ContentType="application/json"
+    If $Length(name)>40 {
+        Set %response.Status="400 Bad Request"
+        Write {"error":"Name is too long"}.%ToJSON()
+        Return 1
+    }
+    Set body={}
+    Do body.%Set("greeting","Hello, "_name)
+    Write body.%ToJSON()
+    Return 1
+}
+}
+```
+
+Configure a test web application such as `/demo-api` in the intended namespace with dispatch class `Demo.Rest`, supported authentication and the required resource permission. Through its configured web server, `GET /demo-api/hello/Ada` returns JSON with `Hello, Ada`; a name longer than 40 characters returns 400. The route variable is passed as a method argument. This is a greeting example, not a patient-record authorization template. A specification-first workflow starts with the supported Swagger/OpenAPI 2.0 contract and generates `.spec`, `.disp` and initial `.impl` classes; preserve implementation code through regeneration.
+
 ### Documentation References
 - [Introduction to creating REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)
 - [REST service implementation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_create)
@@ -170,6 +201,12 @@ client → IAM gateway (route / gateway policy) → IRIS web application → RES
 
 The endpoint still validates the request and applies business access rules. The gateway may authenticate or enforce a consumer policy, but the backend should receive a trustworthy identity/context using the documented integration. Deploy IAM and IRIS as separate components with their own version, security, and availability plans. Avoid placing management endpoints on the public route simply because they share HTTP terminology with the API.
 
+#### Worked example — Trace a request through API Manager
+
+For a patient service, configure an API Manager **Service** representing the upstream HTTP API and a **Route** matching `/api/patients`. A gateway request matches the Route, passes configured authentication/rate-limit policies and is forwarded to the upstream IRIS web application. Verify both the gateway's rejection path and the service's own authorization path.
+
+An illustrative policy test sends requests within the configured limit, then exceeds it and expects the policy's documented 429 response. Keep request counts, upstream latency and error rates in the gateway monitoring; avoid logging secrets or patient payloads. A developer portal and analytics help consumers/operators, but the upstream handler still validates input and record scope. API Manager is a separate deployed component with its own availability and supported/licensed feature set; an IRIS `%CSP.REST` class alone does not install it.
+
 ### Documentation References
 - [InterSystems API Manager](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_apimgr_help)
 - [REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)
@@ -231,6 +268,12 @@ Treat every request as untrusted. Bind values in SQL; allow-list dynamic identif
 For a request to read patient 482, a secure flow checks TLS at the transport boundary, validates the selected authentication credential, then authorizes the operation and record. For JWT/OAuth, verify the token using the supported configuration and expected issuer, audience, signature, and expiry; validate the scope/role needed by the endpoint. A valid token with the wrong audience or no read scope must fail. A caller with the right scope but no relationship to patient 482 must still fail the record-level check.
 
 CORS controls which browser origins may make or read cross-origin requests; it is not user authentication. TLS does not establish a business role. Avoid any “accept all tokens” or trust-any-certificate setup. Decide where authentication occurs (gateway, web application, or both), how the principal reaches IRIS, and how failures are logged without recording credentials or sensitive payloads. Test expired token, invalid signature, wrong audience, insufficient scope, unauthorized record, and allowed request. Keep the response policy deliberate so error details do not leak whether a protected record exists.
+
+#### Worked example — Validate authentication, authorization and output separately
+
+Build a test matrix for the T3.4 §1 web application: missing/invalid credentials, an authenticated identity without its resource, an authorized identity, an oversized route value and an unsupported method. Configure authentication under Security → Applications → Web Applications, then verify actual HTTP statuses and JSON bodies through HTTPS.
+
+`%request` exposes headers, parameters and request content; parsing those values never makes them trusted. `OnPreDispatch` is a hook for checks before the route handler. `Parameter HandleCorsRequest = 1;` enables the documented CORS handling where appropriate, but CORS controls browser cross-origin access and is not caller authentication. OAuth requires a trusted authorization server plus the documented IRIS client/resource-server and delegated-authentication path; accepting any string that looks like a JWT is not validation. Configure client certificates at the supported gateway/delegated layer if that is the authentication design. Bind SQL values, authorize each resource and serialize JSON instead of concatenating request text into JSON or HTML.
 
 ### Documentation References
 - [Securing REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_security)
@@ -358,6 +401,36 @@ Use an OpenAPI specification when it fits the team's workflow, and keep it versi
 A consumer needs the method, path, required parameters, request schema, response schema, authentication requirements, and error responses. Document examples for success and validation failure; an endpoint with only a route name is not enough to build a client. Keep the OpenAPI version compatible with the IRIS generator or tooling in use, and verify that generated classes match the specification.
 
 A compatible change may add an optional response field. Removing a required field, changing its meaning, or narrowing an accepted value can break consumers. Version a breaking change or provide a migration window, then measure which clients still use the old contract before removal. Compare the deployed route and response with the published spec in an integration check; a document that says `201` while runtime returns `200` is drift. Document whether an error includes a stable application code and whether a retry is safe. Keep examples free of real personal data and secrets. The specification is a consumer contract, while class comments and internal documentation explain implementation and operations.
+
+#### Worked example — Describe the example route as an API contract
+
+A compact Swagger 2.0 fragment for the greeting route is:
+
+```yaml
+swagger: "2.0"
+info:
+  title: Demo greeting
+  version: "1.0"
+basePath: /demo-api
+produces:
+  - application/json
+paths:
+  /hello/{name}:
+    get:
+      parameters:
+        - name: name
+          in: path
+          required: true
+          type: string
+          maxLength: 40
+      responses:
+        "200":
+          description: A JSON greeting
+        "400":
+          description: Name exceeds the allowed length
+```
+
+This describes the teaching route, not a complete production security contract. Add response schemas in `definitions`, authentication/security definitions, 401/403 policies and consumer examples to match the deployed service. A create endpoint normally documents 201 plus its resource identifier/location; a GET normally returns 200. Keep method semantics, content types (JSON, text, multipart, binary where applicable), versioning, errors and pagination explicit. Use the IRIS generator's supported OpenAPI version rather than assuming any OpenAPI 3 document will import unchanged. Subroutes can delegate a resource group to another REST dispatch class.
 
 ### Documentation References
 - [REST service documentation and OpenAPI](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)

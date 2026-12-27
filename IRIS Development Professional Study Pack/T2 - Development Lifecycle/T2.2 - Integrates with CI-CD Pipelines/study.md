@@ -80,6 +80,20 @@ An installer on a managed host and a container image are different deployment mo
 
 A pipeline can check out an immutable commit, import sources into a clean build instance, compile, run the project’s approved checks, package the result, and record its digest. At deployment, environment-specific settings are applied separately and the artifact identity is recorded. Kubernetes is one possible orchestration environment, not a prerequisite for container deployment. Add health checks and a rollback path that restore compatible code, schema, and configuration together. Treat an image tag as a label unless the deployment pins the corresponding digest; verify the image actually pulled by each environment.
 
+#### Worked example — Separate image build, runtime settings and data
+
+The [lab Dockerfile](../../examples/container-lab/Dockerfile) begins with:
+
+```dockerfile
+ARG IRIS_IMAGE
+FROM ${IRIS_IMAGE}
+COPY --chown=irisowner:irisowner src/ /opt/irisapp/src/
+COPY --chown=irisowner:irisowner build.sh /opt/irisapp/build.sh
+RUN bash /opt/irisapp/build.sh
+```
+
+`IRIS_IMAGE` must resolve to an approved concrete tag/digest matching the host architecture and license. `COPY` puts reviewed source in the image; `build.sh` starts the temporary build instance, loads and compiles source into USER, checks success, and stops it. It does not initialize production records. Compose supplies the environment-specific merge and durable storage when a container starts. Keep Dockerfile/build script, source, tests and nonsecret merges in Git. Promote the same image digest between environments and run startup/integration checks against each effective configuration. Installer-based delivery and compatible compiled-code deployment remain alternatives; compiled artifacts require the documented engine/settings compatibility.
+
 ### Documentation References
 - [Running InterSystems products in containers](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK)
 - [InterSystems IRIS deployment documentation](https://docs.intersystems.com/irislatest/)
@@ -100,7 +114,7 @@ A pipeline can check out an immutable commit, import sources into a clean build 
 - **CPF structure**: iris.cpf contains most configuration settings, read at every startup
 - **Configuration merge**: Apply declarative merge files to update CPF during deployment
 - **Environment variation**: Same image, different configurations via merge files
-- **Merge file format**: JSON or XML format specifying configuration changes
+- **Merge file format**: sectioned CPF text with name=value entries; optional [Actions] belongs only in a merge file
 - **Automated application**: Applied during container startup or instance provisioning
 
 #### Detailed Notes
@@ -117,8 +131,8 @@ The Configuration Parameter File (iris.cpf) is the central configuration artifac
 
 ##### Application Methods
 
-- **Container Deployments**: Apply via --merge flag to iris-main program or through environment variables
-- **Traditional Installations**: Apply using the CPF merge API or during installation via manifest classes
+- **Container Deployments**: use the documented ISC_CPF_MERGE_FILE environment variable with a merge file accessible inside the container
+- **Traditional Installations**: use the documented iris merge/start workflow for the operating system and release; an installer manifest is a separate mechanism
 
 ##### Immutable Infrastructure Pattern
 
@@ -155,7 +169,48 @@ A CPF merge file expresses selected configuration changes for an instance; it is
 
 The deployment sequence should identify when the merge is applied, which service restart or configuration action it requires, and how the resulting settings are verified in the target instance. A container image may support a documented merge-file environment variable or startup location, but names and behavior are image-version specific. Verify the current official image guidance before using `ISC_CPF_MERGE_FILE` or any other variable; do not infer support from a sample for another tag. Compare effective configuration after startup, because the merge input is not proof that each line took effect. Exclude secrets, document the expected CPF changes, and keep a rollback merge or prior configuration snapshot for operational recovery.
 
+#### Worked example — Read a CPF and apply a partial merge
+
+**CPF** stands for **Configuration Parameter File**. The instance normally reads `iris.cpf` in its installation directory at startup. It is a sectioned text file with `[Section]` headers and `name=value` entries, not JSON or XML. A small illustrative extract is:
+
+```ini
+[config]
+globals=0,0,256,0,0,0
+gmheap=65536
+
+[Databases]
+USER=/usr/irissys/mgr/user/
+
+[Namespaces]
+USER=USER,USER
+```
+
+The database entry associates a database name with a directory; the namespace entry selects its default databases. Do not replace an instance CPF with this incomplete extract. Other sections include `[Startup]` and `[ECPServers]`; the file is instance configuration, not the application source or business data.
+
+A **merge file** uses CPF syntax but includes only the desired differences. For a small lab with adequate RAM, save as `merge.cpf`:
+
+```ini
+[config]
+globals=0,0,256,0,0,0
+gmheap=65536
+```
+
+`globals` has six positions; the third allocates 256 MB to 8-KB block buffers. `gmheap` is shared-memory heap in KB (65,536 KB is 64 MB); it is not process-private memory. These are teaching values, not production recommendations. Compose sets `ISC_CPF_MERGE_FILE=/config/merge.cpf`. On a managed UNIX/Linux instance, the documented startup form is `ISC_CPF_MERGE_FILE=/config/merge.cpf iris start IRIS` after the appropriate stop/restart preparation. Verify the resulting CPF, startup log and Portal memory settings.
+
+Merge-only **actions** can create configuration objects. After creating the target database and namespace, an illustrative mapping action is:
+
+```ini
+[Actions]
+CreateMapGlobal:Namespace=APP_A,Name=DemoReference,Database=REFDATA
+```
+
+Do **not** put `[Actions]` in the active `iris.cpf`: it is interpreted by configuration merge, not as an ordinary CPF section. Create prerequisites first and verify permissions separately. For supported environment substitution, follow the merge reference's exact mechanism; shell/Compose expansion and CPF expansion are not the same. A merge neither migrates existing application nodes nor makes rollback of data automatic. The [lab merge](../../examples/container-lab/merge.cpf) uses only the two memory settings.
+
 ### Documentation References
+- [Merge actions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_actions)
+- [Shared memory heap](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_gmheap)
+- [Global buffer positions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_globals)
+- [Configuration merge concepts](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_intro)
 - [Configuration merge in deployment](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCMF_deploy)
 - [Running InterSystems products in containers](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK)
 
@@ -245,7 +300,32 @@ A `%UnitTest.TestCase` class groups focused tests for methods and classes. Give 
 
 Separate a unit test from an integration test. A unit test can replace or control a dependency and verify one method’s contract. A database integration test should use a known test namespace and verify the SQL/object outcome. A green compilation says syntax and dependency checks passed; it does not prove business correctness. Capture the test runner’s final status and failure output in CI, and fail the pipeline on a failed test rather than merely uploading a report. Avoid using a shared user namespace or a test identity with broad administrative privileges. When a behavior is nondeterministic, control time, generated IDs, and external responses rather than weakening the assertion until it always passes.
 
+#### Worked example — Write and run an isolated unit test
+
+Save this as `tests/Demo/Tests/Pricing.cls` under a dedicated test root:
+
+```objectscript
+Class Demo.Tests.Pricing Extends %UnitTest.TestCase
+{
+Method TestSubtotal()
+{
+    Do $$$AssertEquals(##class(Demo.Pricing).Subtotal(3,12.5),37.5)
+    Do $$$AssertEquals(##class(Demo.Pricing).Subtotal(0,12.5),0)
+}
+}
+```
+
+Compile `Demo.Pricing` from T2.1 §5 before running:
+
+```objectscript
+Set ^UnitTestRoot="/workspace/tests"
+Do ##class(%UnitTest.Manager).RunTest("Demo/Tests","/nodelete")
+```
+
+**Expected result:** both assertions pass in the unit-test report. Change the expected total to 38 to check that the pipeline detects a failed assertion. Match the directory separator/test specification to the actual test layout. `RunTest()` ordinarily loads, compiles, executes and deletes test classes; `/nodelete` retains them. `DebugRunTestCase()` operates on loaded tests without loading/deleting them. Setup/teardown hooks run per class or per test as documented; fixtures must clean up even after failure. CI must inspect the framework result and explicitly fail the shell/build on failure; a completed Terminal session alone is not a green test result.
+
 ### Documentation References
+- [Test assertions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_macros)
 - [About the %UnitTest framework](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_about)
 - [Executing tests with %UnitTest.Manager](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GUNITTEST_execute)
 - [Develop ObjectScript unit tests in VS Code](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_unittest)
@@ -340,6 +420,12 @@ For an order service that writes to IRIS and publishes a message, integration co
 
 Test timeouts, malformed input, duplicate submissions, unavailable dependencies, and cleanup. Verify that retries are idempotent and that a remote side effect is not reported as rolled back just because a local transaction failed. Keep credentials outside source control and use identities scoped to the test. Avoid running destructive integration tests against production or shared environments. Record which system boundaries are simulated and which are real; an integration test with a mock is still useful, but it does not prove the real driver, TLS, or external server configuration.
 
+#### Worked example — Check an integration boundary and its failure path
+
+For a test-only create-person endpoint, send a JSON request with a unique run marker, assert 201 plus the returned identifier, then query `Demo.Person` with a separate SQL client to confirm exactly one stored row. Repeat with a missing required Name and expect a documented 4xx response with no new row. Retry the same idempotency key and confirm it does not duplicate the person if that is the API contract.
+
+Run against a temporary namespace/instance with isolated data. Replace an unavailable external HTTP dependency with a controlled stub, then test timeout, malformed response and dependency 5xx paths as well as success. A stubbed test does not replace a real driver/TLS integration check. For interoperability productions, `%UnitTest.TestProduction` provides production-specific test/trace support; ordinary unit assertions alone do not prove message delivery. Always clean the fixture records by their run marker, even when an assertion fails.
+
 ### Documentation References
 - [Creating REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)
 - [JDBC, ODBC and Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
@@ -430,6 +516,12 @@ Define the workload and acceptance thresholds from product needs, then observe a
 A production-scale test should answer a capacity question with a stated workload model. Define request mix, data size and skew, concurrency, arrival rate, think time, transaction size, retention, and duration. For example, “200 concurrent clients” is not equivalent to “200 transactions per second”; record both offered load and achieved throughput. Use a staging system with production-like storage and network behavior, but isolated data and credentials.
 
 Measure latency percentiles, errors, queue depth, CPU, memory, I/O, lock waits, connection pool behavior, and database growth. Warm-up, cache state, data distribution, and background tasks can change the result, so record them. A short test can expose a bottleneck but may miss memory growth, journal capacity, or backlog accumulation. Define an acceptance threshold before the run and stop safely if the environment becomes unhealthy. Do not claim a capacity from a test that uses a tiny dataset, one client, or a fake downstream service without labeling that limitation. Repeat a changed configuration under the same workload so the comparison is meaningful.
+
+#### Worked example — Define a load-test acceptance gate
+
+For a hypothetical service, define: 100 concurrent clients; representative 80% reads/20% writes; realistic data size; 10-minute warm-up; 20-minute measured interval; p95 under 250 ms; p99 under 800 ms; failures below 0.1%; no growing queue. These are example requirements, not IRIS defaults. Record CPU, memory, storage latency/IOPS, lock waits and journal growth alongside request latency.
+
+Use a load generator such as JMeter or Gatling and save its raw results. Reject a release that meets mean latency but violates the p99 gate or silently drops requests. Run authorization-negative checks, audit verification and recovery/failover tests separately. Static analysis can flag unsafe SQL construction for review; it cannot establish that every runtime authorization path is correct. Keep reproducible hardware, engine version, configuration and fixture information with the test report.
 
 ### Documentation References
 - [SQL performance analysis](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOB)
@@ -547,6 +639,17 @@ Use staged promotion with explicit health checks and an owner for each decision.
 A release may change class definitions, SQL tables, indexes, REST contracts, configuration, and external dependencies. Review them as a set. A new column or endpoint may be backward compatible; removing or renaming one can break older clients that are still deployed. For a rolling deployment, keep old and new application versions compatible with the database schema during the overlap, or use a staged expand-and-contract migration.
 
 A practical release record identifies artifact digest, database changes, configuration changes, migration order, health checks, and rollback criteria. First deploy additive schema where supported, then deploy code that can use both shapes, migrate data, and remove old fields only after clients have moved. Test rollback before relying on it: reverting code does not automatically undo a data migration. Coordinate changes to multiple mirrored databases and external systems. Confirm the target database backup and restore plan, compile results, critical queries, and operational dashboards after promotion. Make success observable, so the release can be paused on a real failure instead of continuing because a deployment command returned zero.
+
+#### Worked example — Promote with a recoverable compatibility window
+
+For a new optional `PreferredName` field, a staged release can be:
+
+1. Take and verify the planned recovery point; deploy the additive schema and confirm old clients still work.
+2. Promote the tested image digest and reviewed merge; run a create/read smoke test and permission-negative tests.
+3. Enable the feature for a small cohort, compare errors/latency, then widen traffic.
+4. Backfill data in measured batches; remove obsolete fields only after old clients are retired.
+
+Canary changes a subset of traffic; blue-green switches between environments; rolling delivery replaces instances incrementally; feature flags control behavior separately. All still need an explicit data-consistency plan. A hotfix must be tested, deployed and reconciled back into the maintained branch. If rollback is needed after a backfill, restoring old code alone does not undo changed rows; choose compatible code or the rehearsed recovery/migration path.
 
 ### Documentation References
 - [Class compilation and deployment](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_compile)

@@ -1,5 +1,7 @@
 # InterSystems IRIS Development Professional Study Pack
 
+Practical Study examples now cover all 62 skill sections, including IOPS, read/write mapping, CPF syntax, Dockerfile/Compose, ObjectScript and both Python execution modes. See the [practical coverage review](./study-practical-audit.md) and [downloadable container/Python lab](./examples/container-lab/README.md).
+
 An independent study companion for the InterSystems IRIS Development Professional certification. It follows the official KSA outline and uses original lessons, examples, review scenarios, and illustrations alongside original and imported practice questions.
 
 ## Course structure

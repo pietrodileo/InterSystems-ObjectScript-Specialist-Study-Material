@@ -43,7 +43,7 @@ The iris module serves as the gateway to IRIS functionality from Embedded Python
 
 - **Transaction Processing**: `iris.tstart()`, `iris.tcommit()`
 - **Global Arrays**: `iris.gref('^globalname')`
-- **Class Instantiation**: `iris.Package.ClassName._New()`
+- **Class Instantiation**: `iris.cls("Package.ClassName")._New()` (works with the 2024.1 baseline)
 - **SQL Execution**: `iris.sql.prepare()`
 
 ##### Data Type Handling
@@ -79,7 +79,47 @@ Embedded Python runs as part of an IRIS server-side method. It can be useful whe
 
 A sound use case is a method that receives a validated object ID, performs a focused Python calculation, and returns a simple result to the ObjectScript caller. Keep the data contract explicit and avoid passing a huge object graph when a few scalar fields suffice. Test the method in the server’s configured runtime, not only in a developer virtual environment. A package import that works locally may be unavailable to the IRIS process. Likewise, a local Python exception and an ObjectScript `%Status` are different error channels; define how failures are translated at the boundary. Methods such as `iris.ref` and `.value` belong to the Embedded Python integration and must not be copied as if they were DB-API calls. Short class-reference syntax is release-sensitive (the source review qualifies it for IRIS 2024.2 and later); verify the exact runtime and namespace behavior before using it. At this boundary, test `str` versus `bytes`, reference handles, and namespace context explicitly because conversions and access forms depend on the Embedded Python API and release. Do not promise lower end-to-end latency solely because execution is in process: CPU, data volume, conversion cost, and concurrency still matter.
 
+#### Worked example — Call Embedded Python and cross the language boundary
+
+Compile this IRIS class on an instance with supported Embedded Python prerequisites:
+
+```objectscript
+Class Demo.PythonDemo Extends %RegisteredObject
+{
+ClassMethod Double(value As %Integer) As %Integer [ Language = python ]
+{
+    return int(value) * 2
+}
+ClassMethod Echo(ByRef result As %String)
+{
+    Set result="from ObjectScript"
+}
+}
+```
+
+ObjectScript caller:
+
+```objectscript
+Write ##class(Demo.PythonDemo).Double(21),!
+```
+
+**Expected result:** 42. For an Embedded Python session/method, use:
+
+```python
+import iris
+out = iris.ref(None)
+iris.cls("Demo.PythonDemo").Echo(out)
+print(out.value)
+stmt = iris.sql.prepare("SELECT ID,Name FROM Demo.Person WHERE Name = ?")
+for row in stmt.execute("Ada"):
+    print(row)
+```
+
+**Expected result:** `from ObjectScript`, then matching rows from the lab's `Demo.Person`. `iris.cls()` works with the course's 2024.1 baseline; shorter class syntax is a newer-release option. `%New`/`%Save` appear as `_New`/`_Save` on the Python projection. Python exceptions propagate across the ObjectScript boundary as Python exceptions wrapped by IRIS; catch and translate them according to the method contract. Python `True` converts to the ObjectScript boolean value 1. For binary values passed from ObjectScript, use the documented `%SYS.Python.Bytes()` wrapper when needed rather than assuming a text string is bytes. Use `self` for instance members; stdout normally goes to the hosting Terminal/output channel. The [lab script](../../examples/container-lab/python/embedded_demo.py) also demonstrates a transaction and a global.
+
 ### Documentation References
+- [Language and data conversions](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_sharedata)
+- [Embedded Python calls](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_calliris)
 - [Introduction to Embedded Python](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AFL_epython)
 - [Configure Embedded Python](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_prereqs)
 - [Embedded Python module reference](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GEPYTHON_reference)
@@ -174,7 +214,7 @@ InterSystems IRIS offers five distinct Python integration strategies, each optim
 3. **iris Module**: Memorize key capabilities - transactions, globals, SQL, class access
 4. **Five Python Options**: DB-API, pyODBC, Native API, Python Gateway, Embedded Python
 5. **Use Case Mapping**: Match each option to appropriate scenarios (client apps, interoperability, in-kernel logic)
-6. **Performance Characteristics**: Embedded Python = lowest latency; client-server = network overhead
+6. **Performance Characteristics**: Embedded Python avoids a client network round trip; measure total work, conversions and contention before predicting end-to-end performance
 7. **Global Access**: Know which options support direct global manipulation (not DB-API/pyODBC)
 8. **Capabilities Matrix**: Memorize which options support SQL stored procedures, augmenting classes, interoperability
 
@@ -214,7 +254,7 @@ InterSystems IRIS offers five distinct Python integration strategies, each optim
 3. **External Python client application (Flask, Streamlit, analytics)?** → DB-API
 4. **IRIS must call external Python code/services?** → Python Gateway (PEX)
 5. **Direct global access from external Python?** → Native API
-6. **Highest performance, tightest integration, in-process?** → Embedded Python
+6. **Need in-process execution?** → Evaluate Embedded Python; validate performance with the actual workload
 7. **Interoperability production with Python components?** → Python Gateway (PEX)
 8. **Legacy IRIS versions (pre-2022.1) or existing ODBC infrastructure?** → pyODBC
 
@@ -224,7 +264,7 @@ InterSystems IRIS offers five distinct Python integration strategies, each optim
 - Enable %Service_CallIn service or Embedded Python will fail with IRIS_ACCESSDENIED error
 - Use `iris.sql.prepare()` for parameterized SQL queries from Embedded Python
 - Status codes: 1 = success; use `iris.check_status()` to validate method execution
-- Global operations: `iris.gref('^globalname')` returns global reference; `.set()`, `.get()`, `.order()` methods available
+- Global operations: `iris.gref('^globalname')` returns global reference; use the documented global-reference subscript/get/set/iteration interfaces for the installed release
 - Embedded Python supports optional shorter syntax for class references (IRIS 2024.2+)
 - DB-API uses `connect()` method; Embedded Python uses `import iris` (no connection needed - already in-process)
 
@@ -245,7 +285,33 @@ Embedded execution introduces runtime/package configuration into the IRIS deploy
 
 If Python initiates ordinary relational queries, DB-API is often the simplest start. If IRIS must orchestrate a Python service, a gateway or supported production component matches that direction. If code must become a method on an IRIS class, consider Embedded Python. These choices do not have interchangeable APIs: `iris.ref`, `.value`, `iris.gref()`, SQL cursors, and object calls belong to specific runtimes/SDKs and release versions. Verify each call in the matching official reference. Compare deployment, authentication, failure handling, package support, and data volume before comparing speed.
 
+#### Worked example — Query from an external Python SQL client
+
+This example uses the **InterSystems Python DB-API** driver whose documented entry point is `iris.connect()`. Install the compatible vendor driver in a separate external virtual environment; a similarly named third-party `iris` package is not sufficient. For a local-only lab with `Demo.Person` compiled:
+
+```python
+import os
+import iris
+
+conn = iris.connect(
+    "localhost:1972/USER", os.environ["IRIS_USER"], os.environ["IRIS_PASSWORD"]
+)
+cur = conn.cursor()
+try:
+    cur.execute("SELECT ID,Name FROM Demo.Person WHERE Name = ?", ("Ada",))
+    row = cur.fetchone()
+    while row is not None:
+        print(row[:])
+        row = cur.fetchone()
+finally:
+    cur.close()
+    conn.close()
+```
+
+**Expected result:** matching rows are printed and both resources are closed. The [complete lab script](../../examples/container-lab/python/dbapi_demo.py) adds optional inserts with explicit commit/rollback. This snippet is scoped to the loopback lab; remote connections need the driver's documented TLS and server-validation configuration. DB-API cursors do not provide `iris.gref()` or `iris.ref()` from Embedded Python. Native SDK clients expose IRIS-specific global/object APIs; pyODBC uses an ODBC driver/DSN. For IRIS calling external Python, use the supported external-server/Python Gateway path; PEX supplies supported production-component extension interfaces. Embedded Python runtime/packages belong to the IRIS server, whereas an external client's packages belong to its own environment. If Embedded Python initialization is rejected, check prerequisites and `%Service_CallIn` permissions rather than installing random packages.
+
 ### Documentation References
+- [Python SQL client orientation](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_intro_sql)
 - [Deciding how to use InterSystems IRIS with Python](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GPYDEV_processes)
 - [Python DB-API](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BPYDBAPI)
 - [InterSystems IRIS Native SDK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=PAGE_python_native)

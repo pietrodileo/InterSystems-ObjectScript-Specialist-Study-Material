@@ -89,6 +89,8 @@ Use the Markdown files for offline reading or to look up a specific topic. The p
 
 ## IRIS Development Professional Study Pack
 
+Practical Study examples now cover all 62 skill sections, including IOPS, read/write mapping, CPF syntax, Dockerfile/Compose, ObjectScript and both Python execution modes. See the [practical coverage review](IRIS%20Development%20Professional%20Study%20Pack/study-practical-audit.md) and [downloadable container/Python lab](IRIS%20Development%20Professional%20Study%20Pack/examples/container-lab/README.md).
+
 The second course contains 14 chapters mapped to the official KSA, with 382 practice questions (56 original and 326 adapted from exam-prep.es with permission confirmed by the maintainer), stepwise Review scenarios, glossary cards, and 22 illustrated study guides. All 382 questions have reviewed answer explanations, reasons for every incorrect option and official references, using the ObjectScript Specialist Practice/Review format. The tutor uses the same Study, Practice, Review, Glossary, Gallery, Simulation, and PDF sections as the ObjectScript course.
 
 - [Topic index](IRIS%20Development%20Professional%20Study%20Pack/index.md) for the full chapter list.

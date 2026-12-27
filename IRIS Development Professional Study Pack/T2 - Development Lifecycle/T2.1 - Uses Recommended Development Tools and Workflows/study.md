@@ -73,6 +73,24 @@ A client-side VS Code workspace stores source files locally, then uses the Inter
 
 For a feature change, edit the class in the intended workspace, review the diff, compile the changed class and dependent classes, then inspect the compiler result and run the relevant checks. Avoid embedding passwords in a checked-in settings file. Do not confuse the language extension with Server Manager: one provides ObjectScript development actions and the other manages server connections. Before switching namespace, verify the active server and namespace in the status bar; an apparently successful compile in the wrong namespace is still a deployment mistake. Keep import/export and source-control workflow consistent so teammates can reproduce the same compile from versioned source.
 
+#### Worked example — Connect a local VS Code workspace
+
+In `.vscode/settings.json`, use a nonsecret development connection (adjust the Web Gateway port for your installation):
+
+```json
+{
+  "objectscript.conn": {
+    "active": true,
+    "host": "localhost",
+    "port": 52773,
+    "ns": "USER",
+    "username": "developer"
+  }
+}
+```
+
+Install the InterSystems ObjectScript and Server Manager extensions. Supply credentials through their supported credential handling; do not commit a password. Import a small `.cls` file, compile it and call its method in the same namespace. **Expected result:** the source diff and compiled method both refer to the intended server/namespace. A server-side `isfs://` workspace instead browses server source; exporting/importing is a separate workflow. Port 52773 is an example web connection, whereas JDBC/ODBC normally use the superserver port 1972. Newer IRIS installations may require a separately configured Web Gateway/web server.
+
 ### Documentation References
 - [Use Visual Studio Code as a development environment](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO)
 - [Connect a VS Code workspace to a server](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_connect)
@@ -151,6 +169,23 @@ Debugging can change timing and is not a substitute for measuring a production-l
 Use a small failing example such as an order method that accepts a customer ID and returns a status. Reproduce the failure with the same input, set a breakpoint before the validation branch, and inspect the call stack and local variables. Step over a pure calculation, step into the method that loads the customer, then step out to see the caller’s status handling. A watch expression is useful only while the variable and process context exist; write down the observed value and call path rather than relying on a screenshot alone.
 
 A local method can often be launched directly. For a method called by an HTTP request, attach the debugger to the supported server process according to the extension’s current instructions and trigger one controlled request. Debugging affects timing and should not be used as evidence of production performance. Confirm the correct server, namespace, process type, and source mapping first. If a breakpoint is not hit, check that the deployed routine matches the workspace source and that the request is reaching the expected process. Remove temporary breakpoints and sensitive test data when the investigation is finished.
+
+#### Worked example — Debug a tiny method and inspect state
+
+Compile this in your disposable development namespace:
+
+```objectscript
+Class Demo.Debug Extends %RegisteredObject
+{
+ClassMethod Total(qty As %Integer, price As %Numeric) As %Numeric
+{
+    Set total=qty*price
+    Return total
+}
+}
+```
+
+Set a breakpoint on `Set total`, launch the method with 3 and 12.5 through the extension's supported debugger, and inspect `qty` and `price`. Step over and inspect `total`; expect 37.5. For attaching to an existing supported process, a `launch.json` configuration includes `"type": "objectscript"` and `"request": "attach"`; select the intended server process through the extension rather than guessing a PID. A debugger reveals control flow/state; it is not evidence that the method is a performance bottleneck. Use profiling for that question.
 
 ### Documentation References
 - [Run and debug ObjectScript in VS Code](https://docs.intersystems.com/components/csp/docbook/DocBook.UI.Page.cls?KEY=GVSCO_debug)
@@ -237,6 +272,35 @@ A minimal local environment may contain an IRIS container, an application contai
 | startup | wait for service readiness | health and dependency checks, not just process start |
 
 A container running does not prove that IRIS is ready to accept SQL or that the application can authenticate. Use the documented readiness mechanism for the chosen image and check each dependency before integration tests begin. Never store database passwords in the Dockerfile or commit a secrets file. Container behavior and environment variables are image-version specific; verify them against that image’s documentation.
+
+#### Worked example — Build an image and persist a development instance
+
+A **Dockerfile** builds an image; a **Compose** file describes services at runtime. A volume stores durable files outside a container's writable layer. The [complete lab](../../examples/container-lab/README.md) includes the import/compile build step. Its minimal runtime configuration is:
+
+```yaml
+services:
+  iris:
+    build:
+      context: .
+      args:
+        IRIS_IMAGE: ${IRIS_IMAGE:?Set a supported pinned IRIS image}
+    ports:
+      - "127.0.0.1:1972:1972"
+      - "127.0.0.1:52773:52773"
+    environment:
+      ISC_DATA_DIRECTORY: /durable/iris
+      ISC_CPF_MERGE_FILE: /config/merge.cpf
+    volumes:
+      - iris-data:/durable
+      - ./merge.cpf:/config/merge.cpf:ro
+    stop_grace_period: 90s
+volumes:
+  iris-data:
+```
+
+Read `host:container`: clients on this host use 1972; another service on the Compose network uses `iris:1972`, not `localhost:1972`. `ISC_DATA_DIRECTORY` enables the documented durable `%SYS` layout; persist every additional database path too. The CPF input is read-only as a file, but that does not make the database read-only. Add sources as `./src:/workspace/src:ro` only if you deliberately want a runtime source mount; mounting source does not compile it. Compose creates a default service network; declare `networks` when an explicit topology is needed.
+
+Run `docker compose config`, `docker compose up --build -d`, and inspect logs before connecting. For versions whose `iris-main` supports `--password-file`, mount a protected password file at the documented path; keep it out of the image and Git. Community licensing and built-in web-server availability depend on the selected image. The lab README explains prerequisites and the persistence test.
 
 ### Documentation References
 - [Running InterSystems products in containers](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ADOCK)
@@ -329,6 +393,17 @@ Start with a symptom and use the smallest tool that can answer it. A slow SQL st
 | where is a branch decision wrong? | debugger and reproducible input | real-world latency under load |
 
 Capture the time window, namespace, statement or process identity, parameter distribution, and workload before interpreting results. Use the documented `^%SYS.MONLBL` workflow for labeled routine measurement and preserve the original trace settings when finished. Do not compare snapshots collected under different data volume or load as if they were a controlled experiment.
+
+#### Worked example — Match a diagnostic tool to the question
+
+| Investigation | Concrete action | Evidence to keep |
+| --- | --- | --- |
+| Which routine lines dominate this batch? | profile the reproducible call with `^%SYS.MONLBL` | line/routine activity and timing |
+| Which SQL access path is chosen? | open Show Plan for that statement | access methods, joins and estimated rows |
+| Which process is consuming CPU or waiting? | open the Portal process/system dashboards | PID, CPU, memory, waits and interval |
+| How did a failing request reach this branch? | debug or trace a controlled request | call path and relevant sanitized state |
+
+Use a bounded capture window and rerun the same input after a proposed fix. `%SYS.MONLBL` denotes the monitoring facility; `Do ^%SYS.MONLBL` is the documented utility entry in the releases used by the practice questions. `iris session IRIS` opens a Terminal on a host/container with that instance. The Portal also offers SQL execution, schema browsing and configuration; those do not require starting a debugger. Do not equate every monitoring counter with elapsed request time.
 
 ### Documentation References
 - [%SYS.MONLBL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl)
@@ -427,6 +502,23 @@ ClassMethod GetLabel(orderId As %String) As %Status
 ```
 
 The reference documentation can then expose the member and its comment to developers, while a README explains setup and a REST/OpenAPI contract describes the wire format. These are complementary artifacts. Verify the supported documentation-comment syntax and generated reference view in the target release; do not invent tags or assume every Markdown construct renders. Keep examples consistent with real signatures and add a concrete example for tricky parameters. When behavior changes, update the comment in the same source change so generated reference text does not promise the old contract.
+
+#### Worked example — Document a callable contract beside the code
+
+```objectscript
+/// Pricing helpers. Inputs are already authorized and validated.
+Class Demo.Pricing Extends %RegisteredObject
+{
+/// Return quantity times unit price. Does not save data or apply tax.
+/// qty must be nonnegative; price uses the application's currency rules.
+ClassMethod Subtotal(qty As %Integer, price As %Numeric) As %Numeric
+{
+    Return qty*price
+}
+}
+```
+
+Compile and open the class in the class reference (`%CSP.Documatic`) through the configured web server. **Expected result:** class/member descriptions appear with their declarations. `///` supplies API documentation; an ordinary `//` explains implementation locally. Add examples, units, validation rules, failure contracts and dependencies to the README when they need more context. In this example the caller must validate inputs; documentation does not enforce the stated constraint. If enforcement moves into the method, update its documented failure behavior as well.
 
 ### Documentation References
 - [Class documentation comments](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classdoc)
@@ -554,6 +646,19 @@ Pass the minimum required input, record useful progress and failure information,
 `JOB` starts a separate process; it does not guarantee that the work finished. The child does not inherit the parent’s local variables as shared state, so pass a small job ID and store durable state in a database-backed record or global. A useful job record has states such as `Queued`, `Running`, `Completed`, and `Failed`, plus timestamps, a checkpoint, and a safe error summary. The worker should claim work, process an idempotent unit, and update the checkpoint so a retry does not duplicate completed effects.
 
 A timed `JOB` timeout only tells the caller whether the child process started before the deadline. Check `$TEST` immediately after the timed command; it says nothing about later completion. A supervisor or status endpoint must observe completion separately. For recurring schedules, prefer the Task Manager or an interoperability component when it provides the lifecycle, monitoring, and retry behavior the application needs. Do not kill a worker as the normal cancellation method: request cooperative cancellation, let it stop at a safe checkpoint, and release locks and streams. Keep transaction scope short, and avoid using process-local globals or parent locals as a cross-process queue.
+
+#### Worked example — Start and monitor a separate job
+
+Compile the lab's `Demo.Tasks` first, then run:
+
+```objectscript
+Set runId=$Job_"-"_$Increment(^DemoJobSequence)
+Job ##class(Demo.Tasks).Run(runId)::5
+If '$Test { Write "Startup timeout",! }
+Else { Write "Started; status key: ",runId,! }
+```
+
+In the same namespace, poll `Write $Get(^DemoJob(runId)),!`. The lab worker records `running`, then `done`, or `failed`. The timed JOB's `$TEST` reports startup, not completion. The child has separate locals and process-private globals: pass needed inputs explicitly, use an agreed shared status channel, and handle errors inside the child. For a local JOB, the first process parameter is the namespace: `Job ##class(Demo.Tasks).Run(runId):("USER"):5` explicitly selects USER. The colon before the parenthesized process parameters differs from the later startup-timeout colon. The target method must exist in the chosen namespace. Use a configured Task Manager task for recurring work; a JOB alone is not a durable queue or retry policy.
 
 ### Documentation References
 - [JOB command](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob)

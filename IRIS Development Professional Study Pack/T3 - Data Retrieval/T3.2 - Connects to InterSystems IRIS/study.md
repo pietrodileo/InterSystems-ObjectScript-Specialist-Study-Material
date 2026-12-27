@@ -34,7 +34,7 @@ InterSystems IRIS provides robust JDBC connectivity through the InterSystems JDB
 
 - **Class**: com.intersystems.jdbc.IRISDataSource provides comprehensive control over connection parameters
 - **Key Methods**: setServerName(), setPortNumber(), setDatabaseName(), setUser(), setPassword()
-- **Security Level**: setConnectionSecurityLevel() accepts values from 0 to 10
+- **Security Level**: setConnectionSecurityLevel() accepts documented modes 0, 1, 2, 3 and 10; this is not a continuous numeric range
 
 ##### Connection Security Levels
 
@@ -86,7 +86,7 @@ InterSystems IRIS provides robust JDBC connectivity through the InterSystems JDB
 
 ##### Overview
 
-InterSystems IRIS ODBC connectivity supports ODBC 3.5 standards and provides flexible configuration options for both Windows and UNIX platforms. ODBC connections require configuring a Data Source Name (DSN) that contains connection details including the server location, port, namespace, and authentication credentials.
+InterSystems IRIS ODBC connectivity supports ODBC 3.5 standards and provides flexible configuration options for both Windows and UNIX platforms. ODBC clients can use a named DSN, a file DSN or a DSN-less connection supplying the required connection details. Keep credentials in protected runtime delivery, not committed configuration.
 
 ##### Platform-Specific Configuration
 
@@ -203,7 +203,7 @@ For TLS-enabled connections, three critical parameters must be configured:
 - namespace/DatabaseName: Target namespace
 - user/User: Username (default _SYSTEM)
 - password/Password: User password
-- connectionSecurityLevel: Security mode (0-10)
+- connectionSecurityLevel: documented security mode (0, 1, 2, 3 or 10)
 - Host IP Address: Server location
 - Host Port Number: SuperServer port
 - Namespace: Target namespace
@@ -224,7 +224,35 @@ For a JDBC or ODBC client, identify host, port, namespace/database, driver versi
 
 A connection test should include both success and expected failures: an expired or untrusted certificate, a name mismatch, an invalid password, and a valid login with insufficient table privilege. Do not infer certificate verification from the fact that the connection is encrypted. JDBC and ODBC expose different, release-specific connection properties; options such as connection security level and authentication method are driver-specific. Use the driver’s official parameter reference for the exact values. Keep passwords in a protected secret store or deployment credential mechanism, use least-privilege users, and avoid logging connection strings containing credentials. Verify the connection reaches the intended namespace, since connecting securely to the wrong database can still produce a dangerous result.
 
+#### Worked example — Configure JDBC transport and bind a query
+
+Illustrative Java method-body fragment, with the compatible InterSystems JDBC JAR on the classpath and an approved JSSE trust store/server-validation policy configured:
+
+```java
+com.intersystems.jdbc.IRISDataSource ds =
+    new com.intersystems.jdbc.IRISDataSource();
+ds.setServerName("db.example.test");
+ds.setPortNumber(1972);
+ds.setDatabaseName("APP");
+ds.setConnectionSecurityLevel(10);
+try (java.sql.Connection c = ds.getConnection(
+        System.getenv("IRIS_USER"), System.getenv("IRIS_PASSWORD"));
+     java.sql.PreparedStatement s = c.prepareStatement(
+        "SELECT ID,Name FROM Demo.Person WHERE Name = ?")) {
+    s.setString(1, "Ada");
+    try (java.sql.ResultSet r = s.executeQuery()) {
+        while (r.next()) System.out.println(r.getString("Name"));
+    }
+}
+```
+
+Level **10** selects TLS with password authentication; it does not by itself establish the certificate trust policy or SQL privileges. Test a valid connection, an untrusted/wrong-server certificate rejection and a denied query using the actual driver settings.
+
+For **ODBC**, configure a named DSN using the driver/platform's property names: Authentication Method **2**, Security Level **10**, and SSL Server Name referencing the named TLS configuration. On UNIX, `odbc.ini` defines DSNs and `ISC_SSLconfigurations` points to the TLS configurations file (often named `odbcssl.ini`); `odbcinst` registers/manages drivers. Windows DSNs use the ODBC Administrator/registry and matching driver bitness; file DSNs are `.dsn` files, while DSN-less clients pass settings directly. `ACCESSTOKEN` is for the supported token-authentication path, not a reason to commit tokens in a DSN. TLS, authentication and SELECT grants remain three separate checks.
+
 ### Documentation References
+- [ODBC parameters](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BNETODBC_parms)
+- [JDBC connection setup](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=BJAVA_connecting)
 - [JDBC, ODBC and Embedded SQL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_intro)
 - [InterSystems IRIS security](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSEC_intro)
 - [TLS configuration](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GTLS)

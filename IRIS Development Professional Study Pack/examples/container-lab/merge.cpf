@@ -1,0 +1,4 @@
+# Small teaching configuration; ensure the container has sufficient memory.
+[config]
+globals=0,0,256,0,0,0
+gmheap=65536

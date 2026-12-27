@@ -63,6 +63,28 @@ A method can fail by returning a `%Status`, an embedded SQL statement can set `S
 
 `QUIT` inside a `TRY` block exits that block and continues after the structure; it does not necessarily return from the method. If an early return is needed, choose the documented control-flow form and test the value seen by the caller. A useful review traces: operation result → status/SQL code → cleanup → returned response. Logging a failure records evidence but does not make the write successful or roll back earlier work. In a batch, decide whether one bad record stops the batch, is quarantined, or is reported and skipped. Preserve the original error for diagnosis, avoid logging secrets or full sensitive payloads, and keep recovery policy separate from the log statement.
 
+#### Worked example — Check returned failures as well as exceptions
+
+This method-body fragment assumes `Demo.Person` is compiled; leaving its required Name empty deliberately exercises a failed save:
+
+```objectscript
+Set failed=0
+Try {
+    Set p=##class(Demo.Person).%New()
+    Set sc=p.%Save()
+    If $SYSTEM.Status.IsError(sc) {
+        Throw ##class(%Exception.StatusException).CreateFromStatus(sc)
+    }
+} Catch ex {
+    Set failed=1
+    Write "Operation failed: ",ex.DisplayString(),!
+}
+If failed { Return 0 }
+Return 1
+```
+
+**Expected result:** 0 and a validation failure rather than a false success. In production logs, include a correlation ID and sanitized operation context. `%Status` success is 1; SQL uses its SQLCODE/result contracts; neither should be mistaken for an exception automatically. In ObjectScript a plain `Quit` directly inside TRY leaves that block and continues after the TRY/CATCH construct; use the documented method `Return`/structured control flow when returning a method result. `Throw ex` rethrows to the caller. Legacy `$ZTRAP`/`$ETRAP` code has different scope rules and must be reviewed before mixing handlers.
+
 ### Documentation References
 - [Status codes and errors](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_status)
 - [Exception handling](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_errors)
@@ -122,6 +144,21 @@ A candidate optimization should explain the measured bottleneck. A new index may
 Start with a time window and a symptom: high p95 latency, low throughput, CPU saturation, storage wait, or lock wait. Check whether it affects all requests or one operation. Then move down the stack: system/process views, SQL statement statistics and plan, routine profile, and trace for a specific flow. A profile attributes measured work to locations; a trace shows event sequence. Neither replaces a representative load measurement.
 
 For an illustrative CPU-bound case, routine profiling may show one transformation loop consuming most process time. For an I/O-bound case, the same request may spend little CPU but wait for physical reads or remote access. Changing a buffer size in the second case is a hypothesis; first capture read and cache evidence. If timing across midnight with `$HOROLOG`, convert the difference correctly or use a documented monotonic timer available in the target release; do not subtract clock strings as if they were elapsed seconds. Record the workload, namespace, parameter values, and measurement window so a before/after comparison has meaning.
+
+#### Worked example — Measure elapsed seconds across midnight
+
+The components of `$HOROLOG` are day count and seconds since midnight. In a method around a known operation:
+
+```objectscript
+Set started=$Horolog
+Do ##class(Demo.Tasks).Run("timing-demo")
+Set ended=$Horolog
+Set elapsed=($Piece(ended,",",1)-$Piece(started,",",1))*86400
+Set elapsed=elapsed+$Piece(ended,",",2)-$Piece(started,",",2)
+Write "Elapsed whole seconds: ",elapsed,!
+```
+
+This calculation works across midnight but has coarse one-second resolution; it is not suitable for microbenchmarks. Use the supported high-resolution timing/profiling tools for short operations. Save the workload and monitoring interval, then use `^%SYS.MONLBL`, SQL plans/Statement Index or process dashboards according to the suspected bottleneck. A fast average with occasional lock waits still needs percentile and concurrency evidence. Do not optimize from one debugging session with breakpoints enabled.
 
 ### Documentation References
 - [%SYS.MONLBL](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCM_monlbl)
@@ -188,6 +225,20 @@ Reduce avoidable retention, process large data incrementally where suitable, and
 
 A diagnostic experiment records `$STORAGE` before and after each batch, then compares a version that retains all rows with one that processes and releases bounded batches. Keep object references and local arrays only as long as needed, and stream large payloads instead of building one giant string. `$STORAGE` can become negative after a large allocation; the next request can fail, so observe it before the error. A larger `$ZSTORAGE` may only postpone the failure and can increase per-process memory pressure. Verify process limits and overall instance capacity together, and test with realistic data and concurrent workers.
 
+#### Worked example — Observe and release a local allocation
+
+In an isolated Terminal process:
+
+```objectscript
+Write "Available before: ",$Storage,!
+For i=1:1:1000 { Set scratch(i)=$Justify("x",1024) }
+Write "Available with scratch: ",$Storage,!
+Kill scratch
+Write "Available after cleanup: ",$Storage,!
+```
+
+**Expected observation:** the allocation affects available process memory; exact numbers and reclamation behavior depend on the runtime. `$STORAGE` is available process memory, while `$ZSTORAGE` represents a limit; neither reports all instance RAM. Release unneeded arrays/object references and stream large content in chunks. Process-private globals such as `^||scratch` have process visibility/lifetime and cleanup concerns distinct from ordinary local arrays; they are not a shared channel to another job. Growing private memory, retained references/private globals and `<STORE>` errors warrant investigation before raising limits. Multiply per-process needs by realistic concurrent processes when sizing the host.
+
 ### Documentation References
 - [Process memory in InterSystems products](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AVMEM)
 - [JOB command](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob)
@@ -246,6 +297,12 @@ Background execution introduces separate security, startup, error-reporting and 
 A request that must answer immediately should perform bounded work and return a clear outcome. A report build, file import, or retryable batch may belong in a background process or managed interoperability workflow. With `JOB`, the caller starts a separate process and can pass parameters, but must store progress somewhere durable because locals are not shared. A timeout on `JOB` concerns startup only: check `$TEST` immediately to learn whether the job started; use a job record or supervisor to learn whether it completed.
 
 Give each job an ID, input reference, current state, heartbeat, checkpoint, and sanitized error summary. Make each unit idempotent so a retry can safely resume. Cooperative cancellation should be checked between units, with cleanup of locks and streams. A forced process stop is a last-resort operational action, not the normal cancel path. For scheduled or message-driven work, use the Task Manager or interoperability framework when their lifecycle and monitoring fit the requirement. Keep transaction and lock duration bounded, and do not leave a job marked `Running` forever after a failure; provide a reconciliation path for stale status.
+
+#### Worked example — Make background retries observable
+
+The lab's `Demo.Tasks.Run(runId)` writes `running`/`done`/`failed` under the supplied run ID and catches its own exceptions. T2.1 §6 shows the actual JOB startup call. To test it, launch two different IDs, poll their statuses and confirm one failure does not mark the other run successful.
+
+For a real importer, use a durable business key or checkpoint for each accepted unit, store the outcome before acknowledging completion, and reject/reuse a repeated idempotency key. A status global alone is not a complete retry-safe queue: the worker can die between an external effect and its status update. Decide who detects stale runs and how retries avoid duplicates. Check process startup and permissions separately from child completion. For parallel independent work, see the Work Queue Manager example in T4.4 §3; for recurring work, configure Task Manager rather than a never-ending ad hoc JOB.
 
 ### Documentation References
 - [JOB command](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RCOS_cjob)
@@ -369,6 +426,12 @@ For large text or binary content, a stream may suit better than a scalar value. 
 ObjectScript limits can affect values that arrive through SQL, JSON, or an API as well as values typed in code. The current IRIS General System Limits reference documents a maximum string length of 3,641,144 characters, up to 511 encoded bytes for a global subscript, up to 253 global subscript levels, and a 511 encoded-character global reference limit; the effective character count depends on encoding and collation. These numbers are release documentation, not a promise that a large string is a good payload design. Verify the target release’s table before setting an application contract.
 
 If an uploaded report may exceed the safe in-memory/string size, use a stream and process chunks. If an externally supplied identifier can create an oversized global reference, validate its length and store a stable surrogate key rather than building the entire value into a subscript. If a batch needs hundreds of workers, use a bounded pool and measure process capacity instead of starting one `JOB` per row. Include units—characters, encoded bytes, process memory KB, or workers—and say where each limit comes from. Test near the boundary and one value beyond it, then return a controlled validation error instead of relying on a runtime `<STORE>`, `<SUBSCRIPT>`, or truncation surprise.
+
+#### Worked example — Validate scalar boundaries and choose a stream
+
+For the course's IRIS 2024.1 baseline, the documented maximum scalar string length is **3,641,144 characters**, and a global reference supports at most **253 subscript levels**. Individual properties, drivers and APIs can impose smaller limits; read the release-specific limits before designing a boundary.
+
+For a hypothetical REST field limited to 100 characters, reject 101 before saving to `Demo.Person.Name`, then test 0, 1, 100 and 101 characters and inspect `%Save()` status. Store a multi-megabyte attachment in a suitable character/binary stream instead of concatenating it into a scalar or adding ever more subscript levels. A valid scalar length does not prove a JSON parser, SQL field or external driver can accept the same value. Effective process capacity also depends on configured process limits, operating-system resources and licensing; there is no universal safe job count.
 
 ### Documentation References
 - [Data types and string values](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCOS_data_types)

@@ -26,11 +26,11 @@
 
 #### Detailed Notes
 
-InterSystems IRIS provides sophisticated locking mechanisms through the LOCK command to control concurrent access to data resources. The fundamental concept is that a lock is a named resource (typically matching a global variable name) that processes must acquire before modifying the corresponding data. Locks follow the same naming conventions as variables and can be local (process-specific) or global (cross-process). When you lock a specific node like ^student(1,2), you have an explicit lock only on that node, but other processes are implicitly barred from locking parent nodes (^student(1)) or child nodes (^student(1,2,3)). This hierarchical lock behavior prevents conflicts across the subscript tree.
+InterSystems IRIS provides sophisticated locking mechanisms through the LOCK command to control concurrent access to data resources. The fundamental concept is that a lock is a named resource (typically matching a global variable name) that processes must acquire before modifying the corresponding data. Locks follow the same naming conventions as variables and can use local-style or global-style names; both are lock-table names, not process-private local variables. When you lock a specific node like ^student(1,2), you have an explicit lock only on that node, but other processes are implicitly barred from locking parent nodes (^student(1)) or child nodes (^student(1,2,3)). This hierarchical lock behavior prevents conflicts across the subscript tree.
 
 The system supports three primary lock types: exclusive (default), shared (#"S"), and escalating (#"E"). Exclusive locks limit a resource to one process, while shared locks allow multiple processes to hold non-conflicting locks simultaneously. An existing shared lock prevents other processes from applying an exclusive lock, and vice versa. However, a process can upgrade its own shared lock to exclusive. Escalating locks provide automatic lock escalation when the number of locks at a subscript level reaches the threshold (default 1000), automatically locking the parent node to prevent lock table overflow.
 
-Lock operations use three indicators: no character (unlock all prior locks then lock), + (incremental lock without unlocking), and - (unlock/decrement). The timeout parameter (specified as :seconds) is critical for preventing process hangs; without a timeout, lock requests wait indefinitely. When successful, $TEST is set to 1; on timeout, $TEST becomes 0. The lock table maintains system-wide information about all locks including exclusive/shared counts, escalating status, delock state, and waiting processes. Locks are automatically released when a process terminates, and within transactions, unlocks may be deferred until commit/rollback.
+Lock operations use three indicators: no character (unlock all prior locks then lock), + (incremental lock without unlocking), and - (unlock/decrement). The timeout parameter (specified as :seconds) is critical for preventing process hangs; without a timeout, lock requests wait indefinitely. For a LOCK with an explicit timeout, $TEST is set to 1 on success and 0 on timeout; without a timeout, do not use $TEST as an acquisition result. The lock table maintains system-wide information about all locks including exclusive/shared counts, escalating status, delock state, and waiting processes. Locks are automatically released when a process terminates, and within transactions, unlocks may be deferred until commit/rollback.
 
 #### Documentation References
 
@@ -47,6 +47,24 @@ Release the lock when protected work is finished and ensure cleanup occurs on ev
 An application lock is an advisory convention: every writer and reader that needs the protected invariant must use the same lock name and protocol. A writer that ignores the lock can still change the data. Use a name that represents the business resource, such as `^OrderLock(orderID)`, and acquire it before reading values that must remain stable through a write.
 
 A timed exclusive attempt can be written as `LOCK +^OrderLock(id):5`; check `$TEST` immediately because later commands can change it. A leading `+` increments the process’s lock count, and `LOCK -^OrderLock(id)` decrements it. Repeated acquisition requires balanced release. `LOCK` without a name releases locks held by the process; a non-incremental lock command has different replacement behavior from `+`. A shared `#"S"` lock can permit multiple readers while excluding an exclusive holder. Keep the name and mode conventions documented and inspect the lock table or `^$LOCK` through supported diagnostic methods when investigating contention. Never assume a shared lock will protect code paths that do not participate, and never perform slow user or network work while holding a critical lock.
+
+#### Worked example — See advisory locking in two sessions
+
+In session A, outside a transaction:
+
+```objectscript
+Lock +^DemoLock(42):5
+Write $Test,!
+```
+
+In session B:
+
+```objectscript
+Lock +^DemoLock(42):1
+Write $Test,!
+```
+
+Expect A to print 1 and B to print 0 while A holds the incompatible lock. A then executes `Lock -^DemoLock(42)`; repeat B's acquisition and expect 1, then release B's lock. A lock name need not contain stored data, and an uncooperative process can still `Set` a global without requesting that lock. Thus all relevant paths must share the convention. A leading `+` preserves/increments owned locks; `-` decrements the specified count. Argumentless `Lock` broadly releases this process's locks outside a transaction and is unsuitable for a helper that owns only one. `#"S"` permits compatible shared holders; `#"E"` enables escalating lock behavior. Lock names without `^` are not a private local-variable mutex: they participate in a lock-name namespace too. Inspect the Portal lock table or documented `^$LOCK` interface when diagnosing waits.
 
 ### Documentation References
 - [Locking and concurrency control](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics)
@@ -67,7 +85,7 @@ A timed exclusive attempt can be written as `LOCK +^OrderLock(id):5`; check `$TE
 
 - **Always use timeouts**: Prevents indefinite process hangs (LOCK ^data:10)
 - **Minimize lock duration**: Acquire locks late, release early to reduce contention
-- **Avoid deadlocks**: Never upgrade shared to exclusive with +; use consistent lock ordering
+- **Avoid deadlocks**: Avoid uncontrolled shared-to-exclusive upgrades; revalidate after any release/reacquire gap and use consistent lock ordering
 - **Use subscripted locks**: LOCK ^student(1) performs better than LOCK ^student
 - **Monitor lock table**: Use Management Portal or ^LOCKTAB to diagnose contention
 
@@ -75,7 +93,7 @@ A timed exclusive attempt can be written as `LOCK +^OrderLock(id):5`; check `$TE
 
 Best practices for lock usage center on preventing deadlocks, minimizing contention, and maintaining system responsiveness. The most critical practice is always specifying timeout values when acquiring locks. Without timeouts, a LOCK command waits indefinitely if another process holds a conflicting lock, potentially hanging the process. A timeout of 0 makes one attempt and immediately returns, while positive values wait the specified number of seconds. After issuing a lock with timeout, always check $TEST to verify success before proceeding with critical operations.
 
-Deadlock prevention requires understanding the dangerous pattern: requesting an exclusive lock when holding a shared lock. If Process A holds a shared lock on ^data(1) and Process B also holds a shared lock on ^data(1), and both then request exclusive locks with LOCK +^data(1), neither can proceed - each waits for the other to release its shared lock. The solution is to use LOCK ^data(1) (without the plus sign) which first releases the shared lock before requesting the exclusive lock. Consistent lock ordering across all processes also prevents deadlocks: if all processes lock resources in the same sequence (e.g., always lock ^indexA before ^indexB), circular wait conditions cannot occur.
+Deadlock prevention requires understanding the dangerous pattern: requesting an exclusive lock when holding a shared lock. If Process A holds a shared lock on ^data(1) and Process B also holds a shared lock on ^data(1), and both then request exclusive locks with LOCK +^data(1), neither can proceed - each waits for the other to release its shared lock. Do not treat a non-incremental LOCK as an atomic upgrade: it releases prior locks, creates a revalidation gap and can also release unrelated owned locks. Prefer a brief exclusive recheck or a documented upgrade/retry protocol. Consistent lock ordering across all processes also prevents deadlocks: if all processes lock resources in the same sequence (e.g., always lock ^indexA before ^indexB), circular wait conditions cannot occur.
 
 Performance best practices include using subscripted lock names whenever possible (^student(1) rather than ^student) and minimizing lock duration by acquiring locks as late as possible and releasing them as soon as safe. Lock granularity matters: locking at the appropriate level balances concurrency (fine-grained locks allow more parallel operations) against overhead (too many locks consume lock table space). Use escalating locks (#"E") when applying many locks at the same subscript level to prevent lock table overflow. Within transactions, understand that unlocks of non-incremented locks are deferred until transaction commit unless you specify immediate unlock (#"I"). Regular monitoring of the lock table through Management Portal (System Operation > Locks > View Locks) or the ^LOCKTAB utility helps identify contention bottlenecks and deadlock situations before they impact production systems.
 
@@ -101,6 +119,27 @@ Two workers can deadlock if worker A holds `Account(1)` and waits for `Account(2
 | 3 | waits | waits |
 
 For optimistic updates, read a version, prepare the change, then atomically verify that version and write under a documented concurrency mechanism. If the version changed, reload and resolve the conflict; checking first and writing later without protection leaves a race window. A shared-to-exclusive lock transition must revalidate data after the transition. Object concurrency defaults can be set with the persistent-class `DEFAULTCONCURRENCY` parameter; verify the class and release behavior instead of assuming every `%OpenId` is locked. Deferred unlock can keep a lock until transaction end; immediate unlock releases it while the transaction continues. Choose deliberately.
+
+#### Worked example — Protect a short update and detect stale edits
+
+Method-body pattern; `id`/`newValue` are validated arguments, and this example owns no surrounding transaction:
+
+```objectscript
+Lock +^DemoEdit(id):5
+If '$Test { Return 0 }
+Try {
+    Set ^DemoValue(id)=newValue
+} Catch ex {
+    Lock -^DemoEdit(id)
+    Throw ex
+}
+Lock -^DemoEdit(id)
+Return 1
+```
+
+**Expected result:** 1 after the protected write, 0 on timeout, with targeted release on normal and exception paths. For multiple resources, choose one global acquisition order (for example ascending account IDs) and release all acquisitions owned by the routine if a later acquisition fails.
+
+For stateless optimistic editing, capture a version during the read; at save, acquire a brief exclusive lock and **recheck** that version before changing data/version. The SQL equivalent is an atomic `UPDATE ... WHERE ID=? AND Version=?` and checking the affected-row count; zero means conflict/not found. A shared read lock released before editing does not protect the later write. Dropping a shared lock to request exclusive ownership requires revalidation and is not an atomic upgrade. Inside a transaction, default unlock deferral changes effective lifetime; do not add `#"I"` merely to make locks disappear sooner.
 
 ### Documentation References
 - [Locking and concurrency control](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_lockbasics)
@@ -157,9 +196,9 @@ Choosing the appropriate lock granularity depends on transaction patterns. Appli
 
 The Work Queue Manager is InterSystems IRIS's built-in API for parallelizing independent work across multiple background worker jobs. It is fundamentally different from the LOCK-based concurrency control covered earlier in this topic: locks coordinate access to shared data among competing processes, while the Work Queue Manager actively distributes work to achieve parallelism. The primary use cases are CPU-bound batch processing (complex calculations, bulk imports, data transformations), parallelizable I/O (report generation, external API fan-out), and any workload that can be decomposed into independent units with no shared mutable state. Because each work unit runs in a separate worker job, the work must be thread-safe and independent — shared variables from the caller are NOT available inside the worker unless explicitly passed as arguments. The API is accessed through `$SYSTEM.WorkMgr`, which returns an instance of `%SYSTEM.WorkMgr`.
 
-The basic workflow has four steps. First, call `Set queue = $SYSTEM.WorkMgr.Initialize(,.sc)` to obtain a work queue handle — the returned status `sc` indicates success. Second, repeatedly call `queue.Queue("classname.methodname", arg1, arg2, ...)` to submit work items. The first argument names an entry point (a ClassMethod or a routine tag like `TAG^ROUTINE`), followed by up to eight positional arguments. Each `Queue()` call adds one unit of work; worker jobs pick up items as they become available. Third, call `queue.Sync()` to block until all queued work is complete, or `queue.WaitForComplete(timeout)` for the same behavior with a timeout. The `WaitOne(timeout)` method returns as soon as any single item finishes, which is useful for streaming-result patterns. Finally, errors from individual work items are gathered into `queue.%OnGetResultInfo()` or can be checked via the return status of `Sync()`. If any work item returns an error, `Sync()` returns the first error status.
+Create a queue with the documented %SYSTEM.WorkMgr constructor (or the supported legacy initialization API), submit independent units through Queue(), and check the returned status. Call Sync() to wait for completion and inspect its status. WaitForComplete is a legacy completion name with the documented qspec/errorlog parameter shape, not an extra timeout. Do not assume WaitOne(timeout) or %OnGetResultInfo() is a supported completion API.
 
-Categories control which pool of workers processes a given queue. The DEFAULT category is used for general-purpose work; the SQL category is reserved for the parallel query executor; and administrators can define custom categories via `$SYSTEM.WorkMgr.Setup()` or the Management Portal to isolate workloads (for example, a category with a small worker pool for low-priority batch jobs). When initializing a queue you can pass the category as the first argument: `$SYSTEM.WorkMgr.Initialize("CATEGORY_NAME", .sc)`. The number of workers per category is configurable and defaults to one per CPU core. Setup and Teardown callbacks give each worker a chance to initialize state once before processing work items and to clean up after the last item — they do NOT run per work item, which is essential for performance when each unit shares expensive initialization like opening a database connection. Register them on the queue with `queue.Setup(...)` and `queue.Teardown(...)` before queuing work. Finally, long-running queues can be paused and resumed via `queue.Pause()`/`queue.Resume()`, and a queue can be detached from the current process (`queue.Detach()`) and reattached later from another process (`$SYSTEM.WorkMgr.Attach(token)`) — useful for survivability across process restarts. Best practices: make each work unit fully self-contained with no shared mutable state; pass all needed data as arguments to Queue(); always check the status returned by Sync(); keep unit work size large enough to amortize the per-job overhead (worker job startup is non-trivial); avoid Work Queue Manager for sub-second interactive requests.
+Categories and worker counts control the available parallelism. Configure categories with the supported administrative APIs for the target release; do not treat the first Initialize argument as an assumed category. Setup and TearDown callbacks run per worker and must be specified before queueing work. Pass all required inputs explicitly, clean up each worker item, and inspect the synchronization status. A work queue is not, by itself, a durable business retry/checkpoint mechanism.
 
 #### Documentation References
 
@@ -177,7 +216,7 @@ Categories control which pool of workers processes a given queue. The DEFAULT ca
 
 1. **Lock Fundamentals**: LOCK command syntax, lock types (exclusive/shared/escalating), timeout usage
 2. **Hierarchical Locking**: Understand parent/child node lock relationships and implicit locking
-3. **Deadlock Prevention**: Never upgrade shared to exclusive with +; use consistent lock ordering
+3. **Deadlock Prevention**: Avoid uncontrolled shared-to-exclusive upgrades; revalidate after any release/reacquire gap and use consistent lock ordering
 4. **Lock Table Management**: View locks via Management Portal and ^LOCKTAB utility
 5. **Row vs Table Locks**: Understand automatic escalation at threshold and when to use each
 6. **Transaction Behavior**: Locks deferred in transactions, incremental locking, automatic release
@@ -230,7 +269,36 @@ Row-level protection allows unrelated rows to proceed when the SQL statement, is
 
 For independent batch units, the Work Queue Manager can schedule work across worker processes. Current documentation describes constructing `%SYSTEM.WorkMgr`, queuing independent units with `Queue()`, and waiting with `Sync()`; worker status failures are returned through the synchronization result/error information. `Setup()` and `TearDown()` can prepare and clean up each worker, and must be specified before queueing work. Do not invent a timeout argument for `Sync()` or assume workers share caller locals. Partition work so two workers do not update the same record without a concurrency strategy, make each unit retry-safe, and inspect the returned status before reporting the batch as complete. Use the exact class signatures for the target release.
 
+#### Worked example — Distinguish SQL locks, unlock deferral and parallel work
+
+In a disposable SQL session with `Demo.Person`, an explicit exclusive table lock uses IRIS syntax:
+
+```sql
+START TRANSACTION
+LOCK Demo.Person IN EXCLUSIVE MODE
+COMMIT
+```
+
+Execute the statements in the same session using its supported statement terminators. Compare a concurrent row update while the lock is held, then after COMMIT. Row locks permit finer-grained writers; table locks and escalation introduce wider conflicts according to mode and reader isolation. READ UNCOMMITTED permits dirty reads. `%NOLOCK` bypasses protections and is not a general concurrency fix; object `DEFAULTCONCURRENCY` controls a different object-access default.
+
+For an application lock acquired/released in a transaction, `Lock -^DemoLock(42)` normally defers effective release until the transaction's outer boundary. The `#"I"` unlock modifier requests immediate release and requires a correctness reason. SQL `LockThreshold` and explicit escalating application locks should be inspected with the documented configuration, not assumed to be a universal constant.
+
+The Work Queue Manager is another mechanism: it schedules independent work in worker jobs. In a method where `Demo.Batch.Load(part)` is an implemented retry-safe class method returning `%Status`, a current documented pattern is:
+
+```objectscript
+Set queue=##class(%SYSTEM.WorkMgr).%New()
+For part=1:1:4 {
+    Set sc=queue.Queue("##class(Demo.Batch).Load",part)
+    If $SYSTEM.Status.IsError(sc) { Return sc }
+}
+Set sc=queue.Sync()
+Return sc
+```
+
+This fragment is illustrative: supply `Demo.Batch.Load` and real independent partitions before running it. Workers do not share caller locals. Register supported Setup/`TearDown` callbacks before queuing; they execute per worker, not per item. Legacy `Initialize()`/`WaitForComplete()` names appear in some references; use the class signature for the deployed version. Neither `Sync()` nor legacy `WaitForComplete()` takes an invented extra timeout. Use the supported category/worker controls and inspect Queue/Sync failures; parallelism does not remove shared-data locking requirements.
+
 ### Documentation References
+- [SQL table LOCK](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_lock)
 - [SQL transaction locking](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_update)
 - [Lock escalation threshold](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RACS_LockThreshold)
 - [Transaction processing](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GAPPS_tp)

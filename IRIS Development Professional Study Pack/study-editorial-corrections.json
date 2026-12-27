@@ -1,0 +1,101 @@
+{
+  "reviewed": "2026-12-27",
+  "reason": "Resolve imported theory contradictions against official documentation; preserve original HTML/import manifest and all practice IDs.",
+  "chapters": {
+    "T2.2": [
+      {
+        "section": 2,
+        "before": "- **Merge file format**: JSON or XML format specifying configuration changes",
+        "after": "- **Merge file format**: sectioned CPF text with name=value entries; optional [Actions] belongs only in a merge file"
+      },
+      {
+        "section": 2,
+        "before": "- **Container Deployments**: Apply via --merge flag to iris-main program or through environment variables\n- **Traditional Installations**: Apply using the CPF merge API or during installation via manifest classes",
+        "after": "- **Container Deployments**: use the documented ISC_CPF_MERGE_FILE environment variable with a merge file accessible inside the container\n- **Traditional Installations**: use the documented iris merge/start workflow for the operating system and release; an installer manifest is a separate mechanism"
+      }
+    ],
+    "T3.1": [
+      {
+        "section": 1,
+        "before": "- **Class Instantiation**: `iris.Package.ClassName._New()`",
+        "after": "- **Class Instantiation**: `iris.cls(\"Package.ClassName\")._New()` (works with the 2024.1 baseline)"
+      },
+      {
+        "section": 2,
+        "before": "6. **Performance Characteristics**: Embedded Python = lowest latency; client-server = network overhead",
+        "after": "6. **Performance Characteristics**: Embedded Python avoids a client network round trip; measure total work, conversions and contention before predicting end-to-end performance"
+      },
+      {
+        "section": 2,
+        "before": "6. **Highest performance, tightest integration, in-process?** → Embedded Python",
+        "after": "6. **Need in-process execution?** → Evaluate Embedded Python; validate performance with the actual workload"
+      },
+      {
+        "section": 2,
+        "before": "- Global operations: `iris.gref('^globalname')` returns global reference; `.set()`, `.get()`, `.order()` methods available",
+        "after": "- Global operations: `iris.gref('^globalname')` returns global reference; use the documented global-reference subscript/get/set/iteration interfaces for the installed release"
+      }
+    ],
+    "T3.2": [
+      {
+        "section": 1,
+        "before": "- **Security Level**: setConnectionSecurityLevel() accepts values from 0 to 10",
+        "after": "- **Security Level**: setConnectionSecurityLevel() accepts documented modes 0, 1, 2, 3 and 10; this is not a continuous numeric range"
+      },
+      {
+        "section": 1,
+        "before": "InterSystems IRIS ODBC connectivity supports ODBC 3.5 standards and provides flexible configuration options for both Windows and UNIX platforms. ODBC connections require configuring a Data Source Name (DSN) that contains connection details including the server location, port, namespace, and authentication credentials.",
+        "after": "InterSystems IRIS ODBC connectivity supports ODBC 3.5 standards and provides flexible configuration options for both Windows and UNIX platforms. ODBC clients can use a named DSN, a file DSN or a DSN-less connection supplying the required connection details. Keep credentials in protected runtime delivery, not committed configuration."
+      },
+      {
+        "section": 1,
+        "before": "- connectionSecurityLevel: Security mode (0-10)",
+        "after": "- connectionSecurityLevel: documented security mode (0, 1, 2, 3 or 10)"
+      }
+    ],
+    "T4.3": [
+      {
+        "section": 4,
+        "before": "InterSystems IRIS automatically rolls back incomplete transactions in several scenarios. During recovery after a system crash, which occurs as part of InterSystems IRIS startup, the system uses journal entries to roll back any transactions that were in progress at the time of the failure. When you halt your process while transactions are in progress, the system automatically rolls back those transactions. If you terminate a process using the Terminate option from the Processes page of the Management Portal (System Operation > Processes), the system handles rollback differently depending on how the process was initiated: for processes started with the Job command, transactions are automatically rolled back; for user processes, the system prompts whether to commit or roll back incomplete transactions.",
+        "after": "InterSystems IRIS automatically rolls back incomplete transactions in several scenarios. During recovery after a system crash, which occurs as part of InterSystems IRIS startup, the system uses journal entries to roll back any transactions that were in progress at the time of the failure. Noninteractive process termination rolls back incomplete transactions; an interactive Terminal HALT can prompt for commit or rollback. If you terminate a process using the Terminate option from the Processes page of the Management Portal (System Operation > Processes), the system handles rollback differently depending on how the process was initiated: for processes started with the Job command, transactions are automatically rolled back; for user processes, the system prompts whether to commit or roll back incomplete transactions."
+      }
+    ],
+    "T4.4": [
+      {
+        "section": 1,
+        "before": "InterSystems IRIS provides sophisticated locking mechanisms through the LOCK command to control concurrent access to data resources. The fundamental concept is that a lock is a named resource (typically matching a global variable name) that processes must acquire before modifying the corresponding data. Locks follow the same naming conventions as variables and can be local (process-specific) or global (cross-process). When you lock a specific node like ^student(1,2), you have an explicit lock only on that node, but other processes are implicitly barred from locking parent nodes (^student(1)) or child nodes (^student(1,2,3)). This hierarchical lock behavior prevents conflicts across the subscript tree.",
+        "after": "InterSystems IRIS provides sophisticated locking mechanisms through the LOCK command to control concurrent access to data resources. The fundamental concept is that a lock is a named resource (typically matching a global variable name) that processes must acquire before modifying the corresponding data. Locks follow the same naming conventions as variables and can use local-style or global-style names; both are lock-table names, not process-private local variables. When you lock a specific node like ^student(1,2), you have an explicit lock only on that node, but other processes are implicitly barred from locking parent nodes (^student(1)) or child nodes (^student(1,2,3)). This hierarchical lock behavior prevents conflicts across the subscript tree."
+      },
+      {
+        "section": 1,
+        "before": "Lock operations use three indicators: no character (unlock all prior locks then lock), + (incremental lock without unlocking), and - (unlock/decrement). The timeout parameter (specified as :seconds) is critical for preventing process hangs; without a timeout, lock requests wait indefinitely. When successful, $TEST is set to 1; on timeout, $TEST becomes 0. The lock table maintains system-wide information about all locks including exclusive/shared counts, escalating status, delock state, and waiting processes. Locks are automatically released when a process terminates, and within transactions, unlocks may be deferred until commit/rollback.",
+        "after": "Lock operations use three indicators: no character (unlock all prior locks then lock), + (incremental lock without unlocking), and - (unlock/decrement). The timeout parameter (specified as :seconds) is critical for preventing process hangs; without a timeout, lock requests wait indefinitely. For a LOCK with an explicit timeout, $TEST is set to 1 on success and 0 on timeout; without a timeout, do not use $TEST as an acquisition result. The lock table maintains system-wide information about all locks including exclusive/shared counts, escalating status, delock state, and waiting processes. Locks are automatically released when a process terminates, and within transactions, unlocks may be deferred until commit/rollback."
+      },
+      {
+        "section": 2,
+        "before": "- **Avoid deadlocks**: Never upgrade shared to exclusive with +; use consistent lock ordering",
+        "after": "- **Avoid deadlocks**: Avoid uncontrolled shared-to-exclusive upgrades; revalidate after any release/reacquire gap and use consistent lock ordering"
+      },
+      {
+        "section": 2,
+        "before": "Deadlock prevention requires understanding the dangerous pattern: requesting an exclusive lock when holding a shared lock. If Process A holds a shared lock on ^data(1) and Process B also holds a shared lock on ^data(1), and both then request exclusive locks with LOCK +^data(1), neither can proceed - each waits for the other to release its shared lock. The solution is to use LOCK ^data(1) (without the plus sign) which first releases the shared lock before requesting the exclusive lock. Consistent lock ordering across all processes also prevents deadlocks: if all processes lock resources in the same sequence (e.g., always lock ^indexA before ^indexB), circular wait conditions cannot occur.",
+        "after": "Deadlock prevention requires understanding the dangerous pattern: requesting an exclusive lock when holding a shared lock. If Process A holds a shared lock on ^data(1) and Process B also holds a shared lock on ^data(1), and both then request exclusive locks with LOCK +^data(1), neither can proceed - each waits for the other to release its shared lock. Do not treat a non-incremental LOCK as an atomic upgrade: it releases prior locks, creates a revalidation gap and can also release unrelated owned locks. Prefer a brief exclusive recheck or a documented upgrade/retry protocol. Consistent lock ordering across all processes also prevents deadlocks: if all processes lock resources in the same sequence (e.g., always lock ^indexA before ^indexB), circular wait conditions cannot occur."
+      },
+      {
+        "section": 3,
+        "before": "The basic workflow has four steps. First, call `Set queue = $SYSTEM.WorkMgr.Initialize(,.sc)` to obtain a work queue handle — the returned status `sc` indicates success. Second, repeatedly call `queue.Queue(\"classname.methodname\", arg1, arg2, ...)` to submit work items. The first argument names an entry point (a ClassMethod or a routine tag like `TAG^ROUTINE`), followed by up to eight positional arguments. Each `Queue()` call adds one unit of work; worker jobs pick up items as they become available. Third, call `queue.Sync()` to block until all queued work is complete, or `queue.WaitForComplete(timeout)` for the same behavior with a timeout. The `WaitOne(timeout)` method returns as soon as any single item finishes, which is useful for streaming-result patterns. Finally, errors from individual work items are gathered into `queue.%OnGetResultInfo()` or can be checked via the return status of `Sync()`. If any work item returns an error, `Sync()` returns the first error status.",
+        "after": "Create a queue with the documented %SYSTEM.WorkMgr constructor (or the supported legacy initialization API), submit independent units through Queue(), and check the returned status. Call Sync() to wait for completion and inspect its status. WaitForComplete is a legacy completion name with the documented qspec/errorlog parameter shape, not an extra timeout. Do not assume WaitOne(timeout) or %OnGetResultInfo() is a supported completion API."
+      },
+      {
+        "section": 3,
+        "before": "Categories control which pool of workers processes a given queue. The DEFAULT category is used for general-purpose work; the SQL category is reserved for the parallel query executor; and administrators can define custom categories via `$SYSTEM.WorkMgr.Setup()` or the Management Portal to isolate workloads (for example, a category with a small worker pool for low-priority batch jobs). When initializing a queue you can pass the category as the first argument: `$SYSTEM.WorkMgr.Initialize(\"CATEGORY_NAME\", .sc)`. The number of workers per category is configurable and defaults to one per CPU core. Setup and Teardown callbacks give each worker a chance to initialize state once before processing work items and to clean up after the last item — they do NOT run per work item, which is essential for performance when each unit shares expensive initialization like opening a database connection. Register them on the queue with `queue.Setup(...)` and `queue.Teardown(...)` before queuing work. Finally, long-running queues can be paused and resumed via `queue.Pause()`/`queue.Resume()`, and a queue can be detached from the current process (`queue.Detach()`) and reattached later from another process (`$SYSTEM.WorkMgr.Attach(token)`) — useful for survivability across process restarts. Best practices: make each work unit fully self-contained with no shared mutable state; pass all needed data as arguments to Queue(); always check the status returned by Sync(); keep unit work size large enough to amortize the per-job overhead (worker job startup is non-trivial); avoid Work Queue Manager for sub-second interactive requests.",
+        "after": "Categories and worker counts control the available parallelism. Configure categories with the supported administrative APIs for the target release; do not treat the first Initialize argument as an assumed category. Setup and TearDown callbacks run per worker and must be specified before queueing work. Pass all required inputs explicitly, clean up each worker item, and inspect the synchronization status. A work queue is not, by itself, a durable business retry/checkpoint mechanism."
+      },
+      {
+        "section": 3,
+        "before": "3. **Deadlock Prevention**: Never upgrade shared to exclusive with +; use consistent lock ordering",
+        "after": "3. **Deadlock Prevention**: Avoid uncontrolled shared-to-exclusive upgrades; revalidate after any release/reacquire gap and use consistent lock ordering"
+      }
+    ]
+  }
+}

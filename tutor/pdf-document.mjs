@@ -15,7 +15,9 @@ const heading = (text, level = 2) => ({ text, style: level <= 1 ? 'heading' : 's
 const tocEntry = indent => ({ tocItem: true, tocMargin: [indent, 0, 0, 0] });
 
 function pdfLink(href, base) {
-  if (!/^https?:\/\//i.test(href)) return {};
+  const example = /^\.\.\/\.\.\/examples\/[\w./-]+$/.test(href) &&
+    !href.slice('../../examples/'.length).split('/').includes('..');
+  if (!/^https?:\/\//i.test(href) && !example) return {};
   return { link: new URL(href, base).href, color: color.link, decoration: 'underline' };
 }
 

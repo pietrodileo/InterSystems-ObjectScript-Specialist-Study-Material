@@ -69,6 +69,38 @@ Use `Person` as a persistent class because a person must be saved and reopened b
 
 A safe creation walkthrough is: construct the `Person`, assign validated values, set the address value, call `%Save()`, inspect the returned `%Status`, and keep the generated ID only after success. A later request opens the record by ID and handles the not-found/status result before reading properties. Do not assume a failed `%Save()` throws an exception; status-returning APIs need explicit checks. A serialized embedded object does not usually have a separate ID to reopen, and keeping an OREF after a request does not make the object durable. Pick a class category from its identity, persistence, and relationship requirements, then check the class reference for exact method signatures and return values.
 
+#### Worked example — Define serial values and persistent identity
+
+Save these as two class files and compile in a disposable application namespace:
+
+```objectscript
+Class Demo.Address Extends %SerialObject
+{
+Property City As %String;
+}
+```
+
+```objectscript
+Class Demo.Person Extends %Persistent
+{
+Property Name As %String(MAXLEN = 100) [ Required ];
+Property Address As Demo.Address;
+}
+```
+
+Then use the Terminal:
+
+```objectscript
+Set p=##class(Demo.Person).%New()
+Set p.Name="Ada",p.Address=##class(Demo.Address).%New()
+Set p.Address.City="Rome"
+Set sc=p.%Save()
+If $SYSTEM.Status.IsError(sc) { Do $SYSTEM.Status.DisplayError(sc) }
+Else { Write "Saved ID: ",p.%Id(),! }
+```
+
+**Expected result:** the parent receives persistent identity; its serial address is embedded and has no independent persistent row ID. `%RegisteredObject` alone supplies in-memory object behavior. The reusable `Demo.Person` in the [container lab](../../examples/container-lab/README.md) is a smaller model for subsequent SQL/Python examples; use a fresh namespace when switching class definitions.
+
 ### Documentation References
 - [Object-oriented programming and classes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_classes)
 - [Persistent objects](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_persobj)
@@ -149,6 +181,22 @@ Suppose an order table has 100,000 rows, 5 statuses, 8,000 customers, and a crea
 
 These are candidates, not promises about the optimizer’s chosen plan. Unique means duplicate key values are rejected under the index’s definition; it is a data constraint as well as an access structure. Bitmap size does not follow from row cardinality alone: segment representation, key count, and implementation details matter. Measure representative plans and update cost before adding or dropping an index.
 
+#### Worked example — Express index intent in class source
+
+These declarations belong inside a persistent class with the corresponding properties:
+
+```objectscript
+Property Email As %String;
+Property LastName As %String;
+Property FirstName As %String;
+Property Status As %String;
+Index EmailKey On Email [ Unique ];
+Index NameLookup On (LastName, FirstName);
+Index StatusFilter On Status [ Type = bitmap ];
+```
+
+`EmailKey` enforces uniqueness as well as supporting lookups. `NameLookup` orders the compound key by LastName then FirstName. A low-cardinality Status is a bitmap candidate; a standard index is often a candidate for selective customer IDs or anchored prefixes such as `Email LIKE 'ada%'`. Verify the chosen plan and write cost. Bitslice indexes target certain numeric aggregate access patterns and are not interchangeable with bitmap indexes. Four distinct values alone do not determine exact index size: row IDs, distributions and actual storage matter. For existing data, use the supported index-build workflow and check duplicate-key failures before relying on a new unique index.
+
 ### Documentation References
 - [InterSystems SQL index types](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQLOPT_indices)
 - [How InterSystems IRIS processes SQL statements](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AGSOS)
@@ -227,6 +275,26 @@ A persistent class defines object properties and generated SQL projection. Its c
 | storage | generated global layout from compiled storage definition | physical persistence resolved by namespace/mapping |
 
 Save through the class API, then select the same ID through SQL to confirm the projection. Inspect the class storage definition or generated mapping when diagnosing layout; never teach a generated global name as universal because package, storage definition, and configuration can vary. A raw `SET` to an implementation global can bypass validation, callbacks, index maintenance, and SQL invariants. It may make one global node look correct while the row projection or indexes remain inconsistent. Use supported object/SQL APIs for normal changes; if a repair must touch storage directly, follow a documented and reviewed recovery procedure.
+
+#### Worked example — Read the same record as an object and a SQL row
+
+Prerequisite: compile the lab's `Demo.Person` and save a row named Ada.
+
+```objectscript
+Set stmt=##class(%SQL.Statement).%New()
+Set sc=stmt.%Prepare("SELECT ID,Name FROM Demo.Person WHERE Name = ?")
+If $SYSTEM.Status.IsError(sc) { Do $SYSTEM.Status.DisplayError(sc) }
+Else {
+    Set rs=stmt.%Execute("Ada")
+    While rs.%Next() {
+        Set p=##class(Demo.Person).%OpenId(rs.%Get("ID"))
+        Write rs.%Get("Name")," / ",p.Name,!
+    }
+    If rs.%SQLCODE<0 { Write rs.%Message,! }
+}
+```
+
+**Expected result:** SQL and the object show the same Name. Inspect the compiled class's Storage definition (`DataLocation`, `IdLocation`, `IndexLocation`) and namespace mappings to find the physical globals. Do not construct guessed names or modify generated data/index nodes directly: that can bypass validation, callbacks and index maintenance. Object relationship swizzling loads related objects on demand; an arbitrary global has no automatic SQL projection merely because it exists.
 
 ### Documentation References
 - [Globals](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_intro)
@@ -308,6 +376,23 @@ Streams are read through a cursor-like interface and can be written incrementall
 A PDF is bytes, so use a binary stream and preserve every byte; a UTF-8 note is text, so a character stream can interpret characters and encoding. A global stream stores its content in IRIS-managed database storage and participates in the corresponding database’s durability, backup, journaling, and mirror design. A file stream stores content outside that database, so filesystem ACLs, replication, and cleanup are separate responsibilities. Temporary streams suit short-lived intermediate work and should not be mistaken for durable records.
 
 When processing a large object, use a bounded buffer and a loop: read a chunk, write or transmit the chunk, check the operation result, and stop at end-of-stream. Rewind or reopen before a second pass because a stream has a current position. For a file upload, validate size and media type, create a destination with controlled access, and remove partial output if a later operation fails. Do not call a full-content conversion for a multi-gigabyte payload merely because the stream API permits reading it. Keep the stream reference in the persistent object, and state whether the stream’s physical location is covered by the same restore and failover plan as the record.
+
+#### Worked example — Write and rewind a database-backed text stream
+
+In a disposable namespace:
+
+```objectscript
+Set note=##class(%Stream.GlobalCharacter).%New()
+Set sc=note.Write("First line"_$Char(10)_"Second line")
+If $SYSTEM.Status.IsError(sc) { Do $SYSTEM.Status.DisplayError(sc) }
+Else {
+    Set sc=note.Rewind()
+    If $SYSTEM.Status.IsError(sc) { Do $SYSTEM.Status.DisplayError(sc) }
+    Else { Write note.Read(5),! }
+}
+```
+
+**Expected result:** `First`. In an application, check status results, attach the stream to the owning persistent object and check its save result. Use `%Stream.GlobalBinary` for PDF bytes; `%Stream.GlobalCharacter` for text. A `%Stream.FileBinary` holds content in an external file, so database backup/mirroring alone does not recover its bytes. Read large content in chunks, and define cleanup for abandoned streams. SQL BLOB/CLOB access and scalar string limits are different interfaces to account for.
 
 ### Documentation References
 - [Stream classes](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GOBJ_streams)
@@ -449,7 +534,26 @@ write line.%Get("sku")
 
 The expected value is `A-7`. A parser can tell whether a value is present and decode its JSON type, but the application must still validate rules such as positive quantity, allowed SKU, and ownership. Missing, explicit `null`, empty string, and zero can have different meanings; do not silently collapse them in business logic. For stable public contracts, `%JSON.Adaptor` can map JSON to a typed class and back; a dynamic object is more flexible but gives less compile-time structure. Test a round trip, nested update, missing field, `null`, wrong type, and unknown field. Confirm exact adaptor behavior and property mappings for the target release.
 
+#### Worked example — Parse JSON, validate its type and iterate an array
+
+```objectscript
+Set payload={"quantity":2,"address":{"city":"Rome"}}
+If payload.%GetTypeOf("quantity")'="number" { Write "Expected number",! }
+Else {
+    Set qty=payload.%Get("quantity")
+    If (qty<1)!(qty>100)!(qty\1'=qty) { Write "Out of range",! }
+    Else { Write "Accepted quantity: ",qty,! }
+}
+Do payload.address.%Set("city","Milan")
+Set fruit=["apple","banana"]
+Write fruit.%Get(1),!
+Write payload.%ToJSON(),!
+```
+
+**Expected result:** accepts 2, prints `banana` (dynamic arrays are zero-based), and serializes the changed city. To parse text or a supported stream, use `##class(%DynamicObject).%FromJSON(...)` and catch malformed-input exceptions. Parsing is not persistence: map validated fields into a persistent model, use `%JSON.Adaptor` on a suitable class, or deliberately store a JSON value/text with a size and query plan. In SQL, `JSON_OBJECT`/`JSON_ARRAY` construct JSON and `JSON_TABLE` projects JSON into relational columns; use their documented syntax for the target release.
+
 ### Documentation References
+- [JSON_TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_jsontable)
 - [Dynamic objects and arrays](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GJSON_dynamic)
 - [Creating REST services](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro)
 
