@@ -17,7 +17,7 @@ The tutor uses `localStorage` for the following functions:
 | Storage keys or namespace | Information | Purpose | Retention and deletion |
 | --- | --- | --- | --- |
 | `objectscript-tutor-v1`, `iris-development-professional-tutor-v1` | Course progress, chapter completion, submitted answers, review history, drafts, navigation and sidebar preferences | Resume study and display progress for each course | Stays in this browser until removed by Clear local data, browser site-data settings or browser storage eviction |
-| `objectscript-tutor-profile-v1`, `iris-development-professional-profile-v1` and each `-draft` key | Optional profile fields and unfinished profile edits | Personalise the tutor locally | Same as above |
+| `intersystems-tutor-profile-v1` and its `-draft` key | Optional shared first name, last name and role; unfinished edits kept separately | Personalise every certification locally | Same as above; former course-specific profile keys are removed after migration |
 | `objectscript-case-draft/…`, `iris-dev-case-draft/…` | Optional free-text working notes for Review scenarios | Restore notes while studying | Same as above; these notes are not included in progress backup files |
 | `objectscript-tutor-theme` | Light or dark theme preference | Apply the selected appearance | Same as above |
 | `intersystems-tutor-course` | Selected certification | Reopen the last selected course | Same as above |
@@ -45,7 +45,7 @@ The application has no XMLHttpRequest, WebSocket, `sendBeacon`, application POST
 
 ## Backup, restore and PDFs
 
-Export creates a JSON backup for the selected certification in the browser and downloads it to your device. Each certification is exported separately. Import reads a file selected by you and writes supported progress and profile data to the browser. Neither action uploads the file to an application service. Backup files and downloaded PDFs are files you manage; Clear local data does not delete files already downloaded.
+Export creates a JSON backup for the selected certification in the browser and downloads it to your device. Each certification is exported separately. Import reads a file selected by you and replaces supported progress for the selected certification. Its profile may initialise an empty shared profile; an existing configured shared profile is preserved. Neither action uploads the file to an application service. Backup files and downloaded PDFs are files you manage; Clear local data does not delete files already downloaded.
 
 Study PDFs are generated in the browser using locally hosted application code and materials. The app's PDF worker loads the corresponding static study files from the same site. It does not send profile data, answers or notes to a PDF service. Personal answers, results and notes in a simulation report remain the user's own and are not covered by the project's proposed educational-content licence.
 

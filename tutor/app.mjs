@@ -1,3 +1,6 @@
+import { profileStorageKey, loadSharedProfile, loadProfileDraft, saveSharedProfile, importSharedProfile } from './profile-store.mjs';
+import { renderProfile } from './profile-view.mjs';
+import { profileBackHref } from './profile-navigation.mjs';
 import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
 import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reconcilePracticeAnswers, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-source-theory-20261223-1';
 import { createSimulationView } from './simulation-view.mjs?v=iris-reviewed-quizzes-1';
@@ -106,20 +109,7 @@ function loadCourseState(id) {
   const content = courseContentFor(id, courseModules);
   nextState.openTopics ??= [nextState.topic?.split('.')[0] ?? Object.keys(content.topics)[0] ?? 'T1'];
 
-  let nextProfile = { firstName: '', lastName: '', role: '' };
-  let nextProfileDraft;
-  try {
-    const draft = JSON.parse(tutorStorage.getItem(config.profileStorageKey + '-draft'));
-    if (draft && ['firstName', 'lastName', 'role'].every(key => typeof draft[key] === 'string')) nextProfileDraft = draft;
-  } catch {}
-  try {
-    const savedProfile = JSON.parse(tutorStorage.getItem(config.profileStorageKey));
-    if (savedProfile && typeof savedProfile === 'object' && !Array.isArray(savedProfile)) {
-      nextProfile = Object.fromEntries(['firstName', 'lastName', 'role']
-        .map(key => [key, typeof savedProfile[key] === 'string' ? savedProfile[key] : '']));
-    }
-  } catch {}
-  return { state: nextState, profile: nextProfile, profileDraft: nextProfileDraft, storageWorks: nextStorageWorks };
+  return { state: nextState, storageWorks: nextStorageWorks };
 }
 
 const lesson = document.querySelector('#lesson');
@@ -143,7 +133,6 @@ const importProgress = document.querySelector('#import-progress');
 const progressFile = document.querySelector('#progress-file');
 const transferStatus = document.querySelector('#progress-transfer-status');
 let storageKey = courseConfigs[courseId].storageKey;
-let profileStorageKey = courseConfigs[courseId].profileStorageKey;
 let caseDraftStorageKey = courseConfigs[courseId].caseDraftStorageKey;
 let backupFormat = courseConfigs[courseId].backupFormat;
 const phases = { theory: 'Study', quiz: 'Practice', cases: 'Review', glossary: 'Glossary' };
@@ -156,7 +145,12 @@ const leadParagraphs = value => value.trim().split(/\n\s*\n/).map(block => `<p c
 const link = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener">${markdownText(label)} ↗</a>`;
 const letter = index => String.fromCharCode(65 + index);
 
-let { state, profile, profileDraft, storageWorks } = loadCourseState(courseId);
+let { state, storageWorks } = loadCourseState(courseId);
+let profile = loadSharedProfile(tutorStorage);
+let profileDraft = loadProfileDraft(tutorStorage);
+let profileEditing = false;
+let renderedRoute;
+let profileReturnRoute;
 let profileStatus = '';
 
 let chapters, chapter, phase, cursor, practiceMode, drafts, checked;
@@ -483,11 +477,13 @@ function focusLesson() {
 }
 
 function render() {
+  if (phase === 'profile' && renderedRoute?.courseId === courseId && renderedRoute.phase !== 'profile') profileReturnRoute = renderedRoute;
   const href = routeHref(chapter ? { topic: chapter.topic, phase, mode: practiceMode, question: phase === 'quiz' ? chapter.quiz[cursor]?.id : undefined } :
     { ...browseRoutes[phase], page: phase, area: phase === 'area' ? state.area : undefined });
   if (!restoringRoute && window.location.hash !== href) {
     window.history[window.location.hash ? 'pushState' : 'replaceState'](null, '', href);
   }
+  renderedRoute = { courseId, phase, hash: window.location.hash };
   renderNavigation();
   if (!chapter) {
     renderCourse();
@@ -650,36 +646,8 @@ function renderCourse() {
     return;
   }
   if (phase === 'profile') {
-    const fields = profileDraft ?? profile;
-    lesson.innerHTML = `
-      <header class="lesson-header">
-        <h1 tabindex="-1">Your profile</h1>
-        <p class="lead">Add a few details to make your study space feel more like yours.</p>
-      </header>
-      <form id="profile-form" class="panel profile-panel">
-        <div class="profile-fields">
-          <label>First name
-            <input name="firstName" type="text" autocomplete="given-name" maxlength="60" value="${escape(fields.firstName ?? '')}" required>
-          </label>
-          <label>Last name <span class="muted">(optional)</span>
-            <input name="lastName" type="text" autocomplete="family-name" maxlength="60" value="${escape(fields.lastName ?? '')}">
-          </label>
-          <label class="profile-role">Role <span class="muted">(optional)</span>
-            <input name="role" type="text" autocomplete="organization-title" maxlength="80" value="${escape(fields.role ?? '')}" placeholder="e.g. Software engineer">
-          </label>
-        </div>
-        <p class="muted profile-note">Unfinished edits are kept in this browser. Save your profile to update the home page and include these details in your backup.</p>
-        <div class="actions">
-          <button type="submit" class="primary">Save profile</button>
-          <a class="nav-link" data-course="roadmap" href="${escape(routeHref({ page: 'roadmap' }))}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em" aria-hidden="true" focusable="false">
-              <path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"></path>
-            </svg>
-            Back to home
-          </a>
-        </div>
-        <p class="profile-status" role="status" aria-live="polite">${escape(profileStatus)}</p>
-      </form>`;
+    lesson.innerHTML = renderProfile({ profile, draft: profileDraft, editing: profileEditing, status: profileStatus,
+      backHref: profileBackHref(profileReturnRoute, courseId, chapters, topics) });
     return;
   }
   if (phase === 'review') {
@@ -1685,6 +1653,9 @@ lesson.addEventListener('input', event => {
   const form = event.target.closest('#profile-form');
   if (!form) return;
   profileDraft = Object.fromEntries(new FormData(form));
+  form.elements.firstName.setCustomValidity('');
+  form.elements.firstName.removeAttribute('aria-invalid');
+  form.querySelector('#profile-error').textContent = '';
   try {
     tutorStorage.setItem(profileStorageKey + '-draft', JSON.stringify(profileDraft));
     form.querySelector('.profile-status').textContent = 'Edits kept in this browser. Save profile when ready.';
@@ -1696,19 +1667,24 @@ lesson.addEventListener('input', event => {
 lesson.addEventListener('submit', event => {
   if (event.target.id !== 'profile-form') return;
   event.preventDefault();
-  const form = new FormData(event.target);
-  profile = {
-    firstName: String(form.get('firstName') ?? '').trim(),
-    lastName: String(form.get('lastName') ?? '').trim(),
-    role: String(form.get('role') ?? '').trim(),
-  };
+  const form = event.target;
+  const values = Object.fromEntries(new FormData(form));
+  const firstName = form.elements.firstName;
+  firstName.setCustomValidity(values.firstName.trim() ? '' : 'Enter your first name.');
+  firstName.setAttribute('aria-invalid', String(!firstName.validity.valid));
+  if (!form.checkValidity()) {
+    form.querySelector('#profile-error').textContent = firstName.validationMessage || 'Check the profile fields.';
+    form.reportValidity();
+    return;
+  }
   try {
-    tutorStorage.setItem(profileStorageKey, JSON.stringify(profile));
+    profile = saveSharedProfile(tutorStorage, values);
     profileDraft = undefined;
-    tutorStorage.removeItem(profileStorageKey + '-draft');
+    profileEditing = false;
     profileStatus = 'Profile saved in this browser.';
   } catch {
-    profileStatus = 'The browser could not save your profile.';
+    form.querySelector('#profile-error').textContent = 'The browser could not save your profile. Your edits are still available.';
+    return;
   }
   render();
 });
@@ -1716,6 +1692,22 @@ lesson.addEventListener('submit', event => {
 lesson.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.hasAttribute('data-profile-edit')) {
+    profileEditing = true;
+    profileStatus = '';
+    render();
+    lesson.querySelector('[name="firstName"]').focus();
+    return;
+  }
+  if (button.hasAttribute('data-profile-cancel')) {
+    profileDraft = undefined;
+    try { tutorStorage.removeItem(profileStorageKey + '-draft'); } catch {}
+    profileEditing = false;
+    profileStatus = '';
+    render();
+    lesson.querySelector('[data-profile-edit]').focus();
+    return;
+  }
   if (button.hasAttribute('data-copy-code')) {
     const block = button.closest('.code-block');
     const status = block.querySelector('.copy-status');
@@ -1938,10 +1930,13 @@ async function changeCourse(nextCourseId) {
     } = courseContent);
     courseOrderLabTopic = courseId === 'objectscript' ? orderLabTopic : null;
     storageKey = courseConfigs[courseId].storageKey;
-    profileStorageKey = courseConfigs[courseId].profileStorageKey;
     caseDraftStorageKey = courseConfigs[courseId].caseDraftStorageKey;
     backupFormat = courseConfigs[courseId].backupFormat;
-    ({ state, profile, profileDraft, storageWorks } = nextProgress);
+    ({ state, storageWorks } = nextProgress);
+    profile = loadSharedProfile(tutorStorage);
+    profileReturnRoute = undefined;
+    renderedRoute = undefined;
+    profileEditing = false;
     state.sidebarOpen = preserveSidebarOpen;
     state.phase = 'roadmap';
     profileStatus = '';
@@ -2122,8 +2117,7 @@ progressFile.addEventListener('change', async () => {
     }
     const { profile: importedProfile, ...restoredProgress } = restored;
     tutorStorage.setItem(storageKey, JSON.stringify(restoredProgress));
-    if (importedProfile) tutorStorage.setItem(profileStorageKey, JSON.stringify(importedProfile));
-    tutorStorage.removeItem(profileStorageKey + '-draft');
+    if (importedProfile) importSharedProfile(tutorStorage, importedProfile);
     window.location.reload();
   } catch {
     transferStatus.textContent = 'This file is not a valid progress backup, or the browser could not save it.';
@@ -2199,6 +2193,10 @@ clearDataConfirm.addEventListener('click', () => {
 
 window.addEventListener('storage', event => {
   if (event.key === clearSignalKey && event.newValue) navigateToClearedTutor();
+  if (event.key === profileStorageKey) {
+    profile = loadSharedProfile(tutorStorage);
+    if (phase === 'profile' || phase === 'roadmap') render();
+  }
 });
 if (typeof BroadcastChannel === 'function') {
   try {

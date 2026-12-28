@@ -1,6 +1,6 @@
 # InterSystems Certification Study Tutor
 
-Study for the InterSystems ObjectScript Specialist and InterSystems IRIS Development Professional certifications with one browser-based tutor and separate Markdown study packs. Use the certification selector in the tutor header to switch courses; each course keeps its progress, profile, drafts, and resume position separate in the same browser.
+Study for the InterSystems ObjectScript Specialist and InterSystems IRIS Development Professional certifications with one browser-based tutor and separate Markdown study packs. Use the certification selector in the tutor header to switch courses; each course keeps its progress, practice drafts, and resume position separate in the same browser, while one optional profile personalises all certifications.
 
 **[Open the tutor online](https://pietrodileo.github.io/InterSystems-ObjectScript-Specialist-Study-Material/tutor/#page=roadmap)** · [ObjectScript Specialist pack](ObjectScript%20Study%20Pack/README.md) · [IRIS Development Professional pack](IRIS%20Development%20Professional%20Study%20Pack/README.md)
 
@@ -116,3 +116,11 @@ python3 -m http.server --bind 127.0.0.1 8000
 [Open the local tutor](http://127.0.0.1:8000/tutor/) in your browser. It reads the lessons, quizzes, and diagrams from your local copy of the study pack. The linked InterSystems documentation and official exam outline require an internet connection.
 
 [Formatting, replacement and monitoring integration changelog](<ObjectScript Study Pack/integration-changelog.md>) — sources, examples, diagrams and validation limits.
+
+### Shared study profile
+
+Profile now opens a summary card, with Edit, Save changes and Cancel. One optional first name, last name and role personalise all certifications. Unfinished edits remain separate from saved details. The profile uses the current certification’s colours; progress, answers, review data and resume positions remain scoped to that certification. Back returns to the preceding valid internal route, including chapter and quiz parameters, or to the current certification’s Home for direct visits. Switching certification retains the existing Home destination and resets the profile return route.
+
+The canonical localStorage key is `intersystems-tutor-profile-v1`; its `-draft` key holds unfinished edits. On first load, a valid canonical record wins; otherwise the former ObjectScript profile (`objectscript-tutor-profile-v1`) initialises it, or an empty record is persisted. The empty record also marks migration as complete. Legacy per-course profile and draft keys are removed only after successful persistence. The ObjectScript draft can migrate separately. IRIS-only legacy profiles do not override the specified ObjectScript migration source.
+
+Progress backup format and version 1 remain unchanged: `progress.profile` now represents the shared saved profile. Both existing course formats remain supported. Import replaces only the selected course’s progress; an imported profile initialises an empty shared profile but never silently replaces a configured one. To intentionally replace a configured profile, use Edit. Clear local data includes shared and legacy profile keys. Browser storage does not automatically sync across browsers or devices.

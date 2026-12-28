@@ -1,3 +1,4 @@
+import { profileStorageKey, legacyProfileKeys } from './profile-store.mjs';
 import { courseConfigs } from './course-config.mjs';
 
 export const clearSignalKey = 'intersystems-certification-tutor-data-cleared';
@@ -5,11 +6,8 @@ export const clearSignalKey = 'intersystems-certification-tutor-data-cleared';
 export const tutorStorageKeys = Object.freeze([
   'intersystems-tutor-course',
   'objectscript-tutor-theme',
-  ...Object.values(courseConfigs).flatMap(({ storageKey, profileStorageKey }) => [
-    storageKey,
-    profileStorageKey,
-    `${profileStorageKey}-draft`,
-  ]),
+  ...Object.values(courseConfigs).map(({ storageKey }) => storageKey),
+  ...[profileStorageKey, ...legacyProfileKeys].flatMap(key => [key, key + '-draft']),
   clearSignalKey,
 ]);
 
