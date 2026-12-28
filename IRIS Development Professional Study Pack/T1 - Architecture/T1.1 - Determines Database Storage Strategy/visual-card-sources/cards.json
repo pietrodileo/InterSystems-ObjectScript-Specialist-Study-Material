@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "maxDistinctCards": 8,
+  "reference": "../visual-guide-glossary-01.png",
+  "stylePrompt": "Use case: scientific-educational. Create ONE final illustrated educational study card, NOT a mockup. Use the supplied image strictly as STYLE REFERENCE ONLY; replace its content with the exact educational text below. Landscape 3:2, minimum1536x1024, prefer3072x2048. Match reference closely: very light #F0FAFF graph paper background, subtle #ACDCEB square grid at20px spacing at1536; navy #0B1946 thick slightly hand-drawn outlines, friendly bold rounded sans typography; blue #71C9EF database cylinders and illustrated servers/documents/trees/gears/shields; cyan #A5E0F6, lavender #E1D1FA, mint #C1F3DB definition strips; yellow #FFE69A warnings; bright turquoise #7CF0DF number badges. Top navy rounded title capsule white bold title at44px equivalent. Cyan outlined subtitle below. Dense compact2x2 grid of four rounded white panels, each with navy heading capsule and overlapping numbered turquoise badge1–4. Every panel mixes substantial illustrated architecture/mini-scenario and compact readable definitions, not just plain boxes/arrows. Match reference's full-canvas educational density, 12–25 meaningful technical illustrated elements, no decorative filler, no large unused space. Text mostly18–20px at1536, all English, spell exactly, no tiny unreadable text. Arrows must have clear arrowheads, direction and relationship labels, NEVER decorative relationships. Use colored definition strips with bold term labels, integrate compact yellow warnings into relevant panels. Render ALL provided educational text verbatim, distribute sensibly without cropping or overlaps. Do not invent extra claims or decorative pseudo-code. Technical relationships described under illustration are instructions, not text to print. Preserve all labels named there. Keep all content inside safe margins.",
+  "cards": [
+    {
+      "id": 1,
+      "file": "worked-card-namespaces-mappings.png",
+      "title": "Namespaces, Databases & Mappings",
+      "subtitle": "Full Explanation | Resource Resolution",
+      "objectives": [
+        1,
+        3
+      ],
+      "placement": 1,
+      "sources": [
+        "GSA_config_namespace_addmap",
+        "GORIENT_enviro"
+      ],
+      "panels": [
+        {
+          "title": "Logical view, physical storage",
+          "illustration": "A namespace container holds code documents and a global tree; arrows marked global default and routine default point to separate APPDATA and APPCODE database cylinders.",
+          "text": "Namespace: the application's logical environment for resolving data and code. Database: persistent storage, usually represented by an IRIS.DAT file. A namespace can access several databases; several namespaces can share one database. Separate defaults choose where unmapped globals and routines resolve. The namespace itself is not a storage file."
+        },
+        {
+          "title": "Three kinds of mapping",
+          "illustration": "Three illustrated lanes: a global tree to data cylinder, a routine document to code cylinder, a class-package folder to code cylinder. Clearly distinguish all three.",
+          "text": "Global mapping routes a named global or selected subscript range to a database. Routine mapping exposes routines from another database. Package mapping exposes classes and their generated routines. Map required dependencies too: a class package alone does not automatically make all its data and dependent code available."
+        },
+        {
+          "title": "Shared country reference data",
+          "illustration": "APP namespace to APPDATA and REPORT namespace to REPORTDATA with solid arrows; both point to LOOKUP cylinder using dashed arrows labelled ^Country mapping. LOOKUP contains IT = Italy. Legend: solid = default global database; dashed = mapped global.",
+          "text": "APP stores orders in APPDATA; REPORT stores reports in REPORTDATA. Both resolve ^Country to LOOKUP and read the same IT = Italy reference value. Other unmapped globals still use independent defaults. Check read and write permissions on every target database. A shared lookup requires a clear owner for updates."
+        },
+        {
+          "title": "Boundaries and safe cutover",
+          "illustration": "Small global tree with numeric IDs 1–100 toward database A and 101–200 toward database B, labelled lower inclusive / upper exclusive. Small migration checklist document.",
+          "text": "For numeric subscripts, a range from 1 to 101 includes 1 through 100 and excludes 101. Test both sides using the configured collation. To change physical placement: copy or migrate data, validate it, then change routing under a controlled cutover. Inspect the resolved database as well as the returned value."
+        }
+      ],
+      "warnings": [
+        "Mapping changes resolution; it does not move existing nodes.",
+        "Sharing a route does not grant authorization."
+      ]
+    },
+    {
+      "id": 2,
+      "file": "worked-card-database-storage.png",
+      "title": "Database Configuration & Storage",
+      "subtitle": "Full Explanation | Capacity and Lifecycle",
+      "objectives": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "placement": 2,
+      "sources": [
+        "GSA_config_database",
+        "GCDI_journal",
+        "GCI",
+        "ROARS_encrypt_dbmgmt"
+      ],
+      "panels": [
+        {
+          "title": "Configure the storage unit",
+          "illustration": "Labelled IRIS.DAT cylinder beside a settings gear and four compact property strips: directory, block size, expansion, maximum size.",
+          "text": "Directory locates the database storage. Block size is selected at creation; normal property editing does not change it. Expansion controls growth increments, while maximum size limits database growth. Mount state and read-only state affect availability and writes. Verify release-specific properties rather than copying an unrelated system's settings."
+        },
+        {
+          "title": "Allocate for measured growth",
+          "illustration": "Database cylinder with filled, reusable-free and future-growth segments; disk volume with database plus journals, staging and free reserve. A small labelled forecast calculator.",
+          "text": "Allocated database space, reusable free database blocks and filesystem free space are different measurements. Automatic expansion still needs available filesystem capacity. Example: a 754 GB live-volume budget at 75% target utilization requires about 1005 GB of provisioned capacity. This is a planning assumption, not an IRIS default or a guaranteed compression ratio."
+        },
+        {
+          "title": "Separate lifecycles deliberately",
+          "illustration": "Application namespace pointing to APPCODE, APPDATA and MESSAGES cylinders. Code release document, transaction table and envelopes indicate their different lifecycles.",
+          "text": "APPCODE contains deployable application code; APPDATA holds transactions; MESSAGES can isolate supported message-data globals. Separation supports different growth, maintenance and protection policies. It also adds mappings and recovery coordination. One database may suit a small application. Different databases in one instance still share the same engine version."
+        },
+        {
+          "title": "Plan the complete footprint",
+          "illustration": "Four illustrated artifacts: journal document, backup disk, encrypted database with key, upgrade staging folder; measurement gauges for IOPS and latency.",
+          "text": "Budget data, indexes, journals, backups, staging and operational reserves separately. Measure IOPS, latency and bandwidth as well as bytes. Protect encryption keys and rehearse their availability during restore. Rehearse upgrades with representative data, compatible versions and a tested recovery path. Encryption complements permissions; it does not replace them."
+        }
+      ],
+      "warnings": [
+        "A configured growth limit does not reserve physical disk space.",
+        "Separate databases do not provide independent engine versions."
+      ]
+    },
+    {
+      "id": 3,
+      "file": "worked-card-ecp-sharding.png",
+      "title": "ECP & Sharding",
+      "subtitle": "Visual Comparison | Distributed Scalability",
+      "objectives": [
+        2,
+        5,
+        9
+      ],
+      "placement": 5,
+      "sources": [
+        "GSCALE_ecp_oview",
+        "GSCALE_SHARDING"
+      ],
+      "panels": [
+        {
+          "title": "ECP: distribute application work",
+          "illustration": "Two user groups enter separate app servers, each with a small local cache. Labelled ECP arrows connect both to one data server holding the authoritative database cylinder. Distinguish application caches from durable storage.",
+          "text": "Enterprise Cache Protocol connects application servers to data servers. Application logic and caches scale across the application tier. The data server owns durable database storage and coordinates shared access. Cached blocks are kept coherent; a cache is not an independent persistent copy. Adding application servers can address user concurrency and application CPU pressure."
+        },
+        {
+          "title": "Sharding: partition selected data",
+          "illustration": "SQL request enters query coordinator; arrows marked query work fan out to three data-node cylinders containing distinct colored table rows; return arrows labelled partial results merge at coordinator. Show shard key at table.",
+          "text": "A sharded table distributes rows and associated indexes across shards. The shard key determines row placement. Eligible queries run shard-local work and combine results. Each shard stores part of the table, rather than a full duplicate. Balanced placement and suitable joins help parallel work; skew and cross-shard operations can reduce the benefit."
+        },
+        {
+          "title": "Choose from the bottleneck",
+          "illustration": "Two side-by-side clinical mini-scenarios: clinic users to ECP app caches, and large observations table split across data nodes. Compact comparison rows for distributed unit and authoritative storage.",
+          "text": "Many clinic users running application logic against shared operational data suggest evaluating ECP. A very large observations table with parallel analytical scans suggests evaluating sharding. ECP distributes application processing and cache working sets; sharding distributes selected table data and query work. These are architectural candidates, not automatic remedies for every slow query."
+        },
+        {
+          "title": "Measure before and after",
+          "illustration": "A benchmark checklist, cache hit gauge, shard balance bars and network latency timer, all labelled.",
+          "text": "Record latency, throughput, CPU, cache behavior, storage I/O and network costs. For ECP, assess data-server capacity and access locality. For sharding, inspect row distribution, shard keys and representative joins. Re-run the same workload after a change. Check supported topology, licensing and release requirements. Design availability separately for the chosen storage topology."
+        }
+      ],
+      "warnings": [
+        "ECP and sharding solve different scaling problems.",
+        "Neither mechanism is a substitute for backup or availability design."
+      ]
+    },
+    {
+      "id": 4,
+      "file": "worked-card-mirroring-recovery.png",
+      "title": "Mirroring & Recovery",
+      "subtitle": "Full Explanation | Availability and Recovery Boundaries",
+      "objectives": [
+        4,
+        6,
+        7
+      ],
+      "placement": 4,
+      "sources": [
+        "GHA_mirror_set_config",
+        "GHA_mirror_set",
+        "GCDI_journal",
+        "GCI_mirror"
+      ],
+      "panels": [
+        {
+          "title": "Primary and failover backup",
+          "illustration": "Primary instance and backup instance each contain matching selected database cylinders. A single bold arrow primary to backup is labelled journaled updates. No user read arrows into the backup. Arbiter above connects by dashed health-assessment lines, not data arrows.",
+          "text": "A mirror's failover pair consists of primary and backup instances. Selected mirrored databases receive journaled changes. In normal operation the primary serves the application; the backup is ready for an eligible role transition. Mirroring is database replication, not automatic duplication of every file or instance configuration."
+        },
+        {
+          "title": "Fail over only when safe",
+          "illustration": "Two-state mini-timeline: normal primary/backup, then former primary unavailable and eligible backup promoted. Separate arbiter icon labelled health evidence, no database. Callout for application reconnection.",
+          "text": "Automatic failover depends on the documented safety conditions and member connectivity. The arbiter assists failure assessment and is not a data-bearing mirror member. Do not equate any missed heartbeat with permission to promote. Test reconnection, application dependencies and service readiness; a database role change alone does not prove that the complete service has recovered."
+        },
+        {
+          "title": "Asynchronous recovery paths",
+          "illustration": "Primary sends a distinct arrow labelled asynchronous journal transfer to a remote DR async instance; clock shows possible lag. Separate reporting async cylinder labelled reporting role, not failover-pair backup.",
+          "text": "Asynchronous members receive updates with possible lag. Distinguish disaster-recovery async and reporting roles, following the supported configuration. A DR promotion is a controlled recovery procedure, not the same automatic transition as the failover pair. Measure recovery point from actual lag and durable recovery records, and recovery time from a rehearsed service restoration."
+        },
+        {
+          "title": "Keep an independent restore plan",
+          "illustration": "Independent backup disk plus journal archive feed a restore-test database. External attachment folder, keys and configuration documents sit outside the mirror boundary.",
+          "text": "Replicated accidental changes can reach other members. Keep independent backups and verify restore plus required journals. Protect external files, keys and configuration through their own procedures. RPO measures tolerable data loss; RTO measures tolerable recovery time. Rehearse supported upgrade ordering and confirm that the recovery path still works."
+        }
+      ],
+      "warnings": [
+        "Mirroring improves availability; it does not replace backups.",
+        "The arbiter carries health evidence, not database replication."
+      ]
+    },
+    {
+      "id": 5,
+      "file": "worked-card-analytics-interop.png",
+      "title": "Analytics & Interoperability",
+      "subtitle": "Full Explanation | Derived Data, Models and Messages",
+      "objectives": [
+        8,
+        9
+      ],
+      "placement": 9,
+      "sources": [
+        "D2GS_ch_intro",
+        "D2MODEL_ch_build_etc",
+        "GIML_Basics",
+        "EGBP_messages_db",
+        "EGMG_purge"
+      ],
+      "panels": [
+        {
+          "title": "BI: dimensions and measures",
+          "illustration": "Source table to build gear to lavender cube to dashboard. Dimension chips Country and Month; measure chip Total sales. Clearly label derived structures.",
+          "text": "A BI cube organizes analytical facts through dimensions and measures. Dimensions group or filter results; measures provide values to aggregate. Source records feed built analytical structures used by BI queries. Example: compare total sales by country and month. Cube build and synchronization work consume storage and compute resources; freshness depends on the configured update path."
+        },
+        {
+          "title": "IntegratedML: model lifecycle",
+          "illustration": "Training table and distinct held-out test table. Four labelled stages with arrows: Create, Train, Validate, Predict. Trained model document feeds prediction chart; testing table arrow only into Validate.",
+          "text": "IntegratedML creates, trains, validates and uses predictive models through SQL. Training learns from representative data; validation evaluates a trained model using suitable test data. Prediction applies the trained model to new rows. Example: predict an outcome from known features. This lifecycle is different from cube aggregation; model artifacts and datasets need deliberate capacity and access controls."
+        },
+        {
+          "title": "Production: route and retain",
+          "illustration": "Business service envelope to business process gear to business operation envelope. Separate code database and message-data database beneath. Retention calendar and purge bin connected to retained messages.",
+          "text": "An interoperability production runs message-based integration components. Messages, bodies and indexes may grow rapidly. Use documented message-data mappings where separation helps; do not map every runtime global indiscriminately. Schedule and verify supported purge behavior, including retained bodies and related records. Retention policy must support troubleshooting, legal obligations and operational recovery."
+        },
+        {
+          "title": "Turn requirements into budgets",
+          "illustration": "Two small calculators: message-count times payload-size times retained-days; and lag timeline transfer40s + apply50s + refresh120s = 210s. Label all values illustrative.",
+          "text": "Illustrative payload-only retention: 1 million messages per day times 4 KiB times 30 days is about 114.4 GiB, before indexes and overhead. An illustrative serial reporting path of 40 + 50 + 120 seconds gives 210 seconds of lag. Check the actual execution path, processing backlog and measured freshness against the required service target."
+        }
+      ],
+      "warnings": [
+        "BI aggregation, predictive modeling and message routing are different mechanisms.",
+        "Payload estimates exclude overhead; lag budgets depend on the actual path."
+      ]
+    },
+    {
+      "id": 6,
+      "file": "worked-card-storage-cheatsheet.png",
+      "title": "Storage Architecture Cheat Sheet",
+      "subtitle": "Chapter Summary | Resolution, Capacity and Protection",
+      "objectives": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10
+      ],
+      "placement": "summary",
+      "sources": [
+        "GSA_config_namespace_addmap",
+        "GSA_config_database",
+        "GCI",
+        "ROARS_encrypt_dbmgmt",
+        "GREST_securing"
+      ],
+      "panels": [
+        {
+          "title": "Resolve data and code",
+          "illustration": "Namespace with global and routine defaults; separate code/data cylinders; global tree and class-package folder mapping to shared database.",
+          "text": "Namespace: logical environment for accessing code and data. Database: durable storage behind that view. Defaults handle unmapped globals and routines; explicit mappings route selected resources elsewhere. Global mappings can select names or subscript ranges. Routine mappings expose routines. Package mappings expose classes and generated routines, with dependencies checked separately. APP and REPORT may share LOOKUP while retaining separate transaction defaults. Verify resolved targets and authorization."
+        },
+        {
+          "title": "Configure and forecast",
+          "illustration": "IRIS.DAT cylinder beside gear labels directory, block size, expansion and max size; allocated/free/growth bar and two I/O gauges.",
+          "text": "Directory, creation-time block size, expansion and maximum size influence storage behavior. Mount and read-only states affect access. Distinguish allocated database bytes, reusable blocks and filesystem free capacity. Growth still requires available storage. Forecast data and indexes, then add journals, backups, staging and reserves. A 754 GB live-volume budget at 75% utilization needs about 1005 GB provisioned. Measure IOPS and latency too; capacity alone cannot establish performance."
+        },
+        {
+          "title": "Protect the complete request",
+          "illustration": "Caller to REST handler to namespace to database with three shield gates: authenticate, authorize operation/record, database permissions. Separate encryption key and audit document.",
+          "text": "Authentication identifies the caller. Authorization controls allowed operations and record scope. Handler database grants do not automatically enforce the caller's business permissions. Validate input, bind SQL values and expose only intended fields. Database encryption protects an artifact; it does not replace resource permissions or application checks. Protect keys, journals, backups and external files appropriately. An audit trail records relevant actions; recovery records serve a different purpose."
+        },
+        {
+          "title": "Change without losing recovery",
+          "illustration": "APPCODE and APPDATA lifecycle comparison, migration gate with copy/validate/route stages, upgrade rehearsal checklist and independent restore disk.",
+          "text": "Separate code, transactions and message storage when their lifecycles justify it. Separation adds configuration and consistency work; it does not give databases different engine versions in one instance. A mapping cutover requires a data-placement plan, boundary tests and rollback criteria. Rehearse supported upgrade paths with representative data and dependencies. Restore tests must include required journals, encryption keys, external attachments and configuration. Define acceptance checks before the maintenance window."
+        }
+      ],
+      "warnings": [
+        "Mapping changes routing, not existing data placement.",
+        "Encryption, authorization, auditing and recovery solve different problems."
+      ]
+    },
+    {
+      "id": 7,
+      "file": "worked-card-scale-availability-cheatsheet.png",
+      "title": "Scalability & Availability Cheat Sheet",
+      "subtitle": "Chapter Summary | Match the Mechanism to the Requirement",
+      "objectives": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "placement": "summary",
+      "sources": [
+        "GSCALE_ecp_oview",
+        "GSCALE_SHARDING",
+        "GHA_mirror_set_config",
+        "GCI_mirror",
+        "EGBP_messages_db"
+      ],
+      "panels": [
+        {
+          "title": "ECP: shared remote storage",
+          "illustration": "User groups to two app servers with coherent caches; ECP arrows to authoritative data-server cylinders; benchmark gauges.",
+          "text": "ECP distributes application logic and cache working sets across application servers. Durable data remains on data servers, which coordinate shared access. Evaluate it for user concurrency, application CPU and access locality. A cache is neither an independent backup nor another shard. Data-server I/O, network latency and workload placement still matter. Benchmark the same representative operations before and after scaling; adding servers cannot guarantee every bottleneck disappears."
+        },
+        {
+          "title": "Sharding: partition data",
+          "illustration": "Table rows colored by shard placement, coordinator fan-out to three data nodes, partial results merging into aggregate chart.",
+          "text": "Sharding partitions selected table rows and indexes across data nodes and distributes eligible query work. The shard key governs placement. Balanced distribution, suitable joins and representative query shapes determine benefit. Inspect skew and cross-shard work rather than assuming linear speedup. Shards contain parts of a table, not full interchangeable copies. A mirror can provide availability for an appropriate supported topology; partitioning alone is not redundancy."
+        },
+        {
+          "title": "Mirror: maintain service",
+          "illustration": "Primary-to-backup journal arrow, dashed arbiter health links, asynchronous arrow to remote DR instance, role transition timeline.",
+          "text": "A mirror replicates journaled changes for selected databases. The primary and backup form the failover pair; an arbiter assists safe failure assessment and holds no database copy. Asynchronous members can lag and have distinct DR or reporting roles. Automatic failover requires documented safety conditions. DR activation follows a controlled procedure. Test application reconnection and dependencies as well as database state. Keep backups independent of replicated failures."
+        },
+        {
+          "title": "Recovery and workload budgets",
+          "illustration": "RPO/RTO clocks, independent restore disk, external-file folder, upgrade rehearsal document, message backlog bar and reporting freshness timeline.",
+          "text": "RPO concerns acceptable data loss; RTO concerns acceptable service recovery time. Demonstrate both in a representative recovery rehearsal. Protect journals, keys, configuration and external files separately where required. Follow supported upgrade compatibility and member ordering. Message retention and purge affect capacity; analytics builds and refresh affect I/O and freshness. Measure arrival versus processing rates, retained volume and reporting lag. Select architecture from a measured constraint and a testable service requirement."
+        }
+      ],
+      "warnings": [
+        "ECP, sharding, mirroring and backup are complementary tools, not synonyms.",
+        "Availability requires tested service recovery, not only a healthy database role."
+      ]
+    }
+  ],
+  "reused": {
+    "id": 8,
+    "file": "worked-card-complete-cheatsheet.png",
+    "title": "T1.1 Complete Visual Cheat Sheet",
+    "objectives": [
+      1,
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "scope": "Core-concept recap; cards6 and7 complement objectives2,6,7,10. Existing pixels preserved.",
+    "sourceFile": "visual-guide-glossary-01.png",
+    "pixelPreservation": "Identical file bytes; active alias uses worked-* to preserve native PNG in the existing PDF exporter."
+  }
+}

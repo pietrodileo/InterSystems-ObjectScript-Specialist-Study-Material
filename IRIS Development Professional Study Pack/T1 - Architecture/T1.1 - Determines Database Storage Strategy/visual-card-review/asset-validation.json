@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "title": "Namespaces, Databases & Mappings",
+    "file": "worked-card-namespaces-mappings.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ebf79703a1c093c4c4950f0d3df86bbf9e5f52c16c904ae6dffff85f5c39c107",
+    "new": true,
+    "panels": 4,
+    "technicalReview": "Passed manual native-resolution review; copy and source relationships recorded in cards.json and SOURCES.md.",
+    "authoredBodyWords": 194
+  },
+  {
+    "id": 2,
+    "title": "Database Configuration & Storage",
+    "file": "worked-card-database-storage.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "c9997c857a0bc68bfa255f30c5c40b8407189f361a17eafd709f40465d90770e",
+    "new": true,
+    "panels": 4,
+    "technicalReview": "Passed manual native-resolution review; copy and source relationships recorded in cards.json and SOURCES.md.",
+    "authoredBodyWords": 194
+  },
+  {
+    "id": 3,
+    "title": "ECP & Sharding",
+    "file": "worked-card-ecp-sharding.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f0e2ea13bcf4038e3eaf6a37c84f92b727cad3f1e2763ad249ab0391e37d058e",
+    "new": true,
+    "panels": 4,
+    "technicalReview": "Passed manual native-resolution review; copy and source relationships recorded in cards.json and SOURCES.md.",
+    "authoredBodyWords": 208
+  },
+  {
+    "id": 4,
+    "title": "Mirroring & Recovery",
+    "file": "worked-card-mirroring-recovery.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ee80b87f9a97b78899003dcf73189a1141905462ad2cd196cf8c483d43b99e2e",
+    "new": true,
+    "panels": 4,
+    "technicalReview": "Passed manual native-resolution review; copy and source relationships recorded in cards.json and SOURCES.md.",
+    "authoredBodyWords": 200
+  },
+  {
+    "id": 5,
+    "title": "Analytics & Interoperability",
+    "file": "worked-card-analytics-interop.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "3c47c6668627b51b8c6b3072454f4763ac755bdb0fafa8a7bb29f7f9b37f30ac",
+    "new": true,
+    "panels": 4,
+    "technicalReview": "Passed manual native-resolution review; copy and source relationships recorded in cards.json and SOURCES.md.",
+    "authoredBodyWords": 215
+  },
+  {
+    "id": 6,
+    "title": "Storage Architecture Cheat Sheet",
+    "file": "worked-card-storage-cheatsheet.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f4e4d9170689974f13d34b361c2696eae9879888ab9ff7e9a507973597406210",
+    "new": true,
+    "panels": 4,
+    "technicalReview": "Passed manual native-resolution review; copy and source relationships recorded in cards.json and SOURCES.md.",
+    "authoredBodyWords": 265
+  },
+  {
+    "id": 7,
+    "title": "Scalability & Availability Cheat Sheet",
+    "file": "worked-card-scale-availability-cheatsheet.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "a20cb19bf17df2459f092499e3a78959cfe392f06a27efee675afb831bad56f0",
+    "new": true,
+    "panels": 4,
+    "technicalReview": "Passed manual native-resolution review; copy and source relationships recorded in cards.json and SOURCES.md.",
+    "authoredBodyWords": 267
+  },
+  {
+    "id": 8,
+    "title": "T1.1 Complete Visual Cheat Sheet",
+    "file": "worked-card-complete-cheatsheet.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "c61ff694f64e97eab01e1770caf7cb411efbcb48400919dce7dd08ffb7a0e963",
+    "new": false,
+    "panels": 4,
+    "technicalReview": "Passed manual native-resolution review; copy and source relationships recorded in cards.json and SOURCES.md.",
+    "authoredBodyWords": null
+  }
+]

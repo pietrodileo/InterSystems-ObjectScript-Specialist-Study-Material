@@ -1,0 +1,34 @@
+{
+  "pages": 57,
+  "renderedPages": 57,
+  "cardPages": {
+    "1": [
+      2
+    ],
+    "2": [
+      7
+    ],
+    "4": [
+      13
+    ],
+    "3": [
+      16
+    ],
+    "5": [
+      26
+    ],
+    "6": [
+      34
+    ],
+    "7": [
+      35
+    ],
+    "8": [
+      57
+    ]
+  },
+  "cardsEmbeddedWithExactSourcePixels": 8,
+  "imageBoundsChecked": 24,
+  "keyPointSections": 10,
+  "aspectRatiosPreserved": true
+}

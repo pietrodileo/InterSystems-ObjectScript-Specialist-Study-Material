@@ -1,0 +1,16 @@
+{
+  "id": 8,
+  "file": "worked-card-complete-cheatsheet.png",
+  "title": "T1.1 Complete Visual Cheat Sheet",
+  "objectives": [
+    1,
+    3,
+    4,
+    5,
+    8,
+    9
+  ],
+  "scope": "Core-concept recap; cards6 and7 complement objectives2,6,7,10. Existing pixels preserved.",
+  "sourceFile": "visual-guide-glossary-01.png",
+  "pixelPreservation": "Identical file bytes; active alias uses worked-* to preserve native PNG in the existing PDF exporter."
+}

@@ -94,17 +94,21 @@ test('IRIS glossary cards cover every glossary term and retain their prompt-firs
       assert.ok(item.prompt.includes(`- ${term}: ${definition}`), `${chapter.topic}/${term} definition is present verbatim in its prompt`);
     }
 
-    const imagePath = new URL(`${chapter.folder}/visual-guide-glossary-01.png`, pack);
+    const cardFile = chapter.topic === 'T1.1' ? 'worked-card-complete-cheatsheet.png' : 'visual-guide-glossary-01.png';
+    const imagePath = new URL(`${chapter.folder}/${cardFile}`, pack);
     const image = await readFile(imagePath);
+    if (chapter.topic === 'T1.1') {
+      assert.deepEqual(image, await readFile(new URL(`${chapter.folder}/visual-guide-glossary-01.png`, pack)), 'the PDF-native alias reuses the complete card without changing its bytes');
+    }
     assert.equal(image.readUInt32BE(16), 1536, `${chapter.topic} card width`);
     assert.equal(image.readUInt32BE(20), 1024, `${chapter.topic} card height`);
-    const diagram = chapter.diagrams.filter(entry => entry.file.endsWith('/visual-guide-glossary-01.png'));
+    const diagram = chapter.diagrams.filter(entry => entry.file.endsWith(`/${cardFile}`));
     assert.equal(diagram.length, 1, `${chapter.topic} card is available to the Study and Glossary renderers`);
     assert.equal(diagram[0].glossary, true);
     const study = await read(`${chapter.folder}/study.md`);
     const recap = study.split(/^### Visual recap$/m)[1] ?? '';
-    assert.match(recap, /!\[[^\]]+\]\(visual-guide-glossary-01\.png\)/, `${chapter.topic} card is linked in the Visual recap section`);
-    assert.equal((study.match(/visual-guide-glossary-01\.png/g) ?? []).length, 1, `${chapter.topic} card is linked exactly once`);
+    assert.ok(recap.includes(`](${cardFile})`), `${chapter.topic} card is linked in the Visual recap section`);
+    assert.equal(study.split(`](${cardFile})`).length - 1, 1, `${chapter.topic} card is linked exactly once`);
     if (chapter.topic !== 'T1.1') assert.match(study, /\*\*Concepts in context\.\*\*/);
   }
 

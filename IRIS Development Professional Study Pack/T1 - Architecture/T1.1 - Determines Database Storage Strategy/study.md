@@ -16,6 +16,10 @@ The ten objectives retain the course's established numbering and wording. Offici
 
 ### Detailed Notes
 
+![Namespaces, Databases & Mappings — four illustrated panels; Resolve defaults and explicit mappings; share reference data without moving existing nodes or granting permissions.](worked-card-namespaces-mappings.png)
+
+*Illustrated study card 1 of 8 — Resolve defaults and explicit mappings; share reference data without moving existing nodes or granting permissions. Open the image to enlarge it; the complete explanation and accessible text remain below.*
+
 A storage strategy starts by separating the application's logical view from the physical resources it uses.
 
 #### Namespace and database responsibilities
@@ -139,6 +143,10 @@ A small application can reasonably keep code and data together. Separate them wh
 - **Measure the bottleneck** before choosing CPU, cache, storage, topology or retention changes.
 
 ### Detailed Notes
+
+![Database Configuration & Storage — four illustrated panels; Connect database properties, reusable space, growth budgets, lifecycle separation and recovery obligations.](worked-card-database-storage.png)
+
+*Illustrated study card 2 of 8 — Connect database properties, reusable space, growth budgets, lifecycle separation and recovery obligations. Open the image to enlarge it; the complete explanation and accessible text remain below.*
 
 Plan growth from a measured workload and an explicit recovery requirement before selecting a larger topology.
 
@@ -291,6 +299,10 @@ A safe cutover has separate stages: inventory nodes and mappings; arrange a cons
 
 ### Detailed Notes
 
+![Mirroring & Recovery — four illustrated panels; Separate journal replication, safe failover, asynchronous recovery and independent restore.](worked-card-mirroring-recovery.png)
+
+*Illustrated study card 4 of 8 — Separate journal replication, safe failover, asynchronous recovery and independent restore. Open the image to enlarge it; the complete explanation and accessible text remain below.*
+
 Availability design starts with a failure model and a complete inventory of recovery dependencies.
 
 #### Decide which failures the mirror should cover
@@ -358,6 +370,10 @@ Do not treat the backup as a normal second write target. Safe automatic failover
 - **Journals and WIJ** support different recovery mechanisms; size their I/O and storage paths deliberately.
 
 ### Detailed Notes
+
+![ECP & Sharding — four illustrated panels; Compare coherent remote access with partitioned table storage, and test the measured bottleneck.](worked-card-ecp-sharding.png)
+
+*Illustrated study card 3 of 8 — Compare coherent remote access with partitioned table storage, and test the measured bottleneck. Open the image to enlarge it; the complete explanation and accessible text remain below.*
 
 Choose scale settings from the resource that limits the workload, and verify the effect under concurrency.
 
@@ -618,6 +634,10 @@ A production definition is deployable code/configuration; runtime messages are c
 
 ### Detailed Notes
 
+![Analytics & Interoperability — four illustrated panels; Compare BI aggregation, model training and validation, message routing, retention and freshness.](worked-card-analytics-interop.png)
+
+*Illustrated study card 5 of 8 — Compare BI aggregation, model training and validation, message routing, retention and freshness. Open the image to enlarge it; the complete explanation and accessible text remain below.*
+
 Choose analytical structures from the questions, resource impact and required freshness of their results.
 
 #### Separate analytical and operational work
@@ -749,6 +769,16 @@ This storage chapter establishes the boundaries and the architectural tests. Use
 
 *Figure — Trace every workload from its request through persistence, retention and permitted results.*
 
+### Illustrated chapter summary cards
+
+![Storage Architecture Cheat Sheet — Review storage resolution, capacity, upgrade planning and the complete authorization and recovery path.](worked-card-storage-cheatsheet.png)
+
+*Illustrated study card 6 of 8 — Review storage resolution, capacity, upgrade planning and the complete authorization and recovery path.*
+
+![Scalability & Availability Cheat Sheet — Choose scaling and availability mechanisms from measured requirements and rehearsed recovery.](worked-card-scale-availability-cheatsheet.png)
+
+*Illustrated study card 7 of 8 — Choose scaling and availability mechanisms from measured requirements and rehearsed recovery.*
+
 ## Chapter summary
 
 Storage architecture follows the workload and its failure consequences. A namespace decides how an application sees databases; mappings route data and code without moving them; ECP distributes application processing and caches; sharding partitions selected tables; mirrors replicate journaled database updates; and backups and external files need their own recovery plans. Security, capacity, and upgrade decisions must account for the complete path from request to stored data and back.
@@ -784,4 +814,4 @@ Use these as practice scenarios, not as claims about questions that appear on a 
 
 ### Visual recap
 
-![T1.1 Glossary & Cheat Sheet | Namespace; Database; Global mapping; ECP; Sharding; Mirror; BI cube; IntegratedML; Interoperability production](visual-guide-glossary-01.png)
+![T1.1 Glossary & Cheat Sheet | Namespace; Database; Global mapping; ECP; Sharding; Mirror; BI cube; IntegratedML; Interoperability production](worked-card-complete-cheatsheet.png)

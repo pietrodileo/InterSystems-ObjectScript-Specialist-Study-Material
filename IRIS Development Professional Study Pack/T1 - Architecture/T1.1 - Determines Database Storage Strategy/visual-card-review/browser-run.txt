@@ -1,0 +1,488 @@
+{
+  "viewports": [
+    {
+      "width": 320,
+      "theme": "light",
+      "viewport": 320,
+      "documentWidth": 320,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "viewport": 320,
+      "documentWidth": 320,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4941456275155507,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "viewport": 390,
+      "documentWidth": 390,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4953229726743757,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "viewport": 768,
+      "documentWidth": 768,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "viewport": 768,
+      "documentWidth": 768,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.4978623127419626,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498487843211964,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "sections": 10,
+      "explanations": 10,
+      "brokenImages": [],
+      "inlineImages": 18,
+      "boldTerms": 96,
+      "tables": 12,
+      "codeBlocks": 5,
+      "clippedHeadings": [],
+      "cardStyles": [
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        },
+        {
+          "ratio": 1.498983560898308,
+          "naturalRatio": 1.5,
+          "filter": "none"
+        }
+      ]
+    }
+  ],
+  "integration": {
+    "diagrams": 24,
+    "galleryTheory": 23,
+    "files": [
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-namespaces-mappings.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-resource-resolution.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-shared-country.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-database-separation.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-database-storage.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-capacity-budget.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-sharded-query.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-mapping-boundaries.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-mirroring-recovery.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-mirror-failover.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-ecp-sharding.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-ecp-path.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-upgrade-gates.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-security-artifacts.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-message-retention.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-analytics-interop.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-bi-freshness.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-rest-boundaries.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-routing-growth.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-resilience-controls.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-workload-decisions.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-storage-cheatsheet.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-scale-availability-cheatsheet.png"
+    ],
+    "inlineLocations": 18
+  },
+  "pdf": {
+    "fileName": "iris-dev-t1.1-study.pdf",
+    "bytes": 20843951,
+    "title": "IRIS Development Professional · T1.1: Determines Database Storage Strategy · Study",
+    "sections": 2,
+    "imageCount": 23,
+    "placedImages": [
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-namespaces-mappings.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-resource-resolution.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-shared-country.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-database-separation.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-database-storage.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-capacity-budget.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-sharded-query.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-mapping-boundaries.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-mirroring-recovery.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-mirror-failover.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-ecp-sharding.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-ecp-path.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-upgrade-gates.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-security-artifacts.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-message-retention.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-analytics-interop.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-bi-freshness.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-rest-boundaries.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-routing-growth.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-resilience-controls.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-workload-decisions.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-storage-cheatsheet.png",
+      "T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-card-scale-availability-cheatsheet.png"
+    ],
+    "uniquePlacedImages": 23
+  },
+  "fullPdf": {
+    "fileName": "iris-dev-t1.1-full.pdf",
+    "bytes": 23310612,
+    "images": 24
+  },
+  "reference": {
+    "sections": 7,
+    "title": "ObjectScript Specialist Certification Tutor"
+  },
+  "errors": [],
+  "badResponses": []
+}

@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const chapter = resolve(root, 'IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy');
-const output = resolve(chapter, 'editorial-review');
+const output = resolve(chapter, 'visual-card-review');
 await mkdir(output, { recursive: true });
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.md': 'text/plain', '.ttf': 'font/ttf' };
 const server = createServer(async (req, res) => {
@@ -63,7 +63,18 @@ try {
       }));
       assert.ok(observed.documentWidth <= width + 1, JSON.stringify({ width, theme, observed }));
       assert.equal(observed.explanations, 10);
-      assert.equal(observed.inlineImages, 13);
+      assert.equal(observed.inlineImages, 18);
+      const cardStyles = await page.locator('.sections img[src*="worked-card-"]').evaluateAll(images => images.map(img => {
+        const r = img.getBoundingClientRect(), style = getComputedStyle(img);
+        return { ratio: r.width / r.height, naturalRatio: img.naturalWidth / img.naturalHeight, filter: style.filter };
+      }));
+      assert.equal(cardStyles.length, 5);
+      for (const style of cardStyles) {
+        assert.ok(Math.abs(style.ratio - 1.5) < 0.02);
+        assert.equal(style.naturalRatio, 1.5);
+        assert.equal(style.filter, 'none');
+      }
+      observed.cardStyles = cardStyles;
       assert.deepEqual(observed.brokenImages, []);
       assert.deepEqual(observed.clippedHeadings, []);
       await page.evaluate(() => scrollTo(0, 0));
@@ -73,14 +84,22 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
-  const shared = page.locator('.sections figure').filter({ has: page.locator('img[src*="worked-shared-country"]') });
-  if (await shared.count()) await shared.screenshot({ path: resolve(output, 'shared-country-desktop.png') });
+  const shared = page.locator('.sections figure').filter({ has: page.locator('img[src*="worked-card-namespaces-mappings"]') });
+  if (await shared.count()) await shared.screenshot({ path: resolve(output, 'illustrated-card-desktop.png') });
   await page.setViewportSize({ width: 390, height: 1000 });
-  if (await shared.count()) await shared.screenshot({ path: resolve(output, 'shared-country-mobile.png') });
-  const imageLink = page.locator('.sections [data-image-viewer]').filter({ has: page.locator('img[src*="worked-shared-country"]') });
+  if (await shared.count()) await shared.screenshot({ path: resolve(output, 'illustrated-card-mobile.png') });
+  const imageLink = page.locator('.sections [data-image-viewer]').filter({ has: page.locator('img[src*="worked-card-namespaces-mappings"]') });
   await imageLink.click();
   await page.locator('#image-viewer').waitFor({ state: 'visible' });
   await page.screenshot({ path: resolve(output, 'image-viewer-mobile.png') });
+  const fittedWidth = await page.locator('#image-viewport img').evaluate(img => img.getBoundingClientRect().width);
+  await page.locator('#image-zoom-in').click();
+  await page.locator('#image-zoom-in').click();
+  const enlargedWidth = await page.locator('#image-viewport img').evaluate(img => img.getBoundingClientRect().width);
+  assert.ok(enlargedWidth > fittedWidth * 1.4);
+  await page.screenshot({ path: resolve(output, 'image-viewer-mobile-zoom.png') });
+  await page.locator('#image-zoom-out').click();
+  await page.locator('#image-zoom-out').click();
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1440, height: 1000 });
   const integration = await page.evaluate(async () => {
@@ -91,10 +110,10 @@ try {
     return { diagrams: chapter.diagrams.length, galleryTheory: items.length, files: items.map(i => i.file), inlineLocations: items.filter(i => i.locations.length > 1).length };
   });
   assert.equal(new Set(integration.files).size, integration.files.length);
-  assert.equal(integration.galleryTheory, 16);
-  assert.equal(integration.inlineLocations, 13);
+  assert.equal(integration.galleryTheory, 23);
+  assert.equal(integration.inlineLocations, 18);
   await page.locator('.chapter-diagrams > summary').click();
-  assert.equal(await page.locator('.chapter-diagrams img').count(), 16);
+  assert.equal(await page.locator('.chapter-diagrams img').count(), 23);
   await page.screenshot({ path: resolve(output, 'chapter-diagrams-desktop.png') });
   const modelStats = await page.evaluate(async () => {
     const { loadCourse, packPath } = await import('./content.mjs');
@@ -128,12 +147,35 @@ try {
   });
   await writeFile(resolve(output, 'iris-dev-t1.1-study.pdf'), Buffer.from(await page.evaluate(() => window.previewPdfBase64), 'base64'));
   assert.ok(modelStats.bytes > 10000);
-  assert.equal(modelStats.imageCount, 16);
-  assert.equal(modelStats.placedImages.length, 16);
-  assert.equal(modelStats.uniquePlacedImages, 16);
+  assert.equal(modelStats.imageCount, 23);
+  assert.equal(modelStats.placedImages.length, 23);
+  assert.equal(modelStats.uniquePlacedImages, 23);
+  const fullExport = await page.evaluate(async () => {
+    const { loadCourse, packPath } = await import('./content.mjs');
+    const { chapterPdf } = await import('./pdf-content.mjs');
+    const iris = await import('./iris-course-content.mjs');
+    const chapters = await loadCourse(p => fetch(packPath(p, 'iris-dev')).then(r => r.text()));
+    const model = chapterPdf(chapters[0], 'full', iris);
+    const worker = new Worker('./pdf-worker.js');
+    try {
+      const blob = await new Promise((resolve, reject) => {
+        worker.onerror = e => reject(new Error(e.message));
+        worker.onmessage = ({ data }) => { if (data.error) reject(new Error(data.error)); if (data.blob) resolve(data.blob); };
+        worker.postMessage({ model, base: document.baseURI });
+      });
+      const { makePdfDocument } = await import('./pdf-document.mjs');
+      const definition = await makePdfDocument(model, document.baseURI);
+      window.fullPdfBase64 = await new Promise(resolve => {
+        const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]); reader.readAsDataURL(blob);
+      });
+      return { fileName: model.fileName, bytes: blob.size, images: Object.keys(definition.images).length };
+    } finally { worker.terminate(); }
+  });
+  assert.equal(fullExport.images, 24);
+  await writeFile(resolve(output, 'iris-dev-t1.1-full.pdf'), Buffer.from(await page.evaluate(() => window.fullPdfBase64), 'base64'));
   await page.goto(`${base}?course=iris-dev#page=gallery&chapter=T1.1&step=theory`);
   await page.waitForSelector('#gallery-grid img');
-  assert.equal(await page.locator('#gallery-grid img').count(), 16);
+  assert.equal(await page.locator('#gallery-grid img').count(), 23);
   await page.screenshot({ path: resolve(output, 'gallery-desktop.png') });
   await page.goto(`${base}?course=objectscript#topic=T1.2&phase=theory`);
   await page.waitForSelector('.sections > .reading');
@@ -141,7 +183,7 @@ try {
   const reference = { sections: await page.locator('.sections > .reading').count(), title: await page.title() };
   assert.deepEqual(errors, []);
   assert.deepEqual(badResponses, []);
-  const result = { viewports: rows, integration, pdf: modelStats, reference, errors, badResponses };
+  const result = { viewports: rows, integration, pdf: modelStats, fullPdf: fullExport, reference, errors, badResponses };
   await writeFile(resolve(output, 'browser-validation.json'), JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result, null, 2));
 } finally {

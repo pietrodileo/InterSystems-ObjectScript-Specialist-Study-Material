@@ -1,0 +1,26 @@
+{
+  "baseCommit": "006437cfc0afd3e3f394872d582a90418ce61495",
+  "imageHashes": {
+    "visual-guide-01.png": "52a2707c5d372763cb0fac7c7dddbf79e4696f8b63fd59479ce8470a1168c67f",
+    "visual-guide-02.png": "15fcd27dd194c60f384dbcca7718b0b8ca147f7a7d45ddcec962e301214593e9",
+    "visual-guide-03.png": "3d0f50e82ff8491b9e98b51b1e57fab54048e1a6d94dd1a654d593e7d57cdc50",
+    "visual-guide-glossary-01.png": "c61ff694f64e97eab01e1770caf7cb411efbcb48400919dce7dd08ffb7a0e963",
+    "worked-bi-freshness.png": "72a0b60c4f621112a8b0448ca82a38c3a5c5f4f6c681a31f3786585fb1dbc606",
+    "worked-capacity-budget.png": "f6c06f804987b32feb79cbb7945be059072fd3245672170dc18590809ab44869",
+    "worked-concept-database-separation.png": "af6b7ce527719d314a043da9fc13c1b898dd0724da082b740a6b9e66f427d6d5",
+    "worked-concept-ecp-path.png": "1b77719ff77ec46cf4c610f734ea5a91c402ec2c4d03a43ec68706aeb63a9688",
+    "worked-concept-mirror-failover.png": "fc7827905110d680df4d90b78b7d2da203cf6eaa7343f1eac9f224d3f46bea41",
+    "worked-concept-resource-resolution.png": "2de402f5d750515d661e72863101a9575d331b118920d519df1244d9985094ea",
+    "worked-concept-security-artifacts.png": "505b1f33f99f669c182deda98b8f60477e795d2105a294bc3b61e5d060977047",
+    "worked-concept-sharded-query.png": "e270e2ce253624c6797507d34bab9768e205239684d3e3a76f7509d843aebf1f",
+    "worked-mapping-boundaries.png": "0453ac537e0fae823360572da23efb6dc3408e1ef72580a970ff59dc4019afcc",
+    "worked-message-retention.png": "e7f9bfb1b08cfd80bf0b2d40f2623a746a7ed88a913d1484f651bae9a8bd3eb5",
+    "worked-overview-resilience-controls.png": "f5358cae23325868a3abd476f086ca4981c4a5cb58f49cb574ceef1a38b119f0",
+    "worked-overview-routing-growth.png": "fa1a2e10581027c544f81657a09a497963e5b80e091edb38871af0d9c8c6f7ed",
+    "worked-overview-workload-decisions.png": "c6110174f480ba18b3691670befb4bb5f898b09881532ebbc71803c24fd01348",
+    "worked-rest-boundaries.png": "4888c2cce1e4411bf59af2dc713165c12f333779567ef83e49666270c276558e",
+    "worked-shared-country.png": "1a78f3eb6929cf646d06e300ddec1e145219561eb06743c5edb7140e675d8f80",
+    "worked-upgrade-gates.png": "2d01c0865361a3c1c66a45a7fe4ca7f05b61bfa346aec261a6996fac6352e659"
+  },
+  "studyHash": "ab4eb25931e4eb3d7d6309780fb158ba81e0dbe372b1c106346aeefaeaa1450c"
+}
