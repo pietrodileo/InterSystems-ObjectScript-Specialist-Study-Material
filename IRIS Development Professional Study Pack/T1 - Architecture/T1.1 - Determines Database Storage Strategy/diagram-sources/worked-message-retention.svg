@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+    <title id="title">Budget message retention and outage backlog</title><desc id="desc">Illustrative production: 1 million messages/day, 4 KiB average payload. Payload estimates exclude journals, indexes, backups and free-space reserve. Purge configuration must account for both headers and message bodies.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker></defs>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#173735}.title{font-size:44px;font-weight:700}.subtitle{font-size:27px}.node-title{font-size:29px;font-weight:700}.body{font-size:26px}.edge{font-size:23px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:27px}</style>
+    <rect width="1536" height="1024" fill="#fff"/><rect x="25" y="25" width="1486" height="974" rx="25" fill="#fff" stroke="#d5e5e2" stroke-width="2"/>
+    <rect x="25" y="25" width="1486" height="16" rx="8" fill="#087e78"/>
+    <text x="60" y="111" class="title">Budget message retention and outage backlog</text><text x="60" y="164" class="subtitle">Illustrative production: 1 million messages/day, 4 KiB average payload.</text>
+    <polyline points="272.5,410 272.5,480 767.5,480 767.5,410" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="520" y="464" text-anchor="middle" class="edge">Persist</text>
+<polyline points="767.5,410 767.5,480 1262.5,480 1262.5,410" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="1015" y="464" text-anchor="middle" class="edge">Process</text>
+<polyline points="767.5,410 767.5,522.5 767.5,522.5 767.5,635" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="872.5" y="507.5" text-anchor="middle" class="edge">Retention policy</text>
+<polyline points="272.5,815 272,870 1262,870 1262.5,815" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="767" y="856" text-anchor="middle" class="edge">Clear while ingesting</text><rect x="60" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="278" class="node-title">Daily ingress</text>
+      <text x="84" y="324" class="body">1,000,000 x 4,096 bytes</text>
+<text x="84" y="362" class="body">Measure headers and indexes</text>
+<rect x="555" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="278" class="node-title">30-day retained payload</text>
+      <text x="579" y="324" class="body">30,000,000 messages</text>
+<text x="579" y="362" class="body">114.4 GiB payload floor</text>
+<rect x="1050" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="278" class="node-title">Downstream delivery</text>
+      <text x="1074" y="324" class="body">Acknowledgements + retries</text>
+<text x="1074" y="362" class="body">Define idempotent behavior</text>
+<rect x="60" y="635" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="683" class="node-title">3-day outage backlog</text>
+      <text x="84" y="729" class="body">3,000,000 messages</text>
+<text x="84" y="767" class="body">11.4 GiB extra payload</text>
+<rect x="555" y="635" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="683" class="node-title">Supported purge task</text>
+      <text x="579" y="729" class="body">Eligible headers / bodies</text>
+<text x="579" y="767" class="body">Test active-session policy</text>
+<rect x="1050" y="635" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="683" class="node-title">Recovery drain</text>
+      <text x="1074" y="729" class="body">1.5m/day capacity - 1m/day</text>
+<text x="1074" y="767" class="body">0.5m/day net: about 6 days</text>
+    <line x1="60" y1="909" x2="1476" y2="909" stroke="#d5e5e2" stroke-width="2"/>
+    <text x="60" y="950" class="note">Payload estimates exclude journals, indexes, backups and free-space reserve.</text>
+<text x="60" y="985" class="note">Purge configuration must account for both headers and message bodies.</text>
+  </svg>

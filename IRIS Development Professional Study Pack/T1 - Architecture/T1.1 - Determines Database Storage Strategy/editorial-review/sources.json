@@ -1,0 +1,400 @@
+{
+  "checked": "2026-12-28",
+  "scope": "Official-document review, not runtime verification. irislatest is moving; web retrieval exposed both 2026.2 and 2026.3 editions. Direct fetch from the local sandbox failed and was not used as verification.",
+  "certification": {
+    "url": "https://www.intersystems.com/certifications/intersystems-iris-development-professional/",
+    "versionBasis": "2024.1+",
+    "t11Abilities": 10,
+    "verified": "2026-12-28"
+  },
+  "correctedKeys": {
+    "GCI_upgrade": "GCI",
+    "GHA_mirror_set_async": "GHA_mirror_set_config",
+    "GSA_resource": "GSA_using_resources",
+    "GSA_audit": "AAUDIT",
+    "D2IMP_intro": "D2GS_ch_intro"
+  },
+  "references": [
+    {
+      "key": "GORIENT_enviro",
+      "title": "Namespaces and Databases",
+      "edition": "2026.2",
+      "objectives": [
+        1
+      ],
+      "claim": "Logical/physical separation, defaults and mappings",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSA_config_namespace",
+      "title": "Configuring Namespaces",
+      "edition": "2026.2",
+      "objectives": [
+        1
+      ],
+      "claim": "Namespace defaults and configuration",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSA_using_resources",
+      "title": "Using Resources to Protect Assets",
+      "edition": "2026.3",
+      "objectives": [
+        1,
+        7,
+        10
+      ],
+      "claim": "Namespace entry requires Read on globals default; underlying database privileges",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GORIENT_skills",
+      "title": "Useful Skills to Learn",
+      "edition": "2026.2",
+      "objectives": [
+        1
+      ],
+      "claim": "Global reads and writes context",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_skills",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSA_config_namespace_addmap",
+      "title": "Adding Mappings to a Namespace",
+      "edition": "2026.2",
+      "objectives": [
+        1,
+        3
+      ],
+      "claim": "Global/routine/package mappings; inclusive/exclusive boundaries; manual relocation",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "ARES",
+      "title": "System Resource Planning and Management",
+      "edition": "2026.3",
+      "objectives": [
+        2,
+        5
+      ],
+      "claim": "Shared cache and process memory budgets; monitoring",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ARES",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSA_config_database",
+      "title": "Configuring Local Databases",
+      "edition": "2026.3",
+      "objectives": [
+        2
+      ],
+      "claim": "Size, expansion, limits and multivolume considerations",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSCALE_ecp_oview",
+      "title": "Overview of Distributed Caching",
+      "edition": "2026.2",
+      "objectives": [
+        1,
+        2,
+        5
+      ],
+      "claim": "Data-server ownership; caches, locks, remote access and recovery",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSCALE_SHARDING",
+      "title": "Horizontally Scaling for Data Volume with Sharding",
+      "edition": "2026.2",
+      "objectives": [
+        2,
+        5,
+        9
+      ],
+      "claim": "Data placement and distributed query work",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_SHARDING",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GGBL_mapping",
+      "title": "Global Mapping and Subscript-Level Mapping",
+      "edition": "2026.2",
+      "objectives": [
+        3
+      ],
+      "claim": "Global routing scope",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_mapping",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GGBL_structure",
+      "title": "Formal Rules about Globals",
+      "edition": "2026.2",
+      "objectives": [
+        3
+      ],
+      "claim": "Subscript structure and ordering context",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GHA_mirror_set",
+      "title": "Mirroring Architecture and Planning",
+      "edition": "2026.3",
+      "objectives": [
+        4
+      ],
+      "claim": "Failover pair and async roles",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GHA_mirror_set_config",
+      "title": "Configuring Mirroring",
+      "edition": "2026.3",
+      "objectives": [
+        4,
+        9
+      ],
+      "claim": "Mirrored content exclusions, member properties, async roles and separate configuration synchronization",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSA_config_system",
+      "title": "Configuring System Information",
+      "edition": "2026.2",
+      "objectives": [
+        5
+      ],
+      "claim": "System configuration context",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_system",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GCDI_journal",
+      "title": "Journaling Overview",
+      "edition": "2026.2",
+      "objectives": [
+        5
+      ],
+      "claim": "Journal versus WIJ recovery roles",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSCALE_sharding_reference",
+      "title": "Sharding Reference",
+      "edition": "2026.2",
+      "objectives": [
+        5
+      ],
+      "claim": "Compute nodes separate workload and query throughput",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_sharding_reference",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GCI",
+      "title": "Upgrade an Instance",
+      "edition": "2026.2",
+      "objectives": [
+        6
+      ],
+      "claim": "Pre/post-upgrade checks, backup and supported procedures",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GCI_mirror",
+      "title": "Upgrade a Mirrored System",
+      "edition": "2026.3",
+      "objectives": [
+        6
+      ],
+      "claim": "Four procedure choices; no universal backup-first rule",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_mirror",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "ISP_interop",
+      "title": "Supported Version Compatibility",
+      "edition": "2026.3",
+      "objectives": [
+        6
+      ],
+      "claim": "Release-pair and client/topology compatibility",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ISP_interop",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "ROARS_encrypt_dbmgmt",
+      "title": "Using Encrypted Databases",
+      "edition": "2026.3",
+      "objectives": [
+        7
+      ],
+      "claim": "Backup and conversion procedure; key availability",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "ROARS_encrypt_other",
+      "title": "Additional Encryption Information",
+      "edition": "2026.2",
+      "objectives": [
+        7
+      ],
+      "claim": "Online backups are not automatically encrypted; separate journal encryption",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_other",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "AAUDIT",
+      "title": "Auditing",
+      "edition": "2026.3",
+      "objectives": [
+        7
+      ],
+      "claim": "Enable requested system and application audit events",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AAUDIT",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "ECONFIG_intro",
+      "title": "Introduction to Configuration Tasks",
+      "edition": "2026.2",
+      "objectives": [
+        8
+      ],
+      "claim": "Production configuration context",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_intro",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "EGBP_messages_db",
+      "title": "Managing Databases for Productions",
+      "edition": "2026.2",
+      "objectives": [
+        8
+      ],
+      "claim": "Dependent globals to map and migration guidance",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGBP_messages_db",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "EGMG_purge",
+      "title": "Purging Production Data",
+      "edition": "2026.2",
+      "objectives": [
+        8
+      ],
+      "claim": "Header/body purge options and retained body growth",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGMG_purge",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "D2GS_ch_intro",
+      "title": "Introduction to Business Intelligence",
+      "edition": "2026.2",
+      "objectives": [
+        9
+      ],
+      "claim": "BI models, pivots and dashboards",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2GS_ch_intro",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "D2MODEL_ch_build_etc",
+      "title": "Compiling and Building Cubes",
+      "edition": "2026.2",
+      "objectives": [
+        9
+      ],
+      "claim": "Fact/related table population and index build",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2MODEL_ch_build_etc",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GSOD_storage",
+      "title": "Choose an SQL Table Storage Layout",
+      "edition": "2026.3",
+      "objectives": [
+        9
+      ],
+      "claim": "Row/columnar layout distinction and release constraints",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_storage",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GIML_Basics",
+      "title": "IntegratedML Basics",
+      "edition": "2026.2",
+      "objectives": [
+        9
+      ],
+      "claim": "Predictive model lifecycle distinct from aggregation",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIML_Basics",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GREST_intro",
+      "title": "Introduction to Creating REST Services",
+      "edition": "2026.2",
+      "objectives": [
+        10
+      ],
+      "claim": "REST service architecture context",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    },
+    {
+      "key": "GREST_securing",
+      "title": "Securing REST Services",
+      "edition": "2026.3",
+      "objectives": [
+        10
+      ],
+      "claim": "Authentication and authorization distinct; supported auth options",
+      "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing",
+      "verified": "2026-12-28",
+      "method": "Official page opened with web research tool; title and edition inspected; relevant passages reviewed for principal architecture/security claims."
+    }
+  ]
+}

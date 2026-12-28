@@ -26,7 +26,8 @@ test('all imported lessons and recaps remain traceable without shifting the 62 K
       const section = chapter.sections[lesson.targetSection - 1];
       assert.equal(lesson.sourceSection, entry.sourceSections[lesson.sourceSection - 1].sourceSection);
       if (chapter.topic === 'T1.1') {
-        assert.ok(section.studyContent, `T1.1/${lesson.sourceSection} has integrated study content`);
+        assert.ok(section.detail, `T1.1/${lesson.sourceSection} has a full explanation`);
+        assert.ok(section.points.length >= 4, `T1.1/${lesson.sourceSection} has revision Key Points`);
       } else {
         assert.ok(section.sourceTheory.includes(corrected(chapter.topic, lesson.markdown)), `${chapter.topic}/${lesson.sourceSection} source lesson remains traceable with documented technical corrections`);
         assert.ok(!section.detail.includes('Reproduced with permission.'), 'source attribution is not duplicated inside the explanation');
@@ -37,7 +38,7 @@ test('all imported lessons and recaps remain traceable without shifting the 62 K
     else assert.ok(chapter.sections.some(s => s.sourceTheory?.includes(corrected(chapter.topic, entry.sourceRecap))), 'source recaps remain traceable with documented corrections');
   }
   assert.equal(chapters[0].sections[9].sourceTheory, undefined, 'KSA-only secure REST section retains its original source status');
-  assert.ok(chapters[0].sections[9].studyContent.includes('GET /patients/482'));
+  assert.ok(chapters[0].sections[9].detail.includes('GET /patients/482'));
   const wqm = chapters.find(c => c.topic === 'T4.4').sections[2];
   assert.match(wqm.sourceTheory, /supplementary source topic/);
   assert.match(wqm.sourceTheory, /Work Queue Manager/);
@@ -47,15 +48,17 @@ test('T1.1 integrates source topics, keeps mapping boundaries searchable, and ex
   const chapters = await loadCourse(read);
   assert.ok(searchCourse(chapters, 'lower-inclusive').some(m => m.item.topic === 'T1.1' && m.sections.some(s => s.index === 2)));
   const mapping = chapters[0].sections[2];
-  assert.match(mapping.studyContent, /lower-inclusive and upper-exclusive/);
-  assert.match(mapping.studyContent, /\(1\):\(101\)/);
-  assert.equal(mapping.detail, undefined);
+  assert.match(mapping.detail, /lower-inclusive and upper-exclusive/);
+  assert.match(mapping.detail, /\(1\):\(101\)/);
+  assert.equal(mapping.studyContent, undefined);
   const jdbc = chapters.find(c => c.topic === 'T3.2').sections[0];
   assert.match(jdbc.sourceTheory, /Configures secure JDBC/);
   assert.match(jdbc.sourceTheory, /Configures secure ODBC/);
   const study = await read(`${chapters[0].folder}/study.md`);
-  assert.equal((study.match(/^### Official documentation$/gm) ?? []).length, 10);
-  assert.doesNotMatch(study, /^### (?:Key Points|Source Theory|Detailed Notes|Exam Preparation Summary)$/m);
+  for (const boundary of ['Key Points', 'Detailed Notes', 'Documentation References']) {
+    assert.equal(study.split(`### ${boundary}\n`).length - 1, 10);
+  }
+  assert.doesNotMatch(study, /^### (?:Source Theory|Exam Preparation Summary)$/m);
   assert.match(chapters[0].chapterSummary, /20% annual growth/);
   assert.match(chapters[0].chapterSummary, /10 million messages per day/);
   assert.match(chapters[0].glossary, /changes resolution/);

@@ -1,0 +1,2016 @@
+[
+  {
+    "file": "worked-concept-resource-resolution",
+    "title": "Resolve the reference, then access storage",
+    "subtitle": "The namespace selects a route. The target database holds the resource.",
+    "objectives": [
+      1
+    ],
+    "category": "concept",
+    "nodes": [
+      {
+        "id": "g",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Global reference",
+        "lines": [
+          "^Country(\"IT\")",
+          "Check global mapping"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "r",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Routine reference",
+        "lines": [
+          "Do AppRoutine",
+          "Check routine mapping"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "p",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Class/package",
+        "lines": [
+          "App.Service",
+          "Check package mapping"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "gd",
+        "x": 60,
+        "y": 610,
+        "w": 425,
+        "h": 190,
+        "title": "Globals target",
+        "lines": [
+          "Mapped database, or",
+          "globals default"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "rd",
+        "x": 555,
+        "y": 610,
+        "w": 425,
+        "h": 190,
+        "title": "Routines target",
+        "lines": [
+          "Mapped database, or",
+          "routines default"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "pd",
+        "x": 1050,
+        "y": 610,
+        "w": 425,
+        "h": 190,
+        "title": "Code target",
+        "lines": [
+          "Package target, or",
+          "routines default"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "g",
+        "to": "gd",
+        "label": "Resolve data",
+        "kind": "solid"
+      },
+      {
+        "from": "r",
+        "to": "rd",
+        "label": "Resolve routine",
+        "kind": "solid"
+      },
+      {
+        "from": "p",
+        "to": "pd",
+        "label": "Resolve code",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "Mapping changes resolution, not location or permissions.",
+      "Persistent class data needs its own correct storage/global routing."
+    ]
+  },
+  {
+    "file": "worked-shared-country",
+    "title": "Two namespaces, one reference global",
+    "subtitle": "APP and REPORT retain independent transactional defaults.",
+    "objectives": [
+      1
+    ],
+    "category": "worked",
+    "nodes": [
+      {
+        "id": "app",
+        "x": 100,
+        "y": 235,
+        "w": 480,
+        "h": 180,
+        "title": "APP namespace",
+        "lines": [
+          "Default globals: APPDATA",
+          "Map Country -> LOOKUP"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "rep",
+        "x": 955,
+        "y": 235,
+        "w": 480,
+        "h": 180,
+        "title": "REPORT namespace",
+        "lines": [
+          "Default globals: REPORTDATA",
+          "Map Country -> LOOKUP"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "ad",
+        "x": 60,
+        "y": 650,
+        "w": 420,
+        "h": 180,
+        "title": "APPDATA",
+        "lines": [
+          "Orders and app data"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "lk",
+        "x": 558,
+        "y": 650,
+        "w": 420,
+        "h": 180,
+        "title": "LOOKUP",
+        "lines": [
+          "^Country(\"IT\") = \"Italy\""
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "rr",
+        "x": 1055,
+        "y": 650,
+        "w": 420,
+        "h": 180,
+        "title": "REPORTDATA",
+        "lines": [
+          "Independent report data"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "ad",
+        "label": "Default",
+        "kind": "solid",
+        "via": [
+          [
+            340,
+            525
+          ],
+          [
+            270,
+            525
+          ]
+        ]
+      },
+      {
+        "from": "app",
+        "to": "lk",
+        "label": "Mapped Country",
+        "kind": "dashed",
+        "via": [
+          [
+            340,
+            480
+          ],
+          [
+            660,
+            480
+          ]
+        ]
+      },
+      {
+        "from": "rep",
+        "to": "lk",
+        "label": "Mapped Country",
+        "kind": "dashed",
+        "via": [
+          [
+            1195,
+            560
+          ],
+          [
+            870,
+            560
+          ]
+        ]
+      },
+      {
+        "from": "rep",
+        "to": "rr",
+        "label": "Default",
+        "kind": "solid",
+        "via": [
+          [
+            1195,
+            605
+          ],
+          [
+            1265,
+            605
+          ]
+        ]
+      }
+    ],
+    "notes": [
+      "Solid = default data route. Dashed = explicitly mapped global.",
+      "Both country reads reach the same node. No data is copied."
+    ]
+  },
+  {
+    "file": "worked-concept-database-separation",
+    "title": "Choose storage boundaries by lifecycle",
+    "subtitle": "One database can be valid; separation adds control and coordination.",
+    "objectives": [
+      1,
+      6,
+      7
+    ],
+    "category": "concept",
+    "nodes": [
+      {
+        "id": "mono",
+        "x": 70,
+        "y": 240,
+        "w": 530,
+        "h": 210,
+        "title": "One APP database",
+        "lines": [
+          "Code + transactions + reference",
+          "One storage/recovery unit"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "code",
+        "x": 850,
+        "y": 195,
+        "w": 610,
+        "h": 160,
+        "title": "APPCODE",
+        "lines": [
+          "Deployment and code access"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "data",
+        "x": 850,
+        "y": 450,
+        "w": 610,
+        "h": 160,
+        "title": "APPDATA",
+        "lines": [
+          "Growth and transaction recovery"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "ref",
+        "x": 850,
+        "y": 705,
+        "w": 610,
+        "h": 160,
+        "title": "LOOKUP",
+        "lines": [
+          "Managed shared reference updates"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "mono",
+        "to": "code",
+        "label": "Separate code",
+        "kind": "solid",
+        "via": [
+          [
+            720,
+            345
+          ],
+          [
+            720,
+            180
+          ],
+          [
+            1155,
+            180
+          ]
+        ],
+        "labelAt": [
+          725,
+          265
+        ]
+      },
+      {
+        "from": "mono",
+        "to": "data",
+        "label": "Separate data",
+        "kind": "solid",
+        "via": [
+          [
+            720,
+            345
+          ],
+          [
+            720,
+            425
+          ],
+          [
+            1155,
+            425
+          ]
+        ],
+        "labelAt": [
+          725,
+          415
+        ]
+      },
+      {
+        "from": "mono",
+        "to": "ref",
+        "label": "Shared reference",
+        "kind": "dashed",
+        "via": [
+          [
+            650,
+            345
+          ],
+          [
+            650,
+            680
+          ],
+          [
+            1155,
+            680
+          ]
+        ],
+        "labelAt": [
+          725,
+          665
+        ]
+      }
+    ],
+    "notes": [
+      "More files do not create independent disks or failure domains.",
+      "Restore the related database set to a consistent application state."
+    ]
+  },
+  {
+    "file": "worked-capacity-budget",
+    "title": "Space and service rate are separate budgets",
+    "subtitle": "Illustrative live-volume forecast; operational copies are additional.",
+    "objectives": [
+      2
+    ],
+    "category": "worked",
+    "nodes": [
+      {
+        "id": "live",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Projected live data",
+        "lines": [
+          "580 GB after growth"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "idx",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Include indexes",
+        "lines": [
+          "580 x 1.30 = 754 GB"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "reserve",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "25% final free space",
+        "lines": [
+          "754 / 0.75 = 1,005 GB"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "iops",
+        "x": 60,
+        "y": 610,
+        "w": 425,
+        "h": 180,
+        "title": "Physical demand",
+        "lines": [
+          "16,000 IOPS at 8 KiB",
+          "About 125 MiB/s"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "margin",
+        "x": 555,
+        "y": 610,
+        "w": 425,
+        "h": 180,
+        "title": "Illustrative headroom",
+        "lines": [
+          "25% more IOPS",
+          "Target: 20,000 IOPS"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "copies",
+        "x": 1050,
+        "y": 610,
+        "w": 425,
+        "h": 180,
+        "title": "Separate budgets",
+        "lines": [
+          "Journals, backups, replicas",
+          "Restore and replay time"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "live",
+        "to": "idx",
+        "label": "+ indexes",
+        "kind": "solid"
+      },
+      {
+        "from": "idx",
+        "to": "reserve",
+        "label": "/ used fraction",
+        "kind": "solid"
+      },
+      {
+        "from": "iops",
+        "to": "margin",
+        "label": "x 1.25",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "Percentages are scenario choices, not IRIS defaults.",
+      "Configured maximum, allocated size and filesystem free space differ."
+    ]
+  },
+  {
+    "file": "worked-concept-sharded-query",
+    "title": "Distribute eligible table data and query work",
+    "subtitle": "Conceptual sharded aggregate; placement follows the configured shard key.",
+    "objectives": [
+      2,
+      5,
+      9
+    ],
+    "category": "concept",
+    "nodes": [
+      {
+        "id": "query",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "SQL client",
+        "lines": [
+          "SELECT SUM(Amount)",
+          "FROM eligible sharded table"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "coord",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Query coordination",
+        "lines": [
+          "Distribute shard-local work",
+          "Combine partial results"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "result",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "One SQL result",
+        "lines": [
+          "SUM across partial results"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "a",
+        "x": 260,
+        "y": 635,
+        "w": 450,
+        "h": 180,
+        "title": "Shard data server A",
+        "lines": [
+          "Partition of rows + indexes",
+          "Compute local aggregate"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "b",
+        "x": 830,
+        "y": 635,
+        "w": 450,
+        "h": 180,
+        "title": "Shard data server B",
+        "lines": [
+          "Different rows + indexes",
+          "Compute local aggregate"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "query",
+        "to": "coord",
+        "label": "SQL",
+        "kind": "solid"
+      },
+      {
+        "from": "coord",
+        "to": "result",
+        "label": "Result",
+        "kind": "solid"
+      },
+      {
+        "from": "coord",
+        "to": "a",
+        "label": "Work / partials",
+        "kind": "double",
+        "via": [
+          [
+            768,
+            510
+          ],
+          [
+            485,
+            510
+          ]
+        ]
+      },
+      {
+        "from": "coord",
+        "to": "b",
+        "label": "Work / partials",
+        "kind": "double",
+        "via": [
+          [
+            768,
+            560
+          ],
+          [
+            1055,
+            560
+          ]
+        ]
+      }
+    ],
+    "notes": [
+      "Arrows show work and partial results, not a full copy on every node.",
+      "Skew and cross-shard operations can limit scaling."
+    ]
+  },
+  {
+    "file": "worked-mapping-boundaries",
+    "title": "Map the boundary without moving the data",
+    "subtitle": "Numeric facility IDs; lower-inclusive, upper-exclusive ranges.",
+    "objectives": [
+      3
+    ],
+    "category": "worked",
+    "nodes": [
+      {
+        "id": "low",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Facilities 1 ... 100",
+        "lines": [
+          "Mapping (1):(101)",
+          "100 is included"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "high",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Facilities 101 ... 200",
+        "lines": [
+          "Mapping (101):(201)",
+          "101 starts the next range"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "outside",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Facility 201",
+        "lines": [
+          "Outside both ranges",
+          "Inspect other rule / default"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "a",
+        "x": 60,
+        "y": 620,
+        "w": 425,
+        "h": 180,
+        "title": "FACILITY_A",
+        "lines": [
+          "^DemoFacility(100,...)"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "b",
+        "x": 555,
+        "y": 620,
+        "w": 425,
+        "h": 180,
+        "title": "FACILITY_B",
+        "lines": [
+          "^DemoFacility(101,...)"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "d",
+        "x": 1050,
+        "y": 620,
+        "w": 425,
+        "h": 180,
+        "title": "Other/default target",
+        "lines": [
+          "Do not assume A or B"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "low",
+        "to": "a",
+        "label": "Resolve",
+        "kind": "solid"
+      },
+      {
+        "from": "high",
+        "to": "b",
+        "label": "Resolve",
+        "kind": "solid"
+      },
+      {
+        "from": "outside",
+        "to": "d",
+        "label": "Resolve",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "Changing the mapping does not migrate pre-existing nodes.",
+      "Verify collation and check both logical output and physical placement."
+    ]
+  },
+  {
+    "file": "worked-concept-mirror-failover",
+    "title": "Replicate changes; promote only after a safe decision",
+    "subtitle": "Normal replication and a later role transition are different states.",
+    "objectives": [
+      4
+    ],
+    "category": "concept",
+    "nodes": [
+      {
+        "id": "p",
+        "x": 60,
+        "y": 225,
+        "w": 425,
+        "h": 190,
+        "title": "Primary: normal state",
+        "lines": [
+          "Application reads/writes",
+          "Selected journaled databases"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "b",
+        "x": 555,
+        "y": 225,
+        "w": 425,
+        "h": 190,
+        "title": "Failover backup",
+        "lines": [
+          "Receives journal changes",
+          "Not a second write primary"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "as",
+        "x": 1050,
+        "y": 225,
+        "w": 425,
+        "h": 190,
+        "title": "Async reporting / DR",
+        "lines": [
+          "Separate replication path",
+          "May lag; role-specific use"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "gate",
+        "x": 60,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "Primary unavailable",
+        "lines": [
+          "Member state + arbitration",
+          "Configured failover procedure"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "new",
+        "x": 555,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "Backup becomes primary",
+        "lines": [
+          "Required databases ready",
+          "Applications reconnect"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "ext",
+        "x": 1050,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "Outside mirror content",
+        "lines": [
+          "External files, system DBs",
+          "Independent backups needed"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "p",
+        "to": "b",
+        "label": "Journal changes",
+        "kind": "solid",
+        "labelAt": [
+          520,
+          460
+        ]
+      },
+      {
+        "from": "p",
+        "to": "as",
+        "label": "Async journal flow",
+        "kind": "dashed",
+        "via": [
+          [
+            272,
+            470
+          ],
+          [
+            1262,
+            470
+          ]
+        ],
+        "labelAt": [
+          1130,
+          510
+        ]
+      },
+      {
+        "from": "gate",
+        "to": "new",
+        "label": "Safe role decision",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "One primary in the failover pair; async is not an automatic backup role.",
+      "RPO/RTO include network, recovery and application dependencies."
+    ]
+  },
+  {
+    "file": "worked-concept-ecp-path",
+    "title": "ECP: run applications near coherent caches",
+    "subtitle": "The data server owns durable storage and coordinates caches and locks.",
+    "objectives": [
+      1,
+      5
+    ],
+    "category": "concept",
+    "nodes": [
+      {
+        "id": "req",
+        "x": 60,
+        "y": 235,
+        "w": 425,
+        "h": 180,
+        "title": "User requests",
+        "lines": [
+          "Application workload",
+          "Route by capacity/locality"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "a",
+        "x": 555,
+        "y": 235,
+        "w": 425,
+        "h": 180,
+        "title": "Application server A",
+        "lines": [
+          "Business logic + local cache",
+          "Remote database assignment"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "b",
+        "x": 1050,
+        "y": 235,
+        "w": 425,
+        "h": 180,
+        "title": "Application server B",
+        "lines": [
+          "Business logic + local cache",
+          "Same shared data available"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "ds",
+        "x": 555,
+        "y": 640,
+        "w": 425,
+        "h": 190,
+        "title": "Data server",
+        "lines": [
+          "Databases + journals",
+          "Cache coherence + locks"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "measure",
+        "x": 60,
+        "y": 640,
+        "w": 425,
+        "h": 190,
+        "title": "Measure the limit",
+        "lines": [
+          "App CPU, network, cache",
+          "Data-server I/O and waits"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "req",
+        "to": "a",
+        "label": "Requests",
+        "kind": "solid",
+        "labelAt": [
+          520,
+          455
+        ]
+      },
+      {
+        "from": "req",
+        "to": "b",
+        "label": "Requests",
+        "kind": "solid",
+        "via": [
+          [
+            272,
+            475
+          ],
+          [
+            1262,
+            475
+          ]
+        ],
+        "labelAt": [
+          1200,
+          515
+        ]
+      },
+      {
+        "from": "a",
+        "to": "ds",
+        "label": "Remote access",
+        "kind": "double",
+        "labelAt": [
+          665,
+          605
+        ]
+      },
+      {
+        "from": "b",
+        "to": "ds",
+        "label": "Data / coordination",
+        "kind": "double",
+        "via": [
+          [
+            1262,
+            540
+          ],
+          [
+            870,
+            540
+          ]
+        ],
+        "labelAt": [
+          1110,
+          590
+        ]
+      }
+    ],
+    "notes": [
+      "Caches hold reusable database data; they are not shard partitions.",
+      "Adding application servers does not remove a shared data-server bottleneck."
+    ]
+  },
+  {
+    "file": "worked-upgrade-gates",
+    "title": "Rehearse before crossing the production gate",
+    "subtitle": "One engine version per instance, even with separate code/data databases.",
+    "objectives": [
+      6
+    ],
+    "category": "worked",
+    "nodes": [
+      {
+        "id": "inv",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Inventory exact versions",
+        "lines": [
+          "Engine, drivers, topology",
+          "Mappings, jobs, credentials"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "restore",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Restore test environment",
+        "lines": [
+          "Verified backup + source",
+          "Supported upgrade path"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "test",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Measure acceptance",
+        "lines": [
+          "Compile + application tests",
+          "Correctness, security, latency"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "fix",
+        "x": 60,
+        "y": 635,
+        "w": 425,
+        "h": 180,
+        "title": "If acceptance fails",
+        "lines": [
+          "Resolve incompatibilities",
+          "Rehearse recovery again"
+        ],
+        "tone": "amber"
+      },
+      {
+        "id": "gate",
+        "x": 555,
+        "y": 635,
+        "w": 425,
+        "h": 180,
+        "title": "Acceptance gate",
+        "lines": [
+          "Tested recovery available",
+          "Exact mirror/ECP procedure"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "prod",
+        "x": 1050,
+        "y": 635,
+        "w": 425,
+        "h": 180,
+        "title": "Supported production step",
+        "lines": [
+          "Follow release procedure",
+          "Verify data + service health"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "inv",
+        "to": "restore",
+        "label": "Inventory",
+        "kind": "solid"
+      },
+      {
+        "from": "restore",
+        "to": "test",
+        "label": "Rehearse",
+        "kind": "solid"
+      },
+      {
+        "from": "test",
+        "to": "gate",
+        "label": "Pass",
+        "kind": "solid",
+        "via": [
+          [
+            1262,
+            510
+          ],
+          [
+            768,
+            510
+          ]
+        ]
+      },
+      {
+        "from": "gate",
+        "to": "prod",
+        "label": "Proceed",
+        "kind": "solid"
+      },
+      {
+        "from": "gate",
+        "to": "fix",
+        "label": "Fail / stop",
+        "kind": "dashed"
+      }
+    ],
+    "notes": [
+      "Code redeploy does not reverse an incompatible data migration.",
+      "Do not generalize one mirror upgrade sequence to every release pair."
+    ]
+  },
+  {
+    "file": "worked-concept-security-artifacts",
+    "title": "Protect each artifact and each access boundary",
+    "subtitle": "Database encryption is one control in a wider storage security design.",
+    "objectives": [
+      7
+    ],
+    "category": "concept",
+    "nodes": [
+      {
+        "id": "identity",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Caller + service identity",
+        "lines": [
+          "Authenticate / authorize",
+          "Business record scope"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "db",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Resolved database",
+        "lines": [
+          "Read / Write resource grants",
+          "Optional database encryption"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "keys",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Key availability",
+        "lines": [
+          "Restrict key access",
+          "Rehearse authorized recovery"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "journal",
+        "x": 60,
+        "y": 625,
+        "w": 425,
+        "h": 180,
+        "title": "Journals + audit",
+        "lines": [
+          "Separate protection choices",
+          "Recovery != business audit"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "backup",
+        "x": 555,
+        "y": 625,
+        "w": 425,
+        "h": 180,
+        "title": "Backups + exports",
+        "lines": [
+          "Verify actual protection",
+          "Database setting not proof"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "file",
+        "x": 1050,
+        "y": 625,
+        "w": 425,
+        "h": 180,
+        "title": "External attachments",
+        "lines": [
+          "Filesystem controls",
+          "Separate retention / recovery"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "identity",
+        "to": "db",
+        "label": "Permitted access",
+        "kind": "solid"
+      },
+      {
+        "from": "keys",
+        "to": "db",
+        "label": "Required keys",
+        "kind": "solid"
+      },
+      {
+        "from": "db",
+        "to": "backup",
+        "label": "Copies need checks",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "An authorized process can read plaintext from encrypted storage.",
+      "Include TLS, backups, keys and external files in the recovery test."
+    ]
+  },
+  {
+    "file": "worked-message-retention",
+    "title": "Budget message retention and outage backlog",
+    "subtitle": "Illustrative production: 1 million messages/day, 4 KiB average payload.",
+    "objectives": [
+      8
+    ],
+    "category": "worked",
+    "nodes": [
+      {
+        "id": "in",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Daily ingress",
+        "lines": [
+          "1,000,000 x 4,096 bytes",
+          "Measure headers and indexes"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "keep",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "30-day retained payload",
+        "lines": [
+          "30,000,000 messages",
+          "114.4 GiB payload floor"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "out",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Downstream delivery",
+        "lines": [
+          "Acknowledgements + retries",
+          "Define idempotent behavior"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "back",
+        "x": 60,
+        "y": 635,
+        "w": 425,
+        "h": 180,
+        "title": "3-day outage backlog",
+        "lines": [
+          "3,000,000 messages",
+          "11.4 GiB extra payload"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "purge",
+        "x": 555,
+        "y": 635,
+        "w": 425,
+        "h": 180,
+        "title": "Supported purge task",
+        "lines": [
+          "Eligible headers / bodies",
+          "Test active-session policy"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "drain",
+        "x": 1050,
+        "y": 635,
+        "w": 425,
+        "h": 180,
+        "title": "Recovery drain",
+        "lines": [
+          "1.5m/day capacity - 1m/day",
+          "0.5m/day net: about 6 days"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "in",
+        "to": "keep",
+        "label": "Persist",
+        "kind": "solid"
+      },
+      {
+        "from": "keep",
+        "to": "out",
+        "label": "Process",
+        "kind": "solid"
+      },
+      {
+        "from": "keep",
+        "to": "purge",
+        "label": "Retention policy",
+        "kind": "solid"
+      },
+      {
+        "from": "back",
+        "to": "drain",
+        "label": "Clear while ingesting",
+        "kind": "solid",
+        "via": [
+          [
+            272,
+            870
+          ],
+          [
+            1262,
+            870
+          ]
+        ]
+      }
+    ],
+    "notes": [
+      "Payload estimates exclude journals, indexes, backups and free-space reserve.",
+      "Purge configuration must account for both headers and message bodies."
+    ]
+  },
+  {
+    "file": "worked-bi-freshness",
+    "title": "Choose isolation within the freshness target",
+    "subtitle": "Illustrative serial lag budget for a dashboard on a reporting path.",
+    "objectives": [
+      9
+    ],
+    "category": "worked",
+    "nodes": [
+      {
+        "id": "src",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Operational source",
+        "lines": [
+          "Transactions + current data",
+          "Direct SQL is another option"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "transfer",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Journal transfer",
+        "lines": [
+          "40 seconds observed lag",
+          "Async path to reporting"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "apply",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "Reporting apply",
+        "lines": [
+          "50 seconds additional lag",
+          "Queryable reporting state"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "cube",
+        "x": 1050,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "BI refresh / build",
+        "lines": [
+          "120 seconds additional lag",
+          "Derived facts + indexes"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "dash",
+        "x": 555,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "Dashboard result",
+        "lines": [
+          "210 seconds before query/cache",
+          "Target: less than 300 seconds"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "budget",
+        "x": 60,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "Remaining lag budget",
+        "lines": [
+          "90 seconds for scheduling",
+          "query and cache effects"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "src",
+        "to": "transfer",
+        "label": "Replicate",
+        "kind": "solid"
+      },
+      {
+        "from": "transfer",
+        "to": "apply",
+        "label": "Transfer",
+        "kind": "solid"
+      },
+      {
+        "from": "apply",
+        "to": "cube",
+        "label": "Refresh",
+        "kind": "solid"
+      },
+      {
+        "from": "cube",
+        "to": "dash",
+        "label": "Read analysis",
+        "kind": "solid"
+      },
+      {
+        "from": "dash",
+        "to": "budget",
+        "label": "Check target",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "A BI cube, a columnar SQL layout and IntegratedML are distinct features.",
+      "Measure transaction impact and report freshness under concurrent load."
+    ]
+  },
+  {
+    "file": "worked-rest-boundaries",
+    "title": "Authorize the patient request before exposing data",
+    "subtitle": "GET /patients/42: caller permissions differ from handler database grants.",
+    "objectives": [
+      10
+    ],
+    "category": "worked",
+    "nodes": [
+      {
+        "id": "tls",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "1. Protected transport",
+        "lines": [
+          "TLS + endpoint validation",
+          "Protect data in transit"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "auth",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "2. Caller identity",
+        "lines": [
+          "Validate credentials/token",
+          "Reject invalid credentials"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "op",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "3. Operation permission",
+        "lines": [
+          "Is this action permitted?",
+          "Apply documented denial"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "record",
+        "x": 1050,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "4. Record scope",
+        "lines": [
+          "May caller access patient 42?",
+          "Validate input; bind values"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "store",
+        "x": 555,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "5. Resolved storage",
+        "lines": [
+          "Handler resource permissions",
+          "Mappings select database"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "resp",
+        "x": 60,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "6. Deliberate response",
+        "lines": [
+          "Only permitted fields",
+          "Safe errors and audit events"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tls",
+        "to": "auth",
+        "label": "Request",
+        "kind": "solid"
+      },
+      {
+        "from": "auth",
+        "to": "op",
+        "label": "Authenticated",
+        "kind": "solid"
+      },
+      {
+        "from": "op",
+        "to": "record",
+        "label": "Operation allowed",
+        "kind": "solid"
+      },
+      {
+        "from": "record",
+        "to": "store",
+        "label": "Record allowed",
+        "kind": "solid"
+      },
+      {
+        "from": "store",
+        "to": "resp",
+        "label": "Read / serialize",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "Failure at a check returns the service's documented error policy.",
+      "TLS, mappings and a valid token do not grant access to every patient."
+    ]
+  },
+  {
+    "file": "worked-overview-routing-growth",
+    "title": "Storage strategy starts with resolution and lifecycle",
+    "subtitle": "T1.1 overview | objectives 1–3",
+    "objectives": [
+      1,
+      2,
+      3
+    ],
+    "category": "overview",
+    "nodes": [
+      {
+        "id": "ns",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "1. Logical view",
+        "lines": [
+          "Namespace defaults + mappings",
+          "Resolve references predictably"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "db",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "1. Physical placement",
+        "lines": [
+          "Code / data / reference DBs",
+          "Choose lifecycle boundaries"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "growth",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "2. Measure growth",
+        "lines": [
+          "Rows, indexes, retention",
+          "Space + IOPS + recovery"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "map",
+        "x": 60,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "3. Stable partition key",
+        "lines": [
+          "Global name + subscripts",
+          "Check half-open boundaries"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "cut",
+        "x": 555,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "3. Planned cutover",
+        "lines": [
+          "Move data consistently",
+          "Then change and test routing"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "scale",
+        "x": 1050,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "2. Match the constraint",
+        "lines": [
+          "Local resources / ECP / shards",
+          "Confirm with real workload"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ns",
+        "to": "db",
+        "label": "Select target",
+        "kind": "solid"
+      },
+      {
+        "from": "db",
+        "to": "growth",
+        "label": "Budget lifecycle",
+        "kind": "solid"
+      },
+      {
+        "from": "map",
+        "to": "cut",
+        "label": "Migration separate",
+        "kind": "solid"
+      },
+      {
+        "from": "growth",
+        "to": "scale",
+        "label": "Choose response",
+        "kind": "solid"
+      },
+      {
+        "from": "cut",
+        "to": "scale",
+        "label": "Re-measure",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "A mapping neither copies nodes nor grants permissions.",
+      "Shared remote access, distributed placement and physical space are distinct."
+    ]
+  },
+  {
+    "file": "worked-overview-resilience-controls",
+    "title": "Compose availability, capacity and protection",
+    "subtitle": "T1.1 overview | objectives 4–7",
+    "objectives": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "category": "overview",
+    "nodes": [
+      {
+        "id": "ha",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "4. Availability goal",
+        "lines": [
+          "RPO/RTO + failure domain",
+          "Mirror pair and async roles"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "scale",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "5. Scale the resource",
+        "lines": [
+          "Cache, processes, locks, I/O",
+          "ECP versus data partitions"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "upgrade",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "6. Change safely",
+        "lines": [
+          "Exact supported release path",
+          "Restore and rehearse"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "recover",
+        "x": 60,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "4. Complete recovery",
+        "lines": [
+          "Database set + external files",
+          "Independent backups"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "protect",
+        "x": 555,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "7. Protect every path",
+        "lines": [
+          "Resources + business policy",
+          "Encryption + keys + audit"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "accept",
+        "x": 1050,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "6–7. Acceptance evidence",
+        "lines": [
+          "Correctness + permissions",
+          "Recovery + measured latency"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ha",
+        "to": "recover",
+        "label": "Dependencies",
+        "kind": "solid"
+      },
+      {
+        "from": "scale",
+        "to": "protect",
+        "label": "Budget protection",
+        "kind": "solid"
+      },
+      {
+        "from": "upgrade",
+        "to": "accept",
+        "label": "Rehearsal",
+        "kind": "solid"
+      },
+      {
+        "from": "recover",
+        "to": "protect",
+        "label": "Access + keys",
+        "kind": "solid"
+      },
+      {
+        "from": "protect",
+        "to": "accept",
+        "label": "Verify controls",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "Replication does not replace backup; encryption does not replace authorization.",
+      "One instance runs one engine version; follow topology-specific upgrade rules."
+    ]
+  },
+  {
+    "file": "worked-overview-workload-decisions",
+    "title": "Trace workload costs to useful and permitted results",
+    "subtitle": "T1.1 overview | objectives 8–10",
+    "objectives": [
+      8,
+      9,
+      10
+    ],
+    "category": "overview",
+    "nodes": [
+      {
+        "id": "prod",
+        "x": 60,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "8. Interoperability",
+        "lines": [
+          "Ingress -> persisted messages",
+          "Backlog + retention + purge"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "bi",
+        "x": 555,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "9. Analytical workload",
+        "lines": [
+          "Source -> reporting / cube",
+          "Build cost + freshness"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "rest",
+        "x": 1050,
+        "y": 230,
+        "w": 425,
+        "h": 180,
+        "title": "10. REST request",
+        "lines": [
+          "Identity -> operation -> record",
+          "Validate before storage access"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "del",
+        "x": 60,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "8. Reliable processing",
+        "lines": [
+          "ACK / retry / idempotency",
+          "Persistence alone is not delivery"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "report",
+        "x": 555,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "9. Acceptable result",
+        "lines": [
+          "Transaction impact measured",
+          "End-to-end lag within target"
+        ],
+        "tone": "teal"
+      },
+      {
+        "id": "allowed",
+        "x": 1050,
+        "y": 630,
+        "w": 425,
+        "h": 180,
+        "title": "10. Permitted response",
+        "lines": [
+          "Least privilege + narrow output",
+          "Safe errors and logs"
+        ],
+        "tone": "teal"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prod",
+        "to": "del",
+        "label": "Recover / replay",
+        "kind": "solid"
+      },
+      {
+        "from": "bi",
+        "to": "report",
+        "label": "Measure / refresh",
+        "kind": "solid"
+      },
+      {
+        "from": "rest",
+        "to": "allowed",
+        "label": "Enforce / return",
+        "kind": "solid"
+      }
+    ],
+    "notes": [
+      "All three workloads consume storage, I/O, CPU and recovery capacity.",
+      "Different controls solve retention, freshness and authorization requirements."
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+    <title id="title">Map the boundary without moving the data</title><desc id="desc">Numeric facility IDs; lower-inclusive, upper-exclusive ranges. Changing the mapping does not migrate pre-existing nodes. Verify collation and check both logical output and physical placement.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker></defs>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#173735}.title{font-size:44px;font-weight:700}.subtitle{font-size:27px}.node-title{font-size:29px;font-weight:700}.body{font-size:26px}.edge{font-size:23px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:27px}</style>
+    <rect width="1536" height="1024" fill="#fff"/><rect x="25" y="25" width="1486" height="974" rx="25" fill="#fff" stroke="#d5e5e2" stroke-width="2"/>
+    <rect x="25" y="25" width="1486" height="16" rx="8" fill="#087e78"/>
+    <text x="60" y="111" class="title">Map the boundary without moving the data</text><text x="60" y="164" class="subtitle">Numeric facility IDs; lower-inclusive, upper-exclusive ranges.</text>
+    <polyline points="272.5,410 272.5,515 272.5,515 272.5,620" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="377.5" y="500" text-anchor="middle" class="edge">Resolve</text>
+<polyline points="767.5,410 767.5,515 767.5,515 767.5,620" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="872.5" y="500" text-anchor="middle" class="edge">Resolve</text>
+<polyline points="1262.5,410 1262.5,515 1262.5,515 1262.5,620" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="1367.5" y="500" text-anchor="middle" class="edge">Resolve</text><rect x="60" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="278" class="node-title">Facilities 1 ... 100</text>
+      <text x="84" y="324" class="body">Mapping (1):(101)</text>
+<text x="84" y="362" class="body">100 is included</text>
+<rect x="555" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="278" class="node-title">Facilities 101 ... 200</text>
+      <text x="579" y="324" class="body">Mapping (101):(201)</text>
+<text x="579" y="362" class="body">101 starts the next range</text>
+<rect x="1050" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="278" class="node-title">Facility 201</text>
+      <text x="1074" y="324" class="body">Outside both ranges</text>
+<text x="1074" y="362" class="body">Inspect other rule / default</text>
+<rect x="60" y="620" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="668" class="node-title">FACILITY_A</text>
+      <text x="84" y="714" class="body">^DemoFacility(100,...)</text>
+<rect x="555" y="620" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="668" class="node-title">FACILITY_B</text>
+      <text x="579" y="714" class="body">^DemoFacility(101,...)</text>
+<rect x="1050" y="620" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="668" class="node-title">Other/default target</text>
+      <text x="1074" y="714" class="body">Do not assume A or B</text>
+    <line x1="60" y1="909" x2="1476" y2="909" stroke="#d5e5e2" stroke-width="2"/>
+    <text x="60" y="950" class="note">Changing the mapping does not migrate pre-existing nodes.</text>
+<text x="60" y="985" class="note">Verify collation and check both logical output and physical placement.</text>
+  </svg>

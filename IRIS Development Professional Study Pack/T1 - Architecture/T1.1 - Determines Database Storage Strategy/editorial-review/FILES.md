@@ -1,0 +1,87 @@
+# File creati e modificati da questo intervento
+
+Tre file esistenti modificati: study.md e visuals.md di T1.1, e tutor/iris-source-theory.test.mjs. Gli altri file qui elencati sono nuovi. I diff indipendenti presenti nel repository non sono inclusi.
+
+- .github/scripts/build-iris-t11-diagrams.mjs
+- .github/scripts/inspect-iris-t11-pdf.py
+- .github/scripts/validate-iris-t11.mjs
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/diagrams.json
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-bi-freshness.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-capacity-budget.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-concept-database-separation.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-concept-ecp-path.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-concept-mirror-failover.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-concept-resource-resolution.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-concept-security-artifacts.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-concept-sharded-query.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-mapping-boundaries.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-message-retention.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-overview-resilience-controls.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-overview-routing-growth.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-overview-workload-decisions.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-rest-boundaries.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-shared-country.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/diagram-sources/worked-upgrade-gates.svg
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/1440-dark.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/1440-light.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/1920-dark.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/1920-light.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/320-dark.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/320-light.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/390-dark.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/390-light.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/768-dark.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/768-light.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/AUDIT.md
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/COVERAGE.md
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/DIAGRAM-INVENTORY.md
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/FILES.md
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/REPORT.md
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/SOURCES.md
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/baseline.json
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/browser-run.txt
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/browser-validation.json
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/chapter-diagrams-desktop.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/coverage.json
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/files.json
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/gallery-desktop.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/image-viewer-mobile.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/iris-dev-t1.1-study.pdf
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/objectscript-reference-desktop.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-contact-sheet.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-page-01.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-page-04.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-page-05.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-page-09.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-page-11.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-page-16.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-page-24.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-page-31.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-text.txt
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/pdf-validation.json
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/rendered-text.txt
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/scope-validation.json
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/shared-country-desktop.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/shared-country-mobile.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/sources.json
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/editorial-review/tests.txt
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/study.md
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/visuals.md
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-bi-freshness.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-capacity-budget.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-database-separation.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-ecp-path.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-mirror-failover.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-resource-resolution.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-security-artifacts.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-concept-sharded-query.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-mapping-boundaries.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-message-retention.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-resilience-controls.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-routing-growth.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-overview-workload-decisions.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-rest-boundaries.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-shared-country.png
+- IRIS Development Professional Study Pack/T1 - Architecture/T1.1 - Determines Database Storage Strategy/worked-upgrade-gates.png
+- STUDY-CONTENT-STANDARD.md
+- tutor/iris-source-theory.test.mjs

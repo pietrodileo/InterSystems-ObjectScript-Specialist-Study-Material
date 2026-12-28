@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+    <title id="title">Choose storage boundaries by lifecycle</title><desc id="desc">One database can be valid; separation adds control and coordination. More files do not create independent disks or failure domains. Restore the related database set to a consistent application state.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker></defs>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#173735}.title{font-size:44px;font-weight:700}.subtitle{font-size:27px}.node-title{font-size:29px;font-weight:700}.body{font-size:26px}.edge{font-size:23px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:27px}</style>
+    <rect width="1536" height="1024" fill="#fff"/><rect x="25" y="25" width="1486" height="974" rx="25" fill="#fff" stroke="#d5e5e2" stroke-width="2"/>
+    <rect x="25" y="25" width="1486" height="16" rx="8" fill="#087e78"/>
+    <text x="60" y="111" class="title">Choose storage boundaries by lifecycle</text><text x="60" y="164" class="subtitle">One database can be valid; separation adds control and coordination.</text>
+    <polyline points="600,345 720,345 720,180 1155,180 1155,195" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="725" y="265" text-anchor="middle" class="edge">Separate code</text>
+<polyline points="600,345 720,345 720,425 1155,425 1155,450" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="725" y="415" text-anchor="middle" class="edge">Separate data</text>
+<polyline points="600,345 650,345 650,680 1155,680 1155,705" fill="none" stroke="#53688b" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 9" marker-end="url(#arrow)" />
+      <text x="725" y="665" text-anchor="middle" class="edge">Shared reference</text><rect x="70" y="240" width="530" height="210" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="94" y="288" class="node-title">One APP database</text>
+      <text x="94" y="334" class="body">Code + transactions + reference</text>
+<text x="94" y="372" class="body">One storage/recovery unit</text>
+<rect x="850" y="195" width="610" height="160" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="874" y="243" class="node-title">APPCODE</text>
+      <text x="874" y="289" class="body">Deployment and code access</text>
+<rect x="850" y="450" width="610" height="160" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="874" y="498" class="node-title">APPDATA</text>
+      <text x="874" y="544" class="body">Growth and transaction recovery</text>
+<rect x="850" y="705" width="610" height="160" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="874" y="753" class="node-title">LOOKUP</text>
+      <text x="874" y="799" class="body">Managed shared reference updates</text>
+    <line x1="60" y1="909" x2="1476" y2="909" stroke="#d5e5e2" stroke-width="2"/>
+    <text x="60" y="950" class="note">More files do not create independent disks or failure domains.</text>
+<text x="60" y="985" class="note">Restore the related database set to a consistent application state.</text>
+  </svg>

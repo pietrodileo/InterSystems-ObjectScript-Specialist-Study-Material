@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+    <title id="title">Distribute eligible table data and query work</title><desc id="desc">Conceptual sharded aggregate; placement follows the configured shard key. Arrows show work and partial results, not a full copy on every node. Skew and cross-shard operations can limit scaling.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker></defs>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#173735}.title{font-size:44px;font-weight:700}.subtitle{font-size:27px}.node-title{font-size:29px;font-weight:700}.body{font-size:26px}.edge{font-size:23px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:27px}</style>
+    <rect width="1536" height="1024" fill="#fff"/><rect x="25" y="25" width="1486" height="974" rx="25" fill="#fff" stroke="#d5e5e2" stroke-width="2"/>
+    <rect x="25" y="25" width="1486" height="16" rx="8" fill="#087e78"/>
+    <text x="60" y="111" class="title">Distribute eligible table data and query work</text><text x="60" y="164" class="subtitle">Conceptual sharded aggregate; placement follows the configured shard key.</text>
+    <polyline points="272.5,410 272.5,480 767.5,480 767.5,410" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="520" y="464" text-anchor="middle" class="edge">SQL</text>
+<polyline points="767.5,410 767.5,480 1262.5,480 1262.5,410" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="1015" y="464" text-anchor="middle" class="edge">Result</text>
+<polyline points="767.5,410 768,510 485,510 485,635" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" marker-start="url(#back)"/>
+      <text x="626.5" y="496" text-anchor="middle" class="edge">Work / partials</text>
+<polyline points="767.5,410 768,560 1055,560 1055,635" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" marker-start="url(#back)"/>
+      <text x="911.5" y="546" text-anchor="middle" class="edge">Work / partials</text><rect x="60" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="278" class="node-title">SQL client</text>
+      <text x="84" y="324" class="body">SELECT SUM(Amount)</text>
+<text x="84" y="362" class="body">FROM eligible sharded table</text>
+<rect x="555" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="278" class="node-title">Query coordination</text>
+      <text x="579" y="324" class="body">Distribute shard-local work</text>
+<text x="579" y="362" class="body">Combine partial results</text>
+<rect x="1050" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="278" class="node-title">One SQL result</text>
+      <text x="1074" y="324" class="body">SUM across partial results</text>
+<rect x="260" y="635" width="450" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="284" y="683" class="node-title">Shard data server A</text>
+      <text x="284" y="729" class="body">Partition of rows + indexes</text>
+<text x="284" y="767" class="body">Compute local aggregate</text>
+<rect x="830" y="635" width="450" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="854" y="683" class="node-title">Shard data server B</text>
+      <text x="854" y="729" class="body">Different rows + indexes</text>
+<text x="854" y="767" class="body">Compute local aggregate</text>
+    <line x1="60" y1="909" x2="1476" y2="909" stroke="#d5e5e2" stroke-width="2"/>
+    <text x="60" y="950" class="note">Arrows show work and partial results, not a full copy on every node.</text>
+<text x="60" y="985" class="note">Skew and cross-shard operations can limit scaling.</text>
+  </svg>

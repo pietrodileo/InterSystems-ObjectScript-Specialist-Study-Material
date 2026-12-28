@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+    <title id="title">Authorize the patient request before exposing data</title><desc id="desc">GET /patients/42: caller permissions differ from handler database grants. Failure at a check returns the service's documented error policy. TLS, mappings and a valid token do not grant access to every patient.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker></defs>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#173735}.title{font-size:44px;font-weight:700}.subtitle{font-size:27px}.node-title{font-size:29px;font-weight:700}.body{font-size:26px}.edge{font-size:23px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:27px}</style>
+    <rect width="1536" height="1024" fill="#fff"/><rect x="25" y="25" width="1486" height="974" rx="25" fill="#fff" stroke="#d5e5e2" stroke-width="2"/>
+    <rect x="25" y="25" width="1486" height="16" rx="8" fill="#087e78"/>
+    <text x="60" y="111" class="title">Authorize the patient request before exposing data</text><text x="60" y="164" class="subtitle">GET /patients/42: caller permissions differ from handler database grants.</text>
+    <polyline points="272.5,410 272.5,480 767.5,480 767.5,410" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="520" y="464" text-anchor="middle" class="edge">Request</text>
+<polyline points="767.5,410 767.5,480 1262.5,480 1262.5,410" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="1015" y="464" text-anchor="middle" class="edge">Authenticated</text>
+<polyline points="1262.5,410 1262.5,520 1262.5,520 1262.5,630" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="1367.5" y="505" text-anchor="middle" class="edge">Operation allowed</text>
+<polyline points="1262.5,810 1262.5,880 767.5,880 767.5,810" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="1015" y="864" text-anchor="middle" class="edge">Record allowed</text>
+<polyline points="767.5,810 767.5,880 272.5,880 272.5,810" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="520" y="864" text-anchor="middle" class="edge">Read / serialize</text><rect x="60" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="278" class="node-title">1. Protected transport</text>
+      <text x="84" y="324" class="body">TLS + endpoint validation</text>
+<text x="84" y="362" class="body">Protect data in transit</text>
+<rect x="555" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="278" class="node-title">2. Caller identity</text>
+      <text x="579" y="324" class="body">Validate credentials/token</text>
+<text x="579" y="362" class="body">Reject invalid credentials</text>
+<rect x="1050" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="278" class="node-title">3. Operation permission</text>
+      <text x="1074" y="324" class="body">Is this action permitted?</text>
+<text x="1074" y="362" class="body">Apply documented denial</text>
+<rect x="1050" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="678" class="node-title">4. Record scope</text>
+      <text x="1074" y="724" class="body">May caller access patient 42?</text>
+<text x="1074" y="762" class="body">Validate input; bind values</text>
+<rect x="555" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="678" class="node-title">5. Resolved storage</text>
+      <text x="579" y="724" class="body">Handler resource permissions</text>
+<text x="579" y="762" class="body">Mappings select database</text>
+<rect x="60" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="678" class="node-title">6. Deliberate response</text>
+      <text x="84" y="724" class="body">Only permitted fields</text>
+<text x="84" y="762" class="body">Safe errors and audit events</text>
+    <line x1="60" y1="909" x2="1476" y2="909" stroke="#d5e5e2" stroke-width="2"/>
+    <text x="60" y="950" class="note">Failure at a check returns the service's documented error policy.</text>
+<text x="60" y="985" class="note">TLS, mappings and a valid token do not grant access to every patient.</text>
+  </svg>

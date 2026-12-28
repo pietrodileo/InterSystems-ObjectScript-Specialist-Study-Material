@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+    <title id="title">Resolve the reference, then access storage</title><desc id="desc">The namespace selects a route. The target database holds the resource. Mapping changes resolution, not location or permissions. Persistent class data needs its own correct storage/global routing.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker></defs>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#173735}.title{font-size:44px;font-weight:700}.subtitle{font-size:27px}.node-title{font-size:29px;font-weight:700}.body{font-size:26px}.edge{font-size:23px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:27px}</style>
+    <rect width="1536" height="1024" fill="#fff"/><rect x="25" y="25" width="1486" height="974" rx="25" fill="#fff" stroke="#d5e5e2" stroke-width="2"/>
+    <rect x="25" y="25" width="1486" height="16" rx="8" fill="#087e78"/>
+    <text x="60" y="111" class="title">Resolve the reference, then access storage</text><text x="60" y="164" class="subtitle">The namespace selects a route. The target database holds the resource.</text>
+    <polyline points="272.5,410 272.5,510 272.5,510 272.5,610" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="377.5" y="495" text-anchor="middle" class="edge">Resolve data</text>
+<polyline points="767.5,410 767.5,510 767.5,510 767.5,610" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="872.5" y="495" text-anchor="middle" class="edge">Resolve routine</text>
+<polyline points="1262.5,410 1262.5,510 1262.5,510 1262.5,610" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="1367.5" y="495" text-anchor="middle" class="edge">Resolve code</text><rect x="60" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="278" class="node-title">Global reference</text>
+      <text x="84" y="324" class="body">^Country(&quot;IT&quot;)</text>
+<text x="84" y="362" class="body">Check global mapping</text>
+<rect x="555" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="278" class="node-title">Routine reference</text>
+      <text x="579" y="324" class="body">Do AppRoutine</text>
+<text x="579" y="362" class="body">Check routine mapping</text>
+<rect x="1050" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="278" class="node-title">Class/package</text>
+      <text x="1074" y="324" class="body">App.Service</text>
+<text x="1074" y="362" class="body">Check package mapping</text>
+<rect x="60" y="610" width="425" height="190" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="658" class="node-title">Globals target</text>
+      <text x="84" y="704" class="body">Mapped database, or</text>
+<text x="84" y="742" class="body">globals default</text>
+<rect x="555" y="610" width="425" height="190" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="658" class="node-title">Routines target</text>
+      <text x="579" y="704" class="body">Mapped database, or</text>
+<text x="579" y="742" class="body">routines default</text>
+<rect x="1050" y="610" width="425" height="190" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="658" class="node-title">Code target</text>
+      <text x="1074" y="704" class="body">Package target, or</text>
+<text x="1074" y="742" class="body">routines default</text>
+    <line x1="60" y1="909" x2="1476" y2="909" stroke="#d5e5e2" stroke-width="2"/>
+    <text x="60" y="950" class="note">Mapping changes resolution, not location or permissions.</text>
+<text x="60" y="985" class="note">Persistent class data needs its own correct storage/global routing.</text>
+  </svg>

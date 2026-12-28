@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+    <title id="title">Trace workload costs to useful and permitted results</title><desc id="desc">T1.1 overview | objectives 8–10 All three workloads consume storage, I/O, CPU and recovery capacity. Different controls solve retention, freshness and authorization requirements.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker></defs>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#173735}.title{font-size:44px;font-weight:700}.subtitle{font-size:27px}.node-title{font-size:29px;font-weight:700}.body{font-size:26px}.edge{font-size:23px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:27px}</style>
+    <rect width="1536" height="1024" fill="#fff"/><rect x="25" y="25" width="1486" height="974" rx="25" fill="#fff" stroke="#d5e5e2" stroke-width="2"/>
+    <rect x="25" y="25" width="1486" height="16" rx="8" fill="#087e78"/>
+    <text x="60" y="111" class="title">Trace workload costs to useful and permitted results</text><text x="60" y="164" class="subtitle">T1.1 overview | objectives 8–10</text>
+    <polyline points="272.5,410 272.5,520 272.5,520 272.5,630" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="377.5" y="505" text-anchor="middle" class="edge">Recover / replay</text>
+<polyline points="767.5,410 767.5,520 767.5,520 767.5,630" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="872.5" y="505" text-anchor="middle" class="edge">Measure / refresh</text>
+<polyline points="1262.5,410 1262.5,520 1262.5,520 1262.5,630" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="1367.5" y="505" text-anchor="middle" class="edge">Enforce / return</text><rect x="60" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="278" class="node-title">8. Interoperability</text>
+      <text x="84" y="324" class="body">Ingress -&gt; persisted messages</text>
+<text x="84" y="362" class="body">Backlog + retention + purge</text>
+<rect x="555" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="278" class="node-title">9. Analytical workload</text>
+      <text x="579" y="324" class="body">Source -&gt; reporting / cube</text>
+<text x="579" y="362" class="body">Build cost + freshness</text>
+<rect x="1050" y="230" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="278" class="node-title">10. REST request</text>
+      <text x="1074" y="324" class="body">Identity -&gt; operation -&gt; record</text>
+<text x="1074" y="362" class="body">Validate before storage access</text>
+<rect x="60" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="678" class="node-title">8. Reliable processing</text>
+      <text x="84" y="724" class="body">ACK / retry / idempotency</text>
+<text x="84" y="762" class="body">Persistence alone is not delivery</text>
+<rect x="555" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="678" class="node-title">9. Acceptable result</text>
+      <text x="579" y="724" class="body">Transaction impact measured</text>
+<text x="579" y="762" class="body">End-to-end lag within target</text>
+<rect x="1050" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="678" class="node-title">10. Permitted response</text>
+      <text x="1074" y="724" class="body">Least privilege + narrow output</text>
+<text x="1074" y="762" class="body">Safe errors and logs</text>
+    <line x1="60" y1="909" x2="1476" y2="909" stroke="#d5e5e2" stroke-width="2"/>
+    <text x="60" y="950" class="note">All three workloads consume storage, I/O, CPU and recovery capacity.</text>
+<text x="60" y="985" class="note">Different controls solve retention, freshness and authorization requirements.</text>
+  </svg>

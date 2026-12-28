@@ -1,0 +1,348 @@
+{
+  "chapter": "T1.1",
+  "objectives": [
+    {
+      "id": "T1.1/1",
+      "title": "1. Selects databases for namespaces",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Read and write through a shared mapping",
+      "code": "Terminal writes/reads in APP_A/APP_B and APP/REPORT; documented prerequisites and output",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-routing-growth.png",
+      "inline": [
+        "worked-concept-resource-resolution.png",
+        "worked-shared-country.png",
+        "worked-concept-database-separation.png"
+      ],
+      "worked": [
+        "worked-shared-country.png"
+      ],
+      "sources": [
+        {
+          "title": "Using resources",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources"
+        },
+        {
+          "title": "Mapping globals for reads and writes",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_skills"
+        },
+        {
+          "title": "Namespaces and databases",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GORIENT_enviro"
+        },
+        {
+          "title": "Configuring namespaces",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace"
+        },
+        {
+          "title": "Adding mappings to a namespace",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+        },
+        {
+          "title": "Overview of distributed caching with ECP",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
+        }
+      ],
+      "remainingGaps": "Runtime execution unavailable; examples are documentary/static reviewed."
+    },
+    {
+      "id": "T1.1/2",
+      "title": "2. Plans storage for expected growth",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Calculate storage IOPS capacity",
+      "code": "N/A — architecture/operational decisions are clearer with a scenario, diagram and measurements than executable code",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-routing-growth.png",
+      "inline": [
+        "worked-capacity-budget.png",
+        "worked-concept-sharded-query.png"
+      ],
+      "worked": [
+        "worked-capacity-budget.png"
+      ],
+      "sources": [
+        {
+          "title": "System resource planning",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ARES"
+        },
+        {
+          "title": "Configuring local databases",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_database"
+        },
+        {
+          "title": "Overview of distributed caching with ECP",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
+        },
+        {
+          "title": "InterSystems IRIS sharding",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_SHARDING"
+        }
+      ],
+      "remainingGaps": "No editorial coverage gap; deployment-specific validation remains an operational exercise."
+    },
+    {
+      "id": "T1.1/3",
+      "title": "3. Structures globals for mappings",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Test both sides of a subscript boundary",
+      "code": "Disposable Patient and DemoFacility SET/WRITE with physical placement and boundary checks",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-routing-growth.png",
+      "inline": [
+        "worked-mapping-boundaries.png"
+      ],
+      "worked": [
+        "worked-mapping-boundaries.png"
+      ],
+      "sources": [
+        {
+          "title": "Global mappings and subscript-level mappings",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_mapping"
+        },
+        {
+          "title": "Adding mappings to a namespace",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_namespace_addmap"
+        },
+        {
+          "title": "Global structure",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GGBL_structure"
+        }
+      ],
+      "remainingGaps": "Runtime execution unavailable; examples are documentary/static reviewed."
+    },
+    {
+      "id": "T1.1/4",
+      "title": "4. Designs for mirroring",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Make RPO and RTO observable",
+      "code": "N/A — architecture/operational decisions are clearer with a scenario, diagram and measurements than executable code",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-resilience-controls.png",
+      "inline": [
+        "worked-concept-mirror-failover.png"
+      ],
+      "worked": [],
+      "sources": [
+        {
+          "title": "Mirroring architecture and planning",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set"
+        },
+        {
+          "title": "Configuring mirroring and mirrored database requirements",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+        },
+        {
+          "title": "Reporting asynchronous mirror members",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+        }
+      ],
+      "remainingGaps": "No editorial coverage gap; deployment-specific validation remains an operational exercise."
+    },
+    {
+      "id": "T1.1/5",
+      "title": "5. Plans configuration for scale",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Choose the setting that matches the bottleneck",
+      "code": "N/A — architecture/operational decisions are clearer with a scenario, diagram and measurements than executable code",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-resilience-controls.png",
+      "inline": [
+        "worked-concept-ecp-path.png"
+      ],
+      "worked": [],
+      "sources": [
+        {
+          "title": "Allocating memory to database and routine caches",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_config_system"
+        },
+        {
+          "title": "Journaling overview and journal sync behavior",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCDI_journal"
+        },
+        {
+          "title": "Overview of distributed caching with ECP",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_ecp_oview"
+        },
+        {
+          "title": "Sharding reference and compute nodes",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_sharding_reference"
+        }
+      ],
+      "remainingGaps": "No editorial coverage gap; deployment-specific validation remains an operational exercise."
+    },
+    {
+      "id": "T1.1/6",
+      "title": "6. Plans for upgrades",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Rehearse an upgrade with separate code and data",
+      "code": "Read-only $ZVERSION check; operational rehearsal rather than upgrade code",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-resilience-controls.png",
+      "inline": [
+        "worked-upgrade-gates.png"
+      ],
+      "worked": [
+        "worked-upgrade-gates.png"
+      ],
+      "sources": [
+        {
+          "title": "Upgrading InterSystems IRIS",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI"
+        },
+        {
+          "title": "Upgrade a mirrored system",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCI_mirror"
+        },
+        {
+          "title": "Supported version compatibility",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ISP_interop"
+        }
+      ],
+      "remainingGaps": "No editorial coverage gap; deployment-specific validation remains an operational exercise."
+    },
+    {
+      "id": "T1.1/7",
+      "title": "7. Includes security in storage design",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Separate recovery records from an audit trail",
+      "code": "N/A — architecture/operational decisions are clearer with a scenario, diagram and measurements than executable code",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-resilience-controls.png",
+      "inline": [
+        "worked-concept-security-artifacts.png"
+      ],
+      "worked": [],
+      "sources": [
+        {
+          "title": "Using resources to protect assets",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources"
+        },
+        {
+          "title": "Using encrypted databases",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_dbmgmt"
+        },
+        {
+          "title": "Additional encryption information, including online backups",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ROARS_encrypt_other"
+        },
+        {
+          "title": "Auditing",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=AAUDIT"
+        }
+      ],
+      "remainingGaps": "No editorial coverage gap; deployment-specific validation remains an operational exercise."
+    },
+    {
+      "id": "T1.1/8",
+      "title": "8. Evaluates interoperability",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Estimate message retention and purge headroom",
+      "code": "N/A — architecture/operational decisions are clearer with a scenario, diagram and measurements than executable code",
+      "comparison": "Explained alternatives and trade-offs in scenario; a redundant feature table is unnecessary",
+      "overview": "worked-overview-workload-decisions.png",
+      "inline": [
+        "worked-message-retention.png"
+      ],
+      "worked": [
+        "worked-message-retention.png"
+      ],
+      "sources": [
+        {
+          "title": "Interoperability productions",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ECONFIG_intro"
+        },
+        {
+          "title": "Managing databases for productions",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGBP_messages_db"
+        },
+        {
+          "title": "Purging production data",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=EGMG_purge"
+        }
+      ],
+      "remainingGaps": "No editorial coverage gap; deployment-specific validation remains an operational exercise."
+    },
+    {
+      "id": "T1.1/9",
+      "title": "9. Evaluates IRIS BI tradeoffs",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Budget a reporting freshness target",
+      "code": "N/A — architecture/operational decisions are clearer with a scenario, diagram and measurements than executable code",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-workload-decisions.png",
+      "inline": [
+        "worked-bi-freshness.png"
+      ],
+      "worked": [
+        "worked-bi-freshness.png"
+      ],
+      "sources": [
+        {
+          "title": "InterSystems IRIS Business Intelligence",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2GS_ch_intro"
+        },
+        {
+          "title": "Compiling and building cubes",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=D2MODEL_ch_build_etc"
+        },
+        {
+          "title": "Reporting asynchronous mirror members",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GHA_mirror_set_config"
+        },
+        {
+          "title": "Choosing a SQL table storage layout",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSOD_storage"
+        },
+        {
+          "title": "InterSystems IRIS sharding",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSCALE_SHARDING"
+        },
+        {
+          "title": "IntegratedML basics",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GIML_Basics"
+        }
+      ],
+      "remainingGaps": "No editorial coverage gap; deployment-specific validation remains an operational exercise."
+    },
+    {
+      "id": "T1.1/10",
+      "title": "10. Designs secure REST access",
+      "keyPoints": 5,
+      "fullExplanation": true,
+      "practicalExample": "Trace authorization for one REST record",
+      "code": "N/A — architecture/operational decisions are clearer with a scenario, diagram and measurements than executable code",
+      "comparison": "Compact comparison/budget/acceptance table",
+      "overview": "worked-overview-workload-decisions.png",
+      "inline": [
+        "worked-rest-boundaries.png"
+      ],
+      "worked": [
+        "worked-rest-boundaries.png"
+      ],
+      "sources": [
+        {
+          "title": "Introduction to creating REST services",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_intro"
+        },
+        {
+          "title": "Securing REST services",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GREST_securing"
+        },
+        {
+          "title": "Using resources to protect assets",
+          "url": "https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSA_using_resources"
+        }
+      ],
+      "remainingGaps": "No editorial coverage gap; deployment-specific validation remains an operational exercise."
+    }
+  ]
+}

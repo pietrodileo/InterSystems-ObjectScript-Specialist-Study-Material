@@ -1,0 +1,188 @@
+Skip to content
+IRIS
+Development Professional
+Certification
+InterSystems ObjectScript Specialist
+InterSystems IRIS Development Professional
+Resources
+Dark mode
+Home
+Course Index
+Gallery
+Answer review
+Simulation
+Current chapter
+T1.1 · Determines Database Storage Strategy
+T1
+Architecture
+0/3 chapters complete
+T2
+Development Lifecycle
+0/3 chapters complete
+T3
+Data Retrieval
+0/4 chapters complete
+T4
+Code
+0/4 chapters complete
+Course completion
+
+0/14 chapters complete.
+
+Practice: 0/382 correct · 0/382 answered
+
+DATA & STORAGE
+Backup & restore
+
+Transfer your profile and study progress.
+
+Export backup
+Import backup
+Clear local data
+
+Your data is stored locally in this browser.
+
+INFORMATION
+About
+Privacy & legal
+
+Architecture / T1.1 · Chapter 1 of 14
+
+Determines Database Storage Strategy
+Chapter overview
+10 concepts
+Chapter PDF
+Study
+Practice
+Review
+Glossary & Cheat Sheet
+01
+Selects databases for namespaces
+
+A storage strategy starts by separating the application's logical view from the physical resources it uses.
+
+Namespace: a logical view that resolves application code and data through database defaults and mappings.
+Database: physical persistent storage, normally an IRIS.DAT file; several namespaces can use the same database.
+Defaults select the globals and routines databases when no applicable mapping overrides them.
+Mappings change reference resolution; they neither migrate data nor grant access permissions.
+Separate lifecycles justify separate code, transactional and reference databases; resource grants still control access.
+Full explanation and 3 code examples
+Namespace and database responsibilities
+
+A namespace is the logical environment through which an application resolves data and code. A database is a storage unit represented by an IRIS.DAT file. A namespace provides a logical view over one or more databases, and the same database can be available to more than one namespace. This separation lets an application change its view of resources without changing the shape of its global or class references.
+
+Each namespace has default database assignments for persistent globals, routines and classes, and temporary globals. The globals database is required; the routines database can be separate or can default to the globals database; the temporary database normally defaults to IRISTEMP. System databases such as IRISSYS and IRISLIB support the platform and should not be treated as general application storage.
+
+Separating application data from code can help when they have different deployment, security, backup, restore, or maintenance needs. Sharing a database across namespaces can also be deliberate: for example, several applications may use one managed reference-data store. These choices do not create security isolation by themselves. Database resources, application authorization, and operational procedures still determine who may access or change the data.
+
+Mappings expose shared resources
+
+Default assignments are only the starting point. Global mappings can route all or part of a global to another database; routine mappings and package mappings can resolve code from another database. A mapping exposes only the mapped resources from that database through the namespace. It changes name resolution, not the physical location of existing nodes, routines, or classes, so data and code must be moved or copied separately when a mapping change requires it.
+
+Keep mappings specific enough to make resolution predictable. If a namespace has a local copy of a global and a mapping directs that name or subscript range elsewhere, applications should not assume the local copy will still be the one they read. Review overlapping mappings and local data before changing configuration.
+
+Local and remote database access
+
+A namespace can use local databases or, in supported configurations, remote databases. With Enterprise Cache Protocol (ECP), an application server can access databases hosted by a data server. The data server owns the database storage; application servers run request logic and maintain coherent caches. This can scale the application tier across users, but it does not partition the stored database across those application servers. Network latency, connection recovery, cache behavior, and data-server capacity remain part of the design.
+
+The Management Portal can copy the configuration of an existing namespace when creating another one. This can reduce manual setup for development, test, or production environments, but the copied database locations, mappings, resource grants, web application settings, and remote-server dependencies must still be checked for the target environment.
+
+Example: sharing reference data without merging workloads
+
+Suppose APP handles order writes and REPORT runs read-only reporting. Give each namespace a default globals database when their data lifecycle or recovery needs differ. Both can map a narrow ^Country reference global to a shared LOOKUP database. A shared routines database is also possible when code deployment and access policy are intentionally shared.
+
+Namespace	Globals default	Routines default	Shared mapping
+APP	APPDATA	APPCODE	^Country → LOOKUP
+REPORT	REPORTDATA	APPCODE	^Country → LOOKUP
+
+Before REPORT reads order data, the order database must also be available through a supported local or remote assignment and an appropriate mapping. A mapping does not copy ^Order into REPORTDATA. For tenant isolation, separate namespaces and databases can clarify backup and access boundaries, but a tenant ID in a global subscript is not an authorization check.
+
+Worked example — Read and write through a shared mapping
+
+A mapping belongs to a namespace, and its target is a database. A database does not “receive a namespace” or a read-only copy. In two disposable namespaces, APP_A and APP_B, use Global Mappings in the Portal to map the global name DemoReference (without ^) to the same database REFDATA. Give the test identity Read and Write on REFDATA's database resource, and mount REFDATA read-write.
+
+Run these as separate Terminal sessions:
+
+; Session A, namespace APP_A
+Set ^DemoReference("country","IT")="Italy"
+Write ^DemoReference("country","IT"),!
+; Session B, namespace APP_B
+Write ^DemoReference("country","IT"),!
+Set ^DemoReference("country","IT")="Italia"
+; Session A again
+Write ^DemoReference("country","IT"),!
+
+Expected result: A first prints Italy; B reads the same value; A then reads Italia. Both references reach the same stored node. Read-only behavior comes from the database mount and effective resource permissions, not the mapping itself. Repeat with an identity that has Read but lacks Write and confirm reads succeed while a write is rejected. Test without administrative roles or public Write permissions, which could invalidate that check. Existing local nodes are not copied when the mapping is added. Remove only this demo node after the test with Kill ^DemoReference("country","IT").
+
+Follow one reference from the application to storage
+
+For an ordinary global reference, start with the current namespace, check its applicable global mapping, and use the globals default when no mapping applies. Resolve routine and package references through their own code mappings and routines default. A class package mapping exposes code; it does not automatically relocate that class's persistent data. Keep its storage globals and dependencies available through the intended data mappings.
+
+Global, routine and package references resolve through mappings or their respective defaults
+
+Figure — A routing rule selects an existing destination; no arrow represents a data copy.
+
+Resource	Override to inspect	Default when applicable
+Global or selected nodes	Global/subscript mapping	Globals database
+Routine	Routine mapping	Routines database
+Classes in a package	Package mapping and dependencies	Routines database
+Worked example — APP and REPORT share country reference data
+
+Context: an administrator creates disposable APP and REPORT namespaces with separate APPDATA and REPORTDATA globals defaults, APPCODE for routines, and a mounted LOOKUP database. In each namespace's Global Mappings, add global name Country (without the caret), targeting LOOKUP. Use a setup identity with Write on LOOKUP and the required defaults; grant the reporting identity only the access its workload requires. Review effective roles and public resource permissions.
+
+APP and REPORT have independent defaults and both map Country to LOOKUP
+
+Figure — Solid routes use independent defaults; dashed routes resolve the same physical country node.
+
+In Terminal, seed only the named demo node through APP, then read it through both namespaces. Confirm there is no real country dataset at that location before writing. The namespace change requires access to the target default globals database, and each data operation needs access to its resolved database.
+
+ZN "APP"
+Set ^Country("IT")="Italy" Write ^Country("IT"),!
+ZN "REPORT"
+Write ^Country("IT"),!
+
+Expected output, after the described configuration:
+
+Italy
+Italy
+
+Both reads reach LOOKUP, not separate replicas. Removing REPORT's mapping makes its reference follow another applicable rule or REPORTDATA; it does not delete LOOKUP's node. A pre-existing local node may become visible again, or an unguarded read can raise an undefined-global error. Inspect with $DATA before assuming a value exists. During cleanup, use the authorized setup identity through a still-mapped namespace to remove only the demo node, then restore the demo configuration. Do not remove shared production reference data.
+
+Trade-off: sharing avoids divergent reference copies but couples both applications to LOOKUP's availability, access policy and controlled update process. Namespace separation preserves distinct defaults; it does not promise that reporting can read APP's orders.
+
+Choose separation from lifecycle differences
+One application database compared with separate code, transaction and reference databases
+
+Figure — More databases enable distinct lifecycle controls but add mappings and coordinated restore requirements.
+
+A small application can reasonably keep code and data together. Separate them when deployment frequency, permissions, retention, storage placement or recovery needs differ. Separate database files on one disk still share the disk's failure and throughput limits. A multi-database application may need a coordinated recovery point: restoring only yesterday's reference database beside today's transaction data can violate business assumptions.
+
+Official documentation
+Using resources ↗
+Mapping globals for reads and writes ↗
+Namespaces and databases ↗
+Configuring namespaces ↗
+Adding mappings to a namespace ↗
+Overview of distributed caching with ECP ↗
+02
+Plans storage for expected growth
+03
+Structures globals for mappings
+04
+Designs for mirroring
+05
+Plans configuration for scale
+06
+Plans for upgrades
+07
+Includes security in storage design
+08
+Evaluates interoperability
+09
+Evaluates IRIS BI tradeoffs
+10
+Designs secure REST access
+Chapter diagrams
+Chapter summary
+Chapter controls
+Mark as studied and start quiz

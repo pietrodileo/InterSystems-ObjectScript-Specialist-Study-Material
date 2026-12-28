@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-28",
+  "files": [
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.1 - Determines Database Storage Strategy\\study.md",
+      "sha256": "781386775c3e3b0bbbf76a1c68afc52b9c26752fc94f9219ef28975254cec370"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.1 - Determines Database Storage Strategy\\quiz.md",
+      "sha256": "1f8c957fda300d44d9f19a55efe5acc4b9143d52b372d1d94ce7959bc1501c60"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.1 - Determines Database Storage Strategy\\visuals.md",
+      "sha256": "c4ba4035c962e026cee8f2112c17be69d8e68453e54e35d72bc9699b0d9fa0ea"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.2 - Determines Data Structures\\study.md",
+      "sha256": "c9419f63a640e8c4e9276e30b233dc76113d984df7115fac3375db3286abbc24"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.2 - Determines Data Structures\\quiz.md",
+      "sha256": "f05852e938f7e45ac97ac28b672ad330bb1ac8eb9afb08653c17c2a4da234023"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.2 - Determines Data Structures\\visuals.md",
+      "sha256": "df7701bfb0baa0ea6cdccb090e4896a7a6e1d20a2c3a04bda91ad1c6560e826c"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.3 - Plans Data Lifecycle\\study.md",
+      "sha256": "9c3e6a3f2d587ea634aa053f7c146f209442a04fcf3b06916f7507aacb8814bb"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.3 - Plans Data Lifecycle\\quiz.md",
+      "sha256": "6aca94a0d0233738c17a21f6ece555fcfd7b09e888e89f0814acac0c32526eeb"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T1 - Architecture\\T1.3 - Plans Data Lifecycle\\visuals.md",
+      "sha256": "9ada2d5c788e705c64d676beb3e26118551169fca9d3df5370a2b0ab3897f280"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.1 - Uses Recommended Development Tools and Workflows\\study.md",
+      "sha256": "8c4412ca4e10b62c740494f5fe977d7b91ec5d96e360f444c2e50aa1d3b6ddad"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.1 - Uses Recommended Development Tools and Workflows\\quiz.md",
+      "sha256": "c1cc6a81cfb5f9f7f86f595516624b8d685ec3ef0d632d3b16ca7da083c90e73"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.1 - Uses Recommended Development Tools and Workflows\\visuals.md",
+      "sha256": "cfb44bb3089cad4a71162c12f0dbd9f5f18ad2857e8da87a80a31c9e6211eee0"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.2 - Integrates with CI-CD Pipelines\\study.md",
+      "sha256": "92c3a044e9abe1dc38fd9e384e4a7955b5525fc401838c53bb22e3b68f7dbd4b"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.2 - Integrates with CI-CD Pipelines\\quiz.md",
+      "sha256": "095f3f32eaea74e3fe5d74e1339d5db0d3c8224a436edd66466ed98eb89ceab7"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.2 - Integrates with CI-CD Pipelines\\visuals.md",
+      "sha256": "ff379ad1ee4f79fc0e5abc09fb47e250ad37e089ed3747bf413bc2237edf7467"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.3 - Uses Source Control\\study.md",
+      "sha256": "384201dfb5223112a9d78e380ffbe73efe9499776a38f23259419ed4335588bd"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.3 - Uses Source Control\\quiz.md",
+      "sha256": "1fdd0e6f1a7d1ca43d44773c1674067d22ec248a8f0a1b5cc0c2d9171bd79914"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T2 - Development Lifecycle\\T2.3 - Uses Source Control\\visuals.md",
+      "sha256": "f68451fe9d3de3e2bcc29d96a2520d73d396485e93ff4cb17a7d8fa93c2dbf66"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.1 - Uses Python with InterSystems IRIS\\study.md",
+      "sha256": "ffe0a06504f92bffd0de9ddf73190fe07804711f95ea5520db634fac53a09b6d"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.1 - Uses Python with InterSystems IRIS\\quiz.md",
+      "sha256": "62d35122dfb5abda73bb779ad34ec6eaac231ea2dd4ce69ad83add7b17578e30"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.1 - Uses Python with InterSystems IRIS\\visuals.md",
+      "sha256": "9d45abcd01a33fb48786127e0d77842759121bf4fdaca30c0a25e324e1a9709f"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.2 - Connects to InterSystems IRIS\\study.md",
+      "sha256": "10487bbd7bb52ac9ecd1134f1444c8b68aafb2ce61185b0cc58fe9552d0987e2"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.2 - Connects to InterSystems IRIS\\quiz.md",
+      "sha256": "9da691e9a941521839a7763d6f0fa167e6bd9880cb1c44a3f7fb72d97d62bee9"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.2 - Connects to InterSystems IRIS\\visuals.md",
+      "sha256": "0cab8e7b34a6c18cd8d37c3b9c804085d817cf423b132faf4ee23100f85e34e7"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.3 - Uses SQL with InterSystems IRIS\\study.md",
+      "sha256": "7270588ad81823fa9ae3875f6cbf73c83f327be2b3f35d40adab1a20a9cdcc9a"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.3 - Uses SQL with InterSystems IRIS\\quiz.md",
+      "sha256": "ebadac16c3270fc755e08b24d51856ebee864c4cee7bb16f7be54fef0d789fb4"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.3 - Uses SQL with InterSystems IRIS\\visuals.md",
+      "sha256": "21c849520375f126702afc7750a7570f30b40475e308e49d289b360c4d9e2f97"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.4 - Creates REST Services\\study.md",
+      "sha256": "60c9350208c47b1f0fac9427a060e6792ddfd9a872a6ffac41b8fe95a24d730f"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.4 - Creates REST Services\\quiz.md",
+      "sha256": "9daae1a8e4eca41700ad40759fc29e7fbb8b28e263575a4445478a4f49d4aee3"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T3 - Data Retrieval\\T3.4 - Creates REST Services\\visuals.md",
+      "sha256": "0d7a3368e90e0c8bb4984f3dfdbc84da3f08172568055a9624e73b5306265151"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.1 - Writes Defensive Code\\study.md",
+      "sha256": "d7db312f4a556561a29d8df716125ecc6452dfbfe5f3d4abd74371c43485fbb1"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.1 - Writes Defensive Code\\quiz.md",
+      "sha256": "c7d540b8ef272098d8f3417d1c549adb8823a29de2e4ba72f52b359233935bc2"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.1 - Writes Defensive Code\\visuals.md",
+      "sha256": "384bc11a780e66b2611f7a5a2544fd9171abe64269c0c8f9ea7d9da68759a014"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.2 - Writes Secure Code\\study.md",
+      "sha256": "30c7e3940be71fa919569d4d33ccaf8ab8245ab8c7d11b158a83b7577a7de2d1"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.2 - Writes Secure Code\\quiz.md",
+      "sha256": "ccf8643650cbd219e126993e4d44a7d628b2f4e2ed738e9f6f3be3ecff5bd0bc"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.2 - Writes Secure Code\\visuals.md",
+      "sha256": "3f2dd3c2060a04e719c043b195a4d035b0d7c5e0250ea47a182291bf3c6abe18"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.3 - Ensures Data Integrity\\study.md",
+      "sha256": "f6ff6109b71dfc493c502be350b3ffe2bfbdcc33f5970b013f256a2291cbde94"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.3 - Ensures Data Integrity\\quiz.md",
+      "sha256": "57c5bd3cbaf278bf51f2a7387fe0c919cd44ce1f5265f6bf887721ef70b55cd0"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.3 - Ensures Data Integrity\\visuals.md",
+      "sha256": "672a69031251f9d9fd416bc1051d332f437b803046f0ae2f229c04aa63c4ea84"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.4 - Implements Concurrency Controls\\study.md",
+      "sha256": "ced85cfbd65217ee8a314539f5489118d30d6a4b714ecadfa2653728f51d15f7"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.4 - Implements Concurrency Controls\\quiz.md",
+      "sha256": "50ae9297eb36da2a872bdac0106d557396cd20b703ab66ac3e002ddec44bd730"
+    },
+    {
+      "file": "IRIS Development Professional Study Pack\\T4 - Code\\T4.4 - Implements Concurrency Controls\\visuals.md",
+      "sha256": "b9568dbcf54250ee06fbb15759b940d9cef3c3a48d31d6dd8eb12c16f292bbbe"
+    }
+  ]
+}

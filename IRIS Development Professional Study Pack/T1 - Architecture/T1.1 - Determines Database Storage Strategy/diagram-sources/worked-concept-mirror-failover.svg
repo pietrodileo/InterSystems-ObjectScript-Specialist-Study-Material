@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+    <title id="title">Replicate changes; promote only after a safe decision</title><desc id="desc">Normal replication and a later role transition are different states. One primary in the failover pair; async is not an automatic backup role. RPO/RTO include network, recovery and application dependencies.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e78"/></marker></defs>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#173735}.title{font-size:44px;font-weight:700}.subtitle{font-size:27px}.node-title{font-size:29px;font-weight:700}.body{font-size:26px}.edge{font-size:23px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:27px}</style>
+    <rect width="1536" height="1024" fill="#fff"/><rect x="25" y="25" width="1486" height="974" rx="25" fill="#fff" stroke="#d5e5e2" stroke-width="2"/>
+    <rect x="25" y="25" width="1486" height="16" rx="8" fill="#087e78"/>
+    <text x="60" y="111" class="title">Replicate changes; promote only after a safe decision</text><text x="60" y="164" class="subtitle">Normal replication and a later role transition are different states.</text>
+    <polyline points="272.5,415 272.5,485 767.5,485 767.5,415" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="520" y="460" text-anchor="middle" class="edge">Journal changes</text>
+<polyline points="272.5,415 272,470 1262,470 1262.5,415" fill="none" stroke="#53688b" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 9" marker-end="url(#arrow)" />
+      <text x="1130" y="510" text-anchor="middle" class="edge">Async journal flow</text>
+<polyline points="272.5,810 272.5,880 767.5,880 767.5,810" fill="none" stroke="#087e78" stroke-width="4" stroke-linejoin="round"  marker-end="url(#arrow)" />
+      <text x="520" y="864" text-anchor="middle" class="edge">Safe role decision</text><rect x="60" y="225" width="425" height="190" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="273" class="node-title">Primary: normal state</text>
+      <text x="84" y="319" class="body">Application reads/writes</text>
+<text x="84" y="357" class="body">Selected journaled databases</text>
+<rect x="555" y="225" width="425" height="190" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="273" class="node-title">Failover backup</text>
+      <text x="579" y="319" class="body">Receives journal changes</text>
+<text x="579" y="357" class="body">Not a second write primary</text>
+<rect x="1050" y="225" width="425" height="190" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="273" class="node-title">Async reporting / DR</text>
+      <text x="1074" y="319" class="body">Separate replication path</text>
+<text x="1074" y="357" class="body">May lag; role-specific use</text>
+<rect x="60" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="84" y="678" class="node-title">Primary unavailable</text>
+      <text x="84" y="724" class="body">Member state + arbitration</text>
+<text x="84" y="762" class="body">Configured failover procedure</text>
+<rect x="555" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="579" y="678" class="node-title">Backup becomes primary</text>
+      <text x="579" y="724" class="body">Required databases ready</text>
+<text x="579" y="762" class="body">Applications reconnect</text>
+<rect x="1050" y="630" width="425" height="180" rx="18" fill="#e5f3f1" stroke="#087e78" stroke-width="3"/>
+      <text x="1074" y="678" class="node-title">Outside mirror content</text>
+      <text x="1074" y="724" class="body">External files, system DBs</text>
+<text x="1074" y="762" class="body">Independent backups needed</text>
+    <line x1="60" y1="909" x2="1476" y2="909" stroke="#d5e5e2" stroke-width="2"/>
+    <text x="60" y="950" class="note">One primary in the failover pair; async is not an automatic backup role.</text>
+<text x="60" y="985" class="note">RPO/RTO include network, recovery and application dependencies.</text>
+  </svg>
