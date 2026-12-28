@@ -1,5 +1,4 @@
 import { profileInitials } from './profile-store.mjs';
-import { legalLinks } from './legal-content.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const paths = {
@@ -27,10 +26,10 @@ export function renderProfile({ profile, draft, editing, status = '', backHref }
     ['layers', 'One profile, all certifications', 'Your personal details are shared. Your learning progress stays separate for each certification.'],
   ];
   const links = [
-    ['info', 'About the project', legalLinks.repository + '/blob/main/README.md'],
-    ['shield', 'Privacy & local storage', legalLinks.privacy],
-    ['scales', 'Legal disclaimer', legalLinks.disclaimer],
-    ['document', 'Educational materials licence', legalLinks.materialsLicence],
+    ['info', 'About the project', 'about', ''],
+    ['shield', 'Privacy & local storage', 'privacy', ''],
+    ['scales', 'Legal disclaimer', 'legal', 'info-legal-disclaimer'],
+    ['document', 'Educational materials licence', 'legal', 'info-materials-licence'],
   ];
   return `<div class="study-profile">
     <a class="profile-back" href="${escape(backHref)}">${icon('back')}Back</a>
@@ -63,8 +62,8 @@ export function renderProfile({ profile, draft, editing, status = '', backHref }
       </section>
       <section class="profile-card" aria-labelledby="profile-about-title"><h2 id="profile-about-title">About this project</h2>
         <p>An independent, non-commercial educational project designed to support your InterSystems certification preparation.</p>
-        <nav class="profile-project-links" aria-label="Project information">${links.map(([glyph, title, href]) => `<a href="${escape(href)}" target="_blank" rel="noopener">${icon(glyph)}<span>${escape(title)}</span>${icon('chevron')}</a>`).join('')}</nav>
-        <p class="profile-local-note">Educational materials licence: draft pending maintainer approval. Links open in a new tab.</p>
+        <nav class="profile-project-links" aria-label="Project information">${links.map(([glyph, title, tab, section]) => `<button type="button" data-info-open="${tab}"${section ? ` data-info-section="${section}"` : ''} aria-haspopup="dialog" aria-controls="info-dialog">${icon(glyph)}<span>${escape(title)}</span>${icon('chevron')}</button>`).join('')}</nav>
+        <p class="profile-local-note">Educational materials licence: draft pending maintainer approval. Open the panels above for details and links to the full documents on GitHub.</p>
       </section>
     </div>
     <p class="profile-footer">Independent educational project · No account required</p>

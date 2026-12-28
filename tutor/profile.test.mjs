@@ -103,6 +103,19 @@ test('view and edit render profile values safely, with empty state and accessibl
   assert.match(empty, /draft pending maintainer approval/);
 });
 
+test('profile information uses internal panels with GitHub documents retained in the dialog', async () => {
+  const html = renderProfile({ profile: person, editing: false, backHref: '#page=roadmap' });
+  assert.equal((html.match(/data-info-open=/g) ?? []).length, 4);
+  for (const name of ['about', 'privacy', 'legal']) assert.ok(html.includes(`data-info-open="${name}"`));
+  const shell = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+  for (const section of ['info-legal-disclaimer', 'info-materials-licence']) {
+    assert.ok(html.includes(`data-info-section="${section}"`));
+    assert.ok(shell.includes(`id="${section}" tabindex="-1"`));
+  }
+  assert.doesNotMatch(html, /target="_blank"/);
+  for (const name of ['privacy', 'disclaimer', 'materialsLicence', 'repository']) assert.ok(shell.includes(`data-legal-link="${name}"`));
+});
+
 test('real profile event handlers save trimmed values and Cancel discards unsaved drafts', async () => {
   const source = await readFile(new URL('./app.mjs', import.meta.url), 'utf8');
   const listeners = {};

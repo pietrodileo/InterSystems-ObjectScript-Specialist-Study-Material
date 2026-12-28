@@ -50,14 +50,21 @@ if (infoDialog) {
     if (panel) panel.scrollTop = 0;
     if (focus) active.focus({ preventScroll: true });
   }
-  document.querySelectorAll('#info-button, [data-info-open]').forEach(button => button.addEventListener('click', event => {
-    event?.preventDefault?.();
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-info-open]');
+    if (!button) return;
+    event.preventDefault();
     const parentMenu = button.closest('details');
     infoOpener = parentMenu?.querySelector('summary') ?? button;
     if (parentMenu) parentMenu.open = false;
     selectInfoTab(button.dataset.infoOpen || 'about');
     infoDialog.showModal();
-  }));
+    const section = button.dataset.infoSection && infoDialog.querySelector(`#${button.dataset.infoSection}`);
+    if (section) {
+      section.scrollIntoView({ block: 'start' });
+      section.focus({ preventScroll: true });
+    }
+  });
   document.querySelector('#close-info')?.addEventListener('click', () => infoDialog.close());
   infoDialog.addEventListener('close', () => {
     if (infoOpener?.isConnected) infoOpener.focus({ preventScroll: true });

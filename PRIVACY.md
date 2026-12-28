@@ -1,6 +1,6 @@
 # Privacy notice
 
-Last updated: 2026-12-23
+Last updated: 2026-12-28
 
 ## About this notice
 

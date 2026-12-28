@@ -308,8 +308,8 @@ progress::-moz-progress-bar { border-radius: inherit; background: var(--progress
 .study-profile h3 { font-size: 1rem; margin: 0 0 .15rem; line-height: 1.4; }
 .study-profile .profile-privacy-list p { margin: 0; font-size: .9rem; color: var(--muted); }
 .study-profile .profile-information > section > p { color: var(--muted); margin: .5rem 0 1rem; }
-.study-profile .profile-project-links a { display: flex; align-items: center; gap: .8rem; min-height: 3rem; padding: .65rem .3rem; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
-.study-profile .profile-project-links a:hover { background: var(--quiet); }
+.study-profile .profile-project-links button { display: flex; align-items: center; gap: .8rem; width: 100%; text-align: start; border: 0; border-radius: 0; background: transparent; min-height: 3rem; padding: .65rem .3rem; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
+.study-profile .profile-project-links button:hover { background: var(--quiet); }
 .study-profile .profile-project-links span { flex: 1; }
 .study-profile .profile-project-links svg { color: var(--accent); }
 .study-profile .profile-information .profile-local-note { font-size: .8rem; line-height: 1.6; margin-bottom: 0; }

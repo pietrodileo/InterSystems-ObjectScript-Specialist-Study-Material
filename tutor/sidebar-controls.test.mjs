@@ -49,6 +49,7 @@ function createHarness(savedTheme = null) {
   const values = new Map(savedTheme ? [['objectscript-tutor-theme', savedTheme]] : []);
   const document = {
     documentElement: root,
+    addEventListener(type, handler) { listeners.set(`document:${type}`, handler); },
     querySelectorAll(selector) {
       if (selector === '[data-theme-toggle]') return [desktopTheme, mobileTheme];
       if (selector === '#info-button, [data-info-open]') return [desktopInfo, mobileInfo];
@@ -80,6 +81,7 @@ function createHarness(savedTheme = null) {
         localStorage: storage,
         getComputedStyle: () => ({ getPropertyValue: () => root.dataset.theme === 'dark' ? '#071b20' : '#07575b' }),
       });
+      for (const button of [desktopInfo, mobileInfo]) button.listeners.click = () => listeners.get('document:click')({ target: { closest: () => button }, preventDefault() {} });
     },
   };
   return harness;
@@ -140,4 +142,24 @@ test('one switch and one set of actions serve both layouts', async () => {
   }
   assert.match(html, /id="close-settings" aria-label="Close settings"/);
   assert.match(html, /id="theme-toggle"[\s\S]*id="course-menu"[\s\S]*id="progress"[\s\S]*id="settings-groups"/);
+});
+
+test('dynamic profile rows select their panel and section and restore focus on close', async () => {
+  const harness = createHarness();
+  await harness.load();
+  const section = { scrollIntoView() { this.scrolled = true; }, focus() { this.focused = true; } };
+  const originalQuery = harness.infoDialog.querySelector;
+  harness.infoDialog.querySelector = selector => selector === '#info-materials-licence' ? section : originalQuery(selector);
+  for (const name of ['about', 'privacy', 'legal']) {
+    const row = { dataset: { infoOpen: name, infoSection: name === 'legal' ? 'info-materials-licence' : '' }, isConnected: true, closest() { return null; }, focus() { this.focused = true; } };
+    let prevented = false;
+    harness.listeners.get('document:click')({ target: { closest: () => row }, preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+    assert.equal(harness.infoDialog.open, true);
+    assert.equal(harness.panels.find(panel => panel.name === name).hidden, false);
+    harness.closeInfo.listeners.click();
+    assert.equal(row.focused, true);
+  }
+  assert.equal(section.scrolled, true);
+  assert.equal(section.focused, true);
 });

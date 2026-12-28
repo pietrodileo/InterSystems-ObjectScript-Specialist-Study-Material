@@ -1,5 +1,5 @@
 import { profileStorageKey, loadSharedProfile, loadProfileDraft, saveSharedProfile, importSharedProfile } from './profile-store.mjs';
-import { renderProfile } from './profile-view.mjs';
+import { renderProfile } from './profile-view.mjs?v=profile-panels-2';
 import { profileBackHref } from './profile-navigation.mjs';
 import { routeHref, readRoute } from './navigation.mjs?v=study-usability-2';
 import { chapterStep, correctSelection, galleryItems, loadCourse, orderLabComplete, orderLabKey, orderLabTopic, packPath, passedAnswer, practiceQueue, quizBlocks, recordPractice, reconcilePracticeAnswers, reviewItems, searchCourse, topics as objectScriptTopics } from './content.mjs?v=iris-source-theory-20261223-1';
@@ -10,7 +10,7 @@ import * as objectScriptCourse from './lesson-guides.mjs?v=practice-feedback-1';
 import * as irisCourse from './iris-course-content.mjs?v=iris-course-2';
 import { reviewScenarios } from './review-scenarios.mjs?v=1';
 import * as objectScriptExamples from './code-examples.mjs';
-import './sidebar-controls.mjs?v=settings-1';
+import './sidebar-controls.mjs?v=profile-panels-2';
 import { galleryDownloadPlan } from './gallery-download.mjs?v=2';
 import { chapterPdf, coursePdf, galleryPdf } from './pdf-content.mjs?v=iris-practical-study-20261227';
 import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=iris-reviewed-quizzes-1';
