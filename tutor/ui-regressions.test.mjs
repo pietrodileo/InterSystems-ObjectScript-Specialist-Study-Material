@@ -17,11 +17,13 @@ test('desktop Home includes a Profile action and a full-width divider before Cou
   assert.match(css, /@media \(min-width:\s*900px\)[\s\S]*?\.home-divider\s*\{[^}]*height:\s*1px[^}]*var\(--color-divider\)/);
 });
 
-test('desktop sidebar uses the same hamburger and X icon pair as the mobile Course control', () => {
-  assert.match(html, /class="sidebar-state-icon icon-course-list"/);
-  assert.match(html, /class="sidebar-state-icon icon-course-close"/);
-  const desktop = css.slice(css.indexOf('@media (min-width: 900px) {'), css.indexOf('@media (min-width: 900px) and'));
-  assert.match(desktop, /\.sidebar-toggle\[aria-expanded="true"\] \.icon-course-close,[\s\S]*?\.sidebar-toggle\[aria-expanded="false"\] \.icon-course-list\s*\{\s*display:\s*block/);
+test('desktop and mobile Course control share the approved two-line icon and accessible state', () => {
+  const toggle = html.slice(html.indexOf('id="sidebar-toggle"'), html.indexOf('</button>', html.indexOf('id="sidebar-toggle"')));
+  assert.equal((toggle.match(/<svg\b/g) ?? []).length, 1);
+  assert.match(toggle, /class="course-menu-icon"/);
+  assert.match(toggle, /d="M5 8h14M5 15h8"/);
+  assert.match(toggle, /aria-controls="course"/);
+  assert.match(css, /#sidebar-toggle \.course-menu-icon\s*\{[^}]*display:\s*block/);
   assert.match(app, /sidebarToggle\.setAttribute\('aria-expanded', String\(open\)\)/);
   assert.match(app, /sidebarToggle\.setAttribute\('aria-label', label\)/);
 });

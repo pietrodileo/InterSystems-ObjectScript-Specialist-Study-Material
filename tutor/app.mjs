@@ -17,6 +17,8 @@ import { startDownload, syncDownloadButtons } from './pdf-download.mjs?v=iris-re
 import { courseConfigs, courseContentFor } from './course-config.mjs';
 import { clearTutorLocalData, clearSignalKey, signalTutorDataCleared, tutorStorage } from './tutor-storage.mjs';
 import { legalLinks } from './legal-content.mjs';
+import { practiceIcon, quizToolbar } from './practice-ui.mjs';
+import { reviewHeader, reviewScenarioSummary, reviewEvidence, updateReviewCard, updateReviewProgress } from './review-ui.mjs';
 
 const courseUrl = new URL(window.location.href);
 let savedCourse = '';
@@ -499,7 +501,7 @@ function render() {
       <div class="chapter-utility-row">
         ${phase === 'theory' ? `<details class="chapter-overview"><summary>Chapter overview <span>${chapter.sections.length} concepts</span></summary>${leadParagraphs(guides[chapter.topic][0])}</details>` : ''}
         <details class="chapter-pdf">
-          <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Chapter PDF</summary>
+          <summary aria-label="Download chapter" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="download-label">Chapter PDF</span></summary>
           <div class="actions">
             <button type="button" data-pdf="study">Study</button>
             <button type="button" data-pdf="glossary">Glossary</button>
@@ -517,7 +519,7 @@ function render() {
         const label = id === 'glossary'
           ? '<span class="phase-full-label">Glossary &amp; Cheat Sheet</span><span class="phase-short-label" aria-hidden="true">Glossary</span>'
           : phases[id];
-        return `<a class="nav-link${complete ? ' is-complete' : ''}" role="tab" id="chapter-tab-${id}" aria-controls="panel" aria-selected="${phase === id}" tabindex="${phase === id ? '0' : '-1'}" data-phase="${id}" href="${escape(routeHref({ phase: id, topic: chapter.topic }))}">${label}</a>`;
+        return `<a class="nav-link${complete ? ' is-complete' : ''}" role="tab" id="chapter-tab-${id}" aria-controls="panel" aria-selected="${phase === id}" tabindex="${phase === id ? '0' : '-1'}" data-phase="${id}" href="${escape(routeHref({ phase: id, topic: chapter.topic }))}">${practiceIcon(id)}${label}</a>`;
       }).join('')}
     </nav>
     <section id="panel" class="panel" role="tabpanel" aria-labelledby="chapter-tab-${phase}" tabindex="0"></section>`;
@@ -530,6 +532,31 @@ function render() {
   syncDownloadButtons();
   focusLesson();
 }
+
+// Native dialog supplies modal focus containment, Escape and focus restoration.
+lesson.addEventListener('click', event => {
+  const trigger = event.target.closest('.chapter-pdf > summary');
+  if (!trigger) return;
+  event.preventDefault();
+  const dialog = document.createElement('dialog');
+  dialog.className = 'chapter-download-sheet';
+  dialog.setAttribute('aria-labelledby', 'chapter-download-title');
+  dialog.innerHTML = `<div class="download-sheet-heading"><h2 id="chapter-download-title">Download chapter</h2><button type="button" aria-label="Close download menu" data-close-download>${practiceIcon('close')}</button></div><div class="download-sheet-options">${trigger.parentElement.querySelector('.actions').innerHTML}</div>`;
+  lesson.append(dialog);
+  const kinds = ['theory', 'glossary', 'quiz', 'cases'];
+  dialog.querySelectorAll('.download-sheet-options > *').forEach((item, index) => {
+    item.insertAdjacentHTML('afterbegin', practiceIcon(kinds[index]));
+    item.insertAdjacentHTML('beforeend', practiceIcon('download'));
+  });
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+    } else if (e.target.closest('[data-close-download], [data-pdf], a[download]')) dialog.close();
+  });
+  dialog.addEventListener('close', () => { dialog.remove(); trigger.focus({ preventScroll: true }); });
+  dialog.showModal();
+});
 
 lesson.addEventListener('keydown', event => {
   const activeTab = event.target.closest('.phases[role="tablist"] [role="tab"]');
@@ -1071,6 +1098,7 @@ function renderCodeExamples(examples) {
 }
 
 function renderTheory(panel) {
+  panel.classList.add('learning-panel');
   panel.innerHTML = `
     <div class="sections">${chapter.sections.map((section, i) => {
       const examples = studyExamples[`${chapter.topic}/${i + 1}`] ?? [];
@@ -1085,7 +1113,7 @@ function renderTheory(panel) {
           <ul>${section.points.map(point => `<li>${markdownText(point)}</li>`).join('')}</ul>`}
           ${renderCodeExamples(examples)}
           ${section.detail ? `<details class="reading inset" ${examples.length ? '' : 'open'}>
-            <summary>${noteExampleCount ? `Full explanation and ${noteExampleCount} ${noteExampleCount === 1 ? 'code example' : 'code examples'}` : 'Full explanation'}</summary>
+            <summary>${practiceIcon('code')}<span>${noteExampleCount ? `Full explanation and ${noteExampleCount} ${noteExampleCount === 1 ? 'code example' : 'code examples'}` : 'Full explanation'}</span></summary>
             <div class="disclosure-body">${renderStudyNotes(section.detail, chapter.diagrams)}</div>
           </details>` : ''}
           <div class="documentation">
@@ -1095,21 +1123,21 @@ function renderTheory(panel) {
         </div>
       </details>`;
     }).join('')}</div>
-    <details class="reading chapter-diagrams"><summary><h2 class="concept-heading">Chapter diagrams</h2></summary>
+    <details class="reading chapter-diagrams"><summary>${practiceIcon('image')}<h2 class="concept-heading">Chapter diagrams</h2></summary>
       <div class="disclosure-body">${renderDiagrams(chapter.diagrams.filter(diagram => !diagram.glossary))}</div>
     </details>
     ${chapter.chapterSummary ? `<details class="reading chapter-summary"><summary><h2 class="concept-heading">Chapter summary</h2></summary>
       <div class="disclosure-body">${renderStudyNotes(chapter.chapterSummary, chapter.diagrams)}</div>
     </details>` : ''}
-    <section class="controls-panel" aria-labelledby="chapter-controls-title">
-      <h2 id="chapter-controls-title" class="concept-heading">Chapter controls</h2>
+    <section class="controls-panel" aria-label="Chapter controls">
       <div class="controls-row">
-        <button type="button" class="primary" data-phase="quiz" data-study>${state.studied[chapter.topic] ? 'Go to quiz' : 'Mark as studied and start quiz'}</button>
+        <button type="button" class="primary" data-phase="quiz" data-study>${practiceIcon('play')}<span>${state.studied[chapter.topic] ? 'Go to quiz' : 'Mark as studied and start quiz'}</span></button>
       </div>
     </section>`;
 }
 
 function renderGlossary(panel) {
+  panel.classList.add('learning-panel');
   const [terms, cards = ''] = chapter.glossary.split(/^### Visual recap$/m);
   panel.innerHTML = `
     <h2 tabindex="-1">Glossary &amp; Cheat Sheet</h2>
@@ -1158,16 +1186,16 @@ function renderPracticeReferences() {
     '</div></details>';
 }
 
-function questionExplanation(question) {
+function questionExplanation(question, compact = false) {
   const { explanation, example, references, diagram } = question.feedback;
   return `
     ${questionSource(question)}
     <h3>Answer explanation</h3>
     ${explanation.split('\n\n').map(paragraph => `<p>${quizInline(paragraph)}</p>`).join('')}
-    ${renderOptionReasons(question)}
+    ${renderOptionReasons(question, compact)}
     ${example ? `<details class="reading inset"><summary>Worked code example</summary>${renderCodeExamples([[example.title, example.code, example.note]])}</details>` : ''}
     <h3>Official documentation</h3>
-    <ul>${references.map(({ label, url }) => `<li>${link(url, label)}</li>`).join('')}</ul>
+    ${compact ? `<div class="feedback-docs">${references.map(({ label, url }) => `<a href="${escape(url)}" target="_blank" rel="noopener">${practiceIcon('theory')}<span>${escape(label)}</span>${practiceIcon('external')}</a>`).join('')}</div>` : `<ul>${references.map(({ label, url }) => `<li>${link(url, label)}</li>`).join('')}</ul>`}
     ${diagram ? `<details class="reading inset">
       <summary>See the practice diagram</summary>
       <div class="disclosure-body">${renderDiagrams([diagram])}</div>
@@ -1178,11 +1206,11 @@ function questionSource(question) {
   return question.source ? `<p class="muted">Source: ${link(question.source.url, `${question.source.provider} · Question ${question.source.id}`)}. ${question.review ? 'Answers and explanations reviewed against InterSystems documentation.' : 'Answer and explanation reproduced from the source.'}</p>` : '';
 }
 
-function renderOptionReasons(question) {
+function renderOptionReasons(question, compact = false) {
   if (!Object.keys(question.feedback.alternatives).length) return '';
 
   const rows = Object.entries(question.feedback.alternatives).map(([letter, reason]) =>
-    `<div><dt>${letter}:</dt><dd>${escape(reason)}</dd></div>`).join('');
+    `<div><dt>${letter}${compact ? '' : ':'}</dt><dd>${escape(reason)}</dd></div>`).join('');
   return `<section class="reason-section"><h4>Why are the other answers incorrect?</h4><dl class="option-reasons">${rows}</dl></section>`;
 }
 
@@ -1279,7 +1307,7 @@ function renderQuestionNav(panel) {
   const errors = missed(chapter);
   panel.querySelector('.question-picker').innerHTML = `
     <details class="question-map">
-      <summary><span>Question ${index + 1} of ${questions.length}</span><progress max="${questions.length}" value="${index + 1}" aria-label="Question ${index + 1} of ${questions.length}"></progress><small>${count} answered${errors ? ` · ${errors} to review` : ''}</small></summary>
+      <summary><span>Question ${index + 1} <span class="question-of">of</span> ${questions.length}</span><progress class="desktop-question-progress" max="${questions.length}" value="${index + 1}" aria-label="Question ${index + 1} of ${questions.length}"></progress><progress class="mobile-question-progress" max="${questions.length}" value="${count}" aria-label="Questions answered"></progress><small>${count} answered${errors ? ` · ${errors} to review` : ''}</small></summary>
       <nav class="question-numbers" aria-label="Jump to question">${questions.map((item, i) => {
       const answered = Object.hasOwn(results(chapter), item.id);
       const needsReview = results(chapter)[item.id] === false;
@@ -1295,16 +1323,27 @@ function renderQuestionNav(panel) {
 function renderQuizSummary(panel) {
   const errors = missed(chapter);
   const remaining = chapter.quiz.length - attempted(chapter);
+  panel.classList.add('quiz-summary-panel');
+  const count = attempted(chapter);
+  const total = chapter.quiz.length;
+  const completion = total ? Math.round(count / total * 100) : 0;
   panel.innerHTML = `
     <h2 tabindex="-1">Chapter quiz summary</h2>
-    <p>${attempted(chapter)} of ${chapter.quiz.length} questions answered.
-      ${errors ? `${errors} to review.` : remaining ? '' : 'All of your latest answers are correct.'}
-    </p>
+    <div class="quiz-summary-content">
+      <div class="quiz-completion"><div class="completion-ring" style="--completion:${completion}%" role="img" aria-label="${completion}% completed"><strong>${completion}%</strong><small>Completed</small></div>
+      <div><strong class="completion-count">${count} / ${total}</strong><span>Questions answered</span><span class="summary-correct">${count - errors} correct</span><span class="summary-incorrect">${errors} incorrect</span><span>${remaining} remaining</span></div></div>
+      <h3>Question navigator</h3>
+      <nav class="question-numbers" aria-label="Quiz summary questions">${chapter.quiz.map((item, i) => {
+        const answer = results(chapter)[item.id];
+        const status = answer === false ? 'incorrect' : answer === true ? 'correct' : 'unanswered';
+        return `<button type="button" data-question="${i}" class="${status}" aria-label="Question ${item.id}, ${status}">${i + 1}<small aria-hidden="true">${answer === false ? '!' : answer === true ? '✓' : ''}</small></button>`;
+      }).join('')}</nav>
+    </div>
     <div class="actions">
-      <button type="button" class="primary" data-question="${cursor}">Back to questions</button>
-      ${errors ? `<a class="nav-link" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz', mode: 'review' }))}">Retry missed questions</a>` : ''}
-      <a class="nav-link" data-phase="cases" href="${escape(routeHref({ phase: 'cases', topic: chapter.topic }))}">Open chapter Review</a>
-      <a class="nav-link" data-course="review" href="${escape(routeHref({ page: 'review' }))}">Open answer review</a>
+      <button type="button" class="primary summary-back" data-question="${cursor}">Back to questions</button>
+      ${errors ? `<a class="nav-link summary-retry" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz', mode: 'review' }))}">Retry missed questions</a>` : ''}
+      <a class="nav-link summary-chapter-review" data-phase="cases" href="${escape(routeHref({ phase: 'cases', topic: chapter.topic }))}">Open chapter Review</a>
+      <a class="nav-link summary-answer-review" data-course="review" href="${escape(routeHref({ page: 'review' }))}">Open answer review</a>
       ${!remaining ? `<a class="nav-link" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz', mode: 'repeat' }))}">Retake full quiz</a>` : ''}
       ${!errors && chapters.some(missed) ? '<button type="button" data-review-next>Review next chapter</button>' : ''}
     </div>`;
@@ -1318,6 +1357,8 @@ function focusQuestion(panel) {
 }
 
 function renderQuiz(panel) {
+  panel.classList.remove('quiz-summary-panel');
+  panel.classList.add('practice-panel');
   const index = cursor;
   const question = chapter.quiz[index];
   const { id, options, type, correct } = question;
@@ -1336,28 +1377,17 @@ function renderQuiz(panel) {
     <form autocomplete="off">
       <fieldset ${graded ? 'disabled' : ''}>
         <legend>${type === 'multiple' ? 'Select all correct answers.' : 'Select one answer.'}</legend>
-        ${options.map((option, i) => `<label class="option">
+        ${options.map((option, i) => `<label class="option${graded ? correct.includes(i) ? ' is-correct' : selected.includes(i) ? ' is-incorrect' : '' : ''}">
           <input type="${inputType}" name="option" value="${i}" ${selected.includes(i) ? 'checked' : ''}>
-          <span class="letter">${letter(i)}</span><span class="quiz-text">${quizText(option)}</span>
+          <span class="letter">${letter(i)}</span><span class="quiz-text">${quizText(option)}${graded && (correct.includes(i) || selected.includes(i)) ? `<span class="option-outcome">${correct.includes(i) ? 'Correct option' : 'Incorrect selection'}</span>` : ''}</span>
         </label>`).join('')}
       </fieldset>
       <p class="validation" role="alert"></p>
       ${graded ? `<section class="feedback ${passedAnswer(attempt) ? 'passed' : 'retry'}">
-        <p class="feedback-status" tabindex="-1">${passedAnswer(attempt) ? 'Correct' : 'Incorrect'}. Expected ${correct.map(letter).join(', ')}.</p>
-        ${questionExplanation(question)}
+        <div class="feedback-result">${practiceIcon(passedAnswer(attempt) ? 'check' : 'incorrect')}<div><p class="feedback-status" tabindex="-1">${passedAnswer(attempt) ? 'Correct answer' : 'Incorrect answer'}</p><p>Correct ${correct.length > 1 ? 'options' : 'option'}: ${correct.map(letter).join(', ')}${attempt?.selected ? ` · Your selection: ${attempt.selected.map(letter).join(', ')}` : ''}</p></div></div>
+        ${questionExplanation(question, true)}
       </section>` : ''}
-      <section class="controls-panel" aria-labelledby="quiz-controls-title">
-        <h3 id="quiz-controls-title">Quiz controls</h3>
-        <div class="controls-row">
-          ${graded ? '<button type="button" data-edit-answer>Edit answer</button>'
-            : '<button type="submit" class="primary">Check answer</button>'}
-          <nav class="controls-row" aria-label="Question navigation">
-            ${index > 0 ? `<button type="button" data-question="${index - 1}">Previous question</button>` : ''}
-            ${index + 1 < chapter.quiz.length ? `<button type="button" data-question="${index + 1}">Next question</button>` : ''}
-            <button type="button" data-quiz-summary>Quiz summary</button>
-          </nav>
-        </div>
-      </section>
+      ${quizToolbar(index, chapter.quiz.length, graded)}
     </form>`;
   renderQuestionNav(panel);
 
@@ -1393,6 +1423,7 @@ function renderQuiz(panel) {
 }
 
 function renderOrderLab(panel) {
+  panel.classList.add('review-panel');
   const readKey = 'SET labKey=$ORDER(labOrder(labKey))';
   const writeValue = 'WRITE labOrder(labKey),!';
   const guard = 'QUIT:labKey=""';
@@ -1431,45 +1462,48 @@ function renderOrderLab(panel) {
     },
   ];
   panel.innerHTML = `
-    <section aria-labelledby="order-lab-title">
-      <h2 id="order-lab-title" tabindex="-1">Lab · Debug two <code>$ORDER</code> loops</h2>
-      <p>Trace each loop one iteration at a time. Work out where it goes wrong, then compare your diagnosis.</p>
+    <section aria-labelledby="review-lab-title">
+      ${reviewHeader('Debug two $ORDER loops', 'Trace each loop one iteration at a time. Work out where it goes wrong, then compare your diagnosis.', 1)}
+      <div class="review-scenarios">
       ${scenarios.map((scenario, i) => `
-        <details class="reading" data-review-scenario="${scenario.id}" ${i === 0 ? 'open' : ''}>
-          <summary>${escape(scenario.title)}</summary>
+        <details class="reading review-card" data-review-scenario="${scenario.id}">
+          ${reviewScenarioSummary(scenario.title, i, scenario.trace.length, 'iterations')}
           <div class="disclosure-body">
             <p>${markdownText(scenario.context)}</p>
             ${renderCodeExamples([['Original code', `${scenario.setup}\n${scenario.loop}`]])}
-            <div class="actions">
-              <button type="button" class="primary" data-trace-next>Next iteration</button>
-              <button type="button" data-trace-reset disabled>Reset trace</button>
-            </div>
+            <section class="review-evidence">
+            ${reviewEvidence(scenario.trace.length, 'iterations')}
             <ol class="review-steps" data-review-log aria-label="Execution trace" aria-live="polite" aria-relevant="additions"></ol>
+            <div class="actions review-observation-actions"><button type="button" data-trace-next>${practiceIcon('next')}Next iteration</button><button type="button" data-trace-reset disabled>${practiceIcon('reset')}Reset trace</button></div>
+            </section>
             <p>${markdownText(scenario.prompt)}</p>
             <label class="case-response">Your diagnosis (optional)
               <textarea data-case-draft="order-lab/${scenario.id}" rows="2">${escape(readCaseDraft(`order-lab/${scenario.id}`))}</textarea>
             </label>
-            <details class="reading inset">
-              <summary>Show hint</summary>
+            <div class="review-support">
+            <details class="reading inset review-tool">
+              <summary>${practiceIcon('hint')}<span>Show hint</span></summary>
               <div class="disclosure-body"><p>${markdownText(scenario.hint)}</p></div>
             </details>
-            <details class="reading inset">
-              <summary>Show diagnosis and fix</summary>
+            <details class="reading inset review-tool">
+              <summary>${practiceIcon('theory')}<span>Show diagnosis and fix</span></summary>
               <div class="disclosure-body">
                 <p>${markdownText(scenario.diagnosis)}</p>
                 ${renderCodeExamples([['Corrected code', `${scenario.setup}\n${fixedLoop}`]])}
                 <p>${markdownText(scenario.variation)}</p>
               </div>
             </details>
+            </div>
           </div>
         </details>`).join('')}
+      </div>
       <p id="case-draft-status" class="muted" role="status"></p>
       <label class="case-done">
         <input type="checkbox" data-order-lab>
         <span>Mark Lab complete</span>
       </label>
     </section>
-    ${renderCaseActions()}
+    <footer class="review-footer">${renderCaseActions()}</footer>
     ${renderCaseLibrary()}`;
   bindReviewSteps(panel, scenarios.map(({ id, trace }) => ({ id, steps: trace })));
   renderCaseProgress();
@@ -1481,27 +1515,32 @@ function bindReviewSteps(panel, scenarios) {
     const log = card.querySelector('[data-review-log]');
     const next = card.querySelector('[data-trace-next]');
     const reset = card.querySelector('[data-trace-reset]');
+    const syncCard = () => updateReviewCard(card, panel.querySelector('[data-order-lab]')?.checked ?? card.querySelector('[data-case]')?.checked ?? false);
+    syncCard();
+    card.addEventListener('input', syncCard);
     next.addEventListener('click', () => {
       const cursor = log.childElementCount;
-      log.insertAdjacentHTML('beforeend', `<li>${markdownText(steps[cursor])}</li>`);
+      log.insertAdjacentHTML('beforeend', `<li><span>${markdownText(steps[cursor])}</span></li>`);
       reset.disabled = false;
       if (cursor + 1 === steps.length) {
         next.disabled = true;
         reset.focus();
       }
+      syncCard();
     });
     reset.addEventListener('click', () => {
       log.replaceChildren();
       next.disabled = false;
       next.focus();
       reset.disabled = true;
+      syncCard();
     });
   }
 }
 
 function renderCaseActions() {
   const errors = missed(chapter);
-  return `<div class="actions">
+  return `<div class="actions review-course-actions">
       ${attempted(chapter) < chapter.quiz.length ? `<a class="nav-link primary" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz' }))}">Finish quiz</a>` : ''}
       ${errors ? `<a class="nav-link" href="${escape(routeHref({ topic: chapter.topic, phase: 'quiz', mode: 'review' }))}">Retry missed questions</a>` : ''}
       <button type="button" class="primary" data-continue id="continue-after-cases" hidden></button>
@@ -1509,36 +1548,39 @@ function renderCaseActions() {
 }
 
 function renderReviewScenarios(panel) {
+  panel.classList.add('review-panel');
   const scenarios = courseReviewScenarios[chapter.topic];
   panel.innerHTML = `
-    <h2 tabindex="-1">Lab · Investigate the scenarios</h2>
-    <p>Review is for browser based investigations: inspect the evidence one observation at a time, then compare your reasoning with the walkthrough. Answer review keeps the results of submitted Practice questions.</p>
+    ${reviewHeader('Investigate the scenarios', 'Review is for browser based investigations: inspect the evidence one observation at a time, then compare your reasoning with the walkthrough. Answer review keeps the results of submitted Practice questions.', chapter.cases.length)}
+    <div class="review-scenarios">
     ${chapter.cases.map((item, i) => {
       const { title, setup } = scenarios[i];
       const [challenge, solution] = variations[chapter.topic][i];
-      return `<details class="reading" data-review-scenario="${i}" ${i === 0 ? 'open' : ''}>
-        <summary>${escape(title)}</summary>
+      return `<details class="reading review-card" data-review-scenario="${i}">
+        ${reviewScenarioSummary(title, i, scenarios[i].observations.length)}
         <div class="disclosure-body">
+          <p class="review-section-label">Scenario</p>
           <p>${markdownText(setup)}</p>
-          <div class="actions">
-            <button type="button" class="primary" data-trace-next>Next observation</button>
-            <button type="button" data-trace-reset disabled>Reset observations</button>
-          </div>
+          <section class="review-evidence">
+          ${reviewEvidence(scenarios[i].observations.length)}
           <ol class="review-steps" data-review-log aria-label="Scenario observations" aria-live="polite" aria-relevant="additions"></ol>
+          <div class="actions review-observation-actions"><button type="button" data-trace-next>${practiceIcon('next')}Next observation</button><button type="button" data-trace-reset disabled>${practiceIcon('reset')}Reset observations</button></div>
+          </section>
           <label class="case-response">Your reasoning (optional)
             <textarea data-case-draft="${i}/prediction" rows="2">${escape(readCaseDraft(`${i}/prediction`))}</textarea>
           </label>
-          <details class="reading inset"><summary>Show hint</summary>
+          <div class="review-support">
+          <details class="reading inset review-tool"><summary>${practiceIcon('hint')}<span>Show hint</span></summary>
             <div class="disclosure-body"><p>${markdownText(caseFocus[chapter.topic][i])}</p></div>
           </details>
-          <details class="reading inset"><summary>Show walkthrough</summary>
+          <details class="reading inset review-tool"><summary>${practiceIcon('theory')}<span>Show walkthrough</span></summary>
             <div class="disclosure-body">
               <p>${markdownText(item.example)}</p>
               <p>${markdownText(item.reason)}</p>
               ${item.code ? renderCodeExamples([['Code from the case', item.code]]) : ''}
             </div>
           </details>
-          <details class="reading inset"><summary>Try a variation</summary>
+          <details class="reading inset review-tool"><summary>${practiceIcon('cases')}<span>Try a variation</span></summary>
             <div class="disclosure-body">
               <p>${markdownText(challenge)}</p>
               <label class="case-response">Your variation solution (optional)
@@ -1549,6 +1591,8 @@ function renderReviewScenarios(panel) {
               </details>
             </div>
           </details>
+          </div>
+          <div class="review-scenario-footer">
           <label class="case-done">
             <input type="checkbox" data-case="${i}" ${state.worked[chapter.topic]?.[item.file] ? 'checked' : ''}>
             <span>Mark scenario complete</span>
@@ -1559,12 +1603,13 @@ function renderReviewScenarios(panel) {
               <button type="button" data-case-question="${id}" aria-label="Open question ${id} in Practice">Q${id}</button>
             `).join('')}</div>
           </div>
+          </div>
         </div>
       </details>`;
     }).join('')}
+    </div>
     <p id="case-draft-status" class="muted" role="status"></p>
-    <div class="case-toolbar"><span id="case-progress" role="status"></span><button type="button" data-complete-cases>Mark all complete</button></div>
-    ${renderCaseActions()}
+    <footer class="review-footer"><button type="button" class="review-mark-all" data-complete-cases>${practiceIcon('check')}<span>Mark all complete</span></button>${renderCaseActions()}</footer>
     ${renderCaseLibrary()}`;
   bindReviewSteps(panel, scenarios.map(({ observations }, id) => ({ id, steps: observations })));
   renderCaseProgress();
@@ -1574,7 +1619,7 @@ function renderCaseLibrary() {
   const additionalPanels = chapter.panels.slice(chapter.cases.length);
   const extraExamples = additionalPanels.map(item => diagramExamples[`${chapter.topic}/${item.title}`] ?? []);
   const codeCount = extraExamples.flat().length;
-  return `<details class="reading apply-library"><summary>Practice explanations, examples &amp; diagrams</summary><div class="disclosure-body">
+  return `<details class="reading apply-library"><summary>${practiceIcon('theory')}<span>Practice explanations, examples &amp; diagrams</span></summary><div class="disclosure-body">
     ${renderPracticeReferences()}
     <h3>Exercise diagrams</h3>
     ${renderDiagrams(chapter.exerciseDiagrams)}
@@ -1606,14 +1651,19 @@ function renderCaseProgress() {
   if (lab) {
     lab.checked = orderLabComplete(chapter, state, courseOrderLabTopic);
     button.hidden = !lab.checked;
+    const panel = lesson.querySelector('.review-panel');
+    updateReviewProgress(panel, Number(lab.checked), 1, 'lab');
+    panel.querySelectorAll('[data-review-scenario]').forEach(card => updateReviewCard(card, lab.checked));
     return;
   }
   const completed = completedCases(chapter);
-  document.querySelector('#case-progress').textContent = `${completed}/${chapter.cases.length} scenarios complete`;
+  const panel = lesson.querySelector('.review-panel');
+  updateReviewProgress(panel, completed, chapter.cases.length);
+  panel.querySelectorAll('[data-review-scenario]').forEach(card => updateReviewCard(card));
   button.hidden = completed < chapter.cases.length;
   const completeAll = lesson.querySelector('[data-complete-cases]');
   completeAll.disabled = completed === chapter.cases.length;
-  completeAll.textContent = completeAll.disabled ? 'All scenarios complete' : 'Mark all complete';
+  completeAll.querySelector('span').textContent = completeAll.disabled ? 'All scenarios complete' : 'Mark all complete';
 }
 
 function readCaseDraft(field) {

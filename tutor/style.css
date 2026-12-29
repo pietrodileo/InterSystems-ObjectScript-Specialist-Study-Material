@@ -2409,3 +2409,24 @@ summary::after { color: var(--color-accent); }
   .drawer-link-list svg { width: 1rem; height: 1rem; flex: none; margin-left: .4rem; }
   .settings-body .drawer-link-list a { color: var(--accent); font-size: .9rem; min-height: 44px; }
 }
+
+/* Approved course menu icon: stable shape, with the open state on the button. */
+.topbar .brand > #sidebar-toggle {
+  color: var(--on-topbar);
+  background: transparent;
+  border: 1px solid transparent;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#sidebar-toggle .course-menu-icon { display: block; width: 22px; height: 22px; flex: none; }
+.topbar .brand > #sidebar-toggle:hover,
+.topbar .brand > #sidebar-toggle[aria-expanded="true"] {
+  background: var(--topbar-surface);
+  border-color: var(--topbar-outline);
+}
+#sidebar-toggle:focus-visible { outline: 2px solid var(--on-topbar); outline-offset: 2px; }

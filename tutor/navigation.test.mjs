@@ -135,8 +135,10 @@ test('the glossary tab renders every recap and the reference text for each chapt
     source.slice(source.indexOf('function renderGlossary('), source.indexOf('function answerOptions(')), context);
   for (const chapter of chapters) {
     context.chapter = chapter;
-    context.panel = {};
+    const classes = new Set();
+    context.panel = { classList: { add: name => classes.add(name) } };
     vm.runInContext('renderGlossary(panel)', context);
+    assert.ok(classes.has('learning-panel'));
     const html = context.panel.innerHTML;
     assert.match(html, /<h2[^>]*>Glossary &amp; Cheat Sheet<\/h2>/);
     assert.match(html, /<h3>Key terms<\/h3>/);

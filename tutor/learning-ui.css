@@ -1,0 +1,110 @@
+/* Shared learning disclosures. Review and quiz keep their own presentation. */
+#panel.learning-panel {
+  --learning-surface: var(--color-surface);
+  --learning-border: #e2e6ed;
+  --learning-code: #f4f5f8;
+  --learning-tint: color-mix(in srgb, var(--color-accent-surface) 58%, var(--learning-surface));
+}
+:root[data-theme="dark"] #panel.learning-panel {
+  --learning-surface: #1c2226;
+  --learning-border: #394249;
+  --learning-code: #252c32;
+}
+#panel.learning-panel .sections { gap: 13px; }
+#panel.learning-panel .reading {
+  min-width: 0;
+  margin: 0 0 13px;
+  border: 1px solid var(--learning-border);
+  border-radius: 14px;
+  background: var(--learning-surface);
+  box-shadow: none;
+}
+#panel.learning-panel .sections > .reading { margin: 0; }
+#panel.learning-panel .reading > summary {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 64px;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--learning-surface);
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+#panel.learning-panel .reading > summary:has(:is(.concept-number, .practice-icon)) {
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+}
+#panel.learning-panel .reading > summary::after { grid-column: -2; color: var(--color-text-secondary); border-color: currentColor; }
+#panel.learning-panel .reading > summary > :is(.concept-heading, span:not(.concept-number)) { min-width: 0; overflow-wrap: anywhere; }
+#panel.learning-panel .reading > summary .concept-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--learning-tint);
+  color: var(--color-accent);
+  font-size: .9rem;
+}
+#panel.learning-panel .reading > summary .practice-icon { width: 22px; height: 22px; justify-self: center; color: var(--color-accent); }
+#panel.learning-panel .reading[open] > summary {
+  border: 0;
+  border-bottom: 1px solid var(--learning-border);
+  border-radius: 13px 13px 0 0;
+  background: var(--learning-tint);
+}
+#panel.learning-panel .reading > summary:hover { background: color-mix(in srgb, var(--learning-tint) 50%, var(--learning-surface)); }
+#panel.learning-panel .reading[open] > summary:hover { background: var(--learning-tint); }
+#panel.learning-panel .reading > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; }
+#panel.learning-panel .reading > .disclosure-body {
+  min-width: 0;
+  padding: 20px;
+  border-radius: 0 0 13px 13px;
+  background: var(--learning-surface);
+}
+#panel.learning-panel .reading .reading { margin: 18px 0; border-radius: 12px; }
+#panel.learning-panel .reading .reading > summary {
+  min-height: 54px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  background: var(--learning-tint);
+}
+#panel.learning-panel .reading .reading > summary:has(.practice-icon) { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; }
+#panel.learning-panel .reading .reading[open] > summary { border-radius: 11px 11px 0 0; }
+#panel.learning-panel .reading .reading > .disclosure-body { padding: 16px 18px; border-radius: 0 0 11px 11px; }
+#panel.learning-panel .sections + .reading { margin-top: 16px; }
+#panel.learning-panel .code-block { border-color: var(--learning-border); border-radius: 10px; background: var(--learning-code); }
+#panel.learning-panel pre { max-width: 100%; background: var(--learning-code); border-radius: 9px; }
+#panel.learning-panel .code-block > .copy-code { background: var(--learning-code); }
+#panel.learning-panel .disclosure-body > :is(table, .table-scroll) { max-width: 100%; overflow-x: auto; }
+#panel.learning-panel .controls-panel {
+  margin-top: 16px;
+  padding: 22px;
+  border: 1px solid var(--learning-border);
+  border-radius: 14px;
+  background: var(--learning-tint);
+}
+#panel.learning-panel .controls-panel > .controls-row { justify-content: flex-start; }
+#panel.learning-panel .controls-panel .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--button-accent);
+  color: #fff;
+}
+#panel.learning-panel .controls-panel .primary:hover { background: var(--button-accent-hover); }
+@media (max-width: 899px) {
+  #panel.learning-panel .sections { gap: 11px; }
+  #panel.learning-panel .reading { border-radius: 12px; margin-bottom: 11px; }
+  #panel.learning-panel .reading > summary { min-height: 58px; padding: 14px 12px; gap: 10px; border-radius: 11px; }
+  #panel.learning-panel .reading > summary:has(:is(.concept-number, .practice-icon)) { grid-template-columns: 30px minmax(0, 1fr) auto; }
+  #panel.learning-panel .reading > summary .concept-number { width: 30px; height: 32px; border-radius: 8px; font-size: .8rem; }
+  #panel.learning-panel .reading[open] > summary { border-radius: 11px 11px 0 0; }
+  #panel.learning-panel .reading > .disclosure-body { padding: 14px; border-radius: 0 0 11px 11px; }
+  #panel.learning-panel .reading .reading > summary { padding: 12px 10px; gap: 8px; }
+  #panel.learning-panel .reading .reading > .disclosure-body { padding: 12px; }
+  #panel.learning-panel .controls-panel { padding: 16px; border-radius: 12px; }
+  #panel.learning-panel .controls-panel .primary { width: 100%; }
+}
