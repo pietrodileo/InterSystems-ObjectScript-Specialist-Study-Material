@@ -499,7 +499,7 @@ function render() {
       <p class="chapter-location">${escape(topics[chapter.topic.split('.')[0]])} / ${chapter.topic} · Chapter ${number} of ${chapters.length}</p>
       <h1 tabindex="-1">${escape(chapter.title.split(': ')[1])}</h1>
       <div class="chapter-utility-row">
-        ${phase === 'theory' ? `<details class="chapter-overview"><summary>Chapter overview <span>${chapter.sections.length} concepts</span></summary>${leadParagraphs(guides[chapter.topic][0])}</details>` : ''}
+        ${phase === 'theory' ? `<details class="chapter-overview"><summary>Chapter overview <span>${chapter.sections.length} concepts</span></summary><div class="chapter-overview-body">${leadParagraphs(guides[chapter.topic][0])}</div></details>` : ''}
         <details class="chapter-pdf">
           <summary aria-label="Download chapter" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="download-label">Chapter PDF</span></summary>
           <div class="actions">

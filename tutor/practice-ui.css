@@ -77,6 +77,14 @@ body:has(.chapter-download-sheet[open]) { overflow: hidden; }
 .quiz-summary-panel .summary-chapter-review { order: -1; }
 .quiz-summary-panel .summary-retry { grid-column: 1 / -1; }
 @media (min-width: 900px) {
+  .phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px 0 18px; margin-top: 8px; border-bottom: 1px solid var(--color-divider); }
+  .phases .nav-link { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 72px; padding: 16px 12px; border: 0; border-radius: 12px 12px 0 0; color: var(--color-text-primary); font-size: .95rem; background: transparent; }
+  .phases .practice-icon { display: block; width: 22px; height: 22px; }
+  .phases .nav-link[aria-selected="true"] { background: var(--color-accent-surface); color: var(--color-accent); font-weight: 700; border: 0; }
+  .phases .nav-link:hover { background: color-mix(in srgb, var(--color-accent-surface) 60%, var(--color-surface)); }
+  .phases .nav-link:focus-visible { outline-offset: -3px; }
+  .phases .phase-full-label { display: none; }
+  .phases .phase-short-label { display: inline; }
   .chapter-page-header { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
   .chapter-page-header .chapter-location { grid-column: 1 / -1; }
   .chapter-page-header h1 { grid-column: 1; grid-row: 2; align-self: center; }

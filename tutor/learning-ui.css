@@ -1,15 +1,47 @@
 /* Shared learning disclosures. Review and quiz keep their own presentation. */
-#panel.learning-panel {
+:is(#panel.learning-panel, .chapter-page-header) {
   --learning-surface: var(--color-surface);
   --learning-border: #e2e6ed;
   --learning-code: #f4f5f8;
   --learning-tint: color-mix(in srgb, var(--color-accent-surface) 58%, var(--learning-surface));
 }
-:root[data-theme="dark"] #panel.learning-panel {
+:root[data-theme="dark"] :is(#panel.learning-panel, .chapter-page-header) {
   --learning-surface: #1c2226;
   --learning-border: #394249;
   --learning-code: #252c32;
 }
+.chapter-utility-row .chapter-overview {
+  margin-top: 8px;
+  border: 1px solid var(--learning-border);
+  border-radius: 14px;
+  background: var(--learning-surface);
+  overflow-wrap: anywhere;
+}
+.chapter-utility-row .chapter-overview > summary {
+  min-height: 64px;
+  padding: 16px 20px;
+  gap: 14px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--learning-surface);
+  color: var(--color-text-primary);
+  font-size: 1rem;
+}
+.chapter-utility-row .chapter-overview[open] > summary {
+  border-bottom: 1px solid var(--learning-border);
+  border-radius: 13px 13px 0 0;
+  background: var(--learning-tint);
+}
+.chapter-utility-row .chapter-overview > summary:hover { background: var(--learning-tint); }
+.chapter-utility-row .chapter-overview > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; }
+.chapter-overview > .chapter-overview-body {
+  padding: 20px;
+  border-radius: 0 0 13px 13px;
+  background: var(--learning-surface);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.chapter-overview-body > p { margin: 0; max-width: 76ch; }
 #panel.learning-panel .sections { gap: 13px; }
 #panel.learning-panel .reading {
   min-width: 0;
@@ -96,6 +128,10 @@
 }
 #panel.learning-panel .controls-panel .primary:hover { background: var(--button-accent-hover); }
 @media (max-width: 899px) {
+  .chapter-utility-row .chapter-overview { border-radius: 12px; }
+  .chapter-utility-row .chapter-overview > summary { min-height: 58px; padding: 14px; border-radius: 11px; font-size: .95rem; }
+  .chapter-utility-row .chapter-overview[open] > summary { border-radius: 11px 11px 0 0; }
+  .chapter-overview > .chapter-overview-body { padding: 14px; border-radius: 0 0 11px 11px; }
   #panel.learning-panel .sections { gap: 11px; }
   #panel.learning-panel .reading { border-radius: 12px; margin-bottom: 11px; }
   #panel.learning-panel .reading > summary { min-height: 58px; padding: 14px 12px; gap: 10px; border-radius: 11px; }
